@@ -20,7 +20,7 @@
 | **合计** | **75** | **75** | **0** | **0** | `test-logs/run-full-195008.log`（BUILD SUCCESSFUL in 4m 19s） |
 
 - 最终全量运行 ID：`testh-final-195008`；28 个验收用例证据日志：`test-logs/acceptance/testh-final-195008/cases/`（每用例一份 `Class--method.log`，含断言前状态、git SHA、push 链、manifest 内容等）。
-- 机器可读结果：`build/test-results/test/TEST-*.xml`（本次全量 12 个 suite，合计 tests=75、failures=0、errors=0、skipped=0）。
+- 机器可读结果：`build/test-results/test/TEST-*.xml`（本次全量 13 个 suite = acceptance 4 + core 3 + mod 5 + SmokeTest 1，合计 tests=75、failures=0、errors=0、skipped=0；与 `docs/logs/build-release.log` 一致）。
 - 运行环境：Windows；`git version 2.54.0.windows.1`；JDK 21（`D:\JDK\jdk-21.0.11.10-hotspot`）；Gradle wrapper 9.8.2 + `-I tools/init-mirrors.gradle`；测试根目录 `E:\save-sync-mod-test`（最终 E 盘剩余 ~930 MB，未复制完整存档）。
 - 说明：本机全局 `core.autocrlf=true`，验收夹具 `cloneRepo` 以 `git -c core.autocrlf=false -c core.eol=lf clone` 保持 LF 逐字节一致（见 §5 测试侧缺陷）。
 

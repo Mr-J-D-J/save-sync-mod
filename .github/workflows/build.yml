@@ -38,6 +38,9 @@ jobs:
 
       - name: Toolchain versions
         run: |
+          # The repository was created on Windows; keep the executable bit in git (mode 100755)
+          # and enforce it here as a belt-and-braces measure for fresh checkouts.
+          chmod +x gradlew
           java -version
           ./gradlew --version
 

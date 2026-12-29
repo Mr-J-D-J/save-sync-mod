@@ -2,7 +2,7 @@
 
 > 受众：项目维护者 / 服主。本文记录 **已完成** 的 E 盘实验副本初始化与 `Structure-1` 导入、`-test` 实例验证方法，以及 **D 盘原始存档适配计划（待用户最终确认后才执行；当前未执行）**。
 >
-> 最后更新：2026-12-29 19:55 +08:00。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。
+> 最后更新：2026-12-29 20:05 +08:00。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。
 
 ## 目录
 
@@ -28,7 +28,7 @@
 - 存档仓 `https://github.com/Mr-J-D-J/Structure-1`：**public**、默认分支 `main`；由 `scripts/save-repo-seed/Import-SaveRepo.ps1` 从 E 盘实验副本 `E:\save-sync-save-copy\联机` 初始化并分批导入；`main = 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a`；独立 `Verify-SaveRepo.ps1` **41/41 通过**。
 - E 盘实验副本：已初始化为受管 Git 仓（`.git` 2083 MiB、`.gitignore` 受管块），原 4294 个存档文件 size+SHA-256 与导入前快照一致（只新增 `.git/` 与 `.gitignore`）。
 - `-test` 实例（`…\versions\1.21.1-NeoForge_21.1.268-test`）：真实客户端 E2E 的 A 项（打开受管世界前自动拉取）**PASS**（候选 jar `2FD8EE8E`）；B/C/D 因用户锁屏未完成；最终 jar `FE21ACD6…` 尚未安装/复测（详见 [E2E-REPORT.md](E2E-REPORT.md)）。
-- 全量测试/验收/运行时 harness：**最终全量 `run-full-195008.log` 75/75 PASS**（acceptance 28 + core 17 + mod 28 + smoke 2；0 failed/skipped；`BUILD SUCCESSFUL`）；组成：A 7 + B 16 + C 3 + D 2 = acceptance 28。运行时 harness `mod-h-runtime-harness.log` 33/33 PASS。历史：旧 `run-b2-193445` 的 5 项失败含 1 项真实产品缺陷（D-05 历史误跟踪清理时 autoPush 暂存失败，core-h 已修复并复测）及其它夹具/并发干扰；另修复 `extraExcludeRules` 未拒绝 `.sync-chunks` 保护路径的缺陷；修复后 `run-b3-193757` 验收重跑 21/21 PASS。详细缺陷/修复见 [TEST-REPORT.md](TEST-REPORT.md) §3–§5。
+- 全量测试/验收/运行时 harness：**最终全量 `run-full-195008.log` 75/75 PASS**（acceptance 28 + core 17 + mod 28 + smoke 2；0 failed/skipped；`BUILD SUCCESSFUL`）；组成：A 7 + B 16 + C 3 + D 2 = acceptance 28。`docs/logs/build-release.log`：`gradlew clean build --no-build-cache` 重新编译并重跑 13 suites / **75 tests / 75 passed / 0 failed / 0 skipped**，JAR 253,149 B、SHA-256 `FE21ACD6…`，与启用缓存的 clean build 字节一致。运行时 harness `mod-h-runtime-harness.log` 33/33 PASS。历史：旧 `run-b2-193445` 的 5 项失败含 1 项真实产品缺陷（D-05 历史误跟踪清理时 autoPush 暂存失败，core-h 已修复并复测）及其它夹具/并发干扰；另修复 `extraExcludeRules` 未拒绝 `.sync-chunks` 保护路径的缺陷；修复后 `run-b3-193757` 验收重跑 21/21 PASS。详细缺陷/修复见 [TEST-REPORT.md](TEST-REPORT.md) §3–§5。
 
 **未执行 / 红线**
 
@@ -55,6 +55,7 @@
 | `https://github.com/Mr-J-D-J/save-sync-mod` | 公开模组源码仓 | 维护者 SSH 推送；token 对其无效（仅 Structure-1） |
 | `E:\save-sync-mod-secrets\github-token.txt` | 开发/验收脚本用 token（93 B） | 只由脚本读取；不入 Git/日志/文档/公开包；**不是模组默认路径** |
 | `build/libs/savesync-0.1.0.jar` | 模组产物 | **最终包**：19:56:11 构建，253,149 B，SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`（以 `docs/logs/build-release.log` 记录为准）；**尚未实机复测**；E2E A 用的是旧候选 `2FD8EE8E`（19:23，251,838 B） |
+| 模组源码仓 `main` | 最终交付提交 | **`e015662`**（`docs: rewrite README in English and Chinese, add guides/reports and sanitized test evidence`；代码/构建/测试提交链 `b8cb227` → `bc02983` → `6e29ccf` → `e015662`）；全量 clean build **13 suites / 75 tests / 75 passed**、4m 23s；文档终稿 follow-up 紧随其后（`git log -1` 为准） |
 
 ---
 

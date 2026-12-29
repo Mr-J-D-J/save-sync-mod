@@ -2,7 +2,7 @@
 
 > 受众：使用者与维护者。本文说明 SaveSync 的凭据处理、公开存档仓的隐私边界、静态审计项与**残余风险**。实现细节以代码为准（`TokenProvider.java`、`GitClient.java`、`SecretRedactor.java`、`Log.java`、`RemotePolicy.java`、`SaveSyncConfig.java`）；部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，操作见 [USER-GUIDE.md](USER-GUIDE.md)。
 >
-> 最后更新：2026-12-29 20:00 +08:00。静态审计为**发布前在当次工作树/日志上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
+> 最后更新：2026-12-29 20:05 +08:00。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
 
 ## 目录
 
@@ -224,7 +224,7 @@
 | 项 | 位置 | 结果 |
 | --- | --- | --- |
 | 无硬编码 token / 占位真实值 | `src/main/java/**`、`resources/**` | 未发现 token 字面量；`TokenProvider` 不硬编码；`looksLikePlaceholder` 拒绝占位符；测试使用假 token（`test-token…`） |
-| JAR 内容审计 | **最终 JAR** `build/libs/savesync-0.1.0.jar`：19:56:11 构建，**253,149 B**，SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`（以 `build-release.log`/`E2E-REPORT.md` 为准）；另审计 19:27 候选（251,830 B，`F0667B…`）结果相同 | 94 个条目（`dev/savesync/*` 84 个类 + `META-INF/`、`savesync.mixins.json`、`neoforge.mods.toml`、lang 2 个）；无 token/secret/config 类配置文件条目；对 `.class/.json/.toml/.properties/.txt/.xml` 扫描 token/`AUTHORIZATION: basic` 模式 **0 命中**；未读取/未包含 secrets 目录；**最终 JAR 尚未实机复测** |
+| JAR 内容审计 | **最终 JAR** `build/libs/savesync-0.1.0.jar`：19:56:11 构建，**253,149 B**，SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`（以 `build-release.log`/`E2E-REPORT.md` 为准）；另审计 19:27 候选（251,830 B，`F0667B…`）结果相同 | 94 个条目（**79 个 `.class`** + 目录/元数据/资源：`META-INF/MANIFEST.MF`、`META-INF/neoforge.mods.toml`、`savesync.mixins.json`、`assets/savesync/lang/{en_us,zh_cn}.json` 等）；与 `build-release.log` 记录一致；无 token/secret/config 类配置文件条目；对 `.class/.json/.toml/.properties/.txt/.xml` 扫描 token/`AUTHORIZATION: basic` 模式 **0 命中**；未读取/未包含 secrets 目录；**最终 JAR 尚未实机复测** |
 | 配置无 token 值键 | `SaveSyncConfig.java`、`SyncSettings.java`、`zh_cn.json`/`en_us.json` | 只有 `tokenEnv`（变量名）、`tokenFile`（路径）、`authUsername`；无 token 值键/输入框 |
 | token 解析优先级/边界 | `TokenProvider.java` | env → system property → file；≤8 KiB；BOM/注释/CRLF；inside protected roots 拒绝；`Resolved.toString` 掩码；`describeSource` 只来源；异常不外泄值 |
 | 子进程注入不落盘 | `GitClient.buildEnvironment` | 仅 https host 注入 `GIT_CONFIG_*` → `http.https://<host>/.extraHeader`；`GIT_TERMINAL_PROMPT=0`、`GCM_INTERACTIVE=never`、`GIT_ASKPASS=""`、`GIT_OPTIONAL_LOCKS=0`；token 不进 argv/remote/`.git/config` |

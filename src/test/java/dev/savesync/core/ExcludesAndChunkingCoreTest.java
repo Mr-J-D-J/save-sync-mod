@@ -36,8 +36,10 @@ class ExcludesAndChunkingCoreTest {
     }
 
     private static void requireBigFixture() {
-        assertTrue(Files.isRegularFile(REAL_SAVE.resolve(VOXY_SST_REL)),
-                "缺少只读真实大文件夹具: " + REAL_SAVE.resolve(VOXY_SST_REL));
+        // 真实 64.62 MiB sst 只存在于作者机器的只读存档副本（E 盘）；CI/其他机器上优雅跳过，
+        // 不把"缺少本地大文件夹具"误报为产品失败（合成大文件分片由验收 C 组覆盖）。
+        org.junit.jupiter.api.Assumptions.assumeTrue(Files.isRegularFile(REAL_SAVE.resolve(VOXY_SST_REL)),
+                "缺少只读真实大文件夹具（仅作者机器 E 盘提供），跳过: " + REAL_SAVE.resolve(VOXY_SST_REL));
     }
 
     /** 独立审计：ref 可达对象中最大的 blob 字节数，以及远端树是否含某路径。 */

@@ -34,9 +34,19 @@ final class CoreTestSupport {
      * 避免并发的 gradle 全量 / 独立 launcher / 多次运行共用同一目录互相删建夹具；用例结束即删各自 caseDir。
      * 可用系统属性 {@code savesync.core.test.root} 显式覆盖（例如需要固定目录归档证据时）。
      */
-    static final Path ROOT = Path.of(System.getProperty("savesync.core.test.root",
-            "E:/save-sync-mod-test/core-h/work/run-" + ProcessHandle.current().pid() + "-"
-                    + System.currentTimeMillis())).toAbsolutePath().normalize();
+    static final Path ROOT = Path.of(System.getProperty("savesync.core.test.root", defaultRoot()))
+            .toAbsolutePath().normalize();
+
+    /**
+     * 默认临时根：作者机器（Windows）用 E 盘的小夹具目录；其他平台（如 CI 的 Linux runner）用
+     * {@code java.io.tmpdir}，避免把 {@code E:/...} 当成相对路径写进工作区。
+     */
+    private static String defaultRoot() {
+        boolean windows = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("win");
+        String base = windows ? "E:/save-sync-mod-test/core-h/work"
+                : System.getProperty("java.io.tmpdir", "/tmp") + "/savesync-core-tests";
+        return base + "/run-" + ProcessHandle.current().pid() + "-" + System.currentTimeMillis();
+    }
 
     /** 真实存档只读副本（仅用于取 64.62MiB sst 与非排除/排除分片验证）。 */
     static final Path REAL_SAVE = Path.of("E:/save-sync-save-copy/联机");

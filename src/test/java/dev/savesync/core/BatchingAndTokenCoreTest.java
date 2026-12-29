@@ -211,7 +211,7 @@ class BatchingAndTokenCoreTest {
         assertEquals("main", def.branch);
         assertFalse(def.allowPublicRemoteSync);
         assertTrue(def.allowedRemotes.contains("https://github.com/Mr-J-D-J/Structure-1.git"),
-                "默认 allowlist 应含私有存档仓 Structure-1");
+                "默认 allowlist 应含公开存档仓 Structure-1");
         assertEquals(40L * 1024 * 1024, def.chunkThresholdBytes);
         assertEquals(20L * 1024 * 1024, def.chunkSizeBytes);
         assertEquals(512L * 1024 * 1024, def.pushBatchBytes);

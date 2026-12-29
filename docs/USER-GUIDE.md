@@ -2,7 +2,7 @@
 
 > 面向玩家与服主/群主的使用指南。配置键的权威定义见 [SaveSyncConfig.java](../src/main/java/dev/savesync/mod/SaveSyncConfig.java) 与 [README.zh-CN.md](../README.zh-CN.md#配置)；部署/导入/D 盘适配见 [DEPLOYMENT.md](DEPLOYMENT.md)；安全与 token 见 [SECURITY.md](SECURITY.md)。
 >
-> 适用版本：SaveSync `0.1.0`、Minecraft `1.21.1`、NeoForge `21.1.268`、Java `21`。最后更新：2026-12-29 19:50 +08:00。
+> 适用版本：SaveSync `0.1.0`、Minecraft `1.21.1`、NeoForge `21.1.268`、Java `21`。最后更新：2026-12-29 20:05 +08:00。
 
 ## 目录
 

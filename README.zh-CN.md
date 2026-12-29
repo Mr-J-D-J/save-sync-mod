@@ -64,12 +64,13 @@ SaveSync 把「共享存档」当成一个普通的 Git 仓库来同步：
 
 ## 当前状态与验证边界
 
-> 最后更新：2026-12-29 19:45 +08:00。**最终验证状态一律以
+> 最后更新：2026-12-29 20:05 +08:00。**最终验证状态一律以
 > [docs/TEST-REPORT.md](docs/TEST-REPORT.md)、[docs/E2E-REPORT.md](docs/E2E-REPORT.md)、[docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md) 和最终 jar 记录为准**；本节只做摘要，数字/结论可能随解锁复测和最终构建更新。
 
 | 项目 | 当前状态（截至上述时间） | 证据 |
 | --- | --- | --- |
 | 同步核心 / 模组 / 界面 / 命令实现 | 已实现并编译打包；**最终 jar**：`build/libs/savesync-0.1.0.jar`（19:56:11 构建，253,149 B，SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`，94 个条目；以 `docs/logs/build-release.log` 记录为准）；**尚未实机复测** | `src/`、`docs/logs/build-release.log`、[docs/E2E-REPORT.md](docs/E2E-REPORT.md) |
+| 模组源码仓交付（最终 main 提交） | `main = e015662`（`docs: rewrite README in English and Chinese, add guides/reports and sanitized test evidence`；此前代码/构建/测试提交 `b8cb227` → `bc02983` → `6e29ccf`）；**最终 jar** `FE21ACD6…`（253,149 B，94 条目 / 79 `.class`）；全量 **13 suites / 75 tests / 75 passed / 0 failed / 0 skipped**；`gradlew clean build --no-build-cache` **BUILD SUCCESSFUL in 4m 23s**，JAR 与启用缓存的 clean build 字节一致。文档终稿的 follow-up 提交紧接在 `e015662` 之后（以 `git log -1` 为准）；E2E 解锁复测结果将另行记录 | `git log`、`docs/logs/build-release.log`、[docs/TEST-REPORT.md](docs/TEST-REPORT.md) |
 | 单元测试（OpenPolicy / SaveSelector / ScanRoots / SyncSettings / TokenProvider） | **PASS**（28 项；全量 75/75 的一部分） | `test-logs/mod-unit-test.log`、`test-logs/run-full-195008.log` |
 | 验收与全量测试（acceptance 28 + core 17 + mod 28 + smoke 2） | **PASS**：最终全量 `run-full-195008.log` **75/75，0 failed/skipped**（`BUILD SUCCESSFUL`）；组成：A 扫描/白名单 7、B 状态机 16、C 大文件分片 3、D 排除 2（acceptance 28）+ core 17 + mod 28 + Smoke 2。历史：旧批次 `run-b2-193445` 的 5 项失败含 1 项真实产品缺陷（D-05 历史误跟踪清理时 autoPush 暂存失败，已由 core-h 修复并复测）及其它夹具/并发干扰；另修复 `extraExcludeRules` 未拒绝 `.sync-chunks` 受保护路径的缺陷；修复后 `run-b3-193757` 验收重跑 21/21 PASS | `test-logs/run-full-195008.log`、`test-logs/run-b3-193757.log`、`test-logs/acceptance/testh-final-195008/cases/`、[docs/TEST-REPORT.md](docs/TEST-REPORT.md) |
 | 运行时 harness（autoPull 开关、跟踪/未跟踪退出、离线跳过、非受管忽略、autoPush=false、enabled=false） | **PASS**（33/33 断言） | `test-logs/mod-h-runtime-harness.log` |
@@ -533,7 +534,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
 - `build` 编译生产代码、运行 JUnit 5 测试并打出 JAR：`build/libs/savesync-0.1.0.jar`。较重的验收夹具使用真实存档副本与 `E:\save-sync-mod-test` 临时目录；该目录不存在时相关用例按 JUnit assumption 跳过，而不是失败。验收测试可单独用 `--tests` 运行（见 [docs/TEST-PLAN.md](docs/TEST-PLAN.md) 与 `test-logs/run-*.log`）。
 - 只要 JAR 可运行 `jar` 或 `build -x test`；常用任务：`test`、`jar`、`compileJava`、`compileTestJava`、`runClient`、`runServer`。
-- 最终构建产物、测试汇总与 SHA-256 记录在 `docs/logs/build-release.log`（构建后写入）；打包内容核对（`savesync.mixins.json`、`lang`、Mixin/客户端类、`neoforge.mods.toml` 的 `[[mixins]]`）见 [docs/MOD-NOTES.md](docs/MOD-NOTES.md)。
+- 最终构建产物、测试汇总与 SHA-256 记录在 [docs/logs/build-release.log](docs/logs/build-release.log)（2026-12-29 20:01 写入）：`gradlew clean build --no-build-cache` 重新编译并重跑 **13 suites / 75 tests / 75 passed / 0 failed / 0 skipped**；JAR 253,149 B、SHA-256 `FE21ACD6…`，与此前启用缓存的 clean build **字节一致**。打包内容核对（`savesync.mixins.json`、`lang`、Mixin/客户端类、`neoforge.mods.toml` 的 `[[mixins]]`）见该日志与 [docs/MOD-NOTES.md](docs/MOD-NOTES.md)。
 - 仓库的开发/验证脚本（不打进 JAR）：`scripts/save-repo-seed/`（导入与校验）、`scripts/e2e/`（实机 E2E）、`scripts/acceptance/`（认证探针等）。用法与前置条件见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 版本钉选：Minecraft `1.21.1`、NeoForge `21.1.268`、ModDevGradle `2.0.148`、Gradle wrapper `9.8.2`、Java/toolchain `21`、modId/显示名 `savesync` / `SaveSync`、包/入口类 `dev.savesync` / `dev.savesync.SaveSyncMod`、许可证 MIT。
