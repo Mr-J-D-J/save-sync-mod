@@ -12,6 +12,10 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 
+# Mixin config for the client-side world-open gate (1.21.1 format; no refmap needed).
+[[mixins]]
+config="savesync.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

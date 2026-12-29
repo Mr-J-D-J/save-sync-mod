@@ -1,0 +1,71 @@
+{
+  "savesync.configuration.title": "SaveSync Configuration",
+  "savesync.configuration.section.savesync.common.toml.title": "SaveSync Common Configuration",
+
+  "savesync.configuration.general.enabled": "Enable SaveSync",
+  "savesync.configuration.general.enabled.tooltip": "Master switch: disables automatic pull/push, the world-open gate and UI buttons when off; manual /savesync commands still run explicitly.",
+  "savesync.configuration.general.autoPull": "Auto pull before opening world",
+  "savesync.configuration.general.autoPull.tooltip": "Fetch and safely sync a managed save before its world is opened.",
+  "savesync.configuration.general.autoPush": "Auto push after leaving world",
+  "savesync.configuration.general.autoPush.tooltip": "Commit and push after the integrated server stopped and session.lock is released.",
+  "savesync.configuration.general.notifyInChat": "Notify in chat",
+  "savesync.configuration.general.notifyInChat.tooltip": "Show sync progress and results in chat (also logged to logs/savesync.log).",
+
+  "savesync.configuration.remotes.branch": "Sync branch",
+  "savesync.configuration.remotes.branch.tooltip": "Sync origin/<branch>; default main.",
+  "savesync.configuration.remotes.managedRemotes": "Managed remotes (allowlist)",
+  "savesync.configuration.remotes.managedRemotes.tooltip": "A save is managed only when both origin fetch and push URLs match this allowlist. Default: the public save repo Structure-1 (public by the owner's choice; contents are visible to anyone who can access that repo). The mod source repo save-sync-mod is known-public and write-blocked by default.",
+  "savesync.configuration.remotes.pushBlockedRemotes": "Extra push-blocked remotes",
+  "savesync.configuration.remotes.pushBlockedRemotes.tooltip": "Always refused for writes regardless of other settings. Default empty; known-public repos are blocked while allowPublicRemoteSync=false.",
+
+  "savesync.configuration.scan.includeGameSaves": "Scan current instance saves",
+  "savesync.configuration.scan.includeGameSaves.tooltip": "Read-only scan of <gameDir>/saves.",
+  "savesync.configuration.scan.includePclVersionSaves": "Scan other versions' saves",
+  "savesync.configuration.scan.includePclVersionSaves.tooltip": "Read-only scan of PCL versions/*/saves and <gameDir>/versions/*/saves.",
+  "savesync.configuration.scan.extraSaveRoots": "Extra save roots",
+  "savesync.configuration.scan.extraSaveRoots.tooltip": "Additional saves directories (each directly contains save folders); relative paths resolve against gameDir.",
+
+  "savesync.configuration.dirty.sameCommit": "Same commit but dirty (CASE 2)",
+  "savesync.configuration.dirty.sameCommit.tooltip": "confirm=ask (default); keep_local=keep; overwrite_local=discard local changes (dangerous).",
+  "savesync.configuration.dirty.behind": "Behind and dirty (CASE 4)",
+  "savesync.configuration.dirty.behind.tooltip": "confirm=ask (default); keep_local; force_merge=stash/reset/pop (dangerous); overwrite_local=discard local changes (dangerous).",
+
+  "savesync.configuration.git.authUsername": "Git auth username",
+  "savesync.configuration.git.authUsername.tooltip": "HTTP Basic username; any non-empty value works for GitHub fine-grained tokens.",
+  "savesync.configuration.git.tokenEnv": "Token env variable",
+  "savesync.configuration.git.tokenEnv.tooltip": "Token is read from this environment variable first (default SAVESYNC_GITHUB_TOKEN).",
+  "savesync.configuration.git.tokenFile": "Token file path",
+  "savesync.configuration.git.tokenFile.tooltip": "Relative to gameDir or absolute; default config/savesync-token.txt. Must stay outside save directories; never commit it.",
+  "savesync.configuration.git.gitExecutable": "Git executable (reserved)",
+  "savesync.configuration.git.gitExecutable.tooltip": "Reserved; core currently uses git from PATH.",
+  "savesync.configuration.git.fetchTimeoutSeconds": "Fetch timeout (seconds)",
+  "savesync.configuration.git.fetchTimeoutSeconds.tooltip": "Maximum wait for git fetch.",
+  "savesync.configuration.git.pushTimeoutSeconds": "Push timeout (seconds per batch)",
+  "savesync.configuration.git.pushTimeoutSeconds.tooltip": "Maximum wait for a single git push.",
+
+  "savesync.configuration.storage.largeFileThresholdMiB": "Chunk threshold (MiB)",
+  "savesync.configuration.storage.largeFileThresholdMiB.tooltip": "Non-excluded files >= this size are chunked; default 40.",
+  "savesync.configuration.storage.chunkSizeMiB": "Chunk size (MiB)",
+  "savesync.configuration.storage.chunkSizeMiB.tooltip": "Chunk size; default 20, should be below threshold.",
+  "savesync.configuration.storage.pushBatchMiB": "Push batch bytes (MiB)",
+  "savesync.configuration.storage.pushBatchMiB.tooltip": "Maximum bytes per commit+push batch; default 512.",
+  "savesync.configuration.storage.pushBatchMaxFiles": "Push batch max files",
+  "savesync.configuration.storage.pushBatchMaxFiles.tooltip": "Maximum files per commit+push batch; default 1500.",
+
+  "savesync.configuration.exclude.extraPatterns": "Extra exclude patterns",
+  "savesync.configuration.exclude.extraPatterns.tooltip": "Additional gitignore-style rules. Built-in excludes (voxy/, session.lock, logs/, *.log, ...) cannot be removed; .sync-chunks must stay tracked.",
+
+  "savesync.configuration.ui.showTitleScreenButton": "Title screen SaveSync button",
+  "savesync.configuration.ui.showTitleScreenButton.tooltip": "Show the SaveSync save manager button on the title screen.",
+  "savesync.configuration.ui.showPauseMenuButton": "Pause menu SaveSync button",
+  "savesync.configuration.ui.showPauseMenuButton.tooltip": "Show a SaveSync button in the pause menu (current world save is read-only while open).",
+
+  "savesync.configuration.security.allowPublicRemoteSync": "Allow syncing to known-public mod source repos (dangerous)",
+  "savesync.configuration.security.allowPublicRemoteSync.tooltip": "Default false: the known-public mod source repo (save-sync-mod) is write-blocked. Only applies to the known-public list; the default save repo Structure-1 is public by the owner's choice and syncs normally. This switch does not change who can see the save repo; enabling it only allows syncing with known-public source repos.",
+
+  "savesync.button.title": "SaveSync Saves",
+  "savesync.button.title.tooltip": "Open SaveSync save manager: scan saves, view managed/unmanaged state, pull/push/retry/init.",
+  "savesync.button.pause": "SaveSync",
+  "savesync.button.pause.tooltip": "View sync status (the currently open world save cannot be pulled/pushed while open).",
+  "savesync.screen.title": "SaveSync Saves"
+}

@@ -1,0 +1,962 @@
+package dev.savesync.mod;
+
+import dev.savesync.core.InitResult;
+import dev.savesync.core.Log;
+import dev.savesync.core.PushResult;
+import dev.savesync.core.RemotePolicy;
+import dev.savesync.core.SaveEntry;
+import dev.savesync.core.SaveScanner;
+import dev.savesync.core.SyncConfig;
+import dev.savesync.core.SyncErrorCode;
+import dev.savesync.core.SyncException;
+import dev.savesync.core.SyncOptions;
+import dev.savesync.core.SyncOutcome;
+import dev.savesync.core.SyncResult;
+import dev.savesync.core.SyncService;
+import dev.savesync.core.SyncState;
+import dev.savesync.core.SyncStatus;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * SaveSync 的运行时编排层（mod 侧核心，纯逻辑 + 文件日志；不直接依赖 Minecraft 类）。
+ *
+ * <p>职责：
+ * <ul>
+ *   <li><b>单 worker 串行执行</b>所有可能耗时的同步/扫描任务（daemon 线程 {@code savesync-worker}），
+ *       绝不在渲染线程或服务器线程执行 Git/哈希；</li>
+ *   <li>按存档路径缓存 {@link SyncService}（配置变化时重建并保留 worldActive 状态）；</li>
+ *   <li>扫描 {@link ScanRoots} → core {@link SaveScanner} → {@link ScanSnapshot} 缓存；</li>
+ *   <li>维护「当前打开世界对应的受管存档」与 worldActive 标志、离线跳过会话（跳过自动 push）；</li>
+ *   <li>提供命令/界面使用的最小操作封装（pull / push / retry / init / status / scan）；</li>
+ *   <li>退出时有限等待（shutdown hook 最多 20s），超时关闭 core 服务（保留本地提交，下次补推）。</li>
+ * </ul>
+ *
+ * <p>线程约定：{@link #scanNow()}、pull/push/retry/init/status 的 {@code *Blocking} 方法只允许在 worker 线程调用
+ * （通过 {@link #submit} 提交）；{@link #submit} 可在任意线程调用；feedback sink 可在任意线程被调用，客户端实现
+ * 负责切回主线程。
+ */
+public final class SaveSyncRuntime {
+    /** slf4j logger（游戏日志）。 */
+    private static final Logger LOGGER = LoggerFactory.getLogger("SaveSync");
+    /** 日志文件时间格式。 */
+    private static final DateTimeFormatter LOG_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    /** 退出时等待自动 push 完成的上限（毫秒）。 */
+    public static final long EXIT_WAIT_MILLIS = 20_000L;
+    /** 关闭时等待 worker 终止的上限（毫秒）。 */
+    private static final long SHUTDOWN_WAIT_MILLIS = 3_000L;
+
+    /** 全局单例（由 mod 主类在构造时安装；仅测试可重置）。 */
+    private static volatile SaveSyncRuntime instance;
+
+    /**
+     * 反馈级别。
+     */
+    public enum FeedbackKind {
+        /** 普通信息。 */
+        INFO,
+        /** 成功。 */
+        SUCCESS,
+        /** 警告。 */
+        WARN,
+        /** 错误。 */
+        ERROR
+    }
+
+    /**
+     * 反馈接收器（聊天栏 / 日志 / UI）。实例可在任意线程被调用；客户端实现负责切回主线程。
+     */
+    public interface FeedbackSink {
+        /** 空实现。 */
+        FeedbackSink NONE = (kind, message) -> {
+        };
+
+        /**
+         * 发送一条反馈。
+         *
+         * @param kind    级别
+         * @param message 已脱敏的中文消息
+         */
+        void send(FeedbackKind kind, String message);
+    }
+
+    /** 每个受管存档缓存的服务与创建时的配置快照。 */
+    private record ManagedService(SyncService service, SyncSettings settings) {
+    }
+
+    /** 游戏目录（开发环境为 run/，正式环境为 .minecraft）。 */
+    private final Path gameDir;
+    /** 配置快照提供者（默认读取 TOML；启动极早/单测可注入）。 */
+    private final Supplier<SyncSettings> settingsSupplier;
+    /** 单 worker 线程池（守护线程）。 */
+    private final ExecutorService worker;
+    /** 每个受管存档的 SyncService 缓存。 */
+    private final Map<Path, ManagedService> services = new ConcurrentHashMap<>();
+    /** 正在排队/执行的操作（存档路径 → 中文标签），用于 UI 显示与重复请求提示。 */
+    private final Map<Path, String> inFlight = new ConcurrentHashMap<>();
+    /** 最近一次扫描快照。 */
+    private volatile ScanSnapshot scanSnapshot = ScanSnapshot.empty();
+    /** 是否已关闭。 */
+    private final AtomicBoolean closed = new AtomicBoolean(false);
+    /** 当前打开的受管存档（绝对规范路径）；无则为 null。 */
+    private volatile Path activeSave;
+    /** 当前是否处于打开世界的会话中（enterWorld 之后、ServerStoppedEvent 处理之前）。 */
+    private volatile boolean worldSessionOpen;
+    /** 本次世界会话是否为「离线跳过/不同步」进入（退出时跳过自动 push）。 */
+    private volatile boolean offlineSession;
+    /** 最近一次操作摘要（命令 status 展示）。 */
+    private volatile String lastOperationSummary = "（尚无操作记录）";
+    /** 反馈接收器。 */
+    private volatile FeedbackSink feedback = FeedbackSink.NONE;
+    /** 日志文件（<gameDir>/logs/savesync.log）。 */
+    private final Path logFile;
+    /** 日志写入锁。 */
+    private final Object logLock = new Object();
+    /** 是否正在退出（shutdown hook 已触发）。 */
+    private final AtomicBoolean exiting = new AtomicBoolean(false);
+
+    /**
+     * 构造运行时。
+     *
+     * @param gameDir          游戏目录（不可为 null）
+     * @param settingsSupplier 配置快照提供者（不可为 null；返回 null 时回退默认值）
+     */
+    public SaveSyncRuntime(Path gameDir, Supplier<SyncSettings> settingsSupplier) {
+        if (gameDir == null || settingsSupplier == null) {
+            throw new IllegalArgumentException("gameDir/settingsSupplier 不能为 null");
+        }
+        this.gameDir = gameDir.toAbsolutePath().normalize();
+        this.settingsSupplier = settingsSupplier;
+        this.logFile = this.gameDir.resolve("logs").resolve("savesync.log");
+        this.worker = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "savesync-worker");
+            t.setDaemon(true);
+            return t;
+        });
+        Log.setSink(line -> writeLogFile("CORE", line));
+        Runtime.getRuntime().addShutdownHook(new Thread(this::onJvmShutdown, "savesync-shutdown"));
+    }
+
+    /**
+     * 安装全局运行时。
+     *
+     * @param runtime 运行时
+     * @return 同一实例
+     */
+    public static synchronized SaveSyncRuntime install(SaveSyncRuntime runtime) {
+        instance = runtime;
+        return runtime;
+    }
+
+    /**
+     * @return 全局运行时；尚未安装返回 null
+     */
+    public static SaveSyncRuntime get() {
+        return instance;
+    }
+
+    /**
+     * @return 游戏目录（绝对规范路径）
+     */
+    public Path gameDir() {
+        return gameDir;
+    }
+
+    /**
+     * @return 日志文件路径（<gameDir>/logs/savesync.log）
+     */
+    public Path logFile() {
+        return logFile;
+    }
+
+    /**
+     * @return 是否已关闭
+     */
+    public boolean isClosed() {
+        return closed.get();
+    }
+
+    /**
+     * 设置反馈接收器（客户端在初始化时设置；可传 {@link FeedbackSink#NONE}）。
+     *
+     * @param sink 反馈接收器
+     */
+    public void setFeedbackSink(FeedbackSink sink) {
+        this.feedback = sink == null ? FeedbackSink.NONE : sink;
+    }
+
+    /**
+     * @return 当前配置快照（读取失败回退默认值）
+     */
+    public SyncSettings settings() {
+        try {
+            SyncSettings s = settingsSupplier.get();
+            return s == null ? SyncSettings.defaults() : s;
+        } catch (RuntimeException e) {
+            return SyncSettings.defaults();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 日志与反馈
+    // ------------------------------------------------------------------
+
+    /**
+     * 写一行到日志文件（已脱敏；失败静默）。不要传入 token。
+     *
+     * @param tag  标签
+     * @param text 文本
+     */
+    private void writeLogFile(String tag, String text) {
+        String clean;
+        try {
+            clean = Log.sanitize(text == null ? "" : text);
+        } catch (RuntimeException e) {
+            clean = text == null ? "" : text;
+        }
+        String line = LocalDateTime.now().format(LOG_TIME) + " [" + tag + "] " + clean;
+        try {
+            synchronized (logLock) {
+                Files.createDirectories(logFile.getParent());
+                Files.writeString(logFile, line + System.lineSeparator(), StandardCharsets.UTF_8,
+                        StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            }
+        } catch (IOException | RuntimeException ignored) {
+            // 日志文件写失败不影响主流程（游戏日志仍有记录）。
+        }
+    }
+
+    /**
+     * 写 INFO 日志（游戏日志 + 日志文件）。
+     *
+     * @param message 消息
+     */
+    public void logInfo(String message) {
+        String clean = safe(Log.sanitize(message));
+        LOGGER.info("[SaveSync] {}", clean);
+        writeLogFile("INFO", clean);
+    }
+
+    /**
+     * 写 WARN 日志。
+     *
+     * @param message 消息
+     */
+    public void logWarn(String message) {
+        String clean = safe(Log.sanitize(message));
+        LOGGER.warn("[SaveSync] {}", clean);
+        writeLogFile("WARN", clean);
+    }
+
+    /**
+     * 写 ERROR 日志。
+     *
+     * @param message 消息
+     */
+    public void logError(String message) {
+        String clean = safe(Log.sanitize(message));
+        LOGGER.error("[SaveSync] {}", clean);
+        writeLogFile("ERROR", clean);
+    }
+
+    /**
+     * 向聊天栏/日志发送反馈（受 notifyInChat 控制；ERROR 始终发送；同时写日志）。
+     *
+     * @param kind    级别
+     * @param message 消息（会经 Log.sanitize 脱敏）
+     */
+    public void chat(FeedbackKind kind, String message) {
+        String clean = safe(Log.sanitize(message));
+        switch (kind) {
+            case ERROR -> logError(clean);
+            case WARN -> logWarn(clean);
+            default -> logInfo(clean);
+        }
+        boolean notify = settings().notifyInChat();
+        if (kind == FeedbackKind.ERROR || notify) {
+            try {
+                feedback.send(kind, clean);
+            } catch (RuntimeException e) {
+                LOGGER.warn("[SaveSync] feedback sink failed: {}", e.toString());
+            }
+        }
+    }
+
+    /**
+     * @return 最近一次操作摘要
+     */
+    public String lastOperationSummary() {
+        return lastOperationSummary;
+    }
+
+    /**
+     * 记录一条操作摘要（供命令/界面在完成后调用，status 展示）。
+     *
+     * @param summary 摘要文本
+     */
+    public void noteOperation(String summary) {
+        remember(summary);
+    }
+
+    /**
+     * 记录操作摘要。
+     *
+     * @param summary 摘要
+     */
+    private void remember(String summary) {
+        this.lastOperationSummary = summary == null ? "" : summary;
+    }
+
+    // ------------------------------------------------------------------
+    // 扫描
+    // ------------------------------------------------------------------
+
+    /**
+     * @return 最近一次扫描快照（可能为空快照）
+     */
+    public ScanSnapshot currentScan() {
+        return scanSnapshot;
+    }
+
+    /**
+     * 同步执行一次只读扫描（只允许在 worker 线程调用；命令/UI 通过 {@link #scanAsync} 调用）。
+     *
+     * @return 最新扫描快照
+     */
+    public ScanSnapshot scanNow() {
+        return scanNow(settings());
+    }
+
+    /**
+     * 按指定配置快照执行一次只读扫描。
+     *
+     * @param s 配置快照
+     * @return 最新快照
+     */
+    public ScanSnapshot scanNow(SyncSettings s) {
+        ScanRoots.Resolution resolution = ScanRoots.resolve(gameDir, s.includeGameSaves(),
+                s.includePclVersionSaves(), s.extraSaveRoots());
+        RemotePolicy policy = new RemotePolicy(s.managedRemotes(), s.pushBlockedRemotes(), s.allowPublicRemoteSync());
+        SaveScanner scanner = new SaveScanner(policy);
+        List<Path> rootPaths = resolution.roots().stream().map(ScanRoots.ScanRoot::path).toList();
+        List<SaveEntry> entries = scanner.scanRoots(rootPaths);
+        List<ScannedSave> saves = new ArrayList<>();
+        for (SaveEntry entry : entries) {
+            ScanRoots.ScanRoot bestRoot = null;
+            for (ScanRoots.ScanRoot root : resolution.roots()) {
+                if (entry.saveDir.startsWith(root.path())) {
+                    if (bestRoot == null || root.path().getNameCount() > bestRoot.path().getNameCount()) {
+                        bestRoot = root;
+                    }
+                }
+            }
+            Path rootPath = bestRoot != null ? bestRoot.path() : entry.saveDir.getParent();
+            String label = bestRoot != null ? bestRoot.label() : "";
+            saves.add(new ScannedSave(entry, rootPath, label, bestRoot != null && bestRoot.currentInstance()));
+        }
+        List<String> warnings = new ArrayList<>(resolution.warnings());
+        for (String bad : policy.invalidAllowedEntries()) {
+            warnings.add("managedRemotes 条目无法解析，已忽略：" + RemotePolicy.sanitizeForDisplay(bad));
+        }
+        for (String bad : policy.invalidPushBlockedEntries()) {
+            warnings.add("pushBlockedRemotes 条目无法解析，已忽略：" + RemotePolicy.sanitizeForDisplay(bad));
+        }
+        if (s.managedRemotes().isEmpty()) {
+            warnings.add("managedRemotes 为空：没有任何存档会被视为受管（仅展示）");
+        }
+        ScanSnapshot snapshot = new ScanSnapshot(saves, resolution.roots(), warnings, System.currentTimeMillis());
+        this.scanSnapshot = snapshot;
+        return snapshot;
+    }
+
+    /**
+     * 异步重新扫描（worker 串行）；回调在 worker 线程被调用，调用方自行切回主线程。
+     *
+     * @param callback 扫描完成回调（可为 null）
+     */
+    public void scanAsync(Consumer<ScanSnapshot> callback) {
+        submit("扫描存档", null, () -> {
+            ScanSnapshot snapshot;
+            try {
+                snapshot = scanNow();
+            } catch (RuntimeException e) {
+                logError("扫描失败：" + safe(e.getMessage()));
+                snapshot = scanSnapshot;
+            }
+            if (callback != null) {
+                callback.accept(snapshot);
+            }
+        });
+    }
+
+    /**
+     * 查找路径对应的受管存档（使用最近扫描缓存；不触发 I/O）。
+     *
+     * @param saveDir 存档目录
+     * @return 受管条目；未找到或未受管返回 null
+     */
+    public ScannedSave managedByDir(Path saveDir) {
+        if (saveDir == null) {
+            return null;
+        }
+        Optional<ScannedSave> found = scanSnapshot.findByPath(saveDir);
+        if (found.isPresent() && found.get().managed()) {
+            return found.get();
+        }
+        // Windows 大小写差异兜底。
+        Path normalized = saveDir.toAbsolutePath().normalize();
+        for (ScannedSave save : scanSnapshot.saves()) {
+            if (save.path().toString().equalsIgnoreCase(normalized.toString())) {
+                return save.managed() ? save : null;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return 自动拉取门禁是否启用（enabled && autoPull 且未关闭）
+     */
+    public boolean autoPullEnabled() {
+        SyncSettings s = settings();
+        return !closed.get() && s.enabled() && s.autoPull();
+    }
+
+    // ------------------------------------------------------------------
+    // 服务缓存与 core 调用（worker 线程）
+    // ------------------------------------------------------------------
+
+    /**
+     * 构造保护目录列表：所有扫描根 + 已扫描存档目录（token 文件不得位于其中）。
+     *
+     * @param s 配置
+     * @return 保护目录
+     */
+    private List<Path> protectedRoots(SyncSettings s) {
+        List<Path> roots = new ArrayList<>();
+        ScanRoots.Resolution resolution = ScanRoots.resolve(gameDir, true, true, s.extraSaveRoots());
+        for (ScanRoots.ScanRoot root : resolution.roots()) {
+            roots.add(root.path());
+        }
+        for (ScannedSave save : scanSnapshot.saves()) {
+            roots.add(save.path());
+        }
+        return roots;
+    }
+
+    /**
+     * 为当前配置构造 token 读取器（不打印 token）。
+     *
+     * @param s 配置
+     * @return TokenProvider
+     */
+    public TokenProvider tokenProvider(SyncSettings s) {
+        return new TokenProvider(s.tokenEnv(), s.tokenFile(), gameDir, protectedRoots(s));
+    }
+
+    /**
+     * 根据配置构造某个存档的 core {@link SyncConfig}。
+     *
+     * @param saveDir 存档目录
+     * @param s       配置
+     * @return SyncConfig
+     */
+    private SyncConfig buildSyncConfig(Path saveDir, SyncSettings s) {
+        TokenProvider tokens = tokenProvider(s);
+        return SyncConfig.builder(saveDir)
+                .branch(s.branch())
+                .remote(null)
+                .allowedRemotes(s.managedRemotes())
+                .pushBlockedRemotes(s.pushBlockedRemotes())
+                .allowPublicRemoteSync(s.allowPublicRemoteSync())
+                .authUsername(s.authUsername())
+                .tokenSupplier(tokens::get)
+                .chunkThresholdBytes(s.largeFileThresholdBytes())
+                .chunkSizeBytes(s.chunkSizeBytes())
+                .pushBatchBytes(s.pushBatchBytes())
+                .pushBatchMaxFiles(s.pushBatchMaxFiles())
+                .extraExcludeRules(s.extraPatterns())
+                .fetchTimeoutSeconds(s.fetchTimeoutSeconds())
+                .pushTimeoutSeconds(s.pushTimeoutSeconds())
+                .build();
+    }
+
+    /**
+     * 获取（或按最新配置重建）某存档的 {@link SyncService}。
+     *
+     * @param saveDir 存档目录
+     * @return 服务实例
+     */
+    public synchronized SyncService serviceForPath(Path saveDir) {
+        Path key = saveDir.toAbsolutePath().normalize();
+        SyncSettings s = settings();
+        ManagedService existing = services.get(key);
+        if (existing != null && existing.settings().equals(s)) {
+            return existing.service();
+        }
+        SyncService service = new SyncService(buildSyncConfig(key, s));
+        boolean active = worldSessionOpen && key.equals(activeSave);
+        service.setWorldActive(active);
+        if (existing != null) {
+            try {
+                existing.service().close();
+            } catch (RuntimeException e) {
+                logWarn("关闭旧 SyncService 失败：" + safe(e.getMessage()));
+            }
+        }
+        services.put(key, new ManagedService(service, s));
+        return service;
+    }
+
+    /**
+     * 获取某受管存档的 {@link SyncService}。
+     *
+     * @param save 受管存档条目
+     * @return 服务实例
+     */
+    public SyncService serviceFor(ScannedSave save) {
+        return serviceForPath(save.path());
+    }
+
+    /**
+     * 执行拉取（阻塞；只允许在 worker 线程调用）。
+     *
+     * @param save    受管存档
+     * @param options 选项
+     * @return core 结果
+     */
+    public SyncResult pullBlocking(ScannedSave save, SyncOptions options) {
+        return serviceFor(save).startSync(options == null ? SyncOptions.defaults() : options);
+    }
+
+    /**
+     * 执行推送（阻塞；worker 线程）。
+     *
+     * @param save 受管存档
+     * @return core 结果
+     */
+    public PushResult pushBlocking(ScannedSave save) {
+        return serviceFor(save).autoPush();
+    }
+
+    /**
+     * 只补推遗留提交（阻塞；worker 线程；失败抛 {@link SyncException}）。
+     *
+     * @param save 受管存档
+     * @return 成功推送的提交数
+     */
+    public int pushPendingBlocking(ScannedSave save) {
+        return serviceFor(save).pushPending();
+    }
+
+    /**
+     * 执行显式 init（阻塞；worker 线程）。
+     *
+     * @param save 受管存档
+     * @return core 结果
+     */
+    public InitResult initBlocking(ScannedSave save) {
+        return serviceFor(save).initManagedSave();
+    }
+
+    /**
+     * 读取本地只读状态（阻塞；worker 线程）。
+     *
+     * @param save 受管存档
+     * @return 状态
+     */
+    public SyncStatus statusBlocking(ScannedSave save) {
+        return serviceFor(save).status();
+    }
+
+    // ------------------------------------------------------------------
+    // 任务提交
+    // ------------------------------------------------------------------
+
+    /**
+     * 提交后台任务到单 worker（可在任意线程调用）。
+     *
+     * @param label   中文操作标签（用于 UI 的“进行中”提示与日志）
+     * @param saveDir 相关存档路径（用于 inFlight 标记；可为 null）
+     * @param task    任务（在 worker 线程执行）
+     */
+    public void submit(String label, Path saveDir, Runnable task) {
+        if (closed.get()) {
+            chat(FeedbackKind.WARN, "SaveSync 正在关闭，未执行：" + label);
+            return;
+        }
+        if (task == null) {
+            return;
+        }
+        Path key = saveDir == null ? null : saveDir.toAbsolutePath().normalize();
+        if (key != null) {
+            inFlight.put(key, label == null ? "同步中" : label);
+        }
+        try {
+            worker.execute(() -> {
+                String oldSummary = lastOperationSummary;
+                try {
+                    task.run();
+                } catch (Throwable t) {
+                    String msg = "后台任务「" + (label == null ? "同步" : label) + "」异常：" + safe(t.getMessage());
+                    chat(FeedbackKind.ERROR, msg);
+                } finally {
+                    if (key != null) {
+                        inFlight.remove(key, label == null ? "同步中" : label);
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            if (key != null) {
+                inFlight.remove(key, label == null ? "同步中" : label);
+            }
+            chat(FeedbackKind.ERROR, "无法提交后台任务：" + safe(e.getMessage()));
+        }
+    }
+
+    /**
+     * @param saveDir 存档目录
+     * @return 该存档是否有排队/执行中的操作
+     */
+    public boolean isBusy(Path saveDir) {
+        if (saveDir == null) {
+            return false;
+        }
+        return inFlight.containsKey(saveDir.toAbsolutePath().normalize());
+    }
+
+    /**
+     * @param saveDir 存档目录
+     * @return 正在进行的操作标签；空闲时 null
+     */
+    public String busyLabel(Path saveDir) {
+        if (saveDir == null) {
+            return null;
+        }
+        return inFlight.get(saveDir.toAbsolutePath().normalize());
+    }
+
+    /**
+     * @return 当前是否有任何排队/执行中的操作
+     */
+    public boolean hasInFlightWork() {
+        return !inFlight.isEmpty();
+    }
+
+    // ------------------------------------------------------------------
+    // 世界会话（进入前放行 / 退出后 autoPush）
+    // ------------------------------------------------------------------
+
+    /**
+     * @return 当前打开的受管存档路径；无则 null
+     */
+    public Path activeSave() {
+        return activeSave;
+    }
+
+    /**
+     * @return 是否处于打开世界会话中
+     */
+    public boolean worldSessionOpen() {
+        return worldSessionOpen;
+    }
+
+    /**
+     * @return 当前会话是否离线跳过（不同步进入；退出时不会自动 push）
+     */
+    public boolean offlineSession() {
+        return offlineSession;
+    }
+
+    /**
+     * 判断某存档是否为当前打开世界对应的存档（命令用于拒绝会改档的操作）。
+     *
+     * @param saveDir 存档目录
+     * @return 当前打开中返回 true
+     */
+    public boolean isActiveWorldSave(Path saveDir) {
+        if (!worldSessionOpen || activeSave == null || saveDir == null) {
+            return false;
+        }
+        Path key = saveDir.toAbsolutePath().normalize();
+        return activeSave.equals(key) || activeSave.toString().equalsIgnoreCase(key.toString());
+    }
+
+    /**
+     * 放行进入世界：设置 worldActive=true 并记录当前受管存档。
+     *
+     * <p>必须在真正调用原版 {@code openWorld} 之前（同一主线程调用）执行。
+     *
+     * @param saveDir 受管存档目录
+     * @param offline 是否“不同步直接进入”（退出时跳过自动 push）
+     */
+    public synchronized void enterWorld(Path saveDir, boolean offline) {
+        Path key = saveDir.toAbsolutePath().normalize();
+        this.activeSave = key;
+        this.worldSessionOpen = true;
+        this.offlineSession = offline;
+        try {
+            SyncService service = serviceForPath(key);
+            service.setWorldActive(true);
+        } catch (RuntimeException e) {
+            logError("设置 worldActive 失败：" + safe(e.getMessage()));
+        }
+        logInfo("进入受管世界：" + key + (offline ? "（离线跳过：本次退出后不自动 push）" : ""));
+    }
+
+    /**
+     * 清理「已进入但原版打开失败」的会话状态（不触发 autoPush）。
+     *
+     * @param saveDir 存档目录
+     */
+    public synchronized void abortEnterWorld(Path saveDir) {
+        if (saveDir == null) {
+            return;
+        }
+        Path key = saveDir.toAbsolutePath().normalize();
+        if (key.equals(activeSave)) {
+            try {
+                serviceForPath(key).setWorldActive(false);
+            } catch (RuntimeException e) {
+                logWarn("复位 worldActive 失败：" + safe(e.getMessage()));
+            }
+            activeSave = null;
+            worldSessionOpen = false;
+            offlineSession = false;
+            logInfo("已撤销进入世界标记：" + key);
+        }
+    }
+
+    /**
+     * 世界完全停止后的处理（**在 ServerStoppedEvent 的服务器线程直接调用**；不要在客户端主线程排队，
+     * 直接退出游戏时 {@code mc.execute} 队列不会被 drain，会丢失自动推送）。
+     *
+     * <p>顺序：核对当前存档 → {@code setWorldActive(false)} → 清除会话 → 若启用 autoPush 且非离线跳过，
+     * 则提交后台 {@code autoPush()}（core 内部会等待 session.lock 释放）。
+     *
+     * <p>即使本次世界不是经门禁放行进入的（例如 {@code autoPull=false} 或 Mixin 未生效），只要该存档经扫描
+     * 判定为受管存档、且 {@code enabled && autoPush}，仍会在安全时机（本事件之后）自动提交推送。
+     *
+     * @param stoppedSaveDir 已停止世界的存档目录（来自 {@code server.getWorldPath(LevelResource.ROOT)}）
+     */
+    public void onWorldStopped(Path stoppedSaveDir) {
+        if (stoppedSaveDir == null) {
+            return;
+        }
+        Path stopped = stoppedSaveDir.toAbsolutePath().normalize();
+        Path active;
+        boolean offline = false;
+        boolean tracked = false;
+        synchronized (this) {
+            active = this.activeSave;
+            if (active != null) {
+                tracked = active.equals(stopped) || active.toString().equalsIgnoreCase(stopped.toString());
+                offline = this.offlineSession;
+                if (!tracked) {
+                    logWarn("服务器停止的存档与记录不一致：记录=" + active + "，实际=" + stopped + "；复位记录存档并继续处理实际存档");
+                }
+                try {
+                    serviceForPath(active).setWorldActive(false);
+                } catch (RuntimeException e) {
+                    logWarn("复位 worldActive 失败：" + safe(e.getMessage()));
+                }
+                this.activeSave = null;
+                this.worldSessionOpen = false;
+                this.offlineSession = false;
+            }
+        }
+        ScannedSave save = managedByDir(stopped);
+        if (!tracked && save == null) {
+            // 非受管存档（未受管/无 .git/公开禁写/探测失败）或不是通过受管门禁打开的世界：不自动推送。
+            logInfo("服务器已停止：该存档不是受管存档或未经受管门禁（忽略自动推送）：" + stopped);
+            return;
+        }
+        if (!tracked) {
+            logInfo("服务器已停止：受管存档未经门禁跟踪（autoPull=false 或门禁未生效）；按 autoPush 配置处理：" + stopped);
+        }
+        String name = save != null ? save.name() : stopped.getFileName().toString();
+        SyncSettings s = settings();
+        if (offline && tracked) {
+            chat(FeedbackKind.WARN, "[" + name + "] 本次为离线跳过进入，已跳过自动推送（避免扩大分叉）；"
+                    + "如确认安全，可手动 /savesync push " + name);
+            remember("[" + name + "] 退出世界（离线跳过，未自动推送）");
+            return;
+        }
+        if (!s.enabled() || !s.autoPush()) {
+            chat(FeedbackKind.INFO, "[" + name + "] 已退出世界；自动推送未启用（enabled=" + s.enabled()
+                    + "，autoPush=" + s.autoPush() + "），可手动 /savesync push " + name);
+            remember("[" + name + "] 退出世界（未启用自动推送）");
+            return;
+        }
+        chat(FeedbackKind.INFO, "[" + name + "] 世界已关闭，开始后台自动提交与推送…");
+        submit("自动推送", stopped, () -> {
+            PushResult result;
+            try {
+                SyncService service = serviceForPath(stopped);
+                result = service.autoPush();
+            } catch (Throwable t) {
+                chat(FeedbackKind.ERROR, "[" + name + "] 自动推送异常：" + safe(t.getMessage())
+                        + "。本地提交已保留，可稍后 /savesync retry " + name);
+                remember("[" + name + "] 自动推送异常");
+                return;
+            }
+            List<String> lines = SyncMessages.pushResult(save, result);
+            if (result.success) {
+                chat(FeedbackKind.SUCCESS, String.join("\n", lines));
+                remember("[" + name + "] 退出后自动推送：" + (result.noChanges ? "无变化" : "成功"));
+            } else {
+                chat(FeedbackKind.ERROR, String.join("\n", lines));
+                remember("[" + name + "] 退出后自动推送失败：" + result.errorCode + "（可 /savesync retry）");
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // 启动 / 退出
+    // ------------------------------------------------------------------
+
+    /**
+     * 启动后台初始化：扫描所有存档；对受管存档尝试补推上次未完成的提交（重启自动 retry）。
+     * 仅应在客户端环境调用（专用服务器无意义，会被主类跳过）。
+     */
+    public void start() {
+        if (closed.get()) {
+            return;
+        }
+        submit("启动扫描", null, () -> {
+            SyncSettings s = settings();
+            ScanSnapshot snapshot;
+            try {
+                snapshot = scanNow(s);
+            } catch (RuntimeException e) {
+                logError("启动扫描失败：" + safe(e.getMessage()));
+                return;
+            }
+            logInfo("启动扫描完成：" + snapshot.summary());
+            for (String warning : snapshot.warnings()) {
+                logWarn("扫描告警：" + warning);
+            }
+            if (!s.enabled() || !s.autoPush()) {
+                return;
+            }
+            for (ScannedSave save : snapshot.managedSaves()) {
+                if (closed.get()) {
+                    return;
+                }
+                try {
+                    SyncStatus status = statusBlocking(save);
+                    if (status != null && status.state == SyncState.AHEAD) {
+                        int pushed = pushPendingBlocking(save);
+                        if (pushed > 0) {
+                            chat(FeedbackKind.SUCCESS, "[" + save.name() + "] 启动时已补推上次遗留的 "
+                                    + pushed + " 个本地提交。");
+                        }
+                    }
+                } catch (SyncException e) {
+                    logWarn("启动补推 [" + save.name() + "] 未完成：" + e.code + " " + safe(e.getMessage()));
+                    chat(FeedbackKind.WARN, "[" + save.name() + "] 启动补推未完成（" + e.code
+                            + "），可稍后 /savesync retry " + save.name());
+                } catch (RuntimeException e) {
+                    logWarn("启动补推 [" + save.name() + "] 异常：" + safe(e.getMessage()));
+                }
+            }
+        });
+    }
+
+    /**
+     * JVM 退出钩子：最多等待后台任务 {@link #EXIT_WAIT_MILLIS} 毫秒，超时强制中断并关闭服务。
+     * 未完成的 push 会保留本地提交，下次启动或手动 retry 补推。
+     */
+    private void onJvmShutdown() {
+        if (!exiting.compareAndSet(false, true)) {
+            return;
+        }
+        if (closed.get()) {
+            return;
+        }
+        writeLogFile("INFO", "客户端退出：等待后台同步任务最多 " + EXIT_WAIT_MILLIS + " ms …");
+        worker.shutdown();
+        boolean finished = false;
+        try {
+            finished = worker.awaitTermination(EXIT_WAIT_MILLIS, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (!finished) {
+            writeLogFile("WARN", "退出等待超时：中断进行中的同步任务（本地提交保留，下次补推）");
+            worker.shutdownNow();
+            try {
+                worker.awaitTermination(1500L, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        closeServices();
+        writeLogFile("INFO", "SaveSync 已退出。");
+    }
+
+    /**
+     * 主动关闭（测试/命令/客户端退出时使用）：中断 worker、关闭所有 core 服务，最多等待 3 秒。
+     */
+    public void shutdown() {
+        if (!closed.compareAndSet(false, true)) {
+            return;
+        }
+        worker.shutdownNow();
+        try {
+            worker.awaitTermination(SHUTDOWN_WAIT_MILLIS, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        closeServices();
+        logInfo("SaveSync 运行时已关闭（未完成的本地提交保留，下次启动补推）。");
+    }
+
+    /**
+     * 关闭所有缓存的 core 服务（幂等）。
+     */
+    private void closeServices() {
+        for (ManagedService managed : services.values()) {
+            try {
+                managed.service().close();
+            } catch (RuntimeException ignored) {
+                // 关闭失败不阻塞退出。
+            }
+        }
+        services.clear();
+    }
+
+    /**
+     * 安全获取异常消息（脱敏；不含堆栈）。
+     *
+     * @param message 原始消息
+     * @return 脱敏文本
+     */
+    private static String safe(String message) {
+        if (message == null) {
+            return "";
+        }
+        try {
+            return Log.sanitize(message);
+        } catch (RuntimeException e) {
+            return message;
+        }
+    }
+}

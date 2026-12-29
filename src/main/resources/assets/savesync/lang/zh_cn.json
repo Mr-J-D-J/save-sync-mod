@@ -1,0 +1,71 @@
+{
+  "savesync.configuration.title": "SaveSync 配置",
+  "savesync.configuration.section.savesync.common.toml.title": "SaveSync 公共配置",
+
+  "savesync.configuration.general.enabled": "启用 SaveSync",
+  "savesync.configuration.general.enabled.tooltip": "总开关。关闭后不自动拉取/推送、不拦截打开世界并隐藏 UI 入口；手动 /savesync 命令仍可显式执行。",
+  "savesync.configuration.general.autoPull": "打开世界前自动拉取",
+  "savesync.configuration.general.autoPull.tooltip": "打开受管存档世界前先 fetch 并安全同步（在世界尚未打开时执行）。",
+  "savesync.configuration.general.autoPush": "退出世界后自动推送",
+  "savesync.configuration.general.autoPush.tooltip": "退出受管世界、集成服务器完全停止且 session.lock 释放后自动 commit+push。",
+  "savesync.configuration.general.notifyInChat": "聊天栏提示",
+  "savesync.configuration.general.notifyInChat.tooltip": "在聊天栏提示同步进度与结果（同时写日志）。",
+
+  "savesync.configuration.remotes.branch": "同步分支",
+  "savesync.configuration.remotes.branch.tooltip": "同步 origin/<branch>；默认 main。",
+  "savesync.configuration.remotes.managedRemotes": "受管仓库白名单（managedRemotes）",
+  "savesync.configuration.remotes.managedRemotes.tooltip": "只有 origin 的 fetch 与 push URL 均命中此列表的存档才是受管存档。默认含公开存档仓 Structure-1（所有者明确选择公开，内容对可访问该仓的人可见）。模组源码仓 save-sync-mod 属于 known-public，默认禁写。",
+  "savesync.configuration.remotes.pushBlockedRemotes": "额外禁写名单（pushBlockedRemotes）",
+  "savesync.configuration.remotes.pushBlockedRemotes.tooltip": "显式拒绝写入的仓库，任何开关下都优先拒绝。默认空；known-public 仓库在 allowPublicRemoteSync=false 时自动禁写。",
+
+  "savesync.configuration.scan.includeGameSaves": "扫描当前实例 saves",
+  "savesync.configuration.scan.includeGameSaves.tooltip": "扫描 <gameDir>/saves 下的存档（只读）。",
+  "savesync.configuration.scan.includePclVersionSaves": "扫描其他版本 saves",
+  "savesync.configuration.scan.includePclVersionSaves.tooltip": "扫描 PCL2 同级 versions/*/saves 与 <gameDir>/versions/*/saves（只读）。",
+  "savesync.configuration.scan.extraSaveRoots": "额外存档根目录",
+  "savesync.configuration.scan.extraSaveRoots.tooltip": "额外 saves 目录列表（每个条目直接包含存档文件夹）；相对路径相对 gameDir。",
+
+  "savesync.configuration.dirty.sameCommit": "同提交但工作区脏（CASE 2）策略",
+  "savesync.configuration.dirty.sameCommit.tooltip": "confirm=弹确认（默认）；keep_local=保留本地；overwrite_local=丢弃本地未提交改动（危险）。",
+  "savesync.configuration.dirty.behind": "本地落后且脏（CASE 4）策略",
+  "savesync.configuration.dirty.behind.tooltip": "confirm=弹确认（默认）；keep_local=保留本地；force_merge=stash→reset→stash pop（危险）；overwrite_local=丢弃本地改动（危险）。",
+
+  "savesync.configuration.git.authUsername": "Git 认证用户名",
+  "savesync.configuration.git.authUsername.tooltip": "HTTP Basic 用户名；GitHub fine-grained token 可填任意非空值（默认 x-access-token）。",
+  "savesync.configuration.git.tokenEnv": "Token 环境变量名",
+  "savesync.configuration.git.tokenEnv.tooltip": "优先从此环境变量读取 token（默认 SAVESYNC_GITHUB_TOKEN）。",
+  "savesync.configuration.git.tokenFile": "Token 文件路径",
+  "savesync.configuration.git.tokenFile.tooltip": "相对 gameDir 或绝对路径；默认 config/savesync-token.txt。不得位于任何存档目录内；不要提交到仓库。",
+  "savesync.configuration.git.gitExecutable": "Git 可执行文件（保留）",
+  "savesync.configuration.git.gitExecutable.tooltip": "保留键：当前 core 固定使用 PATH 中的 git。",
+  "savesync.configuration.git.fetchTimeoutSeconds": "Fetch 超时（秒）",
+  "savesync.configuration.git.fetchTimeoutSeconds.tooltip": "git fetch 最长等待时间。",
+  "savesync.configuration.git.pushTimeoutSeconds": "Push 超时（秒/批）",
+  "savesync.configuration.git.pushTimeoutSeconds.tooltip": "单批 git push 最长等待时间。",
+
+  "savesync.configuration.storage.largeFileThresholdMiB": "大文件分片阈值（MiB）",
+  "savesync.configuration.storage.largeFileThresholdMiB.tooltip": ">= 此大小的非排除文件会分片上传；默认 40。",
+  "savesync.configuration.storage.chunkSizeMiB": "分片块大小（MiB）",
+  "savesync.configuration.storage.chunkSizeMiB.tooltip": "单块大小；默认 20，应小于分片阈值。",
+  "savesync.configuration.storage.pushBatchMiB": "单批 Push 字节上限（MiB）",
+  "savesync.configuration.storage.pushBatchMiB.tooltip": "单批 commit+push 的字节上限；默认 512。",
+  "savesync.configuration.storage.pushBatchMaxFiles": "单批 Push 文件数上限",
+  "savesync.configuration.storage.pushBatchMaxFiles.tooltip": "单批 commit+push 的文件数上限；默认 1500。",
+
+  "savesync.configuration.exclude.extraPatterns": "额外排除规则",
+  "savesync.configuration.exclude.extraPatterns.tooltip": "追加 gitignore 风格规则；内建排除（voxy/、session.lock、logs/、*.log 等）不可删除，.sync-chunks 必须保持可跟踪。",
+
+  "savesync.configuration.ui.showTitleScreenButton": "标题界面 SaveSync 按钮",
+  "savesync.configuration.ui.showTitleScreenButton.tooltip": "在标题界面显示 SaveSync 存档同步按钮。",
+  "savesync.configuration.ui.showPauseMenuButton": "暂停菜单 SaveSync 按钮",
+  "savesync.configuration.ui.showPauseMenuButton.tooltip": "在暂停菜单显示 SaveSync 按钮（世界打开时对当前存档只能查看状态）。",
+
+  "savesync.configuration.security.allowPublicRemoteSync": "允许向 known-public 模组源码仓同步（危险）",
+  "savesync.configuration.security.allowPublicRemoteSync.tooltip": "默认 false：known-public 的模组源码仓 save-sync-mod 禁止写入。仅针对 known-public 列表；默认存档仓 Structure-1 是所有者明确公开的存档仓，可正常同步。此开关不改变存档仓可见性；开启后才会允许向 known-public 仓库同步。",
+
+  "savesync.button.title": "SaveSync 存档同步",
+  "savesync.button.title.tooltip": "打开 SaveSync 存档管理：扫描所有存档、查看受管/未受管状态、手动拉取/推送/重试/初始化",
+  "savesync.button.pause": "SaveSync",
+  "savesync.button.pause.tooltip": "查看存档同步状态（世界打开中禁止对当前存档拉取/推送）",
+  "savesync.screen.title": "SaveSync 存档同步"
+}
