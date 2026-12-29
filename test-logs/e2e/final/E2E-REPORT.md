@@ -1,7 +1,19 @@
 # SaveSync 实机客户端 E2E 报告（NeoForge 1.21.1 / 真实 Minecraft 客户端）
 
-> 状态：**进行中（草稿）**。本文件随实测持续更新；最终结论以文末“汇总”为准。
-> 最后更新：2026-12-29 19:40 +08:00（桌面锁屏中，UI 步骤暂停，等待解锁）。
+> **最终状态（2026-12-29 20:10 +08:00，BLOCKED 结项版）**：
+> - **A（受管世界打开前自动拉取）：PASS** —— 真实 `-test` 客户端、候选 jar `2FD8EE8E`（19:23:16），证据见 §4。最终 jar `FE21ACD6` 未及复测。
+> - **B（真实客户端退出世界→autoPush→远端新 commit）：BLOCKED（用户主动锁屏）** —— 已进世界并暂停，未执行退出世界；autoPush 未触发。非 UI 运行夹具 33/33 PASS 仅作交叉证据（§5.1），不替代。
+> - **C（非受管世界不被拦截/操作）：PARTIAL** —— 启动扫描分类正确 + 打开 SyncE2E 期间 `PlainWorld`/`OtherRemoteWorld` 0 变化、0 .git 变化（§6）；带模组实际进入两世界未做（锁屏）。
+> - **D（命令/Config 界面）：BLOCKED（锁屏）** —— 未开始；quickPlay 路径绕过标题界面，需另起不带 quickPlay 的运行。
+> - **基线烟测：PASS**（旧占位 jar，进/退 PlainWorld；§3）。
+> - 证据与复现脚本已归档（§8、§10）；解锁后可续跑。
+>
+> 最后更新：2026-12-29 20:10 +08:00（桌面锁屏持续中；游戏 pid 14104 保持暂停未杀、未重启；remote `savesync-e2e.git` 仍 `edc35cf`）。
+> **最终 jar（已定型、尚未安装/复测）**：`build/libs/savesync-0.1.0.jar`，2026-12-29 19:56:11、253149 B、SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`；builder-h 全量 75/75 测试绿，已随 main commit `e0156624c7b7fc6d5b0da67ea92941cd1d4f2941` 入库；副本 `E:\save-sync-mod-test\e2e\jars\savesync-0.1.0-FE21ACD6.jar`。当前 `-test\mods` 与运行中的 pid 14104 仍是**旧候选** `2FD8EE8E`（19:23:16、251838 B）；本报告 A 的 PASS 属于该候选，不是最终包。
+
+## 0. 结项结论（一句话）
+
+在真实 Minecraft 1.21.1 / NeoForge 21.1.268 的 `-test` 实例上，**“打开受管存档前自动 fetch + fast-forward、marker 在 `session.lock` 创建前落盘、随后才加载世界”已实测通过（A PASS，候选 jar 2FD8EE8E）**；由于用户在进入世界后主动锁定 Windows 桌面（Win32 前台为 `LockApp | Windows 默认锁屏界面`，而 `cua.getCapabilities().sessionLocked` 误报 false），按约定立即停止一切 UI/键鼠输入、不绕过锁屏、不强杀游戏进程，因此 **B（退出→autoPush）、D（命令/配置界面）未执行，C 仅完成扫描与未触碰证明**；最终 jar `FE21ACD6` 未及实机复测。解锁后可按 §5/§6/§7/§10 继续，预计 10–15 分钟补齐并重跑最终包。
 
 ## 1. 结论汇总（当前）
 
@@ -196,6 +208,17 @@
 
 ---
 
-### 汇报给 lead 的当前一句话结论
+## 11. 交接状态（2026-12-29 20:10 结项时）
 
-**A（受管世界打开前自动拉取）已在真实 `-test` 客户端 PASS（jar 2FD8EE8E，19:27:56 fetch → 19:27:57 FAST_FORWARDED → 19:27:58 门禁放行 → 19:28:09 世界加载，marker 到达、HEAD=远端=edc35cf）；B（autoPush）与 D 因用户锁屏 BLOCKED；C 仅有扫描+未触碰证据（PARTIAL）；最终 jar（F0667B/后续）待解锁后复测。**
+- **进程**：`-test` 客户端 pid **14104**（19:27:21 启动，JVM 为 `D:\JDK\jdk-21.0.11.10-hotspot\bin\java.exe`）**仍在运行、停在暂停菜单**（19:29:03 `Saving and pausing game...`，因锁屏前误按一次 Esc），**未杀、未强退、未再发 UI 输入**。解锁后请先操作它：Esc 恢复 → Esc 打开暂停 → 点“保存并退回到标题屏幕”（窗口坐标约 `[775,680]`）→ 观察 `logs/savesync.log` 的 `世界已关闭…`/`[END]`/`[PUSH_BATCH]`/`PUSH_DONE` 与远端 main 前进；这是**旧候选 2FD8EE8E** 的 B 证据。
+- **`-test\mods\savesync-0.1.0.jar`**：仍是旧候选 `2FD8EE8E`（251838 B）；最终 jar `FE21ACD6`（253149 B）在 `build/libs` 与 `E:\save-sync-mod-test\e2e\jars\savesync-0.1.0-FE21ACD6.jar`，**未安装**。下次运行前复制覆盖并核对 SHA。
+- **`-test\config\neoforge-client.toml`**：`showLoadWarnings` 仍为 `false`（原文件在 `test-logs/e2e/backup/neoforge-client.toml.before-e2e/neoforge-client.toml`）；E2E 全部结束后恢复为 `true`。
+- **`-test\config\savesync-common.toml`**：已被 NeoForge 重写为带完整注释的版本，关键值不变（`managedRemotes` 含本地 bare；autoPull/autoPush=true）。
+- **E2E 数据**：`SyncE2E` 当前 HEAD=`edc35cf`（已拉取 marker，工作区含世界打开产生的保存改动，未提交）；`savesync-e2e.git` main=`edc35cf`、83 files；`PlainWorld` 90 files 无 .git（被 baseline-02 vanilla 打开过，E2E 前 83 → 90）；`OtherRemoteWorld` 84 files，HEAD=`0bcf3d5f…` 未动；`other-not-managed.git` main=`0bcf3d5f…` 未动。备份：`E:\save-sync-mod-test\e2e\backup\SyncE2E-pre-e2e-01\`、`test-logs/e2e/backup/`。
+- **锁屏探测器**：`scripts/e2e/Wait-DesktopUnlock.ps1`（当前后台 watcher 仍在运行，最长 50 分钟；若已超时重跑即可）。`cua.getCapabilities().sessionLocked` 不可信，用 Win32 前台进程 `LockApp` 判断。
+- **E 盘**：结项时剩余约 0.9GB；不要复制整存档/大日志；`test-logs/e2e/final/` 约 0.4MB。
+- **最终 jar 复测清单（解锁后）**：覆盖 `-test\mods` 为 FE21ACD6 → `Setup-E2E.ps1 -ModJar` 干净重置（或手动复位 SyncE2E/remote/device-b）→ 新建 RunId `e2e-final-01` → 按 §10 跑 A/B；再 `-World PlainWorld`、`-World OtherRemoteWorld` 验证 C；再不带 `-World` 启动验证标题 `SaveSync` 按钮、`模组→SaveSync→配置` 与 `/savesync status|scan|list|pull|push|retry|config`（世界内，只读可用、对当前世界 pull/push/retry 被拒）；最后把新证据加入 `test-logs/e2e/final/` 并更新本报告。
+
+### 汇报给 lead 的结项一句话结论
+
+**A（受管世界打开前自动拉取）已在真实 `-test` 客户端 PASS（候选 jar 2FD8EE8E：19:27:56 fetch → 19:27:57 FAST_FORWARDED/marker → 19:27:58.043 门禁放行 → 19:27:58.068 session.lock → 19:28:09.777 世界加载；HEAD=远端=edc35cf，世界打开期间无 SaveSync 归因 git 写）；B（真实客户端 autoPush）、D（命令/配置界面）因用户主动锁屏 BLOCKED；C 为 PARTIAL（扫描分类正确 + 打开 SyncE2E 期间 PlainWorld/OtherRemoteWorld 0 变化）；最终 jar FE21ACD6 已入库但未及实机复测。** 结项时游戏 pid 14104 保持暂停未杀，解锁后可续跑。

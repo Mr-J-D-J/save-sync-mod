@@ -378,13 +378,32 @@ final class CoreTestSupport {
                 + "fi\n"
                 + "printf '%s %s %s\\n' \"$2\" \"$3\" \"$1\" >> \"$LOG\"\n"
                 + "exit 0\n";
-        write(bare.resolve("hooks").resolve("update"), script);
+        Path hook = bare.resolve("hooks").resolve("update");
+        write(hook, script);
+        makeExecutable(hook);
         try {
             Files.deleteIfExists(bare.resolve("push-log.txt"));
             Files.deleteIfExists(bare.resolve("reject.flag"));
             Files.deleteIfExists(bare.resolve("reject-after.txt"));
         } catch (IOException ignored) {
             // 忽略。
+        }
+    }
+
+    /**
+     * 给测试用 git hook 加可执行位：Windows 上 git 不依赖 exec 位（hook 总能跑），
+     * 但 Linux/macOS 要求 {@code hooks/update} 可执行，否则 push 成功却完全不写 push-log，
+     * 导致夹具断言误报。POSIX 上设为 rwxr-xr-x；其他平台回退到 {@code setExecutable}（no-op 安全）。
+     */
+    static void makeExecutable(Path file) {
+        try {
+            if (Files.getFileStore(file).supportsFileAttributeView(java.nio.file.attribute.PosixFileAttributeView.class)) {
+                Files.setPosixFilePermissions(file,
+                        java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
+            }
+        } catch (IOException | RuntimeException e) {
+            // 回退：best-effort
+            file.toFile().setExecutable(true, false);
         }
     }
 

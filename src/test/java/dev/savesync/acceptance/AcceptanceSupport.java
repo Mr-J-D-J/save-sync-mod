@@ -577,6 +577,22 @@ public final class AcceptanceSupport {
                 + "exit 0\n";
         Path hook = bare.resolve("hooks").resolve("update");
         writeText(hook, script);
+        makeExecutable(hook);
+    }
+
+    /**
+     * 给测试用 git hook 加可执行位：Linux/macOS 的 git 只执行带 exec 位的 hook（Windows 不依赖它）。
+     * POSIX 上设为 rwxr-xr-x；其他平台回退到 {@code setExecutable}（no-op 安全）。
+     */
+    private static void makeExecutable(Path file) {
+        try {
+            if (Files.getFileStore(file).supportsFileAttributeView(java.nio.file.attribute.PosixFileAttributeView.class)) {
+                Files.setPosixFilePermissions(file,
+                        java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
+            }
+        } catch (IOException | RuntimeException e) {
+            file.toFile().setExecutable(true, false);
+        }
     }
 
     /** 读取 push 记录（old new ref）。 */

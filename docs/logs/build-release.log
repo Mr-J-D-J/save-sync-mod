@@ -9,7 +9,10 @@
 #                   final docs. Production sources were not changed after e015662, so the JAR is unchanged:
 #                   after b6238c9 the tests affected by the test-source edit were re-run (core 17 + mod 28 = 45/45
 #                   PASSED, 1m45s) and the JAR SHA-256 below was re-checked.
-#                   Later commits are docs-only (final E2E report status, this log line).
+#                   Follow-up commits after b6238c9: (1) test-only - the test git update hooks get an exec bit
+#                   on POSIX (Linux CI needs rwxr-xr-x on hooks/update; Windows git does not) - core 17/17 re-run
+#                   locally; (2) docs-only - final E2E report (BLOCKED at user lock screen), this log line.
+#                   Production sources and the JAR are unchanged; SHA-256 re-checked: FE21ACD6...E5AF3.
 # Command         : .\gradlew.bat clean build -I .\tools\init-mirrors.gradle --no-build-cache --console=plain
 # Gradle          : 9.8.2 (wrapper; build cache disabled for this run so compilation and all tests really executed)
 # JDK             : openjdk version "21.0.11" 2026-04-21 LTS (Temurin 21.0.11+10), D:\JDK\jdk-21.0.11.10-hotspot
