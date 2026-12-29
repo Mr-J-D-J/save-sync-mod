@@ -43,6 +43,21 @@
 # Note            : the in-game E2E status (including which candidate JAR was installed) is tracked separately in
 #                   docs/E2E-REPORT.md; this log covers the Gradle build and automated JUnit suite only.
 #                   No credentials/tokens were passed to or printed by the build.
+# CI              : GitHub Actions workflow "Build SaveSync", ubuntu-latest, JDK 21 (Temurin 21.0.13.1), Gradle 9.8.2,
+#                   no mirror init script. Run #6: https://github.com/Mr-J-D-J/save-sync-mod/actions/runs/52518344085
+#                   (head 2661d88759117bb1b10927a53fbebebd6a74476f) - SUCCESS; steps "Toolchain versions",
+#                   "Build and test", "Verify JAR contents" and "Upload JAR artifact" all succeeded. The JAR check
+#                   passed (SaveSyncMod/mixin/client/runtime class, savesync.mixins.json with WorldOpenFlowsMixin,
+#                   en_us/zh_cn lang, modLoader/loaderVersion/modId/[[mixins]] in the expanded toml, no
+#                   credential-like entries); artifact savesync-0.1.0.zip = 244,958 B, artifact ID 18143067144.
+#                   On Linux 45 tests executed (core 15 + mod 28 + Smoke 2), all passed, 30 skipped by JUnit
+#                   assumptions (28 acceptance tests need the author-machine E: fixtures; 2 core cases need the
+#                   real 64.62 MiB sst). The full 75/75 run above is on Windows (author machine).
+#                   CI history: #1/#2/#3 failed at "Toolchain versions" with ./gradlew: Permission denied (gradlew
+#                   was mode 100644 from Windows; fixed to 100755 plus "chmod +x gradlew" in the workflow);
+#                   #4 cancelled by concurrency when the next push arrived; #5 failed on Linux because the test
+#                   git update hooks lacked an exec bit (4 core push-log assertions; fixed in the test helpers);
+#                   #6 green. Runs #7+ re-run the same code after docs-only commits.
 #
 # ---------------------------- raw build output ----------------------------
 
