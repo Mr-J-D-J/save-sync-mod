@@ -55,7 +55,7 @@
 | `https://github.com/Mr-J-D-J/save-sync-mod` | 公开模组源码仓 | 维护者 SSH 推送；token 对其无效（仅 Structure-1） |
 | `E:\save-sync-mod-secrets\github-token.txt` | 开发/验收脚本用 token（93 B） | 只由脚本读取；不入 Git/日志/文档/公开包；**不是模组默认路径** |
 | `build/libs/savesync-0.1.0.jar` | 模组产物 | **最终包**：19:56:11 构建，253,149 B，SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`（以 `docs/logs/build-release.log` 记录为准）；**尚未实机复测**；E2E A 用的是旧候选 `2FD8EE8E`（19:23，251,838 B） |
-| 模组源码仓 `main` | 最终交付提交 | **`e015662`**（`docs: rewrite README in English and Chinese, add guides/reports and sanitized test evidence`；代码/构建/测试提交链 `b8cb227` → `bc02983` → `6e29ccf` → `e015662`）；全量 clean build **13 suites / 75 tests / 75 passed**、4m 23s；文档终稿 follow-up 紧随其后（`git log -1` 为准） |
+| 模组源码仓 `main` | 最终交付提交 | **`20001ec`**（`docs: record GitHub Actions CI run #6 success and Linux test scope in build-release.log`；代码/构建/测试提交链 `b8cb227` → `bc02983` → `6e29ccf` → `e015662`，其后 `b6238c9`、`28c271d`、`2661d88`、`20001ec` 仅测试可移植/文档/CI 记录）；全量 clean build **13 suites / 75 tests / 75 passed**、4m 23s；CI #6 / #7 SUCCESS | 
 
 ---
 
