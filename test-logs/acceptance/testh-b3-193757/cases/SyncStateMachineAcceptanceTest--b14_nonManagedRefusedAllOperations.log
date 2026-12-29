@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b14_nonManagedRefusedAllOperations
+# runId=testh-b3-193757
+# utc=2026-12-29T11:40:28.476970500Z
+# ----
+[11:40:23.982] === SyncStateMachineAcceptanceTest#b14_nonManagedRefusedAllOperations ===
+[11:40:23.982] runId=testh-b3-193757 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b3-193757\cases
+[11:40:25.810] fixture b14 built: base=652ab9f4089fdc7ca69f1d40364473d7d831bfc5 bare=E:\save-sync-mod-test\work\testh-b3-193757\state\b14\remote.git
+[11:40:27.568] noGit startSync: state=ERROR outcome=ERROR error=NOT_A_REPOSITORY msg=目录不是 Git 仓库（无 .git）；不会自动 git init。请先手动 clone/init 并配置 origin 后再试
+[11:40:27.674] other startSync: state=ERROR outcome=REFUSED_NOT_MANAGED error=NOT_MANAGED msg=实际 origin 不在 allowlist 或 push URL 不合法；未执行任何同步/写入
+[11:40:28.059] public startSync: state=ERROR outcome=REFUSED_PUSH_BLOCKED error=PUSH_BLOCKED_PUBLIC_REPO msg=目标属于公开/禁写仓库（known-public 或 pushBlocked）；拒绝一切同步/写入
+[11:40:28.469] badpush startSync: state=ERROR outcome=REFUSED_NOT_MANAGED error=NOT_MANAGED msg=实际 origin 不在 allowlist 或 push URL 不合法；未执行任何同步/写入

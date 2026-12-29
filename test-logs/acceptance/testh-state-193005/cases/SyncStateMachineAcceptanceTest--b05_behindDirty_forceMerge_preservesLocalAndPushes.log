@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b05_behindDirty_forceMerge_preservesLocalAndPushes
+# runId=testh-state-193005
+# utc=2026-12-29T11:30:32.027525600Z
+# ----
+[11:30:24.603] === SyncStateMachineAcceptanceTest#b05_behindDirty_forceMerge_preservesLocalAndPushes ===
+[11:30:24.603] runId=testh-state-193005 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193005\cases
+[11:30:26.934] fixture b05 built: base=22d5b46aab6721a0d7e59b325a4144a89d459db6 bare=E:\save-sync-mod-test\work\testh-state-193005\state\b05\remote.git
+[11:30:26.934] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-193005\state\b05\remote.git]
+[11:30:29.282] force: state=BEHIND_DIRTY outcome=FORCE_MERGED error=NONE enter=true stashCreated=true stashMessage=save-sync-auto-stash-20261229T113028Z warnings=[已按明确选择 FORCE_MERGE 执行 stash→reset→stash pop；本地修改已重新应用到最新远端基线] msg=强制合并完成：HEAD 已更新到 origin/main，本地改动已通过 stash pop 重新应用；请检查工作区后继续
+[11:30:31.400] autoPush: success=true commitsCreated=1 pendingRemaining=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:30:31.940] B-05 autoPush push[1]: 888f5e6f -> 2eaa46a2 refs/heads/main

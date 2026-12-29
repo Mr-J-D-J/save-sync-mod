@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b15_configRemoteMismatchRefused
+# runId=testh-state-193240
+# utc=2026-12-29T11:34:06.286005700Z
+# ----
+[11:34:04.158] === SyncStateMachineAcceptanceTest#b15_configRemoteMismatchRefused ===
+[11:34:04.158] runId=testh-state-193240 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193240\cases
+[11:34:06.101] fixture b15 built: base=d38efd57b1ab3013dc5d0a195817dbe058862f84 bare=E:\save-sync-mod-test\work\testh-state-193240\state\b15\remote.git
+[11:34:06.237] mismatch: state=ERROR outcome=REFUSED_NOT_MANAGED error=NOT_MANAGED msg=实际 fetch URL 与配置 remote 不一致；未执行任何同步/写入

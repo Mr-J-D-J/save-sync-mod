@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=ChunkingAcceptanceTest#c02_c04_c07_chunkRestoreAndCorruption
+# runId=testh-b2-193445
+# utc=2026-12-29T11:35:04.682864500Z
+# ----
+[11:34:56.470] === ChunkingAcceptanceTest#c02_c04_c07_chunkRestoreAndCorruption ===
+[11:34:56.470] runId=testh-b2-193445 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b2-193445\cases
+[11:35:04.518] autoPush: success=true commits=1 batches=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:35:04.608] manifest .sync-chunks/manifests/1fe17346d670774a.json = {   "version": 1,   "id": "1fe17346d670774a",   "original_path": "bigdata/000323.sst",   "size": 67762129,   "sha256": "5d1a7f251e49b90b118b23b54235b7a868fb4f91a8c6af98150e37930e1ba47d",   "chunk_size": 20971520,   "chunks": [     "a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2",     "9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763",     "4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399",     "40c9ad44e79eadc7dfd0e21e3ecfdca35f02e727527431348fe12baac3d00d07"   ] } 

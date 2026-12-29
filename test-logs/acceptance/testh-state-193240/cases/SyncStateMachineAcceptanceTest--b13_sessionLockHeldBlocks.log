@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b13_sessionLockHeldBlocks
+# runId=testh-state-193240
+# utc=2026-12-29T11:33:59.647030600Z
+# ----
+[11:33:51.481] === SyncStateMachineAcceptanceTest#b13_sessionLockHeldBlocks ===
+[11:33:51.482] runId=testh-state-193240 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193240\cases
+[11:33:53.977] fixture b13 built: base=f4ecbfdf39ce0d29f86d90ed87cb7c89f89b576c bare=E:\save-sync-mod-test\work\testh-state-193240\state\b13\remote.git
+[11:33:53.977] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-193240\state\b13\remote.git]
+[11:33:54.304] locked startSync: state=ERROR outcome=BLOCKED_WORLD_OPEN error=SESSION_LOCK_HELD enter=false msg=session.lock 被占用或探测失败（世界可能仍处于打开状态）；请退出世界后重试
+[11:33:55.156] locked autoPush: success=false error=SESSION_LOCK_HELD commits=0 elapsedMs=732 msg=session.lock 被占用或探测失败（世界可能仍处于打开状态）；请退出世界后重试
+[11:33:57.037] after unlock startSync: state=UP_TO_DATE_DIRTY outcome=NEEDS_CONFIRM error=NONE
+[11:33:59.274] after unlock autoPush: success=true commits=1 error=NONE

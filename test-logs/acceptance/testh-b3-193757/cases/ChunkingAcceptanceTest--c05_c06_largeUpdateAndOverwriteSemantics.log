@@ -1,0 +1,17 @@
+# SaveSync acceptance evidence
+# test=ChunkingAcceptanceTest#c05_c06_largeUpdateAndOverwriteSemantics
+# runId=testh-b3-193757
+# utc=2026-12-29T11:38:49.721700100Z
+# ----
+[11:38:24.821] === ChunkingAcceptanceTest#c05_c06_largeUpdateAndOverwriteSemantics ===
+[11:38:24.821] runId=testh-b3-193757 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b3-193757\cases
+[11:38:35.166] commit1=944309163490ae3da798907236f7ca126c96982b chunks=[a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2, 9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763, 4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399, 40c9ad44e79eadc7dfd0e21e3ecfdca35f02e727527431348fe12baac3d00d07]
+[11:38:38.587] re-chunk autoPush: success=true commits=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:38:38.824] manifest2: size=67762130 sha=30d436804b47582e5863972ab689b018834b92a30647dc43c8bbe8508c1bbf1e chunks=[a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2, 9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763, 4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399, ad5a0c9de72f46158ab98812cb0ac2e829651af54a072458fcaea5a1964222e0]
+[11:38:39.012] commit2 remote blob stats: max=20971520
+[11:38:42.561] behind-clean large update startSync: state=BEHIND_CLEAN outcome=FAST_FORWARDED error=NONE enter=true local=944309163490ae3da798907236f7ca126c96982b msg=已安全快进更新到 origin/main（工作区干净；远端大文件已按新 manifest 覆盖还原）
+[11:38:44.229] large-dirty status: state=UP_TO_DATE_DIRTY dirty=true largeDirty=[bigdata/000323.sst]
+[11:38:45.503] large-dirty default: state=UP_TO_DATE_DIRTY outcome=NEEDS_CONFIRM error=NONE enter=false msg=本地与远端同一提交，但工作区有未提交改动；默认不覆盖。请选择：KEEP_LOCAL（保留本地进入）、OVERWRITE_LOCAL（用远端覆盖，丢弃本地未提交改动，危险）或取消。
+[11:38:47.078] large-dirty keep: state=UP_TO_DATE_DIRTY outcome=KEPT_LOCAL enter=true
+[11:38:49.008] large-dirty overwrite: state=UP_TO_DATE_DIRTY outcome=OVERWRITTEN_LOCAL error=NONE enter=true
+[11:38:49.615] C-05/06 PASS: commit1=944309163490ae3da798907236f7ca126c96982b commit2=7f37ea80b408600db7228a8a6bebb2c581945134 newSha=30d436804b47582e5863972ab689b018834b92a30647dc43c8bbe8508c1bbf1e

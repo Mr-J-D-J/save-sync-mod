@@ -1,0 +1,23 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a03_customPolicySshHttpsVariants
+# runId=testh-scan-192808
+# utc=2026-12-29T11:28:13.412740400Z
+# ----
+[11:28:13.400] === ScanAllowlistAcceptanceTest#a03_customPolicySshHttpsVariants ===
+[11:28:13.400] runId=testh-scan-192808 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-scan-192808\cases
+[11:28:13.401] managed variant OK: https://github.com/ExampleOrg/SharedSave.git
+[11:28:13.401] managed variant OK: https://github.com/ExampleOrg/SharedSave
+[11:28:13.401] managed variant OK: https://github.com/ExampleOrg/SharedSave/
+[11:28:13.402] managed variant OK: https://github.com/exampleorg/sharedsave.git
+[11:28:13.402] managed variant OK: https://x-access-token@github.com/ExampleOrg/SharedSave.git
+[11:28:13.402] managed variant OK: git@github.com:ExampleOrg/SharedSave.git
+[11:28:13.402] managed variant OK: git@github.com:ExampleOrg/SharedSave
+[11:28:13.402] managed variant OK: ssh://git@github.com/ExampleOrg/SharedSave.git
+[11:28:13.402] managed variant OK: ssh://git@github.com:22/ExampleOrg/SharedSave.git
+[11:28:13.403] managed variant OK: git://github.com/ExampleOrg/SharedSave.git
+[11:28:13.403] non-matching https://github.com/ExampleOrg/SharedSave-evil.git -> REMOTE_NOT_ALLOWED
+[11:28:13.403] non-matching https://github.com/ExampleOrg/SharedSave/extra -> REMOTE_NOT_ALLOWED
+[11:28:13.403] non-matching https://github.com/ExampleOrg2/SharedSave.git -> REMOTE_NOT_ALLOWED
+[11:28:13.403] non-matching https://github.com/Mr-J-D-J/save-sync-mod.git -> PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.403] non-matching https://gitlab.com/ExampleOrg/SharedSave.git -> REMOTE_NOT_ALLOWED
+[11:28:13.408] local canonical = file:///e:/save-sync-mod-test/fixtures/scan/remotes/本地-未创建.git

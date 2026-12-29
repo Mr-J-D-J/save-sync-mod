@@ -1,0 +1,258 @@
+# SaveSync - 0.1.0 release build log (sanitized: no tokens, credentials or environment dumps)
+#
+# Date            : 2026-12-29 20:01:18 (Asia/Shanghai)
+# Repository      : E:\JavaProjects\save-sync-mod
+# Git base        : 7397b4f (previous main tip; this release is the next commit(s) on main)
+# Command         : .\gradlew.bat clean build -I .\tools\init-mirrors.gradle --no-build-cache --console=plain
+# Gradle          : 9.8.2 (wrapper; build cache disabled for this run so compilation and all tests really executed)
+# JDK             : openjdk version "21.0.11" 2026-04-21 LTS (Temurin 21.0.11+10), D:\JDK\jdk-21.0.11.10-hotspot
+# Git             : git version 2.54.0.windows.1 (PATH)
+# Mirror          : tools/init-mirrors.gradle rewrites maven.neoforged.net / maven.parchmentmc.org to the
+#                   NeoForged CDN for this local network only; CI and normal networks resolve directly.
+# Result          : BUILD SUCCESSFUL in 4m 23s, exit code 0 (wall clock 263.9 s)
+# Artifact        : build/libs/savesync-0.1.0.jar  (253149 bytes)
+# SHA-256         : fe21acd6f56ef89b36e1961d2d5e923e3df3ca17ea524c46729b71b7b98e5af3
+# JAR entries     : 94 (79 .class files); 79 classes = SaveSyncMod + client 4 + core 29 + mixin 1 + mod 11
+# JAR resources   : META-INF/neoforge.mods.toml (modId=savesync, displayName=SaveSync, version=0.1.0,
+#                   modLoader="javafml", loaderVersion="[1,)", [[mixins]] config="savesync.mixins.json",
+#                   dependencies neoforge [21.1.268,) / minecraft [1.21.1]), savesync.mixins.json
+#                   (client: WorldOpenFlowsMixin), assets/savesync/lang/{en_us,zh_cn}.json (59 keys each)
+#                   No token/secret/credential files or non-mod resources are packaged; mixin annotations are
+#                   compileOnly and no dependency jar is bundled.
+# Tests           : 13 suites / 75 tests / 75 passed / 0 failed / 0 errors / 0 skipped
+#                   acceptance 28 (A 7 + B 16 + C 3 + D 2)
+#                   core 17 (BatchingAndToken 4 + ExcludesAndChunking 3 + StateMachine 10)
+#                   mod 28 (OpenPolicy 5 + SaveSelector 5 + ScanRoots 5 + SyncSettings 6 + TokenProvider 7)
+#                   SmokeTest 2
+#                   JUnit 5 / junit-bom 5.10.1; test XML under build/test-results/test/TEST-*.xml (not committed;
+#                   durable evidence: test-logs/run-full-195008.log, test-logs/run-*-*.log,
+#                   test-logs/acceptance/testh-final-195008/cases/ and docs/TEST-REPORT.md)
+# Reproducible    : an earlier clean build with the build cache enabled restored the test task FROM-CACHE
+#                   in 3 s and produced the same JAR SHA-256; this --no-build-cache run recompiled and
+#                   re-executed all 75 tests with the same result and byte-identical JAR.
+# Note            : the in-game E2E status (including which candidate JAR was installed) is tracked separately in
+#                   docs/E2E-REPORT.md; this log covers the Gradle build and automated JUnit suite only.
+#                   No credentials/tokens were passed to or printed by the build.
+#
+# ---------------------------- raw build output ----------------------------
+
+> Task :clean
+
+> Task :createMinecraftArtifacts
+Loaded 145 artifacts from E:\JavaProjects\save-sync-mod\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ DONE  Completed downloadJson in 0.02s
+*** Started working on downloadClientMappings
+*** Started working on downloadClient
+*** Started working on downloadServer
+ DONE  Completed downloadServer in 0.04s
+ DONE  Completed downloadClientMappings in 0.04s
+ DONE  Completed downloadClient in 0.04s
+*** Started working on stripClient
+ REUSE Used cache of stripClient in 0.00s
+*** Started working on mergeMappings
+ REUSE Used cache of mergeMappings in 0.00s
+*** Started working on extractServer
+ REUSE Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ REUSE Used cache of stripServer in 0.00s
+*** Started working on merge
+ REUSE Used cache of merge in 0.00s
+*** Started working on rename
+ REUSE Used cache of rename in 0.00s
+*** Started working on decompile
+ REUSE Used cache of decompile in 0.00s
+*** Started working on inject
+ REUSE Used cache of inject in 0.00s
+*** Started working on patch
+ REUSE Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ REUSE Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ REUSE Used cache of transformSources in 0.00s
+*** Started working on recompile
+ REUSE Used cache of recompile in 0.00s
+*** Started working on sourcesWithNeoForge
+ REUSE Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ REUSE Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ REUSE Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Total runtime: 1.22s
+
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+SmokeTest > neoforge.mods.toml declares javafml, loaderVersion and modId=savesync PASSED
+
+SmokeTest > JUnit 5 runs on the Java 21 test toolchain PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-01 voxy 内真实 64.62MiB sst：不进 HEAD、不进 .sync-chunks、不重建分片、不被跟踪 PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-02~04/07 非排除路径 64.62MiB sst → 4 片(20+20+20+4.62MiB)、最大 blob≤20MiB、exclude、删除后还原 SHA 一致、损坏检测 PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-05/06 大文件更新重新分片+旧分片清理；落后干净 ff 后覆盖还原；本地大文件脏默认不覆盖、显式覆盖 PASSED
+
+D. 排除 / 保留 / 误跟踪清理 > D-01~04 真实样本保留与排除矩阵；排除文件变化不触发提交；核心文件变化正常提交 PASSED
+
+D. 排除 / 保留 / 误跟踪清理 > D-05 历史误跟踪（logs/voxy/session.lock/level.dat_old）：init 安全 untrack 保留工作区；autoPush 从远端树移除 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-01 URL 规范化：HTTPS/SSH/git/大小写/userinfo/.git 变体归一 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-02 默认策略：默认白名单=公开存档仓 Structure-1(SSH/大小写变体→MANAGED)；公开源码仓 save-sync-mod 默认 PUSH_BLOCKED；显式开关才放行 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-03 自定义白名单：SSH/HTTPS 变体命中；伪装/越界拒绝 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-06 扫描分类矩阵（受管/无.git/不匹配/公开仓/密码URL/pushurl 越界）+ 只读 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-07 PCL 多版本扫描根解析 + 中文目录 + 只读 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-08 真实只读目录：save-copy(现为受管 Structure-1 仓) 与 large-test(remote→demo) 只读扫描 + 快照不变 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-10 公开仓扫描分类：默认 PUSH_BLOCKED；显式 allowPublicRemoteSync=true → MANAGED（不触网） PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-01 up-to-date clean（prompt CASE 1）→ NO_OP，零改动 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-02 up-to-date dirty（CASE 2）默认 NEEDS_CONFIRM 零覆盖；KEEP_LOCAL；结束 autoPush；显式 force 才覆盖 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-03 behind clean（CASE 3）→ FAST_FORWARDED，无 merge commit、无 stash、无额外 push PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-04 behind dirty 默认 NEEDS_CONFIRM 不覆盖；KEEP_LOCAL；显式 OVERWRITE_LOCAL 才丢弃 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-05 behind dirty + 显式 force（非冲突）→ FORCE_MERGED，marker/本地修改保留，autoPush 后 ff 推送 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-06 behind dirty + force + stash pop 冲突 → ERROR/STASH_CONFLICT，stash 与本地原文保留，远端不变 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-07 ahead → 启动补推 AHEAD_PUSHED：远端==本地、提交 SHA 不变、无 merge、一次 ff push PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-07b ahead + push 被拒 → AHEAD_PENDING 保留本地提交；解除拒绝后 pushPending 成功且不重做 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-08 diverged → DIVERGED_REFUSED/error=DIVERGED；本地 HEAD/文件不变、remote 不变、不 push；force 亦然 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-09 matches_history（工作区=旧提交 tree 且落后）→ HISTORY_MATCH/KEPT_LOCAL 不覆盖；force 不强制 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-10 status() 只读：本地 dirty 可识别；不联网/不改文件/不提交；worldActive 可观测 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-11 fetch 失败（远端暂时不可达）→ ERROR/FETCH_FAILED，零改动；恢复后正常 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-12 worldActive=true → startSync/autoPush/pushPending/init 全部拒绝且零改动；status 可用 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-13 session.lock 被占用 → startSync BLOCKED_WORLD_OPEN/SESSION_LOCK_HELD；autoPush 等待后拒绝；释放后恢复 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-14 非受管（无.git/其他远程/公开仓）拒绝 startSync/autoPush/pushPending/init，且仓库零写入 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-15 config.remote 与实际 origin 不一致 → REFUSED_NOT_MANAGED/NOT_MANAGED，零改动 PASSED
+
+BatchingAndTokenCoreTest > planBatches_greedyByBytesAndFiles_oversizedFileAloneWithWarning() PASSED
+
+BatchingAndTokenCoreTest > tokenInjectedOnlyViaEnv_notArgvConfigOrLogs_andMissingTokenFailsBeforeNetwork() PASSED
+
+BatchingAndTokenCoreTest > syncConfigDefaultsAndExtraExcludeRuleSanitization() PASSED
+
+BatchingAndTokenCoreTest > autoPush_multiBatchFailure_keepsCommits_thenPushPending_andContinuesRemainingBatches() PASSED
+
+ExcludesAndChunkingCoreTest > realBigSst_nonExcludedPath_chunkedFourPieces_originalUntracked_restoredByteIdentical() PASSED
+
+ExcludesAndChunkingCoreTest > pretrackedExcludedFiles_areUntrackedSafely_removedFromRemoteTree_worktreeKept_thenNoChanges() PASSED
+
+ExcludesAndChunkingCoreTest > voxyLargeSst_neverChunkedManifestExcludedOrTracked_worktreeIntact() PASSED
+
+StateMachineCoreTest > nonManaged_publicBlocked_configRemoteMismatch_refusedWithoutWrites() PASSED
+
+StateMachineCoreTest > upToDateDirty_defaultAskZeroChange_keepLocal_thenAutoPush_andForceOverwrite() PASSED
+
+StateMachineCoreTest > worldActiveAndSessionLock_blockAllMutations_statusStillWorks() PASSED
+
+StateMachineCoreTest > behindDirty_forceMergeConflict_keepsStashAndLocalContent_noPush() PASSED
+
+StateMachineCoreTest > ahead_pushedOnStartup_andRejectedPushPendingThenRetry() PASSED
+
+StateMachineCoreTest > behindClean_fastForward_noMergeCommit_noStash() PASSED
+
+StateMachineCoreTest > diverged_refusedForAllDecisions_zeroChange() PASSED
+
+StateMachineCoreTest > behindDirty_defaultSafe_keepLocal_forceMerge_preservesEdits_thenAutoPush() PASSED
+
+StateMachineCoreTest > upToDateClean_noOp_andStatusDoesNotRewriteIndex() PASSED
+
+StateMachineCoreTest > historyMatch_keptLocal_evenWithForce() PASSED
+
+OpenPolicyTest > warningsOnlyForNonSilentProceedOutcomes() PASSED
+
+OpenPolicyTest > decideMapsOutcomeAndEnterFlag() PASSED
+
+OpenPolicyTest > offlineProceedRefusedForEveryNonFetchErrorCodeAndNonErrorOutcome() PASSED
+
+OpenPolicyTest > offlineProceedAllowedOnlyForDivergedRefusedOrFetchPhaseErrors() PASSED
+
+OpenPolicyTest > confirmButtonsDependOnState() PASSED
+
+SaveSelectorTest > oneBasedIndex() PASSED
+
+SaveSelectorTest > absoluteAndRelativePaths() PASSED
+
+SaveSelectorTest > unknownBlankAndEmptySnapshotErrors() PASSED
+
+SaveSelectorTest > nameIsCaseInsensitiveAndTrimmed() PASSED
+
+SaveSelectorTest > duplicateNamesAreRejectedWithCandidates() PASSED
+
+ScanRootsTest > disablingEverythingYieldsNoRoots() PASSED
+
+ScanRootsTest > extraRootsRelativeAbsoluteMissingAndDedup() PASSED
+
+ScanRootsTest > pclSiblingVersionsScannedAndGameDirIsCurrentFirst() PASSED
+
+ScanRootsTest > vanillaLayoutVersionsBelowGameDir() PASSED
+
+ScanRootsTest > currentInstanceOnly() PASSED
+
+SyncSettingsTest > mibToBytesUsesLongAndThresholdsMatchFields() PASSED
+
+SyncSettingsTest > destructivePolicyDetection() PASSED
+
+SyncSettingsTest > defaultsMatchSafeContract() PASSED
+
+SyncSettingsTest > constructorNormalizesNullBlankAndUnknownValues() PASSED
+
+SyncSettingsTest > decisionForOnlyMapsDirtyStates() PASSED
+
+SyncSettingsTest > dirtyDecisionMapping() PASSED
+
+TokenProviderTest > resolvedToStringAndDescribeSourceNeverContainToken() PASSED
+
+TokenProviderTest > nothingConfiguredYieldsEmptyWithoutLeaking() PASSED
+
+TokenProviderTest > oversizedMissingEmptyAndMalformedFilesAreRejected() PASSED
+
+TokenProviderTest > propertyIsSecondThenFile() PASSED
+
+TokenProviderTest > envHasPriorityOverPropertyAndFile() PASSED
+
+TokenProviderTest > fileAllowsBomCommentsBlankLinesAndCrlf() PASSED
+
+TokenProviderTest > tokenFileInsideProtectedRootIsRefused() PASSED
+
+> Task :check
+> Task :build
+
+[Incubating] Problems report is available at: file:///E:/JavaProjects/save-sync-mod/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 23s
+7 actionable tasks: 7 executed

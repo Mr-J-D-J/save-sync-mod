@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b07_ahead_pushedOnStartup
+# runId=testh-full-194220
+# utc=2026-12-29T11:44:19.772259200Z
+# ----
+[11:44:15.402] === SyncStateMachineAcceptanceTest#b07_ahead_pushedOnStartup ===
+[11:44:15.403] runId=testh-full-194220 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full-194220\cases
+[11:44:17.304] fixture b07 built: base=eccaab26bd6aa42ed33da9018b7e497c0a631dd7 bare=E:\save-sync-mod-test\work\testh-full-194220\state\b07\remote.git
+[11:44:17.509] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-full-194220\state\b07\remote.git]
+[11:44:19.267] ahead: state=AHEAD outcome=AHEAD_PUSHED error=NONE enter=true pending=0 local=758c62cfe9f4016ebcb85267f6e673a1f61aa51a remote=eccaab26bd6aa42ed33da9018b7e497c0a631dd7 msg=本地领先远端，已补推 1 个遗留提交（提交 SHA 不变，逐提交 fast-forward）
+[11:44:19.720] B-07 ahead push[1]: eccaab26 -> 758c62cf refs/heads/main

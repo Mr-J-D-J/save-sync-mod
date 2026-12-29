@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs
+# runId=testh-192626
+# utc=2026-12-29T11:26:47.148485500Z
+# ----
+[11:26:39.787] === ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs ===
+[11:26:39.787] runId=testh-192626 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-192626\cases
+[11:26:43.630] before snapshot: save-copy entries=4554 large-test entries=1375
+[11:26:43.635] save-copy inspect: kind=NO_GIT hasGit=false managed=false reason=未检测到 .git（仅展示；不会自动 init 或修改）
+[11:26:43.637] save-copy parent scan entries=1 -> [联机:NO_GIT]
+[11:26:43.639] large-test inspect: kind=REMOTE_NOT_ALLOWED hasGit=true managed=false origin=https://github.com/Mr-J-D-J/save-sync-demo.git reason=origin 不在 managedRemotes 白名单（仅展示，不触碰）：https://github.com/mr-j-d-j/save-sync-demo
+[11:26:47.145] 真实只读目录全量快照一致: save-copy=4554 large-test=1375

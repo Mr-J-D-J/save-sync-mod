@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=ChunkingAcceptanceTest#c01_voxyLargeSstNeverUploaded
+# runId=testh-b3-193757
+# utc=2026-12-29T11:38:06.999382300Z
+# ----
+[11:38:00.438] === ChunkingAcceptanceTest#c01_voxyLargeSstNeverUploaded ===
+[11:38:00.441] runId=testh-b3-193757 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b3-193757\cases
+[11:38:04.810] autoPush(voxy ignored): success=true commits=1 batches=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:38:05.010] remote tree: [.gitignore, level.dat, notes.txt, playerdata/p.dat, region/r.0.0.mca]
+[11:38:05.268] remote blob stats: blobs=5 maxBlob=178 maxPath=.gitignore
+[11:38:06.864] second autoPush: success=true noChanges=true commits=0
+[11:38:06.919] C-01 PASS：voxy 内 64.62MiB sst + 小文件完全未上传、未分片；工作区保留原文件。

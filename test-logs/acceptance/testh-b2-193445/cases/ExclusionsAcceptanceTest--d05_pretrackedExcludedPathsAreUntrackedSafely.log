@@ -1,0 +1,19 @@
+# SaveSync acceptance evidence
+# test=ExclusionsAcceptanceTest#d05_pretrackedExcludedPathsAreUntrackedSafely
+# runId=testh-b2-193445
+# utc=2026-12-29T11:35:29.534516900Z
+# ----
+[11:35:24.909] === ExclusionsAcceptanceTest#d05_pretrackedExcludedPathsAreUntrackedSafely ===
+[11:35:24.909] runId=testh-b2-193445 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b2-193445\cases
+[11:35:27.271] legacy commit=1f957e38869644222dab7c4f8ed3ce04c3df87d7 tracked(excluded)=[level.dat, level.dat_old, logs/legacy.log, region/r.0.0.mca, session.lock, voxy/legacy-cache.bin]
+[11:35:27.811] init on existing HEAD: success=true alreadyInitialized=true commitsCreated=0 commitsPushed=0 pendingRemaining=1 error=NONE msg=已初始化（已有 HEAD）：已完成受管排除块与误跟踪清理；不自动 commit/push。 已 untrack 4 个路径，请运行 /savesync push（autoPush）提交这些清理。 当前有 1 个未推提交，可运行 pushPending/autoPush 补推。 warnings=[已从 index 移除 4 个受管排除路径（工作区文件保留）: [level.dat_old, logs/legacy.log, session.lock, voxy/legacy-cache.bin]]
+[11:35:27.956] after init tracked=[level.dat, region/r.0.0.mca]
+[11:35:29.497] autoPush after init: success=false commits=0 batches=0 pending=1 error=GIT_FAILED warnings=[] msg=阶段 COMMIT 失败（GIT_FAILED）。 本地未产生新提交，工作区改动保留。
+原因：git --literal-pathspecs add -A --pathspec-from-file=- --pathspec-file-nul 失败 (exit=1):
+The following paths are ignored by one of your .gitignore files:
+level.dat_old
+logs
+session.lock
+voxy
+hint: Use -f if you really want to add them.
+hint: Disable this message with "git config set advice.addIgnoredFile false"

@@ -1,0 +1,68 @@
+{
+    "Schema":  1,
+    "GeneratedAt":  "2026-12-29T11:30:46Z",
+    "SaveRoot":  "E:\\save-sync-mod-test\\seed-repo\\dryrun\\save",
+    "RemoteUrl":  "E:\\save-sync-mod-test\\seed-repo\\dryrun\\remote.git",
+    "BatchBytes":  1048576,
+    "BatchMaxFiles":  5,
+    "PlanHash":  "393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3",
+    "TotalAllFiles":  28,
+    "TotalAllBytes":  2551226,
+    "VoxyFiles":  1,
+    "VoxyBytes":  600000,
+    "OtherExcludedFiles":  10,
+    "OtherExcludedBytes":  31,
+    "CandidateFiles":  17,
+    "CandidateBytes":  1951195,
+    "GitignoreExisted":  true,
+    "GitignoreBytes":  178,
+    "GitignoreText":  "# \u003e\u003e\u003e SaveSync managed \u003e\u003e\u003e\nvoxy/\nsession.lock\nlogs/\ncrash-reports/\n*.tmp\n*.log\n*.bak\nlevel.dat_old\n.DS_Store\nThumbs.db\n!.sync-chunks/\n!.sync-chunks/**\n# \u003c\u003c\u003c SaveSync managed \u003c\u003c\u003c\n",
+    "BatchCount":  4,
+    "Batches":  [
+                    {
+                        "Index":  1,
+                        "Files":  5,
+                        "Bytes":  151195,
+                        "Paths":  [
+                                      ".gitignore",
+                                      ".sync-chunks/chunk.log",
+                                      ".sync-chunks/manifest.json",
+                                      "data/存档 测试.dat",
+                                      "level.dat"
+                                  ]
+                    },
+                    {
+                        "Index":  2,
+                        "Files":  5,
+                        "Bytes":  750000,
+                        "Paths":  [
+                                      "region/r.1.mca",
+                                      "region/r.10.mca",
+                                      "region/r.11.mca",
+                                      "region/r.12.mca",
+                                      "region/r.2.mca"
+                                  ]
+                    },
+                    {
+                        "Index":  3,
+                        "Files":  5,
+                        "Bytes":  750000,
+                        "Paths":  [
+                                      "region/r.3.mca",
+                                      "region/r.4.mca",
+                                      "region/r.5.mca",
+                                      "region/r.6.mca",
+                                      "region/r.7.mca"
+                                  ]
+                    },
+                    {
+                        "Index":  4,
+                        "Files":  2,
+                        "Bytes":  300000,
+                        "Paths":  [
+                                      "region/r.8.mca",
+                                      "region/r.9.mca"
+                                  ]
+                    }
+                ]
+}

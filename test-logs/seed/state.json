@@ -1,0 +1,88 @@
+{
+    "schema":  1,
+    "saveRoot":  "E:\\save-sync-save-copy\\联机",
+    "remoteUrl":  "https://github.com/Mr-J-D-J/Structure-1.git",
+    "planHash":  "5694758c3a530927f398369befb14f4a66578b6619faec6af005351d602c0c16",
+    "batchBytes":  536870912,
+    "batchMaxFiles":  1500,
+    "startedAt":  "2026-12-29T11:31:36Z",
+    "updatedAt":  "2026-12-29T11:40:43Z",
+    "initializedAt":  "2026-12-29T11:31:37Z",
+    "completedAt":  "2026-12-29T11:40:43Z",
+    "defaultsFixed":  true,
+    "probeBranchesDeleted":  [
+                                 "probe/seeder-h-20261229-112249"
+                             ],
+    "probeCleanupVerified":  true,
+    "lastError":  "",
+    "batches":  [
+                    {
+                        "index":  1,
+                        "freeMiBAfter":  2497,
+                        "committedAt":  "2026-12-29T11:31:48Z",
+                        "message":  "Auto sync batch 1/6 2026-12-29T11:31:40Z",
+                        "files":  819,
+                        "sha":  "a13c2acfc528584eb5db56124bbe064257167f6a",
+                        "pushedAt":  "2026-12-29T11:34:03Z",
+                        "bytes":  535791828,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  2,
+                        "freeMiBAfter":  1991.1,
+                        "committedAt":  "2026-12-29T11:34:11Z",
+                        "message":  "Auto sync batch 2/6 2026-12-29T11:34:03Z",
+                        "files":  159,
+                        "sha":  "6de29292357861a75e350d35cde4612d9e54670a",
+                        "pushedAt":  "2026-12-29T11:35:58Z",
+                        "bytes":  535937024,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  3,
+                        "freeMiBAfter":  1446.2,
+                        "committedAt":  "2026-12-29T11:36:08Z",
+                        "message":  "Auto sync batch 3/6 2026-12-29T11:35:59Z",
+                        "files":  1168,
+                        "sha":  "5274a60a1f5ae61580ca411f5ede789e2f790363",
+                        "pushedAt":  "2026-12-29T11:38:02Z",
+                        "bytes":  530963839,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  4,
+                        "freeMiBAfter":  930.1,
+                        "committedAt":  "2026-12-29T11:38:11Z",
+                        "message":  "Auto sync batch 4/6 2026-12-29T11:38:02Z",
+                        "files":  236,
+                        "sha":  "db327267579a5ee5a084c2b97c7644df1fb4020c",
+                        "pushedAt":  "2026-12-29T11:40:19Z",
+                        "bytes":  536420352,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  5,
+                        "freeMiBAfter":  887.2,
+                        "committedAt":  "2026-12-29T11:40:21Z",
+                        "message":  "Auto sync batch 5/6 2026-12-29T11:40:19Z",
+                        "files":  1500,
+                        "sha":  "34d8c69ff839741f0be5472dfb2f1f29117ec277",
+                        "pushedAt":  "2026-12-29T11:40:30Z",
+                        "bytes":  49774159,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  6,
+                        "freeMiBAfter":  887.1,
+                        "committedAt":  "2026-12-29T11:40:31Z",
+                        "message":  "Auto sync batch 6/6 2026-12-29T11:40:30Z",
+                        "files":  349,
+                        "sha":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+                        "pushedAt":  "2026-12-29T11:40:34Z",
+                        "bytes":  1425422,
+                        "pushed":  true
+                    }
+                ],
+    "finalHead":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "finalRemoteMain":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+}

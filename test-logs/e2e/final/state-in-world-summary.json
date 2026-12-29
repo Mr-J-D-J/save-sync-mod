@@ -1,0 +1,32 @@
+{
+  "phase": "in-world",
+  "capturedAt": "2026-12-29T19:30:06.2896023+08:00",
+  "installedJar": {
+    "path": "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\mods\\savesync-0.1.0.jar",
+    "size": 251838,
+    "sha256": "2fd8ee8e7bea37480d932ef1b664002198ae7b3d2ecdd444c61a0909dc67af8b"
+  },
+  "syncE2E": {
+    "head": "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+    "branch": "main",
+    "originUrl": "E:/save-sync-mod-test/e2e/remote/savesync-e2e.git",
+    "originMain": "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+    "statusPorcelain": null
+  },
+  "remote": {
+    "main": "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+    "fileCount": 83,
+    "forbiddenTracked": [],
+    "log": "edc35cf E2E device-b: add remote-ahead marker\r\n1989bbc E2E seed: SyncE2E base world snapshot"
+  },
+  "otherRemoteMain": "0bcf3d5fad4a82c75f88ca19623ce42962b73c01",
+  "plainWorld": {
+    "hasGit": false,
+    "files": 90
+  },
+  "otherRemoteWorld": {
+    "head": "0bcf3d5fad4a82c75f88ca19623ce42962b73c01",
+    "originUrl": "E:/save-sync-mod-test/e2e/remote/other-not-managed.git",
+    "files": 84
+  }
+}

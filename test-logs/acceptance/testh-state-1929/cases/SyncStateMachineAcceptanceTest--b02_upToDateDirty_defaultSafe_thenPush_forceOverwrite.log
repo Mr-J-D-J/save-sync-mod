@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b02_upToDateDirty_defaultSafe_thenPush_forceOverwrite
+# runId=testh-state-1929
+# utc=2026-12-29T11:28:57.020187200Z
+# ----
+[11:28:53.932] === SyncStateMachineAcceptanceTest#b02_upToDateDirty_defaultSafe_thenPush_forceOverwrite ===
+[11:28:53.932] runId=testh-state-1929 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-1929\cases
+[11:28:55.844] fixture b02 built: base=6c7b53fad1ea3b41f6d1cc6ec56275572fa8dd8d bare=E:\save-sync-mod-test\work\testh-state-1929\state\b02\remote.git
+[11:28:55.845] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-1929\state\b02\remote.git]
+[11:28:56.914] default: state=UP_TO_DATE_DIRTY outcome=NEEDS_CONFIRM error=NONE enter=false dirty=true msg=本地与远端同一提交，但工作区有未提交改动；默认不覆盖。请选择：KEEP_LOCAL（保留本地进入）、OVERWRITE_LOCAL（用远端覆盖，丢弃本地未提交改动，危险）或取消。

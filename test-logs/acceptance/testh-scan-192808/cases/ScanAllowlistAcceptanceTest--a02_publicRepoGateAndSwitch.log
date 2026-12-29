@@ -1,0 +1,26 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a02_publicRepoGateAndSwitch
+# runId=testh-scan-192808
+# utc=2026-12-29T11:28:13.399281700Z
+# ----
+[11:28:13.391] === ScanAllowlistAcceptanceTest#a02_publicRepoGateAndSwitch ===
+[11:28:13.391] runId=testh-scan-192808 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-scan-192808\cases
+[11:28:13.392] default classify(Structure-1 variant https://github.com/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.392] default classify(Structure-1 variant https://github.com/Mr-J-D-J/Structure-1) = MANAGED
+[11:28:13.392] default classify(Structure-1 variant https://github.com/Mr-J-D-J/Structure-1/) = MANAGED
+[11:28:13.392] default classify(Structure-1 variant https://GitHub.com/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant git@github.com:Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant git@github.com:Mr-J-D-J/Structure-1) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant ssh://git@github.com/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant ssh://git@github.com:22/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant git://github.com/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.393] default classify(Structure-1 variant https://x-access-token@github.com/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.394] default classify(Structure-1 variant https://github.com:443/Mr-J-D-J/Structure-1.git) = MANAGED
+[11:28:13.394] default classify(public variant https://github.com/Mr-J-D-J/save-sync-mod.git) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.394] default classify(public variant https://github.com/Mr-J-D-J/save-sync-mod) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.394] default classify(public variant git@github.com:Mr-J-D-J/save-sync-mod.git) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.394] default classify(public variant ssh://git@github.com:22/Mr-J-D-J/save-sync-mod.git) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.396] default classify(public variant https://x-access-token@github.com/Mr-J-D-J/save-sync-mod.git) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.396] default classify(public variant https://GitHub.com/Mr-J-D-J/Save-Sync-Mod.git) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.397] hardGate classify(public) = PUSH_BLOCKED_PUBLIC_REPO
+[11:28:13.397] allowPublic classify(public) = MANAGED

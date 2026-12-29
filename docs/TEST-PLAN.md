@@ -1,5 +1,7 @@
 # SaveSync 独立验收测试计划（TEST-PLAN）
 
+> **最终口径注（2026-12-29）**：本文件是 **历史测试计划**（test-dev 阶段）；最终结果与结论以 [TEST-REPORT.md](TEST-REPORT.md) 为准（全量 75/75 PASS）。其中早期“token 不存在 / 真实 GitHub 认证 BLOCKED”、`init` 会为无 `.git` 目录生成仓库等表述已按最终用户决定/实际实现更正，见下文对应条目。
+
 - 版本：v1.0（2026-12-29，test-dev）
 - 需求依据：`E:\save-sync-mod-dsh-prompt.md` §4.2–4.7、§6；`E:\save-sync-demo\README.md` 与 demo 核心源码（**未读取 Config.java 与 OVERVIEW token 段**）。
 - 被测对象：`E:\JavaProjects\save-sync-mod` 的同步核心（`dev.savesync.core`）、扫描/白名单/策略（`dev.savesync` 非 core 包）及测试入口；具体 API 以 `docs/CONTRACT.md` 为准，**本计划中的预期结果只来自需求与参考语义，不来自开发实现**。
@@ -14,7 +16,7 @@
 3. 大文件分片（真实 `000323.sst`）：4 片、单 blob ≤ 20 MiB、原始文件不入 index、`.git/info/exclude`、删除后还原 SHA 一致；
 4. 排除/保留规则与误跟踪保护；
 5. 分批 commit + push、每批限制、远端连续 fast-forward、失败后补推不重做不丢提交；
-6. 非交互认证与密钥脱敏：token 文件不存在则明确 BLOCKED；合成 canary 验证日志/仓库/配置不泄漏；
+6. 非交互认证与密钥脱敏：token 未配置时明确 BLOCKED（**后续更新：token 已到位（仅 Structure-1）；真实 HTTPS 写入已由 seeder 探针与 6 批导入验证（脚本侧），见 `docs/SAVE-REPO-IMPORT.md` 与 `docs/TEST-REPORT.md`；模组运行时真实 HTTPS 仍未验证**）；合成 canary 验证日志/仓库/配置不泄漏；
 7. 非受管/只读数据的 before-after 不变性证明。
 
 不在本轮：游戏内 `runClient/runServer` 实机加载/退出时机验证（e2e 队员接续，本轮提供夹具与交接说明）；真实 GitHub 大仓长期增长评估；双写者远端锁（可选增强）。
@@ -81,7 +83,7 @@
 | B-09 | matches_history：历史 C0→C1→C2；B 的 HEAD=C1（落后），工作区整体恰好等于 C0 的 tree | 启动同步 | 识别 `matches_history=true` → CASE OTHER/跳过，不强制覆盖/不 reset；工作区保持 C0 内容；remote 不变；结果说明原因 | `git log --format=%T`、worktree tree、文件 SHA |
 | B-10 | ahead 多个提交（≥2 个，模拟上次 push 中断残留） | 补推（retry/pushPending） | 从旧到新逐个 push，每次 ff；remote 最终==local HEAD；所有 commit SHA 保留、不重写、不重复；每个 push 一次 hook 记录 | hook 日志、`rev-list` |
 | B-11 | fetch 失败（remote 暂时不可达/分支不存在） | 启动同步 | 明确错误/状态；不修改本地 HEAD、工作区、stash；不误判为 clean 后重置 | 快照、退出/结果 |
-| B-12 | 首次无 `.git` 的受管目标（init 流程，若 CONTRACT 提供） | initManagedSave | 生成 `.git`/`.gitignore`/初始提交并按配置推送；不卸载/不丢失现有存档文件；原始大文件按分片规则处理；无 token 落盘。若接口未提供则记 BLOCKED/缺口并反馈 lead | 仓库状态、remote、文件快照 |
+| B-12 | 受管仓的显式 init（**不自动 `git init`**；按 `CONTRACT §5.3` 与最终实现更正）：已有 `.git` 但无 HEAD（未出生）的受管仓 | initManagedSave | 不创建 `.git`、不改 remote；写受管排除块（`.gitignore` + `.git/info/exclude`）、大文件分片/排除、生成首次基线提交并按配置分批推送；不丢失现有存档文件；无 token 落盘。**已有 HEAD 的受管仓**：只做排除清理/误跟踪 untrack（保留工作区文件），**不自动 commit/push**；**无 `.git` 或未受管：拒绝**（`NOT_A_REPOSITORY`/未受管），不会纳入同步。详见 `docs/CONTRACT.md §5.3` 与 `docs/TEST-REPORT.md` | 仓库状态、remote、文件快照 |
 
 ### C. 大文件分片（真实 `000323.sst`）
 
@@ -129,7 +131,7 @@
 
 | ID | 步骤 | 期望 | 状态/证据 |
 | --- | --- | --- | --- |
-| F-01 | `Test-Path E:\save-sync-mod-secrets\github-token.txt`（只探测存在性，不读取内容） | **2026-12-29 实测为 False** → 真实 GitHub 非交互认证（私有仓 fetch/push）**BLOCKED**，不伪造通过；通知 lead | 存在性布尔 + 通知记录 |
+| F-01 | `Test-Path E:\save-sync-mod-secrets\github-token.txt`（只探测存在性，不读取内容） | **历史状态（已过时）**：计划阶段实测为 False → 当时真实 GitHub 认证记 BLOCKED。**后续 token 已到位（93 B、仅 Structure-1）；真实 HTTPS 写入已由 seeder 探针与 6 批导入验证（脚本侧），见 `docs/SAVE-REPO-IMPORT.md`、`docs/TEST-REPORT.md`；模组运行时真实 HTTPS 仍未验证** | 存在性布尔 + 通知记录 |
 | F-02 | 合成 canary 脱敏：以随机 canary（非真实 token）通过被测 token provider/日志路径并触发本地同步日志；扫描 stdout/stderr、全部日志文件、`.git/config`、仓库内文件 | 任何输出/文件均不含 canary、`Base64(user:canary)`、`AUTHORIZATION: basic` 真实值；如有认证错误，仅出现脱敏占位；token 不写入 remote URL/`.git/config`/argv | 日志扫描结果（仅记录 canary 的 SHA 摘要） |
 | F-03 | 非交互环境与 header 注入（白盒/受控）：检查 core 的 git 子进程环境构造（或通过可观测测试入口） | `GIT_TERMINAL_PROMPT=0`、`GCM_INTERACTIVE=never`、`GIT_ASKPASS=""`、`LC_ALL`；联网时通过 `GIT_CONFIG_COUNT`/`GIT_CONFIG_KEY_*`/`GIT_CONFIG_VALUE_*` 注入 `http.https://github.com/.extraHeader`；不把 token 放 argv；`.git/config` 无 extraHeader/凭据 | 代码路径检查 + 测试断言 |
 | F-04 | 若 token 后续出现：`scripts/acceptance/auth-probe.ps1` 仅 `Test-Path` 后把内容读入内存→子进程 env（`GIT_CONFIG_COUNT`），永不 echo/写文件/argv；先对公开 `save-sync-mod` 做 `git ls-remote`（仅证明非交互连通，不证明认证），真实写认证需 lead 确认的私有可写测试仓做小提交（禁止碰主分支/公开数据） | 通过条件另定；当前 **BLOCKED** | 脚本 + 运行记录 |
@@ -172,7 +174,7 @@ Phase 0 资料读取、快照、本计划 → Phase 1 夹具与 harness、扫描
 
 ## 7. 已知风险与限制（计划阶段）
 
-- **真实 GitHub 认证 BLOCKED**：`E:\save-sync-mod-secrets\github-token.txt` 当前不存在；本地 bare remote 只能证明同步逻辑与非交互环境/header 注入实现，不能替代真实私有仓 push 认证。若 token 后续到位，需 lead 指定私有可写测试仓后再验收。
+- **真实 GitHub 认证（历史状态，已过时）**：计划阶段 `E:\save-sync-mod-secrets\github-token.txt` 不存在，故记 BLOCKED；后续 token 已到位（仅 Structure-1），真实 HTTPS 写入由 seeder 探针与 6 批导入验证（脚本侧），见 `docs/SAVE-REPO-IMPORT.md`；本地 bare remote 只证明同步逻辑与非交互环境/header 注入实现。**模组运行时经真实 GitHub HTTPS + token 的 fetch/push 仍未验证**（E2E B/C/D 因锁屏待解锁、最终 jar 待复测），以 `docs/E2E-REPORT.md`、`docs/TEST-REPORT.md` 为准。
 - **API 未就绪**：截至本计划落盘，`E:\JavaProjects\save-sync-mod` 尚未生成；白盒 JUnit 用例需依据最终 `docs/CONTRACT.md` 适配，可能暴露契约缺口（记 BLOCKED 并报 lead）。
 - **磁盘**：E 盘仅约 3.44 GB 可用；分批夹具（333 MB worktree + git 对象 + bare）与分片夹具约需 1–1.5 GB；若空间不足，分批项改用 large-test 中较小的真实文件子集并如实记录（不得伪称覆盖 664 文件场景）。
 - **Windows 路径/编码**：中文路径与 260 字符限制风险，用例使用中文目录并验证 `ls-tree -z`；如遇 Java/Git 编码缺陷按 bug 报。

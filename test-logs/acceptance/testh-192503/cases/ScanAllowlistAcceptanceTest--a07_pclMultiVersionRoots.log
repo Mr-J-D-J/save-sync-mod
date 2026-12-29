@@ -1,0 +1,7 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots
+# runId=testh-192503
+# utc=2026-12-29T11:25:12.582656200Z
+# ----
+[11:25:10.050] === ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots ===
+[11:25:10.050] runId=testh-192503 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-192503\cases

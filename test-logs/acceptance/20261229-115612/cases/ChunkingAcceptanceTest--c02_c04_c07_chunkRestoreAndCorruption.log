@@ -1,0 +1,15 @@
+# SaveSync acceptance evidence
+# test=ChunkingAcceptanceTest#c02_c04_c07_chunkRestoreAndCorruption
+# runId=20261229-115612
+# utc=2026-12-29T11:56:32.050494800Z
+# ----
+[11:56:18.573] === ChunkingAcceptanceTest#c02_c04_c07_chunkRestoreAndCorruption ===
+[11:56:18.573] runId=20261229-115612 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261229-115612\cases
+[11:56:26.509] autoPush: success=true commits=1 batches=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:56:26.599] manifest .sync-chunks/manifests/1fe17346d670774a.json = {   "version": 1,   "id": "1fe17346d670774a",   "original_path": "bigdata/000323.sst",   "size": 67762129,   "sha256": "5d1a7f251e49b90b118b23b54235b7a868fb4f91a8c6af98150e37930e1ba47d",   "chunk_size": 20971520,   "chunks": [     "a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2",     "9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763",     "4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399",     "40c9ad44e79eadc7dfd0e21e3ecfdca35f02e727527431348fe12baac3d00d07"   ] } 
+[11:56:26.716] chunk sizes = 20971520 + 20971520 + 20971520 + 4847569 = 67762129; concat sha256=5d1a7f251e49b90b118b23b54235b7a868fb4f91a8c6af98150e37930e1ba47d
+[11:56:27.439] remote blob stats: blobs=10 maxBlob=20971520 maxPath=.sync-chunks/objects/4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399
+[11:56:28.865] restore startSync: state=UP_TO_DATE_CLEAN outcome=NO_OP error=NONE enter=true largeDirty=[] msg=已是最新且工作区干净，无需更新
+[11:56:29.939] corrupt chunk startSync: state=ERROR outcome=ERROR error=RESTORE_FAILED enter=false msg=还原缺失大文件失败: 分片 a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2 校验失败（bigdata/000323.sst）
+[11:56:31.407] repaired startSync: state=UP_TO_DATE_CLEAN outcome=NO_OP error=NONE
+[11:56:31.975] C-02/03/04/07 PASS: commit1=256e9e004e2f3cc01568aa73651c102b953cdee1

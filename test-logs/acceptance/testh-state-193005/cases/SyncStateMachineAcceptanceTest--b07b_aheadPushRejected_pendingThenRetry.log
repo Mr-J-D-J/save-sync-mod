@@ -1,0 +1,26 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b07b_aheadPushRejected_pendingThenRetry
+# runId=testh-state-193005
+# utc=2026-12-29T11:30:46.949297800Z
+# ----
+[11:30:40.593] === SyncStateMachineAcceptanceTest#b07b_aheadPushRejected_pendingThenRetry ===
+[11:30:40.594] runId=testh-state-193005 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193005\cases
+[11:30:42.393] fixture b07b built: base=57f17e6c9a81e7a22dfe8e6100481488816ae148 bare=E:\save-sync-mod-test\work\testh-state-193005\state\b07b\remote.git
+[11:30:42.610] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-193005\state\b07b\remote.git]
+[11:30:44.303] ahead-rejected: state=AHEAD outcome=AHEAD_PENDING error=NON_FAST_FORWARD enter=true pending=1 msg=本地领先远端，但补推失败（NON_FAST_FORWARD）：本地提交全部保留，可重试补推；退出世界后 autoPush 会再次尝试。
+原因：补推遗留提交失败（已成功 0/1，本地提交保留）: git push --progress origin 84864fcc74bd72b22b4291c13c229bcf60be75ae:refs/heads/main 失败 (exit=1):
+Enumerating objects: 4, done.
+Counting objects:  25% (1/4)Counting objects:  50% (2/4)Counting objects:  75% (3/4)Counting objects: 100% (4/4)Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects:  50% (1/2)Compressing objects: 100% (2/2)Compressing objects: 100% (2/2), done.
+Writing objects:  33% (1/3)Writing objects:  66% (2/3)Writing objects: 100% (3/3)Writing objects: 100% (3/3), 399 bytes | 399.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: acceptance-hook: rejected push (accepted=0 limit=0)        
+remote: error: hook declined to update refs/heads/main        
+To E:\save-sync-mod-test\work\testh-state-193005\state\b07b\remote.git
+ ! [remote rejected] 84864fcc74bd72b22b4291c13c229bcf60be75ae -> main (hook declined)
+error: failed to push some refs to 'E:\save-sync-mod-...
+[11:30:44.449] hook rejected entries: 57f17e6c9a81e7a22dfe8e6100481488816ae148 84864fcc74bd72b22b4291c13c229bcf60be75ae refs/heads/main
+[11:30:45.293] pushPending returned=1 head=84864fcc74bd72b22b4291c13c229bcf60be75ae remote=84864fcc74bd72b22b4291c13c229bcf60be75ae
+[11:30:45.454] B-07b pushPending push[1]: 57f17e6c -> 84864fcc refs/heads/main
+[11:30:46.948] after retry: state=UP_TO_DATE_CLEAN outcome=NO_OP

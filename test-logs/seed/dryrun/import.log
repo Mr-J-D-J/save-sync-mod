@@ -1,0 +1,242 @@
+[2026-12-29T11:30:00Z] [INFO] Secret loaded from file into child-process env (token length=93, prefixClass=github_pat); never written to logs/argv/remote.
+[2026-12-29T11:30:00Z] [INFO] PLAN saveRoot=E:\save-sync-mod-test\seed-repo\dryrun\save
+[2026-12-29T11:30:00Z] [INFO] PLAN all: files=27 bytes=2551048 (2.43 MiB)
+[2026-12-29T11:30:00Z] [INFO] PLAN voxy excluded: files=1 bytes=600000 (0.57 MiB)
+[2026-12-29T11:30:00Z] [INFO] PLAN other managed excludes: files=10 bytes=31 (0.00 MiB)
+[2026-12-29T11:30:01Z] [INFO] PLAN candidates: files=17 bytes=1951195 (1.86 MiB) planHash=393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3
+[2026-12-29T11:30:01Z] [INFO] PLAN batch 1/4: files=5 bytes=151195 (0.14 MiB)
+[2026-12-29T11:30:01Z] [INFO] PLAN batch 2/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:01Z] [INFO] PLAN batch 3/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:01Z] [INFO] PLAN batch 4/4: files=2 bytes=300000 (0.29 MiB)
+[2026-12-29T11:30:01Z] [INFO] PLAN written: E:\JavaProjects\save-sync-mod\test-logs\seed\dryrun\plan.json
+[2026-12-29T11:30:01Z] [INFO] SPACE phase=run-start freeMiB=3029 gitDirMiB=0
+[2026-12-29T11:30:01Z] [INFO] INIT precheck: freeMiB=3029; candidate=1.86 MiB; conservative .git estimate=0.14 GiB -> projected free ~2,885.6 MiB; MinFree=600 MiB
+[2026-12-29T11:30:01Z] [INFO] git init -b main exit=0
+[2026-12-29T11:30:01Z] [INFO] Remote origin = E:\save-sync-mod-test\seed-repo\dryrun\remote.git (no credentials embedded)
+[2026-12-29T11:30:01Z] [INFO] Wrote .gitignore (178 bytes, existedBefore=False; managed block + preserved outside content)
+[2026-12-29T11:30:01Z] [INFO] Wrote .git/info/exclude (419 bytes, existedBefore=True; same managed block, local-only)
+[2026-12-29T11:30:01Z] [INFO] Ignore self-check OK: 11 forbidden samples ignored; .sync-chunks/** and .gitignore not ignored.
+[2026-12-29T11:30:01Z] [INFO] SPACE phase=after-init freeMiB=3028.7 gitDirMiB=0
+[2026-12-29T11:30:01Z] [WARN] GitHub precheck skipped (non-GitHub remote or API unavailable); git ls-remote remains authoritative.
+[2026-12-29T11:30:01Z] [INFO] Remote heads before run: 
+[2026-12-29T11:30:02Z] [INFO] Batch 1/4: start files=5 bytes=151195 (0.14 MiB); freeMiB=3028.6; projectedFreeMiB=2964.5
+[2026-12-29T11:30:02Z] [INFO] Batch 1/4: staging 5 explicit paths (0.14 MiB) via NUL pathspec file E:\save-sync-mod-test\seed-repo\dryrun\save\.git\savesync-seed\batch-01.paths
+[2026-12-29T11:30:02Z] [INFO] Batch 1/4: add done in 0.1s; staged=5 files
+[2026-12-29T11:30:02Z] [OK] Batch 1/4: committed 68e342e3e30922be7c83c8a297e62a07f4840485 (5 files, 0.14 MiB) subject='Auto sync batch 1/4 2026-12-29T11:30:02Z'
+[2026-12-29T11:30:02Z] [INFO] SPACE phase=after-commit-batch-01 freeMiB=3028.4 gitDirMiB=0.2
+[2026-12-29T11:30:02Z] [INFO] PUSH -> origin 68e342e3e30922be7c83c8a297e62a07f4840485:refs/heads/main (no force)
+[2026-12-29T11:30:02Z] [GIT] Enumerating objects: 9, done.
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  11% (1/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  22% (2/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  33% (3/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  44% (4/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  55% (5/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  66% (6/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  77% (7/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects:  88% (8/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects: 100% (9/9)
+[2026-12-29T11:30:02Z] [GIT] Counting objects: 100% (9/9), done.
+[2026-12-29T11:30:02Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:30:02Z] [GIT] Compressing objects:  16% (1/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects:  33% (2/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects:  50% (3/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects:  66% (4/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects:  83% (5/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects: 100% (6/6)
+[2026-12-29T11:30:02Z] [GIT] Compressing objects: 100% (6/6), done.
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  11% (1/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  22% (2/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  33% (3/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  44% (4/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  55% (5/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  66% (6/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  77% (7/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects:  88% (8/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects: 100% (9/9)
+[2026-12-29T11:30:02Z] [GIT] Writing objects: 100% (9/9), 148.26 KiB | 4.94 MiB/s, done.
+[2026-12-29T11:30:02Z] [GIT] Total 9 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:30:02Z] [GIT] To E:\save-sync-mod-test\seed-repo\dryrun\remote.git
+[2026-12-29T11:30:02Z] [GIT] *	68e342e3e30922be7c83c8a297e62a07f4840485:refs/heads/main	[new branch]
+[2026-12-29T11:30:02Z] [GIT] Done
+[2026-12-29T11:30:02Z] [INFO] PUSH exit=0 elapsed=0.2s for 68e342e3e30922be7c83c8a297e62a07f4840485
+[2026-12-29T11:30:02Z] [INFO] SPACE phase=after-push-batch-01 freeMiB=3028.2 gitDirMiB=0.2
+[2026-12-29T11:30:02Z] [OK] Batch 1/4: pushed and verified on origin/main at 68e342e3e30922be7c83c8a297e62a07f4840485; freeMiB=3028.2
+[2026-12-29T11:30:02Z] [INFO] Batch 2/4: start files=5 bytes=750000 (0.72 MiB); freeMiB=3028.2; projectedFreeMiB=2963.5
+[2026-12-29T11:30:02Z] [INFO] Batch 2/4: staging 5 explicit paths (0.72 MiB) via NUL pathspec file E:\save-sync-mod-test\seed-repo\dryrun\save\.git\savesync-seed\batch-02.paths
+[2026-12-29T11:30:03Z] [INFO] Batch 2/4: add done in 0.1s; staged=5 files
+[2026-12-29T11:30:03Z] [OK] Batch 2/4: committed 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d (5 files, 0.72 MiB) subject='Auto sync batch 2/4 2026-12-29T11:30:02Z'
+[2026-12-29T11:30:03Z] [INFO] SPACE phase=after-commit-batch-02 freeMiB=3028.2 gitDirMiB=0.2
+[2026-12-29T11:30:03Z] [INFO] PUSH -> origin 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d:refs/heads/main (no force)
+[2026-12-29T11:30:03Z] [GIT] Enumerating objects: 5, done.
+[2026-12-29T11:30:03Z] [GIT] Counting objects:  20% (1/5)
+[2026-12-29T11:30:03Z] [GIT] Counting objects:  40% (2/5)
+[2026-12-29T11:30:03Z] [GIT] Counting objects:  60% (3/5)
+[2026-12-29T11:30:03Z] [GIT] Counting objects:  80% (4/5)
+[2026-12-29T11:30:03Z] [GIT] Counting objects: 100% (5/5)
+[2026-12-29T11:30:03Z] [GIT] Counting objects: 100% (5/5), done.
+[2026-12-29T11:30:03Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:30:03Z] [GIT] Compressing objects:  25% (1/4)
+[2026-12-29T11:30:03Z] [GIT] Compressing objects:  50% (2/4)
+[2026-12-29T11:30:03Z] [GIT] Compressing objects:  75% (3/4)
+[2026-12-29T11:30:03Z] [GIT] Compressing objects: 100% (4/4)
+[2026-12-29T11:30:03Z] [GIT] Compressing objects: 100% (4/4), done.
+[2026-12-29T11:30:03Z] [GIT] Writing objects:  25% (1/4)
+[2026-12-29T11:30:03Z] [GIT] Writing objects:  50% (2/4)
+[2026-12-29T11:30:03Z] [GIT] Writing objects:  75% (3/4)
+[2026-12-29T11:30:03Z] [GIT] Writing objects: 100% (4/4)
+[2026-12-29T11:30:03Z] [GIT] Writing objects: 100% (4/4), 147.05 KiB | 6.39 MiB/s, done.
+[2026-12-29T11:30:03Z] [GIT] Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:30:03Z] [GIT] To E:\save-sync-mod-test\seed-repo\dryrun\remote.git
+[2026-12-29T11:30:03Z] [GIT]  	2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d:refs/heads/main	68e342e..2e754d6
+[2026-12-29T11:30:03Z] [GIT] Done
+[2026-12-29T11:30:03Z] [INFO] PUSH exit=0 elapsed=0.2s for 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d
+[2026-12-29T11:30:03Z] [INFO] SPACE phase=after-push-batch-02 freeMiB=3028.2 gitDirMiB=0.2
+[2026-12-29T11:30:03Z] [OK] Batch 2/4: pushed and verified on origin/main at 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d; freeMiB=3028.2
+[2026-12-29T11:30:03Z] [INFO] MaxBatches=2 reached after batch 2/4.
+[2026-12-29T11:30:03Z] [INFO] Local history (2 commits):
+[2026-12-29T11:30:03Z] [INFO]   2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d Auto sync batch 2/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:03Z] [INFO]   68e342e3e30922be7c83c8a297e62a07f4840485 Auto sync batch 1/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:03Z] [INFO] SPACE phase=partial-run-end freeMiB=3028.2 gitDirMiB=0.2
+[2026-12-29T11:30:03Z] [WARN] PARTIAL: local HEAD=2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d remote main=2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d commits=2/4. Rerun -Action Run to continue.
+[2026-12-29T11:30:04Z] [INFO] Secret loaded from file into child-process env (token length=93, prefixClass=github_pat); never written to logs/argv/remote.
+[2026-12-29T11:30:04Z] [INFO] PLAN saveRoot=E:\save-sync-mod-test\seed-repo\dryrun\save
+[2026-12-29T11:30:04Z] [INFO] PLAN all: files=28 bytes=2551226 (2.43 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN voxy excluded: files=1 bytes=600000 (0.57 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN other managed excludes: files=10 bytes=31 (0.00 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN candidates: files=17 bytes=1951195 (1.86 MiB) planHash=393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3
+[2026-12-29T11:30:04Z] [INFO] PLAN batch 1/4: files=5 bytes=151195 (0.14 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN batch 2/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN batch 3/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN batch 4/4: files=2 bytes=300000 (0.29 MiB)
+[2026-12-29T11:30:04Z] [INFO] PLAN written: E:\JavaProjects\save-sync-mod\test-logs\seed\dryrun\plan.json
+[2026-12-29T11:30:04Z] [INFO] Resuming from state: startedAt=2026-12-29T11:30:01Z batchesRecorded=2 lastError=''
+[2026-12-29T11:30:04Z] [INFO] SPACE phase=run-start freeMiB=3028.2 gitDirMiB=0.2
+[2026-12-29T11:30:04Z] [INFO] Existing .git detected -> resume/continue mode (no re-init)
+[2026-12-29T11:30:05Z] [INFO] Wrote .gitignore (178 bytes, existedBefore=True; managed block + preserved outside content)
+[2026-12-29T11:30:05Z] [INFO] Wrote .git/info/exclude (419 bytes, existedBefore=True; same managed block, local-only)
+[2026-12-29T11:30:05Z] [INFO] Ignore self-check OK: 11 forbidden samples ignored; .sync-chunks/** and .gitignore not ignored.
+[2026-12-29T11:30:05Z] [WARN] GitHub precheck skipped (non-GitHub remote or API unavailable); git ls-remote remains authoritative.
+[2026-12-29T11:30:05Z] [INFO] Remote heads before run: refs/heads/main@2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d
+[2026-12-29T11:30:05Z] [INFO] Batch 1/4: already committed locally as 68e342e3e30922be7c83c8a297e62a07f4840485
+[2026-12-29T11:30:05Z] [ERROR] FATAL: NON_FAST_FORWARD before pushing batch 1: remote main 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d is not an ancestor of 68e342e3e30922be7c83c8a297e62a07f4840485; refusing to force
+[2026-12-29T11:30:26Z] [INFO] Secret loaded from file into child-process env (token length=93, prefixClass=github_pat); never written to logs/argv/remote.
+[2026-12-29T11:30:26Z] [INFO] PLAN saveRoot=E:\save-sync-mod-test\seed-repo\dryrun\save
+[2026-12-29T11:30:26Z] [INFO] PLAN all: files=28 bytes=2551226 (2.43 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN voxy excluded: files=1 bytes=600000 (0.57 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN other managed excludes: files=10 bytes=31 (0.00 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN candidates: files=17 bytes=1951195 (1.86 MiB) planHash=393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3
+[2026-12-29T11:30:26Z] [INFO] PLAN batch 1/4: files=5 bytes=151195 (0.14 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN batch 2/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN batch 3/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN batch 4/4: files=2 bytes=300000 (0.29 MiB)
+[2026-12-29T11:30:26Z] [INFO] PLAN written: E:\JavaProjects\save-sync-mod\test-logs\seed\dryrun\plan.json
+[2026-12-29T11:30:26Z] [INFO] Resuming from state: startedAt=2026-12-29T11:30:01Z batchesRecorded=2 lastError='NON_FAST_FORWARD before pushing batch 1: remote main 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d is not an ancestor of 68e342e3e30922be7c83c8a297e62a07f4840485; refusing to force'
+[2026-12-29T11:30:26Z] [INFO] SPACE phase=run-start freeMiB=3023.6 gitDirMiB=0.2
+[2026-12-29T11:30:26Z] [INFO] Existing .git detected -> resume/continue mode (no re-init)
+[2026-12-29T11:30:27Z] [INFO] Wrote .gitignore (178 bytes, existedBefore=True; managed block + preserved outside content)
+[2026-12-29T11:30:27Z] [INFO] Wrote .git/info/exclude (419 bytes, existedBefore=True; same managed block, local-only)
+[2026-12-29T11:30:27Z] [INFO] Ignore self-check OK: 11 forbidden samples ignored; .sync-chunks/** and .gitignore not ignored.
+[2026-12-29T11:30:27Z] [WARN] GitHub precheck skipped (non-GitHub remote or API unavailable); git ls-remote remains authoritative.
+[2026-12-29T11:30:27Z] [INFO] Remote heads before run: refs/heads/main@2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d
+[2026-12-29T11:30:28Z] [INFO] Batch 1/4: already committed locally as 68e342e3e30922be7c83c8a297e62a07f4840485
+[2026-12-29T11:30:28Z] [INFO] Batch 1/4: already on remote main (68e342e3e30922be7c83c8a297e62a07f4840485; remote tip 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d)
+[2026-12-29T11:30:28Z] [INFO] Batch 2/4: already committed locally as 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d
+[2026-12-29T11:30:28Z] [INFO] Batch 2/4: already on remote main (2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d; remote tip 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d)
+[2026-12-29T11:30:28Z] [INFO] Batch 3/4: start files=5 bytes=750000 (0.72 MiB); freeMiB=3023.5; projectedFreeMiB=2958.8
+[2026-12-29T11:30:28Z] [INFO] Batch 3/4: staging 5 explicit paths (0.72 MiB) via NUL pathspec file E:\save-sync-mod-test\seed-repo\dryrun\save\.git\savesync-seed\batch-03.paths
+[2026-12-29T11:30:28Z] [INFO] Batch 3/4: add done in 0.1s; staged=5 files
+[2026-12-29T11:30:28Z] [OK] Batch 3/4: committed 12de99fe1bd9e835b5282198e5dc94cb2766e75c (5 files, 0.72 MiB) subject='Auto sync batch 3/4 2026-12-29T11:30:28Z'
+[2026-12-29T11:30:28Z] [INFO] SPACE phase=after-commit-batch-03 freeMiB=3023.5 gitDirMiB=0.2
+[2026-12-29T11:30:28Z] [INFO] PUSH -> origin 12de99fe1bd9e835b5282198e5dc94cb2766e75c:refs/heads/main (no force)
+[2026-12-29T11:30:28Z] [GIT] Enumerating objects: 5, done.
+[2026-12-29T11:30:28Z] [GIT] Counting objects:  20% (1/5)
+[2026-12-29T11:30:28Z] [GIT] Counting objects:  40% (2/5)
+[2026-12-29T11:30:28Z] [GIT] Counting objects:  60% (3/5)
+[2026-12-29T11:30:28Z] [GIT] Counting objects:  80% (4/5)
+[2026-12-29T11:30:28Z] [GIT] Counting objects: 100% (5/5)
+[2026-12-29T11:30:28Z] [GIT] Counting objects: 100% (5/5), done.
+[2026-12-29T11:30:28Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:30:28Z] [GIT] Compressing objects:  33% (1/3)
+[2026-12-29T11:30:28Z] [GIT] Compressing objects:  66% (2/3)
+[2026-12-29T11:30:28Z] [GIT] Compressing objects: 100% (3/3)
+[2026-12-29T11:30:28Z] [GIT] Compressing objects: 100% (3/3), done.
+[2026-12-29T11:30:28Z] [GIT] Writing objects:  33% (1/3)
+[2026-12-29T11:30:28Z] [GIT] Writing objects:  66% (2/3)
+[2026-12-29T11:30:28Z] [GIT] Writing objects: 100% (3/3)
+[2026-12-29T11:30:28Z] [GIT] Writing objects: 100% (3/3), 718 bytes | 718.00 KiB/s, done.
+[2026-12-29T11:30:28Z] [GIT] Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:30:28Z] [GIT] To E:\save-sync-mod-test\seed-repo\dryrun\remote.git
+[2026-12-29T11:30:28Z] [GIT]  	12de99fe1bd9e835b5282198e5dc94cb2766e75c:refs/heads/main	2e754d6..12de99f
+[2026-12-29T11:30:28Z] [GIT] Done
+[2026-12-29T11:30:28Z] [INFO] PUSH exit=0 elapsed=0.2s for 12de99fe1bd9e835b5282198e5dc94cb2766e75c
+[2026-12-29T11:30:28Z] [INFO] SPACE phase=after-push-batch-03 freeMiB=3023.5 gitDirMiB=0.2
+[2026-12-29T11:30:28Z] [OK] Batch 3/4: pushed and verified on origin/main at 12de99fe1bd9e835b5282198e5dc94cb2766e75c; freeMiB=3023.5
+[2026-12-29T11:30:29Z] [INFO] Batch 4/4: start files=2 bytes=300000 (0.29 MiB); freeMiB=3023.5; projectedFreeMiB=2959.2
+[2026-12-29T11:30:29Z] [INFO] Batch 4/4: staging 2 explicit paths (0.29 MiB) via NUL pathspec file E:\save-sync-mod-test\seed-repo\dryrun\save\.git\savesync-seed\batch-04.paths
+[2026-12-29T11:30:29Z] [INFO] Batch 4/4: add done in 0.1s; staged=2 files
+[2026-12-29T11:30:29Z] [OK] Batch 4/4: committed 7bd9c70dfe31a09961c493e5d4bfda8700474afc (2 files, 0.29 MiB) subject='Auto sync batch 4/4 2026-12-29T11:30:28Z'
+[2026-12-29T11:30:29Z] [INFO] SPACE phase=after-commit-batch-04 freeMiB=3023.5 gitDirMiB=0.2
+[2026-12-29T11:30:29Z] [INFO] PUSH -> origin 7bd9c70dfe31a09961c493e5d4bfda8700474afc:refs/heads/main (no force)
+[2026-12-29T11:30:29Z] [GIT] Enumerating objects: 5, done.
+[2026-12-29T11:30:29Z] [GIT] Counting objects:  20% (1/5)
+[2026-12-29T11:30:29Z] [GIT] Counting objects:  40% (2/5)
+[2026-12-29T11:30:29Z] [GIT] Counting objects:  60% (3/5)
+[2026-12-29T11:30:29Z] [GIT] Counting objects:  80% (4/5)
+[2026-12-29T11:30:29Z] [GIT] Counting objects: 100% (5/5)
+[2026-12-29T11:30:29Z] [GIT] Counting objects: 100% (5/5), done.
+[2026-12-29T11:30:29Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:30:29Z] [GIT] Compressing objects:  33% (1/3)
+[2026-12-29T11:30:29Z] [GIT] Compressing objects:  66% (2/3)
+[2026-12-29T11:30:29Z] [GIT] Compressing objects: 100% (3/3)
+[2026-12-29T11:30:29Z] [GIT] Compressing objects: 100% (3/3), done.
+[2026-12-29T11:30:29Z] [GIT] Writing objects:  33% (1/3)
+[2026-12-29T11:30:29Z] [GIT] Writing objects:  66% (2/3)
+[2026-12-29T11:30:29Z] [GIT] Writing objects: 100% (3/3)
+[2026-12-29T11:30:29Z] [GIT] Writing objects: 100% (3/3), 405 bytes | 405.00 KiB/s, done.
+[2026-12-29T11:30:29Z] [GIT] Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:30:29Z] [GIT] To E:\save-sync-mod-test\seed-repo\dryrun\remote.git
+[2026-12-29T11:30:29Z] [GIT]  	7bd9c70dfe31a09961c493e5d4bfda8700474afc:refs/heads/main	12de99f..7bd9c70
+[2026-12-29T11:30:29Z] [GIT] Done
+[2026-12-29T11:30:29Z] [INFO] PUSH exit=0 elapsed=0.2s for 7bd9c70dfe31a09961c493e5d4bfda8700474afc
+[2026-12-29T11:30:29Z] [INFO] SPACE phase=after-push-batch-04 freeMiB=3023.5 gitDirMiB=0.2
+[2026-12-29T11:30:29Z] [OK] Batch 4/4: pushed and verified on origin/main at 7bd9c70dfe31a09961c493e5d4bfda8700474afc; freeMiB=3023.5
+[2026-12-29T11:30:29Z] [INFO] Local history (4 commits):
+[2026-12-29T11:30:29Z] [INFO]   7bd9c70dfe31a09961c493e5d4bfda8700474afc Auto sync batch 4/4 2026-12-29T11:30:28Z
+[2026-12-29T11:30:29Z] [INFO]   12de99fe1bd9e835b5282198e5dc94cb2766e75c Auto sync batch 3/4 2026-12-29T11:30:28Z
+[2026-12-29T11:30:29Z] [INFO]   2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d Auto sync batch 2/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:29Z] [INFO]   68e342e3e30922be7c83c8a297e62a07f4840485 Auto sync batch 1/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:29Z] [ERROR] FATAL: Exception setting "finalHead": "The property 'finalHead' cannot be found on this object. Verify that the property exists and can be set."
+[2026-12-29T11:30:45Z] [INFO] Secret loaded from file into child-process env (token length=93, prefixClass=github_pat); never written to logs/argv/remote.
+[2026-12-29T11:30:46Z] [INFO] PLAN saveRoot=E:\save-sync-mod-test\seed-repo\dryrun\save
+[2026-12-29T11:30:46Z] [INFO] PLAN all: files=28 bytes=2551226 (2.43 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN voxy excluded: files=1 bytes=600000 (0.57 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN other managed excludes: files=10 bytes=31 (0.00 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN candidates: files=17 bytes=1951195 (1.86 MiB) planHash=393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3
+[2026-12-29T11:30:46Z] [INFO] PLAN batch 1/4: files=5 bytes=151195 (0.14 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN batch 2/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN batch 3/4: files=5 bytes=750000 (0.72 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN batch 4/4: files=2 bytes=300000 (0.29 MiB)
+[2026-12-29T11:30:46Z] [INFO] PLAN written: E:\JavaProjects\save-sync-mod\test-logs\seed\dryrun\plan.json
+[2026-12-29T11:30:46Z] [INFO] Resuming from state: startedAt=2026-12-29T11:30:01Z batchesRecorded=4 lastError='Exception setting "finalHead": "The property 'finalHead' cannot be found on this object. Verify that the property exists and can be set."'
+[2026-12-29T11:30:46Z] [INFO] SPACE phase=run-start freeMiB=3022.1 gitDirMiB=0.2
+[2026-12-29T11:30:46Z] [INFO] Existing .git detected -> resume/continue mode (no re-init)
+[2026-12-29T11:30:46Z] [INFO] Wrote .gitignore (178 bytes, existedBefore=True; managed block + preserved outside content)
+[2026-12-29T11:30:46Z] [INFO] Wrote .git/info/exclude (419 bytes, existedBefore=True; same managed block, local-only)
+[2026-12-29T11:30:46Z] [INFO] Ignore self-check OK: 11 forbidden samples ignored; .sync-chunks/** and .gitignore not ignored.
+[2026-12-29T11:30:46Z] [WARN] GitHub precheck skipped (non-GitHub remote or API unavailable); git ls-remote remains authoritative.
+[2026-12-29T11:30:47Z] [INFO] Remote heads before run: refs/heads/main@7bd9c70dfe31a09961c493e5d4bfda8700474afc
+[2026-12-29T11:30:47Z] [INFO] Batch 1/4: already committed locally as 68e342e3e30922be7c83c8a297e62a07f4840485
+[2026-12-29T11:30:47Z] [INFO] Batch 1/4: already on remote main (68e342e3e30922be7c83c8a297e62a07f4840485; remote tip 7bd9c70dfe31a09961c493e5d4bfda8700474afc)
+[2026-12-29T11:30:47Z] [INFO] Batch 2/4: already committed locally as 2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d
+[2026-12-29T11:30:47Z] [INFO] Batch 2/4: already on remote main (2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d; remote tip 7bd9c70dfe31a09961c493e5d4bfda8700474afc)
+[2026-12-29T11:30:47Z] [INFO] Batch 3/4: already committed locally as 12de99fe1bd9e835b5282198e5dc94cb2766e75c
+[2026-12-29T11:30:47Z] [INFO] Batch 3/4: already on remote main (12de99fe1bd9e835b5282198e5dc94cb2766e75c; remote tip 7bd9c70dfe31a09961c493e5d4bfda8700474afc)
+[2026-12-29T11:30:47Z] [INFO] Batch 4/4: already committed locally as 7bd9c70dfe31a09961c493e5d4bfda8700474afc
+[2026-12-29T11:30:47Z] [INFO] Batch 4/4: already on remote main (7bd9c70dfe31a09961c493e5d4bfda8700474afc; remote tip 7bd9c70dfe31a09961c493e5d4bfda8700474afc)
+[2026-12-29T11:30:47Z] [INFO] Local history (4 commits):
+[2026-12-29T11:30:47Z] [INFO]   7bd9c70dfe31a09961c493e5d4bfda8700474afc Auto sync batch 4/4 2026-12-29T11:30:28Z
+[2026-12-29T11:30:47Z] [INFO]   12de99fe1bd9e835b5282198e5dc94cb2766e75c Auto sync batch 3/4 2026-12-29T11:30:28Z
+[2026-12-29T11:30:47Z] [INFO]   2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d Auto sync batch 2/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:47Z] [INFO]   68e342e3e30922be7c83c8a297e62a07f4840485 Auto sync batch 1/4 2026-12-29T11:30:02Z
+[2026-12-29T11:30:47Z] [INFO] SPACE phase=import-complete freeMiB=3022 gitDirMiB=0.2
+[2026-12-29T11:30:47Z] [OK] IMPORT COMPLETE: batches=4/4, local HEAD == remote main == 7bd9c70dfe31a09961c493e5d4bfda8700474afc, working tree clean.

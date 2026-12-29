@@ -13,7 +13,7 @@
 1. **包边界**：所有纯 Java、无 Minecraft 依赖的代码（Git、分片、分批、状态机、**存档扫描、URL 规范化、allowlist 判定**）都在 `dev.savesync.core`；NeoForge 集成（Mod 主类、TOML、命令、Screen、Mixin/事件、token 读取、线程池、聊天提示）在 `dev.savesync` 的其它子包。`core` **禁止** import `net.minecraft.*` / `net.neoforged.*` / `com.mojang.*`。
 2. **入口**：`dev.savesync.core.SyncService`，构造 `new SyncService(SyncConfig)`，**一个受管存档一个实例**（mod 侧按存档真实路径缓存）。全部方法是阻塞式同步方法，mod 必须在后台线程调用。
 3. **新需求（扫描/allowlist）**：`SaveScanner` + `RemotePolicy` 也在 core。判定顺序：无 `.git` → `NO_GIT`（只展示）；有 `.git` 但 fetch/push URL 任一不满足 allowlist → `REMOTE_NOT_ALLOWED`（只展示、绝不动）；命中“公开/禁写仓库” → `PUSH_BLOCKED_PUBLIC_REPO`（只展示、拒绝一切同步）；全部满足 → `MANAGED`。**扫描只读**，不 `git init`、不 fetch、不写任何文件。
-4. **默认 allowlist 与公开仓安全闸（可显式放开）**：默认 `managedRemotes = ["https://github.com/Mr-J-D-J/save-sync-mod.git"]`；`pushBlockedRemotes` 默认为**空**；另有 `allowPublicRemoteSync` 开关（`SyncConfig` / `RemotePolicy` 构造参数 / TOML `[security].allowPublicRemoteSync`，**默认 false**）。`KNOWN_PUBLIC_REPOS` 仍硬编码含公开模组仓 URL。判定：`allowPublicRemoteSync=false`（默认）时，origin（fetch 或 push URL）命中 known-public → `PUSH_BLOCKED_PUBLIC_REPO`（只展示、拒绝 pull/push/init，绝不把存档推到公开仓）；用户显式设 `true` 后，known-public 仓库按**普通 allowlist 仓库**处理，可 pull/init/push（仍须在 `managedRemotes` 内）。`pushBlockedRemotes` 是显式拒绝列表：只要命中（无论 `allowPublicRemoteSync` 取值）→ `PUSH_BLOCKED_PUBLIC_REPO`。真实存档仓仍应由用户显式加入 allowlist；“命中 allowlist” 是受管同步的**必要条件，不是充分条件**。
+4. **默认 allowlist 与公开仓安全闸（最终默认值，2026-12-29 用户决定）**：默认 `managedRemotes = ["https://github.com/Mr-J-D-J/Structure-1.git"]`（`RemotePolicy.DEFAULT_SAVE_REPO`；**用户明确决定 Structure-1 为公开存档仓库**，token 仅对 Structure-1 有效、对模组源码仓 `save-sync-mod` 已失效；README 记录其可见性与 GitHub 限制）。模组源码仓 `save-sync-mod` 只放代码，不在默认 allowlist。`pushBlockedRemotes` 默认为**空**；另有 `allowPublicRemoteSync` 开关（`SyncConfig` / `RemotePolicy` 构造参数 / TOML `[security].allowPublicRemoteSync`，**默认 false**），**仅针对 `KNOWN_PUBLIC_REPOS` 列表（当前只含模组源码仓 `save-sync-mod`）**。`KNOWN_PUBLIC_REPOS` 仍硬编码含 `save-sync-mod` URL，**不含 Structure-1**；默认 allowlist 也不含 `save-sync-mod`。判定：`allowPublicRemoteSync=false`（默认）时，origin（fetch 或 push URL）命中 known-public（即 `save-sync-mod`）→ `PUSH_BLOCKED_PUBLIC_REPO`（只展示、拒绝 pull/push/init）；Structure-1 不在 known-public → 按普通 allowlist 仓正常同步（**不得被 allowPublic 默认值误拦**）。用户显式设 `true` 且把 `save-sync-mod` 加入 `managedRemotes` 后，它按**普通 allowlist 仓库**处理，可 pull/init/push。`pushBlockedRemotes` 是显式拒绝列表：只要命中（无论 `allowPublicRemoteSync` 取值）→ `PUSH_BLOCKED_PUBLIC_REPO`。**默认 allowlist 命中（Structure-1）即视为受管；其他仓库必须由用户显式加入 allowlist；“命中 allowlist”是必要条件，公开/禁写检查是第二道闸（当前只拦模组源码仓）。**
 5. **状态机语义名**（不用有歧义的 CASE 数字做代码名）：`UP_TO_DATE_CLEAN`（prompt CASE 1 / demo CASE 3）、`UP_TO_DATE_DIRTY`（prompt CASE 2 / demo CASE 4）、`BEHIND_CLEAN`（prompt CASE 3 / demo CASE 1）、`BEHIND_DIRTY`（prompt CASE 4 / demo CASE 2）、`HISTORY_MATCH`（prompt CASE OTHER 的 behind+dirty+matches_history）、`AHEAD`、`DIVERGED`、`ERROR`。**prompt 4.2 的编号是权威**；demo README 编号只作历史参考，代码里不出现 "case1/case2" 字面。
 6. **默认安全策略**：任何会覆盖/丢弃本地未提交改动或本地未推提交的动作，**默认都不发生**。`startSync(DEFAULT)` 在 `UP_TO_DATE_DIRTY` / `BEHIND_DIRTY` 返回 `NEEDS_CONFIRM` 且**零文件改动**；只有显式选择 `FORCE_MERGE`（仅 `BEHIND_DIRTY`，stash→reset→pop，冲突保留 stash 并报错）或 `OVERWRITE_LOCAL`（明确丢弃本地未提交改动）才执行。`AHEAD`、`DIVERGED`、`HISTORY_MATCH` 永不自动 reset。`force=true` 只是明确选择“强制”的快捷方式，映射见 §4.3。
 7. **安全时机**：拉取/reset 只允许在“目标世界未打开、`session.lock` 可独占、未被标记 worldActive”时发生；push 只在世界关闭、集成服务器停止、`session.lock` 释放后发生。core 侧有 `setWorldActive(true/false)` + `session.lock` 探测双保险；事件/拦截点见 `EVENT-TIMING.md`。**世界打开期间禁止对当前存档调用任何 mutating core 方法。**
@@ -72,13 +72,13 @@ E:\JavaProjects\save-sync-mod
 
 | 枚举值 | 条件 | 允许的操作 | UI/命令呈现 |
 |---|---|---|---|
-| `MANAGED` | 有 `.git`；fetch URL 规范化后 ∈ allowlist；push URL 规范化后 ∈ allowlist；二者均不在 known-public / pushBlocked | 全部同步（pull/auto push/retry/init） | “受管 · 可同步” |
+| `MANAGED` | 有 `.git`；fetch URL 规范化后 ∈ allowlist；push URL 规范化后 ∈ allowlist；不命中 `pushBlockedRemotes`；且（不命中 known-public 或 `allowPublicRemoteSync=true`） | 全部同步（pull/auto push/retry/init） | “受管 · 可同步” |
 | `NO_GIT` | 目录存在但无 `.git` | **无，只展示**；除非用户显式执行 `/savesync init`（MVP 仍拒绝，见 §5.3） | “未纳入 · 无 .git（仅展示）” |
 | `REMOTE_NOT_ALLOWED` | 有 `.git`，但 origin 缺失 / fetch URL 不在 allowlist / push URL 不在 allowlist | **无，只展示**；绝不 fetch/reset/commit/push/写 .gitignore | “未纳入 · 远程不在 allowlist（仅展示）” |
-| `PUSH_BLOCKED_PUBLIC_REPO` | 有 `.git` 且 fetch URL 命中 allowlist，但（fetch 或 push URL）命中 `pushBlockedRemotes`（显式拒绝，始终生效），**或**命中 known-public 且 `allowPublicRemoteSync=false`（默认） | **无，拒绝一切同步（含 pull 和 init）**；只展示 | “公开/禁写仓库 · 拒绝同步（仅展示）” |
+| `PUSH_BLOCKED_PUBLIC_REPO` | 有 `.git`，且（fetch 或 push URL）命中 `pushBlockedRemotes`（显式拒绝，始终生效），**或**命中 known-public 且 `allowPublicRemoteSync=false`（默认）。即使该 URL 不在 allowlist，也按此档更严格展示（`classify` 顺序见 §2.3） | **无，拒绝一切同步（含 pull 和 init）**；只展示 | “公开/禁写仓库 · 拒绝同步（仅展示）” |
 | `PROBE_ERROR` | 有/疑似 `.git` 但探测抛错（git 不可用、`.git` 损坏、URL 非法空） | 无，只展示错误原因 | “探测失败（仅展示）” |
 
-> 关键：`PUSH_BLOCKED_PUBLIC_REPO` 是比 allowlist 更严的第二道闸。默认配置（`allowPublicRemoteSync=false`、`pushBlockedRemotes=[]`）下，默认 allowlist 里的公开模组仓库落在这一档 → 只展示、拒绝同步，**不会把存档推到公开仓**。只有用户显式把 `allowPublicRemoteSync` 设为 `true`（并在 allowlist 内、不在 `pushBlockedRemotes` 内）时，该公开仓才像普通 allowlist 仓一样可 pull/init/push——这是用户明确选择的结果，不是默认行为。`pushBlockedRemotes` 是显式拒绝列表，始终优先。
+> 关键：`PUSH_BLOCKED_PUBLIC_REPO` 是比 allowlist 更严的第二道闸，**只作用于 `KNOWN_PUBLIC_REPOS`（当前仅模组源码仓 `save-sync-mod`）与显式 `pushBlockedRemotes`**。默认配置（`managedRemotes=[Structure-1]`、`pushBlockedRemotes=[]`、`allowPublicRemoteSync=false`）下：origin=Structure-1 → 默认 `MANAGED`（公开存档仓，用户知情决定，按普通 allowlist 仓同步）；origin=模组源码仓 `save-sync-mod` → 落在 `PUSH_BLOCKED_PUBLIC_REPO`（只展示、拒绝同步，不会把存档推入模组源码仓）。只有用户显式把 `allowPublicRemoteSync` 设为 `true` 且把 `save-sync-mod` 加入 `managedRemotes`（且不在 `pushBlockedRemotes` 内）时，它才像普通 allowlist 仓一样可 pull/init/push。`pushBlockedRemotes` 是显式拒绝列表，始终优先。
 
 ### 2.3 URL 规范化与 allowlist（`RemotePolicy`）
 
@@ -86,6 +86,7 @@ E:\JavaProjects\save-sync-mod
 
 | 原始 remote 写法 | 规范化 key（示例） |
 |---|---|
+| `https://github.com/Mr-J-D-J/Structure-1.git`、`git@github.com:Mr-J-D-J/Structure-1.git`、`ssh://git@github.com:22/Mr-J-D-J/Structure-1.git`、大小写变体 | `https://github.com/mr-j-d-j/structure-1`（**默认 allowlist 目标**） |
 | `https://github.com/Mr-J-D-J/save-sync-mod.git` | `https://github.com/mr-j-d-j/save-sync-mod` |
 | `https://github.com/Mr-J-D-J/save-sync-mod`、末尾 `/`、`https://user@github.com/...`、`https://token@github.com/...`（userinfo 一律丢弃） | 同上 |
 | `git@github.com:Mr-J-D-J/save-sync-mod.git`（scp-like） | 同上 |
@@ -100,7 +101,8 @@ E:\JavaProjects\save-sync-mod
 - 空/纯空白/含控制字符/含内嵌密码的 URL：`canonicalize` 返回 `null`（视为不可用；`classify` 归 `REMOTE_NOT_ALLOWED` 或 `PROBE_ERROR`，不得当 allowlisted）。URL 里带密码/token 的 remote 一律拒绝同步（扫描可在 reason 中提示“含凭据，不安全”，但**不得把原始 URL 的 userinfo 写日志/返回 UI**；`originUrl` 用于诊断时应剥离 userinfo）。**重要**：`SaveEntry.originUrl`/`pushUrl` 必须是“脱敏 URL”（去掉 userinfo 中的密码；用户名可保留或一并去掉），防止日志泄露；core 内部保留原始用于子进程。
 - 本地路径只允许：绝对路径、`file://` URI；只有显式写进 `managedRemotes` 才允许（默认 allowlist 无本地路径）。相对路径不允许（返回 null）。
 - `RemotePolicy` 构造时把 allowlist / pushBlocked 全部规范化去重；非法条目忽略并保留原样仅用于诊断（建议构造器不抛异常，`SyncConfig` 校验时报 `INVALID_CONFIG`）。
-- **`KNOWN_PUBLIC_REPOS` 硬编码**：`{"https://github.com/Mr-J-D-J/save-sync-mod.git"}` 规范化后为 `https://github.com/mr-j-d-j/save-sync-mod`。它默认被安全闸拦截（`allowPublicRemoteSync=false` → `PUSH_BLOCKED_PUBLIC_REPO`）；`allowPublicRemoteSync=true` 时按普通 allowlist 仓库处理（仍需在 `managedRemotes` 中，且不能被 `pushBlockedRemotes` 命中）。**不再存在“无论配置如何都禁写”的硬编码规则**（2026-12-29 lead 裁决）。
+- **默认 allowlist（`DEFAULT_SAVE_REPO`）**：`https://github.com/Mr-J-D-J/Structure-1.git`（**公开存档仓，用户明确决定**；不属于 known-public）。`RemotePolicy.defaults()` / `SyncConfig` 默认 `allowedRemotes` 均为它；`pushBlockedRemotes=[]`、`allowPublicRemoteSync=false`。模组源码仓 `save-sync-mod` **不在**默认 allowlist 内（只在 `KNOWN_PUBLIC_REPOS` 保护列表中，`allowPublicRemoteSync` 仅作用于它）。
+- **`KNOWN_PUBLIC_REPOS` 硬编码**：`{"https://github.com/Mr-J-D-J/save-sync-mod.git"}` 规范化后为 `https://github.com/mr-j-d-j/save-sync-mod`。它默认被安全闸拦截（`allowPublicRemoteSync=false` → `PUSH_BLOCKED_PUBLIC_REPO`，即使不在 allowlist 也如此）；显式 `allowPublicRemoteSync=true` 且加入 `managedRemotes` 时才按普通 allowlist 仓库处理（仍需在 `managedRemotes` 中，且不能被 `pushBlockedRemotes` 命中）。**不再存在“无论配置如何都禁写”的硬编码规则**（2026-12-29 lead 裁决）。
 - `classify(fetchUrl, pushUrl)` 判定顺序（实现须一致）：
   1. fetch/push 任一为空或不可规范化 → `REMOTE_NOT_ALLOWED`；
   2. fetch 或 push 命中 `pushBlockedRemotes`（显式拒绝列表）→ `PUSH_BLOCKED_PUBLIC_REPO`（无论 `allowPublicRemoteSync`）；
@@ -118,12 +120,15 @@ E:\JavaProjects\save-sync-mod
 package dev.savesync.core;
 
 public final class RemotePolicy {
+    /** 默认存档仓库（2026-12-29 用户决定为公开仓；默认 allowlist 唯一成员；不属于 KNOWN_PUBLIC_REPOS）。 */
+    public static final String DEFAULT_SAVE_REPO = "https://github.com/Mr-J-D-J/Structure-1.git";
+    /** 公开模组代码仓；known-public 保护列表成员（默认 allowlist 不含它）。 */
     public static final String DEFAULT_PUBLIC_MOD_REPO = "https://github.com/Mr-J-D-J/save-sync-mod.git";
     public static final List<String> KNOWN_PUBLIC_REPOS = List.of(DEFAULT_PUBLIC_MOD_REPO);
 
     public RemotePolicy(List<String> allowedRemotes, List<String> pushBlockedRemotes);              // allowPublicRemoteSync=false
     public RemotePolicy(List<String> allowedRemotes, List<String> pushBlockedRemotes, boolean allowPublicRemoteSync);
-    public static RemotePolicy defaults();      // allowed=[DEFAULT_PUBLIC_MOD_REPO], pushBlocked=[], allowPublicRemoteSync=false
+    public static RemotePolicy defaults();      // allowed=[DEFAULT_SAVE_REPO], pushBlocked=[], allowPublicRemoteSync=false
     public static String canonicalize(String rawUrl);   // null if unusable
     public static boolean sameRemote(String a, String b);
     public List<String> allowedRemotes();       // 规范化后的只读列表
@@ -174,8 +179,9 @@ public final class SyncConfig {
     public final Path repo;                      // 存档根（绝对规范路径）
     public final String branch;                  // 默认 "main"；非空
     public final String remote;                  // 可 null：null=使用实际 origin；非 null 时必须与实际 fetch URL 规范化后相等
-    public final List<String> allowedRemotes;    // 默认 [DEFAULT_PUBLIC_MOD_REPO]
-    public final List<String> pushBlockedRemotes;// 默认 [DEFAULT_PUBLIC_MOD_REPO]（known-public 始终生效）
+    public final List<String> allowedRemotes;    // 默认 [DEFAULT_SAVE_REPO] = [https://github.com/Mr-J-D-J/Structure-1.git]
+    public final List<String> pushBlockedRemotes;// 默认 []（显式拒绝列表，始终阻止 pull/push/init）
+    public final boolean allowPublicRemoteSync;  // 默认 false。false 时 known-public 仓库→PUSH_BLOCKED_PUBLIC_REPO；true 时按普通 allowlist 仓（仍受 pushBlockedRemotes 约束）
     public final String authUsername;            // 默认 "x-access-token"（GitHub fine-grained token 的 Basic 用户名可任意非空）
     public final Supplier<String> tokenSupplier; // 可 null（仅本地/file 远程测试）；联网 https 命令前取一次；不得记录/缓存到磁盘
     public final String authorName;              // 默认 "SaveSync"
@@ -198,6 +204,7 @@ public final class SyncConfig {
         public Builder remote(String remote);                 // 可 null
         public Builder allowedRemotes(List<String> remotes);
         public Builder pushBlockedRemotes(List<String> remotes);
+        public Builder allowPublicRemoteSync(boolean allow);
         public Builder authUsername(String username);
         public Builder tokenSupplier(Supplier<String> tokenSupplier);
         public Builder authorName(String name);
@@ -216,7 +223,7 @@ public final class SyncConfig {
 }
 ```
 
-- `allowedRemotes` 为空时：任何远程都不受管（安全默认）。`RemotePolicy.defaults()` 对应默认配置。
+- `allowedRemotes` 为空时：任何远程都不受管（安全默认）。`RemotePolicy.defaults()` 对应默认配置（allowed=[Structure-1 公开存档仓]、pushBlocked=[]、allowPublicRemoteSync=false；模组源码仓只在 known-public 保护列表）。`SyncService` 构造时用 `new RemotePolicy(config.allowedRemotes, config.pushBlockedRemotes, config.allowPublicRemoteSync)`（或缓存；配置变化时重建 `SyncService`）。
 - 阈值常量建议公开：`SyncConfig.MIB`、`DEFAULT_CHUNK_THRESHOLD_BYTES` 等可加，不强制。
 - `tokenSupplier.get()` 返回 `null`/空白 → 联网前失败 `AUTH_MISSING`（不得发网络请求）。异常从 supplier 抛出 → 包装 `AUTH_MISSING`，消息不得带 token。
 - `extraExcludeRules` 与内建排除合并；若规则可能命中 `.sync-chunks` 或 `.git`，构造/首次使用时在 warnings 里报告并忽略该条（`.sync-chunks` 必须可跟踪）。实现可用 `git check-ignore` 验证或简单前缀判断。
@@ -441,7 +448,7 @@ public final class SyncService {
   1. `closed` → `SHUTDOWN`；
   2. 每存档 `tryLock` → 失败 `BUSY`；
   3. 实际 repo 存在、`.git` 存在 → 否则 `NOT_A_REPOSITORY`；
-  4. 重新读实际 fetch/push URL（`git remote get-url --all origin` / `--push origin`）并 `RemotePolicy.classify`：若 `!isAllowed(fetch)` 或 `!isAllowed(push)` 或 `config.remote!=null` 且不等 → `REFUSED_NOT_MANAGED` / `errorCode=NOT_MANAGED`；若 `isPushBlocked(fetch)||isPushBlocked(push)`（含 known-public）→ `REFUSED_PUSH_BLOCKED` / `PUSH_BLOCKED_PUBLIC_REPO`；**对 `autoPush`/`pushPending`/`initManagedSave` 而言 push 被禁即拒绝，对 `startSync` 而言 fetch 或 push 任一被禁即拒绝（公开仓不允许被当作存档仓同步）**；
+  4. 重新读实际 fetch/push URL（`git remote get-url --all origin` / `--push origin`）并过 `RemotePolicy.classify(fetch, push)`：`PUSH_BLOCKED_PUBLIC_REPO` → `REFUSED_PUSH_BLOCKED` / `errorCode=PUSH_BLOCKED_PUBLIC_REPO`（默认 `allowPublicRemoteSync=false` 时包括 known-public 公开仓；`pushBlockedRemotes` 命中始终如此）；`REMOTE_NOT_ALLOWED` 或 `config.remote!=null` 且不等 → `REFUSED_NOT_MANAGED` / `NOT_MANAGED`。**对 `autoPush`/`pushPending`/`initManagedSave` 而言 push 被禁即拒绝；对 `startSync` 而言 fetch 或 push 任一被禁即拒绝（默认不允许把公开仓当存档仓同步；`allowPublicRemoteSync=true` 显式放开后按普通仓处理）**；
   5. `worldActive==true` → `BLOCKED_WORLD_OPEN` / `WORLD_OPEN`（对所有 mutating；`status()` 不受限）；
   6. `session.lock` 探测：`startSync` 立即探测，被占 → `BLOCKED_WORLD_OPEN` / `SESSION_LOCK_HELD`；`autoPush`/`pushPending`/`initManagedSave` 在 `lockWaitMillis` 内轮询（200ms 间隔）直到可独占或超时 → 超时返回 `SESSION_LOCK_HELD`。探测方式：`FileChannel.open(<repo>/session.lock, CREATE, WRITE)` + `tryLock()`，拿到后立即 release/close；捕获 `OverlappingFileLockException` 或 `tryLock()==null` 视为被占。若 `session.lock` 不存在，探测会创建一个 0 字节占位文件（无害；MC 自己会写；被排除规则忽略）。**不要把 `session.lock` 当普通文件 restore/删除**。`status()` 可不做写探测（字段 `sessionLocked` 可保守填 false 或只检查 `worldActive`）。
   7. 进入业务逻辑。
@@ -580,10 +587,10 @@ effective = options.dirtyDecision != ASK ? options.dirtyDecision
 - 阈值：`chunkThresholdBytes` 默认 40 MiB（`41_943_040`）；单块 `chunkSizeBytes` 默认 20 MiB（`20_971_520`）。
 - 目录：`<repo>/.sync-chunks/objects/<chunk_sha256>`（内容寻址，已存在不重写）；`<repo>/.sync-chunks/manifests/<id>.json`，`id = sha256(relPath UTF-8)` 前 16 位 hex；JSON 字段：`version=1, id, original_path, size, sha256, chunk_size, chunks[]`（按顺序）。
 - 原始大文件保留在工作区供游戏读取；通过 `.git/info/exclude` 追加 `/相对路径` 排除；若曾被跟踪 `git rm --cached`。`worktreeTree` 不含它；`largeDirty` 单独判断。
-- `syncLargeFiles()`（结束阶段）：删除已删除/缩小到阈值以下的 manifest 并解除 exclude；扫描所有非 `.git`、`.sync-chunks`、`__pycache__`、`build` 的常规文件（`>= 阈值`；**必须尊重受管排除规则**：`voxy/` 等被排除目录里的大文件不得被分片/上传！demo 原实现未套用 exclude，必须修正：`voxy/` 内超大文件既不应触发 chunk manifest，也不应被 restore 出来）；已有 manifest 且整文件 sha256 匹配且分片对象存在 → 只确保 exclude/untrack；否则重新分片、写 manifest、exclude、untrack；清理未被任何 manifest 引用的旧分片对象（`pruneUnreferencedChunks`）。`.sync-chunks` 自身必须被跟踪（放 `!.sync-chunks/` 之类保护，禁止被内建/extra 排除命中）。
+- `syncLargeFiles()`（结束阶段）：**先**清理“被受管排除规则命中”的历史 manifest（例如旧版本错误生成的 `voxy/...` manifest）：删除其 manifest 文件并记录 warning，**不得**为该路径做分片/还原；其已存在的旧分片对象在 prune 阶段会因不再被引用而清除（或不影响正确性，但不得新增）。然后删除已删除/缩小到阈值以下的 manifest 并解除 exclude；扫描所有非 `.git`、`.sync-chunks`、`__pycache__`、`build` 且**不命中受管排除规则（含 extra）**的常规文件（`>= 阈值`）；**受管排除目录内（尤其 `voxy/`）的大文件一律跳过：不读、不切块、不写 `.sync-chunks/objects`、不写 manifest、不写 exclude**；已有 manifest 且整文件 sha256 匹配且分片对象存在 → 只确保 exclude/untrack；否则重新分片、写 manifest、exclude、untrack；清理未被任何 manifest 引用的旧分片对象（`pruneUnreferencedChunks`）。`.sync-chunks` 自身必须被跟踪（放 `!.sync-chunks/` 之类保护，禁止被内建/extra 排除命中）。**默认无任何开关可让 `voxy/` 进入分片**；仅当显式非默认测试开关 `includeExcludedLargeFilesForTests=true`（仅测试构造 `SyncConfig` 用，不暴露为 TOML 生产开关）时才允许把排除路径纳入分片，且必须写 warning；默认与生产配置恒为 false。
 - `restoreLargeFiles(overwrite)`：遍历 manifest，确保路径被 exclude；文件缺失 → 按 chunks 拼接、逐块校验 sha256、整文件大小+sha256 校验、写临时文件后原子替换；存在且匹配 → 跳过；存在但不匹配且 `overwrite=false` → 保留本地（成为 `largeDirty`）；`overwrite=true` → 覆盖还原。**`restoreLargeFiles` 不得还原被受管排除规则命中的路径**（manifest 理论上不该有；防御：若 manifest.original_path 命中排除规则，忽略并 warning；考虑 voxy 历史 manifest 迁移）。
 - 分片/还原不得把 token 写进 manifest 或日志；日志只记录路径/哈希/大小。
-- 验收数字：`voxy/2aa037cca4bfa663215bfbe4cb97d4e4/storage/000323.sst`（64,762,129 B）→ 4 片、整文件 SHA-256 `5d1a7f251e49b90b118b23b54235b7a868fb4f91a8c6af98150e37930e1ba47d`、远端 HEAD 最大 blob ≤ 20 MiB、原文件不被跟踪、删除后能还原同 SHA。**注意**：`voxy/` 默认排除规则与这条测试冲突：真实受管配置下 voxy 整个目录不上传，因此 4.5 的 64.62MB 分片测试应使用 `E:\save-sync-large-test` 或把大文件放在**不被排除**的路径（例如 `region/big.sst` 或测试配置关闭 voxy 排除）；test-dev 需分别验证“voxy 被排除不上传”和“非排除路径 64.62MB 分片”。这条必须写进 TEST-PLAN。
+- 验收数字（**测试路径改为非排除路径**）：把 `E:\save-sync-save-copy\联机\voxy\2aa037cca4bfa663215bfbe4cb97d4e4\storage\000323.sst`（67,762,129 B（64.62 MiB）；原 64,762,129 为笔误，按实际文件更正；SHA-256 不变 `5d1a7f251e49b90b118b23b54235b7a868fb4f91a8c6af98150e37930e1ba47d`）**复制/改放到非排除路径**（如测试仓的 `region/big-test.sst` 或 `bigfiles/000323.sst`；或用 `E:\save-sync-large-test`）→ 4 片（20+20+20+4.62 MiB）、整文件 SHA-256 一致、远端 HEAD 最大 blob ≤ 20 MiB、原文件不被跟踪、删除后能还原同 SHA。**另测**：把同名大文件放在 `voxy/...` 下运行完整 `autoPush`/`init` → `voxy/` 零上传、`.sync-chunks/objects` 中零 voxy 分片、`.sync-chunks/manifests` 中零 voxy manifest、`git ls-files` 无 voxy 路径；工作区 `voxy/` 文件原样保留。不得通过“关闭 voxy 排除”来做 4.5 验收（排除规则不可被配置删除）。
 
 ### 5.2 排除规则（内建，不可被配置删除；可追加 extra）
 
@@ -613,7 +620,7 @@ effective = options.dirtyDecision != ASK ? options.dirtyDecision
 
 ### 5.3 `initManagedSave()`（显式 init / 误跟踪清理）
 
-- 调用前提（卫兵之后）：`repo`/`.git` 存在；实际 fetch/push URL 均命中 allowlist 且非禁写；`worldActive=false`；`session.lock` 可独占（等待 `lockWaitMillis`）。无 `.git` → `success=false, errorCode=NOT_A_REPOSITORY`，message “不会自动 git init；请先手动创建私有仓库并 clone/init 后添加 origin，再运行 init”。公开/禁写仓 → `PUSH_BLOCKED_PUBLIC_REPO`。
+- 调用前提（卫兵之后）：`repo`/`.git` 存在；实际 fetch/push URL 均命中 allowlist 且非禁写（默认 `allowPublicRemoteSync=false` 时 known-public 模组源码仓仍被禁；默认存档仓 Structure-1 是公开仓但在 allowlist 中，不受此限）；`worldActive=false`；`session.lock` 可独占（等待 `lockWaitMillis`）。无 `.git` → `success=false, errorCode=NOT_A_REPOSITORY`，message “不会自动 git init；请先手动创建/克隆存档仓库（默认公开的 Structure-1 或你自选的仓库）并添加受管 origin，再运行 init”。公开/禁写仓 → `PUSH_BLOCKED_PUBLIC_REPO`（`allowPublicRemoteSync=true` 且未列 pushBlockedRemotes 时可 init 公开仓——显式选择）。
 - **已有 HEAD**：`alreadyInitialized=true`；执行 `ensureManagedExcludes()`（写 `.gitignore` 标记块 + `.git/info/exclude` + untrack 已跟踪排除路径）；`syncLargeFiles()`（对已存在大文件分片/排除，如需要）；**不自动 commit/push**；`success=true, commitsCreated=0, commitsPushed=0, pendingRemaining=<rev-list count>`；message 提示“已完成排除清理，运行 `/savesync push` 提交这些清理”。失败对应 errorCode。
 - **UNBORN（有 `.git` 无 HEAD）**：`ensureManagedExcludes()` → `syncLargeFiles()` → `ensureIdentity` → `git add -A`（受 `.gitignore`/exclude 约束，不能包含 voxy 等）→ `git commit -m "Initial save sync <UTC>"`（或按 pushBatch 分批？初始 commit 单批可能很大；推荐复用分批：把待提交变化按批 commit+push；但第一次 push 无远端分支。`autoPush` 的 `pushPending` 依赖 `origin/<branch>` 存在；UNBORN 时 `rev-list origin/branch..HEAD` 失败。init 需专门逻辑：逐批 commit 后 `git push --progress origin HEAD:refs/heads/<branch>`，后续批 push `<sha>:refs/heads/<branch>`。若首批 push 失败，保留本地 commit，`success=false, errorCode=PUSH_FAILED/NON_FAST_FORWARD/AUTH_FAILED, commitsCreated, pendingRemaining`；下次 `pushPending` 在 `origin/<branch>` 仍不存在时需处理（若本地已有 commit 且远端无分支：把本地全部提交按 `--reverse` 逐 commit 以 `<sha>:refs/heads/<branch>` 推送，第一批创建远端分支）。`pushPending` 要支持“远端分支尚不存在”的场景（`rev-list --reverse <all local commits>` 或若 `origin/<branch>` 缺失用 `git rev-list --reverse HEAD`）。**CORE-NOTES 需写明**。
   - 成功后 `success=true, alreadyInitialized=false, commitsCreated=N, commitsPushed=N, pendingRemaining=0`。
@@ -689,9 +696,16 @@ notifyInChat = true          # 聊天栏提示同步结果（UI 线程）
 
 [remotes]
 branch = "main"
-managedRemotes = ["https://github.com/Mr-J-D-J/save-sync-mod.git"]   # allowlist（默认含公开模组仓库）
-pushBlockedRemotes = ["https://github.com/Mr-J-D-J/save-sync-mod.git"] # 额外禁写；known-public 始终禁写
+managedRemotes = ["https://github.com/Mr-J-D-J/Structure-1.git"]   # 默认存档仓库（用户决定为公开仓；默认 allowlist 唯一成员；普通 allowlist 仓，不被 allowPublic 默认值阻止）
+# 模组源码仓 https://github.com/Mr-J-D-J/save-sync-mod.git 不在默认 allowlist；它是 known-public（默认被安全闸拒绝）
+# 如需使用其他存档仓：把其 URL 加进本列表（HTTPS/SSH 写法均可规范化）；加入公开仓前请自行评估可见性与 GitHub 限制
+pushBlockedRemotes = []      # 显式拒绝列表（始终阻止 pull/push/init）；默认空
 # 本地 bare 测试可把绝对路径 / file:///E:/... 加入 managedRemotes；不写入默认
+
+[security]
+allowPublicRemoteSync = false  # 默认 false：仅针对 KNOWN_PUBLIC_REPOS（当前只含模组源码仓 save-sync-mod）——只展示、拒绝一切同步（即使被加入 allowlist）；
+                               # 显式 true 且 save-sync-mod URL 在 managedRemotes 内后，它按普通 allowlist 仓库处理，可 pull/init/push（仍受 pushBlockedRemotes 约束）。
+                               # 默认存档仓 Structure-1 是公开仓（用户知情决定），不在 KNOWN_PUBLIC_REPOS，不受本开关影响；README 记录可见性与 GitHub 限制。
 [scan]
 includeGameSaves = true      # <gameDir>/saves
 includePclVersionSaves = true # PCL2: versions/*/saves（当 gameDir 位于 versions/<name> 时自动推断）
@@ -762,14 +776,14 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
   - 任何情况下，`worldActive=true` 在真正进入世界前设置；若自动拉取被禁用或 hook 失败 → 不拦截（安全降级：正常打开，不 pull），并在日志/聊天 WARN 提示“自动拉取未生效，请手动同步”。
 - **退出世界后**：`ServerStoppedEvent`（集成服务器完全停止）→ 解析刚才的存档 → 若受管且 `autoPush` → `service.setWorldActive(false)` → 后台等待/调用 `autoPush()` → 聊天/日志反馈；失败保留本地提交，提示 `/savesync retry`。
 - **手动/标题界面**：`SaveSync` Screen 列出扫描结果，受管存档可 pull（带确认/选项）/push/retry/init，非受管只展示；世界打开时禁止对当前存档 mutating（按钮禁用或提示）。
-- **首次使用**：可从未受管开始（默认 allowlist 只有公开模组仓库 → 所有存档都只是展示/禁写）；用户在 TOML `[remotes].managedRemotes` 加入自己的**私有**存档仓 URL（并确认不在 `pushBlockedRemotes`），先把该私有仓 clone 或 `git init`+`git remote add origin <url>` 到存档目录（或让用户手工处理），再用 `/savesync init`（UNBORN）或 `/savesync pull`。README 说明。
+- **首次使用**：默认 allowlist 已含存档仓 `https://github.com/Mr-J-D-J/Structure-1.git`（**公开仓，用户知情决定**；README 记录可见性与 GitHub 限制）；origin 指向它的存档直接 `MANAGED`、可正常同步（不被 `allowPublicRemoteSync=false` 误拦）。若使用其他存档仓，用户在 TOML `[remotes].managedRemotes` 加入其 URL（并确认不在 `pushBlockedRemotes`），先把仓库 clone 或 `git init`+`git remote add origin <url>` 到存档目录（本模组不自动建仓/不自动 init 无 `.git` 存档），再用 `/savesync init`（UNBORN）或 `/savesync pull`。默认 allowlist 不含模组源码仓 `save-sync-mod`；origin 指向它的存档只展示/拒绝。
 
 ### 8.5 安全边界（验收必测）
 
-1. 公开模组仓库 URL（各种书写变体）出现在 origin（fetch 或 push URL）→ 分类 `PUSH_BLOCKED_PUBLIC_REPO`；`startSync`/`autoPush`/`pushPending`/`initManagedSave` 全部被拒，**不产生任何 commit/push**；默认 allowlist 包含它时依然如此。
+1. 默认配置（`managedRemotes=[Structure-1]`、`allowPublicRemoteSync=false`）：(a) origin（fetch 或 push URL）= 模组源码仓 `save-sync-mod` URL（各种书写变体，含 `git@github.com:`、`ssh://`、大小写、`user@`、`/git`）→ 分类 `PUSH_BLOCKED_PUBLIC_REPO`（known-public）；`startSync`/`autoPush`/`pushPending`/`initManagedSave` 全部被拒，**不产生任何 commit/push**；默认 allowlist **不含**它。(b) origin = `https://github.com/Mr-J-D-J/Structure-1.git`（含 SSH/大小写变体）→ 默认 `MANAGED`（**它是公开仓但不在 KNOWN_PUBLIC_REPOS，`allowPublicRemoteSync=false` 不得拦它**；破坏性测试用本地 bare 等价或测试仓/小副本，不对真实 Structure-1 做未授权破坏性写入）。(c) origin = 任意其它 URL → `REMOTE_NOT_ALLOWED`，零改动。**另测**：显式 `allowPublicRemoteSync=true` 并把 `save-sync-mod` URL 加入 allowlist、不在 pushBlockedRemotes 时 → `MANAGED`（仅本地 bare 模拟，不对真实模组源码仓写入）；若同时在 `pushBlockedRemotes` → 仍 `PUSH_BLOCKED_PUBLIC_REPO`。
 2. origin 不在 allowlist → 绝不调用 fetch/push/commit，且不写 `.gitignore`/`info/exclude`；扫描前后文件树（含 `.git` 内文件 mtime/内容）不变（`git remote get-url` 不改任何文件；注意 git 可能更新 `~/.config/git`？只读命令不会）。
 3. 无 `.git` 的存档 → 任何扫描/自动流程/命令不得创建 `.git` 或写文件（`init` 也拒绝，除非未来明确扩 scope）。
-4. pushurl 指向公开仓或非 allowlist 地址 → 拒绝（不能只看 fetch URL）。
+4. pushurl 指向 `save-sync-mod`（known-public）或非 allowlist 地址 → 拒绝（不能只看 fetch URL）；pushurl 指向 Structure-1 允许（默认 allowlist）。
 5. remote URL 含 token/密码 → 拒绝同步且不在结果/日志回显凭据；`SaveEntry.originUrl` 脱敏。
 6. 世界打开/`session.lock` 被占时调用 mutating → 拒绝，零写（除探测可能创建 0 字节 session.lock）。
 7. token 不出现在任何日志/结果/异常/仓库对象（唯一例外：`GIT_CONFIG_VALUE_0` 子进程 env，不可见）。
@@ -780,9 +794,9 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
 
 - 扫描/白名单矩阵（§8.5 全部 + URL 变体表 + PCL 多版本根 + 中文路径 + 本地 bare）。
 - 状态机矩阵按 prompt 4.2：CASE 1–4、`HISTORY_MATCH`、`AHEAD`、`DIVERGED`、`NEEDS_CONFIRM` 零改动、`FORCE_MERGE` 保留 marker、stash 冲突保留 stash、`OVERWRITE_LOCAL` 丢弃 marker、零容忍自动重置。
-- 大文件 64.62MB → 4 片 + 还原 + 最大 blob ≤20MiB（在非排除路径；`voxy` 排除单独测）；分批 push（缩小阈值）+ 失败补推 + `pendingRemaining`；远程领先被拒 `NON_FAST_FORWARD` 且本地提交保留。
-- 排除：新仓 `.gitignore` 生效；`voxy`、`session.lock`、`logs`、`crash-reports`、`*.tmp/*.log/*.bak`、`level.dat_old` 不进树；核心文件进树；**已跟踪排除路径被 untrack（工作区保留）**；`.sync-chunks` 仍跟踪。
-- 非交互认证：无 GCM/终端弹窗；本地 bare 全流程不依赖网络；真 GitHub 仅 `ls-remote`/小型私有测试仓（另行授权，不做破坏性测试）；日志 grep 无 token/`AUTHORIZATION`/`ghp_`/`github_pat_`。
+- 大文件 64.62MB → 4 片 + 还原 + 最大 blob ≤20MiB（**复制到非排除路径**；`voxy/` 下大文件单独验证零 chunks/零上传）；分批 push（缩小阈值）+ 失败补推 + `pendingRemaining`；远程领先被拒 `NON_FAST_FORWARD` 且本地提交保留。
+- 排除：新仓 `.gitignore` 生效；`voxy`、`session.lock`、`logs`、`crash-reports`、`*.tmp/*.log/*.bak`、`level.dat_old` 不进树；核心文件进树；**已跟踪排除路径被 untrack（工作区保留）**；`.sync-chunks` 仍跟踪；**`voxy/` 即使含 >=40MiB 大文件也零 chunks、零 manifest、零上传**；历史已跟踪 voxy/logs 的仓在 `autoPush`/`init` 后被 untrack 且新 commit 不含它们。
+- 非交互认证：无 GCM/终端弹窗；本地 bare 全流程不依赖网络；真 GitHub 仅 `ls-remote`/小型测试仓（Structure-1 或 lead 授权的小仓；token 仅对 Structure-1 有效、对模组源码仓失效；不做未授权破坏性测试）；日志 grep 无 token/`AUTHORIZATION`/`ghp_`/`github_pat_`。
 - UI/事件：实机打开受管世界前同步（或安全降级不 pull）；退出后 push；世界打开期间 `/savesync pull` 被拒；`session.lock` 释放后再 push；退出游戏不挂起。
 
 ---
@@ -792,6 +806,9 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
 | 日期 | 变更 | 说明 |
 |---|---|---|
 | 2026-12-29 | v0.9 初稿 | 对齐 core-dev 草案命名（`SyncService`/`SyncState`/`SyncResult` 等），新增扫描/allowlist 类型（`RemotePolicy`/`SaveScanner`/`SaveEntry`/`SaveKind`）、`DirtyDecision`、公开仓硬闸、`setWorldActive`、`initManagedSave`、`pushPending` 细节 |
+| 2026-12-29 | v0.9.1 | lead 裁决：公开仓不再是不可覆盖硬闸，改为 `allowPublicRemoteSync`（默认 false）+ known-public 集合；默认 `pushBlockedRemotes` 改为 `[]`（显式拒绝列表）；新增 TOML `[security].allowPublicRemoteSync`；`AllowPublicRemoteSync=true` 时 known-public 按普通允写仓处理。voxy 彻底排除（不分片/不还原/不 chunks）写入 §0/§5；扫描/匹配器改由 mod-dev 落 core |
+| 2026-12-29 | v0.9.2 | **用户澄清（历史记录；可见性已由同表 v0.9.3 按用户最终决定更正为公开）**：存档仓独立为 `https://github.com/Mr-J-D-J/Structure-1.git`；默认 `managedRemotes` 改为 `[DEFAULT_SAVE_REPO]`（Structure-1），公开模组仓 `save-sync-mod` 移出默认 allowlist、仅保留在 `KNOWN_PUBLIC_REPOS`；`allowPublicRemoteSync` 仍为可选开关（默认 false）。测试：实机实例改 `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test`；E 盘 `E:\save-sync-save-copy\联机` 先作存档仓库实验，D 原始存档最后适配。 |
+| 2026-12-29 | v0.9.3 | **用户最终决定：`Structure-1` 为公开存档仓库**（token 仅对该仓有效、对模组源码仓失效；README 记录可见性/GitHub 限制）。`KNOWN_PUBLIC_REPOS` 只含模组源码仓 `save-sync-mod`；`allowPublicRemoteSync` 仅作用于 known-public；默认 allowlist 中的 Structure-1 按普通仓同步、不被默认拦；默认 allowlist 不含 `save-sync-mod`。 |
 
 未决（谁定/何时）：
 - `status()` 在 `origin/<branch>` 缺失时的 errorCode 二选一（建议 `FETCH_FAILED`/`UNBORN_HEAD`，core-dev 在 CORE-NOTES 定）。

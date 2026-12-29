@@ -1,0 +1,7 @@
+# SaveSync auth probe mode=readonly utc=2026-12-29T11:41:05.3335981Z
+# git: git version 2.54.0.windows.1
+token-file-present=true length=93 (content not logged)
+anonymous-ls-remote exit=0 headLines=1
+authenticated-ls-remote exit=0 headLines=1
+authenticated-heads=refs/heads/main
+RESULT=AUTH_READONLY_PROBE_DONE auth-exit=0 refs=1 (note: public repo ls-remote also succeeds anonymously; this only proves token is accepted for non-interactive reads)

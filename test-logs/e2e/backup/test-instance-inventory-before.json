@@ -1,0 +1,279 @@
+{
+    "recordedAt":  "2026-12-29T19:18:47.5591675+08:00",
+    "instance":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
+    "mods":  [
+                 {
+                     "name":  "[C^2M 引擎] c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+                     "size":  3717706,
+                     "sha256":  "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+                 },
+                 {
+                     "name":  "[JEI物品管理器] jei-1.21.1-neoforge-19.76.1.484.jar",
+                     "size":  7045942,
+                     "sha256":  "aa58ebd05279858fb5b90b7c91f8c1cc03fa575102db703f4b81a9964678b1d5"
+                 },
+                 {
+                     "name":  "[Reese的钠视频界面] reeses-sodium-options-neoforge-2.2.9+mc1.21.1.jar",
+                     "size":  266884,
+                     "sha256":  "786acfa0f65c63ad7383c8ee09b652e8a81c6713966d1b544edbd921d9688b1b"
+                 },
+                 {
+                     "name":  "[Xaero的地图增强] XaeroPlus-2.37.4+neoforge-1.21.1-WM1.47.0-MM26.6.0.jar",
+                     "size":  8326624,
+                     "sha256":  "4aa7af88042752389815e268ef0a6795e853471b74e2539e77b4dbe084831231"
+                 },
+                 {
+                     "name":  "[Xaero的世界地图] xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+                     "size":  1436746,
+                     "sha256":  "77f7282593c4d27c4eaccc5ce35d026b80580c871707cb74b897645a1b709884"
+                 },
+                 {
+                     "name":  "[Xaero的小地图] xaerominimap-neoforge-1.21.1-26.6.0.jar",
+                     "size":  2189335,
+                     "sha256":  "f268b8fa94d15864dcbc673c2a154877993283665a3c5853133a8a0935e5c114"
+                 },
+                 {
+                     "name":  "[搬运] carryon-neoforge-1.21.1-2.2.8.jar",
+                     "size":  370879,
+                     "sha256":  "de96ef570ae18bdc32d9a9a02e5ff90dfffaf1e04fe3dbe4c8989d7cdb3285b8"
+                 },
+                 {
+                     "name":  "[动态 FPS] dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+                     "size":  220193,
+                     "sha256":  "78cb67c9faeff5d1cb4da48d41e48ecc47baddaaec0f792e6edc8207aee0ab8e"
+                 },
+                 {
+                     "name":  "[合金 ／ 机械动力：合金] alloyed-3.0.12+1.21.1-neoforge.jar",
+                     "size":  883368,
+                     "sha256":  "9452033912240a2d655b5761b9ebcc412e5737192c00f75c6da9629365323aaa"
+                 },
+                 {
+                     "name":  "[机械动力：柴油动力] createdieselgenerators-1.21.1-1.3.16.jar",
+                     "size":  3155795,
+                     "sha256":  "e04eba6ea9b959f0e8fdfe2aeceafd445ccd777a0a0e5aacd011123d49cdffcd"
+                 },
+                 {
+                     "name":  "[机械动力：创想附加] createaddition-1.7.2.jar",
+                     "size":  1772844,
+                     "sha256":  "71e9c3ac39089e72c1e47a129a44e41eb55efc9534eecfdead8da8fb64313414"
+                 },
+                 {
+                     "name":  "[机械动力：创意传动] create_connected-1.3.4-mc1.21.1.jar",
+                     "size":  6806594,
+                     "sha256":  "3b270005503a0bad5912d20e58414e1e627cc394bb0bf34f9dd07c4bc2116ffe"
+                 },
+                 {
+                     "name":  "[机械动力：电气时代] create-new-age-1.2.0+neoforge-mc1.21.1.jar",
+                     "size":  1644485,
+                     "sha256":  "a217ea21ccc8364e99d86777e519436bc7c94516df9737ad0103047e48a44717"
+                 },
+                 {
+                     "name":  "[机械动力：航空学] create-aeronautics-bundled-1.21.1-1.3.3.jar",
+                     "size":  33133981,
+                     "sha256":  "f430c52eedc1a20f7458c9f5b07cc212fe90869bd302c69c6dedf7b75a2a5c9f"
+                 },
+                 {
+                     "name":  "[机械动力：火炮] createbigcannons-5.11.7+mc.1.21.1.jar",
+                     "size":  3771506,
+                     "sha256":  "ea017ab94637032d039899d88404838d173fa0e6286657cae6a6c3af459e87ca"
+                 },
+                 {
+                     "name":  "[机械动力：龙+] CreateDragonsPlus-1.11.9.jar",
+                     "size":  1085674,
+                     "sha256":  "37f05a6775bbe811fe8c2833fa6289a1c704d0b25bdd5f239d343a5c6f62ed8a"
+                 },
+                 {
+                     "name":  "[机械动力：内饰] interiors-0.6.1 v3.jar",
+                     "size":  471085,
+                     "sha256":  "d230a2960dcb0c3d5753bc1d4adb71c8c18c9491b8e3cfd4a6b56533dae7a2c6"
+                 },
+                 {
+                     "name":  "[机械动力：推进工程] createpropulsion-2.1.jar",
+                     "size":  2185379,
+                     "sha256":  "87a303f6d47b6f9e3bec2f6acb3cc23fd7ee78963cf439255c5aad6665a08e1a"
+                 },
+                 {
+                     "name":  "[机械动力：伪装方块+] copycats-3.0.11-mc.1.21.1-neoforge.jar",
+                     "size":  1805121,
+                     "sha256":  "eab9c71e0cc133c38f1063fc9c892599207240a1f0559ce1e3ecddc4ad7aa759"
+                 },
+                 {
+                     "name":  "[机械动力] create-1.21.1-6.0.10.jar",
+                     "size":  19123767,
+                     "sha256":  "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+                 },
+                 {
+                     "name":  "[机械动力航空学：工具枪] create_aeronautics_toolgun-0.4.0.jar",
+                     "size":  1988320,
+                     "sha256":  "f6c1cfb7d2f1f355c27cefb425ef95ec61260db7f919b6b26564df9c4c8f2a41"
+                 },
+                 {
+                     "name":  "[锂] lithium-neoforge-0.15.4+mc1.21.1.jar",
+                     "size":  774220,
+                     "sha256":  "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757"
+                 },
+                 {
+                     "name":  "[钠 · 扩展] sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
+                     "size":  483383,
+                     "sha256":  "87813933edd3779fbce43784e855f464586ae876d3984290a106eb11dbdf41b8"
+                 },
+                 {
+                     "name":  "[钠] sodium-neoforge-0.8.15+mc1.21.1.jar",
+                     "size":  1298426,
+                     "sha256":  "2cb5842101f43d21ebeaa03dc0cf3cd5c88e3893306d00431f276ddfa599bb9a"
+                 },
+                 {
+                     "name":  "[鼠标手势] MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+                     "size":  73938,
+                     "sha256":  "68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b"
+                 },
+                 {
+                     "name":  "[铁氧体磁芯] ferritecore-7.0.3-neoforge.jar",
+                     "size":  121559,
+                     "sha256":  "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8"
+                 },
+                 {
+                     "name":  "[通用拼音搜索] jecharacters-1.21.1-neoforge-5.1.0.jar",
+                     "size":  1612036,
+                     "sha256":  "cedafb7d455d422654ecb8aa32231f2c3d2337c02636f8e0f264e518ba6bca63"
+                 },
+                 {
+                     "name":  "[现代化修复] modernfix-neoforge-5.28.0-mc1.21.1.jar",
+                     "size":  633044,
+                     "sha256":  "6158bb73d1bd055d8266e577e8e8507cfcb345c2608fee82fab985b9fc69fb2d"
+                 },
+                 {
+                     "name":  "[玉 🔍] Jade-1.21.1-NeoForge-15.11.0.jar",
+                     "size":  738061,
+                     "sha256":  "940af75d04513b07774ae29f3427cb45d2f13a89e6ab7c114415c2dc066ae984"
+                 },
+                 {
+                     "name":  "[预生成区块] Chunky-NeoForge-1.4.23.jar",
+                     "size":  340572,
+                     "sha256":  "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274"
+                 },
+                 {
+                     "name":  "[再见？预生成！] byepregen-1.21.1-1.2.0.0.jar",
+                     "size":  917152,
+                     "sha256":  "a0494ae8f5865def4a1c44c44544f0c6c5fa1d2e4a95c60bc617e9a01b91fe17"
+                 },
+                 {
+                     "name":  "[自定义局域网联机] lanserverproperties-1.13.2-neoforge.jar",
+                     "size":  44799,
+                     "sha256":  "7a0a065c7412116d8202d48ed05a475e6ac096cff798c99948f17b7140afdb10"
+                 },
+                 {
+                     "name":  "aerochunk-1.0.0.jar",
+                     "size":  48337,
+                     "sha256":  "7eaa250dafa4691f26dad9737ea24facd54b9911a3c809f578a63e3bed3fd351"
+                 },
+                 {
+                     "name":  "automodpack-5.0.0-rc.11.jar",
+                     "size":  3879553,
+                     "sha256":  "171646a9aca5e4bd28b07796c14628c879d79cc7c6070fb5e302ca4752625642"
+                 },
+                 {
+                     "name":  "ballastmod-0.1.1.jar",
+                     "size":  30381,
+                     "sha256":  "7200de0da7fc271f51e7e1d7c436228d8b1f95114c58ff9c4dc82622786be699"
+                 },
+                 {
+                     "name":  "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+                     "size":  3717706,
+                     "sha256":  "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd"
+                 },
+                 {
+                     "name":  "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+                     "size":  2540723,
+                     "sha256":  "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314"
+                 },
+                 {
+                     "name":  "lithostitched-1.8.1-neoforge-21.1.jar",
+                     "size":  1023751,
+                     "sha256":  "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca"
+                 },
+                 {
+                     "name":  "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+                     "size":  347841,
+                     "sha256":  "f84cc83e968e7b7afd024eff0d2281249a81c0d7940554f3499188648f92d5b5"
+                 },
+                 {
+                     "name":  "neo-voxy-0.5.0-beta.3-mc1.21.1-neoforge.jar.disabled",
+                     "size":  14700104,
+                     "sha256":  "79417799b35a5219aa784496a8f8491b156c6c4e7ff8d9bfad0351b00e034760"
+                 },
+                 {
+                     "name":  "ritchiesprojectilelib-2.1.2-mc.1.21.1-neoforge.jar",
+                     "size":  76369,
+                     "sha256":  "cc509060833736fb650aa4c36b1ce33a7eeeb9ca6e9f8e80a7c951c9e7487b24"
+                 },
+                 {
+                     "name":  "sable-neoforge-1.21.1-2.0.7.jar",
+                     "size":  13035732,
+                     "sha256":  "ab8727c58c190263d93c7b2b1f0e2fb0a541a1905ad3b3e999a5c254ee2b7716"
+                 },
+                 {
+                     "name":  "sgvulkanite-0.1.0+mc1.21.1-neoforge(2)-obfuscated.jar.disabled",
+                     "size":  18828165,
+                     "sha256":  "e36422de9e2803e30cfd6fb808d73dfaef13a694eaf181970ace395d1f751387"
+                 },
+                 {
+                     "name":  "tectonic-3.0.28-neoforge-21.1.jar",
+                     "size":  451757,
+                     "sha256":  "cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1"
+                 },
+                 {
+                     "name":  "Terralith_1.21.x_v2.6.2.jar",
+                     "size":  2814865,
+                     "sha256":  "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546"
+                 },
+                 {
+                     "name":  "vss-0.3.9-neoforge-1.21.1.jar.disabled",
+                     "size":  12688650,
+                     "sha256":  "6e715fa20e7198943034a055a53fd3634690b78a16e61b392ab77365dc7f9627"
+                 },
+                 {
+                     "name":  "zfastnoise-1.0.13+1.21.1+neoforge.jar",
+                     "size":  39526,
+                     "sha256":  "36ee58475c46c56e76c199eebe48dc95aacaa1133512617dcc46053339c2fb5d"
+                 }
+             ],
+    "saves":  [
+                  {
+                      "name":  "Arnis World 1",
+                      "files":  83,
+                      "bytes":  28376032
+                  },
+                  {
+                      "name":  "Arnis World 2",
+                      "files":  120,
+                      "bytes":  57026162
+                  },
+                  {
+                      "name":  "Arnis World 3",
+                      "files":  165,
+                      "bytes":  236268152
+                  },
+                  {
+                      "name":  "OtherRemoteWorld",
+                      "files":  83,
+                      "bytes":  28376032
+                  },
+                  {
+                      "name":  "PlainWorld",
+                      "files":  83,
+                      "bytes":  28376032
+                  },
+                  {
+                      "name":  "SyncE2E",
+                      "files":  171,
+                      "bytes":  56773449
+                  },
+                  {
+                      "name":  "测试",
+                      "files":  7832,
+                      "bytes":  606601157
+                  }
+              ],
+    "configSavesyncExists":  false
+}

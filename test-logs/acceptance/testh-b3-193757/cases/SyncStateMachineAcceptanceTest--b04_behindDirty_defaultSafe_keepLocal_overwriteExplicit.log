@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b04_behindDirty_defaultSafe_keepLocal_overwriteExplicit
+# runId=testh-b3-193757
+# utc=2026-12-29T11:39:30.187331200Z
+# ----
+[11:39:23.524] === SyncStateMachineAcceptanceTest#b04_behindDirty_defaultSafe_keepLocal_overwriteExplicit ===
+[11:39:23.524] runId=testh-b3-193757 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b3-193757\cases
+[11:39:25.418] fixture b04 built: base=80226fd267965d266eb4cc19323245ff79a323a7 bare=E:\save-sync-mod-test\work\testh-b3-193757\state\b04\remote.git
+[11:39:25.418] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-b3-193757\state\b04\remote.git]
+[11:39:26.881] default: state=BEHIND_DIRTY outcome=NEEDS_CONFIRM error=NONE enter=false dirty=true behind=true msg=本地落后远端且有未提交改动；默认不覆盖。请选择：FORCE_MERGE（stash→reset→stash pop，冲突时保留 stash）、OVERWRITE_LOCAL（丢弃本地未提交改动并对齐远端，危险）、KEEP_LOCAL（保留本地不改动，之后 push 可能被拒）或取消。
+[11:39:28.320] keep_local: state=BEHIND_DIRTY outcome=KEPT_LOCAL enter=true
+[11:39:29.755] overwrite_local: state=BEHIND_DIRTY outcome=OVERWRITTEN_LOCAL error=NONE enter=true

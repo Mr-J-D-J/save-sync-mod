@@ -1,0 +1,18 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots
+# runId=testh-scan-192808
+# utc=2026-12-29T11:28:22.959813700Z
+# ----
+[11:28:20.247] === ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots ===
+[11:28:20.247] runId=testh-scan-192808 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-scan-192808\cases
+[11:28:22.847] resolved roots=[E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves, E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\额外 存档根\中文目录] warnings=[]
+[11:28:22.854]   pcl entry 本地未纳管 kind=NO_GIT path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\本地未纳管
+[11:28:22.854]   pcl entry 联机 kind=MANAGED path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机
+[11:28:22.854]   pcl entry 公开仓存档 kind=PUSH_BLOCKED_PUBLIC_REPO path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\公开仓存档
+[11:28:22.854]   pcl entry 联机-其他版本 kind=MANAGED path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\联机-其他版本
+[11:28:22.854]   pcl entry 额外-无.git kind=NO_GIT path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\额外 存档根\中文目录\额外-无.git
+[11:28:22.854]   pcl entry 额外-联机-受管 kind=MANAGED path=E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\额外 存档根\中文目录\额外-联机-受管
+[11:28:22.855] only-current roots=[E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves]
+[11:28:22.887] PCL 多版本扫描只读快照一致(前两段): entries=216
+[11:28:22.923] from .minecraft roots=[E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\saves, E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\testh-scan-192808\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves]
+[11:28:22.958] PCL .minecraft 根解析只读快照一致: entries=217

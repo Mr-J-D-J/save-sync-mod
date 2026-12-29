@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b12_worldActiveBlocksAllMutations
+# runId=testh-state-1929
+# utc=2026-12-29T11:29:43.755260Z
+# ----
+[11:29:41.001] === SyncStateMachineAcceptanceTest#b12_worldActiveBlocksAllMutations ===
+[11:29:41.001] runId=testh-state-1929 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-1929\cases
+[11:29:43.427] fixture b12 built: base=e994e8af9f4021d98d7a0facc63828f3e10d9460 bare=E:\save-sync-mod-test\work\testh-state-1929\state\b12\remote.git
+[11:29:43.429] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-1929\state\b12\remote.git]
+[11:29:43.754] worldActive startSync: state=ERROR outcome=BLOCKED_WORLD_OPEN error=WORLD_OPEN enter=false msg=存档所在世界当前已打开（worldActive=true）；拒绝任何会修改存档的操作，请先退出世界

@@ -1,0 +1,7 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a10_publicSwitchOnScanner
+# runId=testh-192503
+# utc=2026-12-29T11:25:22.576305700Z
+# ----
+[11:25:20.041] === ScanAllowlistAcceptanceTest#a10_publicSwitchOnScanner ===
+[11:25:20.047] runId=testh-192503 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-192503\cases

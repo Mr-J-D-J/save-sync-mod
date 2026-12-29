@@ -1,0 +1,15 @@
+[2026-12-29T11:31:36Z] phase=run-start freeMiB=3017.8 gitDirMiB=0 usedE_GiB=10.45
+[2026-12-29T11:31:37Z] phase=after-init freeMiB=3017.7 gitDirMiB=0 usedE_GiB=10.45
+[2026-12-29T11:31:48Z] phase=after-commit-batch-01 freeMiB=2504.4 gitDirMiB=511.2 usedE_GiB=10.95
+[2026-12-29T11:34:03Z] phase=after-push-batch-01 freeMiB=2497 gitDirMiB=511.2 usedE_GiB=10.96
+[2026-12-29T11:34:11Z] phase=after-commit-batch-02 freeMiB=1984.6 gitDirMiB=1022.4 usedE_GiB=11.46
+[2026-12-29T11:35:59Z] phase=after-push-batch-02 freeMiB=1991.1 gitDirMiB=1022.4 usedE_GiB=11.45
+[2026-12-29T11:36:08Z] phase=after-commit-batch-03 freeMiB=1482.1 gitDirMiB=1529 usedE_GiB=11.95
+[2026-12-29T11:38:02Z] phase=after-push-batch-03 freeMiB=1446.2 gitDirMiB=1529 usedE_GiB=12.05
+[2026-12-29T11:38:11Z] phase=after-commit-batch-04 freeMiB=739.7 gitDirMiB=2040.7 usedE_GiB=12.67
+[2026-12-29T11:40:19Z] phase=after-push-batch-04 freeMiB=930.1 gitDirMiB=2040.7 usedE_GiB=12.49
+[2026-12-29T11:40:21Z] phase=after-commit-batch-05 freeMiB=887.7 gitDirMiB=2082.8 usedE_GiB=12.53
+[2026-12-29T11:40:30Z] phase=after-push-batch-05 freeMiB=887.2 gitDirMiB=2082.8 usedE_GiB=12.53
+[2026-12-29T11:40:31Z] phase=after-commit-batch-06 freeMiB=887.1 gitDirMiB=2083 usedE_GiB=12.53
+[2026-12-29T11:40:34Z] phase=after-push-batch-06 freeMiB=887.1 gitDirMiB=2083 usedE_GiB=12.53
+[2026-12-29T11:40:43Z] phase=import-complete freeMiB=887.1 gitDirMiB=2083 usedE_GiB=12.53

@@ -1,0 +1,14 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b02_upToDateDirty_defaultSafe_thenPush_forceOverwrite
+# runId=testh-state-193240
+# utc=2026-12-29T11:32:55.404808400Z
+# ----
+[11:32:47.032] === SyncStateMachineAcceptanceTest#b02_upToDateDirty_defaultSafe_thenPush_forceOverwrite ===
+[11:32:47.032] runId=testh-state-193240 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193240\cases
+[11:32:49.092] fixture b02 built: base=3549d1ea538834ee097224756163d6fd106f4189 bare=E:\save-sync-mod-test\work\testh-state-193240\state\b02\remote.git
+[11:32:49.092] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-193240\state\b02\remote.git]
+[11:32:50.107] default: state=UP_TO_DATE_DIRTY outcome=NEEDS_CONFIRM error=NONE enter=false dirty=true msg=本地与远端同一提交，但工作区有未提交改动；默认不覆盖。请选择：KEEP_LOCAL（保留本地进入）、OVERWRITE_LOCAL（用远端覆盖，丢弃本地未提交改动，危险）或取消。
+[11:32:51.350] keep_local: state=UP_TO_DATE_DIRTY outcome=KEPT_LOCAL error=NONE enter=true
+[11:32:53.287] autoPush: success=true commitsCreated=1 pendingPushed=0 pendingRemaining=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:32:53.738] B-02 autoPush push[1]: 3549d1ea -> 5e8273b2 refs/heads/main
+[11:32:55.016] force on up-to-date-dirty: state=UP_TO_DATE_DIRTY outcome=OVERWRITTEN_LOCAL error=NONE enter=true msg=已用远端覆盖本地：HEAD/工作区已对齐 origin/main；本地未提交改动已丢弃

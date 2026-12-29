@@ -1,0 +1,35 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a01_urlCanonicalizationEquivalence
+# runId=testh-192626
+# utc=2026-12-29T11:26:30.638606300Z
+# ----
+[11:26:30.617] === ScanAllowlistAcceptanceTest#a01_urlCanonicalizationEquivalence ===
+[11:26:30.619] runId=testh-192626 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-192626\cases
+[11:26:30.621] canonical(https://github.com/Mr-J-D-J/save-sync-mod.git) = https://github.com/mr-j-d-j/save-sync-mod
+[11:26:30.625] same-remote variant: https://github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: https://github.com/Mr-J-D-J/save-sync-mod
+[11:26:30.626] same-remote variant: https://github.com/Mr-J-D-J/save-sync-mod/
+[11:26:30.626] same-remote variant: https://GitHub.com/Mr-J-D-J/Save-Sync-Mod.git
+[11:26:30.626] same-remote variant: https://x-access-token@github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: https://someone@github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: git@github.com:Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: git@github.com:Mr-J-D-J/save-sync-mod
+[11:26:30.626] same-remote variant: ssh://git@github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: ssh://git@github.com:22/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: git://github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: https://github.com:443/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] same-remote variant: github.com/Mr-J-D-J/save-sync-mod
+[11:26:30.626] same-remote variant:   https://github.com/Mr-J-D-J/save-sync-mod.git  
+[11:26:30.626] different-remote: https://github.com/Mr-J-D-J/save-sync-mod-evil.git -> https://github.com/mr-j-d-j/save-sync-mod-evil
+[11:26:30.626] different-remote: https://github.com/Mr-J-D-J/save-sync-mod2.git -> https://github.com/mr-j-d-j/save-sync-mod2
+[11:26:30.626] different-remote: https://github.com/Evil/save-sync-mod.git -> https://github.com/evil/save-sync-mod
+[11:26:30.626] different-remote: https://github.com/Mr-J-D-J/save-sync-mod/extra -> https://github.com/mr-j-d-j/save-sync-mod/extra
+[11:26:30.626] different-remote: https://github.com/Mr-J-D-J/save-sync-demo.git -> https://github.com/mr-j-d-j/save-sync-demo
+[11:26:30.626] invalid-input -> null | input=
+[11:26:30.626] invalid-input -> null | input=   
+[11:26:30.626] invalid-input -> null | input=https://user:sup3rsecret@github.com/Mr-J-D-J/save-sync-mod.git
+[11:26:30.626] invalid-input -> null | input=https://github.com/Mr-J-D-J/../save-sync-mod.git
+[11:26:30.626] invalid-input -> null | input=https://github.com/Mr-J-D-J/save-sync-mod.git\nhttps://evil.example/x
+[11:26:30.626] invalid-input -> null | input=./relative/repo.git
+[11:26:30.626] invalid-input -> null | input=../relative/repo.git
+[11:26:30.626] sanitizeForDisplay -> https://github.com/ExampleOrg/Repo.git

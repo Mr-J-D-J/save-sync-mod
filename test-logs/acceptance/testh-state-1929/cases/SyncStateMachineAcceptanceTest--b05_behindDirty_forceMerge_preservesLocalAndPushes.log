@@ -1,0 +1,29 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b05_behindDirty_forceMerge_preservesLocalAndPushes
+# runId=testh-state-1929
+# utc=2026-12-29T11:29:09.088161400Z
+# ----
+[11:29:04.766] === SyncStateMachineAcceptanceTest#b05_behindDirty_forceMerge_preservesLocalAndPushes ===
+[11:29:04.766] runId=testh-state-1929 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-1929\cases
+[11:29:06.813] fixture b05 built: base=409ee928bd2855e50882b583e284694f83e78e83 bare=E:\save-sync-mod-test\work\testh-state-1929\state\b05\remote.git
+[11:29:06.813] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-1929\state\b05\remote.git]
+[11:29:09.086] force: state=BEHIND_DIRTY outcome=ERROR error=STASH_CONFLICT enter=false stashCreated=true stashMessage=save-sync-auto-stash-20261229T112908Z warnings=[stash pop 冲突：本地改动保留在 git stash（stash@{0}），未丢弃任何本地数据；请手动处理后再继续] msg=强制更新合并出现冲突：本地改动已保留在 git stash（stash@{0}，消息 save-sync-auto-stash-20261229T112908Z），请手动处理（如 git stash list / git stash show -p stash@{0}）后再继续；工作区当前停留在 git stash pop 的冲突状态，未自动提交/推送。
+Auto-merging level.dat
+CONFLICT (content): Merge conflict in level.dat
+Auto-merging region/r.0.0.mca
+CONFLICT (content): Merge conflict in region/r.0.0.mca
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   level.dat
+	both modified:   region/r.0.0.mca
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	本地标记.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.

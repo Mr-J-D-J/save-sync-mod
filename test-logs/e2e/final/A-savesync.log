@@ -1,0 +1,6 @@
+2026-12-29 19:27:48 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-29 19:27:56 [CORE] [STARTUP] fetch origin main ...
+2026-12-29 19:27:57 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=1989bbca remote=edc35cfe dirty=false behind=true ahead=false matchesHistory=true largeDirty=0
+2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）
+2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main
+2026-12-29 19:27:58 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E

@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b09_historyMatch_keptLocal
+# runId=testh-state-1929
+# utc=2026-12-29T11:29:33.615694500Z
+# ----
+[11:29:29.508] === SyncStateMachineAcceptanceTest#b09_historyMatch_keptLocal ===
+[11:29:29.508] runId=testh-state-1929 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-1929\cases
+[11:29:31.384] fixture b09 built: base=991d012f40ebd3cbb08c4b4cbaccaf6989b4e6d6 bare=E:\save-sync-mod-test\work\testh-state-1929\state\b09\remote.git
+[11:29:32.509] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-1929\state\b09\remote.git]
+[11:29:33.614] history-match: state=BEHIND_DIRTY outcome=NEEDS_CONFIRM error=NONE enter=false dirty=true behind=true matchesHistory=false local=4adb4309598cac6346fb6bf0b57d49ec5f1b4545 remote=09a6f259a92b1ea8112fdb6e93d261e07a813162 warnings=[] msg=本地落后远端且有未提交改动；默认不覆盖。请选择：FORCE_MERGE（stash→reset→stash pop，冲突时保留 stash）、OVERWRITE_LOCAL（丢弃本地未提交改动并对齐远端，危险）、KEEP_LOCAL（保留本地不改动，之后 push 可能被拒）或取消。

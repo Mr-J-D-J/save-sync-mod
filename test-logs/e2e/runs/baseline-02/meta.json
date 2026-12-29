@@ -1,0 +1,21 @@
+{
+    "runId":  "baseline-02",
+    "mode":  "test-instance",
+    "instanceDir":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
+    "versionName":  "1.21.1-NeoForge_21.1.268-test",
+    "world":  "PlainWorld",
+    "extraArgs":  "",
+    "java":  "D:\\JDK\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+    "xmxMb":  6144,
+    "xmsMb":  2048,
+    "account":  "offline-dummy:E2EPlayer",
+    "mainClass":  "cpw.mods.bootstraplauncher.BootstrapLauncher",
+    "classpathCount":  107,
+    "argCount":  63,
+    "argChars":  12999,
+    "startedAt":  "2026-12-29T19:21:39.8179753+08:00",
+    "stdoutLog":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\baseline-02\\stdout.log",
+    "stderrLog":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\baseline-02\\stderr.log",
+    "argFile":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\baseline-02\\jvm-args.txt",
+    "processId":  19184
+}

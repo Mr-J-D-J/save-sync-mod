@@ -1,0 +1,6 @@
+BEFORE-AFTER COMPARE at 2026-12-29T11:42:48Z; snapshot=E:\save-sync-mod-test\reports\snapshots\save-copy-before.tsv (written 2026-12-29T10:59:25Z)
+snapshot entries: files=4294 dirs=260
+mismatches: missing=0 sizeOrContentChanged=0 hashErrors=0
+new in worktree (excluding .git/): files=1 dirs=0
+  NEW FILE: .gitignore
+RESULT: ORIGINAL SAVE FILES UNCHANGED (4294/4294 size+sha256 match); only .gitignore added outside .git/ (7.3s)

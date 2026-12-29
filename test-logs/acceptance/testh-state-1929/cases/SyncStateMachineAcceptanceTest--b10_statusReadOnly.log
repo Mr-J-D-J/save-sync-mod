@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b10_statusReadOnly
+# runId=testh-state-1929
+# utc=2026-12-29T11:29:36.857948800Z
+# ----
+[11:29:33.618] === SyncStateMachineAcceptanceTest#b10_statusReadOnly ===
+[11:29:33.618] runId=testh-state-1929 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-1929\cases
+[11:29:35.957] fixture b10 built: base=56d809b20cf53f647d578ae4d1a36b9e134c951a bare=E:\save-sync-mod-test\work\testh-state-1929\state\b10\remote.git
+[11:29:35.957] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-1929\state\b10\remote.git]
+[11:29:36.856] status clean: state=UP_TO_DATE_DIRTY error=NONE dirty=true local=56d809b20cf53f647d578ae4d1a36b9e134c951a remote=56d809b20cf53f647d578ae4d1a36b9e134c951a managed=true worldActive=false

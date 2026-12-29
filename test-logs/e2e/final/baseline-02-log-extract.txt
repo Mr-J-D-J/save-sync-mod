@@ -1,0 +1,12 @@
+[2912月2026 19:23:42.100] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 3142 advancements
+[2912月2026 19:23:57.350] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[2912月2026 19:23:57.683] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 15.008402 seconds
+[2912月2026 19:23:57.683] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 57.171402 seconds
+[2912月2026 19:24:30.000] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[2912月2026 19:24:42.926] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[2912月2026 19:24:42.986] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[2912月2026 19:24:43.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (PlainWorld): All chunks are saved
+[2912月2026 19:24:43.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[2912月2026 19:24:43.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[2912月2026 19:24:43.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[2912月2026 19:24:57.383] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!

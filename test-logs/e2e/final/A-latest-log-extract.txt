@@ -1,0 +1,6 @@
+		SaveSync 0.1.0 (savesync)
+[2912月2026 19:27:41.747] [modloading-worker-0/INFO] [dev.savesync.SaveSyncMod/]: SaveSync loading (modId=savesync, dist=CLIENT)
+[2912月2026 19:27:48.385] [savesync-worker/INFO] [SaveSync/]: [SaveSync] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+[2912月2026 19:27:58.043] [Render thread/INFO] [SaveSync/]: [SaveSync] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+[2912月2026 19:28:09.777] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 9.333679 seconds
+[2912月2026 19:28:09.777] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 50.81268 seconds

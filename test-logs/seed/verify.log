@@ -1,0 +1,46 @@
+[2026-12-29T11:41:45Z] [INFO] VERIFY start saveRoot=E:\save-sync-save-copy\联机 remote=https://github.com/Mr-J-D-J/Structure-1.git at=2026-12-29T11:41:45Z
+[2026-12-29T11:41:45Z] [OK] PASS local.is-git-worktree :: true
+[2026-12-29T11:41:45Z] [OK] PASS local.head.sha :: 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:41:45Z] [OK] PASS local.branch-is-main :: main
+[2026-12-29T11:41:45Z] [OK] PASS local.origin-url-token-free :: https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:41:45Z] [OK] PASS local.origin-exact :: https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:41:45Z] [OK] PASS local.status-clean :: records=0
+[2026-12-29T11:41:46Z] [OK] PASS local.config-expected :: user/email/autocrlf/quotepath/longpaths/gc.auto/commit.gpgsign OK
+[2026-12-29T11:41:46Z] [OK] PASS local.commit-count :: commits=6 expected=6
+[2026-12-29T11:41:46Z] [OK] PASS local.commit-subjects-ordered :: Auto sync batch i/N in order
+[2026-12-29T11:41:46Z] [OK] PASS local.head-equals-last-commit :: 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:41:46Z] [OK] PASS tree.count-and-bytes :: files=4231 bytes=2190312624 bytes (2,088.84 MiB) (expected 4231 / 2190312624)
+[2026-12-29T11:41:46Z] [OK] PASS tree.max-blob-below-100MiB-limit :: maxBlob=16977920 bytes (16.19 MiB) at 'region/r.4.-8.mca'
+[2026-12-29T11:41:46Z] [OK] PASS tree.no-blob-at-or-above-40MiB :: maxBlob=16.19 MiB < 40 MiB
+[2026-12-29T11:41:46Z] [OK] PASS tree.sync-chunks-tracked :: tracked .sync-chunks files=0 (none exist in source; protection rule present)
+[2026-12-29T11:41:46Z] [OK] PASS tree.no-forbidden-paths :: voxy/session.lock/logs/crash-reports/*.tmp/*.log/*.bak/level.dat_old/.DS_Store/Thumbs.db/.git = 0
+[2026-12-29T11:41:47Z] [OK] PASS worktree.candidate-count-bytes :: files=4231 bytes=2190312624 bytes (2,088.84 MiB) (expected 4231 / 2190312624)
+[2026-12-29T11:41:47Z] [OK] PASS worktree.equals-tree :: missingInTree=0 extraInTree=0 sizeMismatch=0
+[2026-12-29T11:41:47Z] [OK] PASS index.equals-tree :: indexFiles=4231 treeFiles=4231
+[2026-12-29T11:41:47Z] [OK] PASS excludes.gitignore-managed-block :: bytes=178 missingRules=0
+[2026-12-29T11:41:47Z] [OK] PASS excludes.info-exclude-managed-block :: bytes=419 missingRules=0
+[2026-12-29T11:41:47Z] [OK] PASS excludes.check-ignore-samples :: ignored 11/11
+[2026-12-29T11:41:47Z] [OK] PASS excludes.protection-negation :: .sync-chunks/protection-probe.log and .gitignore are NOT ignored (check-ignore exit 1)
+[2026-12-29T11:41:47Z] [OK] PASS excludes.ignored-files-are-outside-tree :: ignored total=64 (voxy=46, session.lock=1, logs/crash-reports=0)
+[2026-12-29T11:41:49Z] [OK] PASS remote.ls-remote-succeeded :: exit=0
+[2026-12-29T11:41:49Z] [OK] PASS remote.only-main-head :: refs/heads/main@4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:41:49Z] [OK] PASS remote.main-equals-local-head :: remote main=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a local HEAD=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:41:50Z] [OK] PASS github.repo-public-not-private :: private=False visibility=public
+[2026-12-29T11:41:50Z] [OK] PASS github.default-branch-main :: default_branch=main
+[2026-12-29T11:42:13Z] [OK] PASS github.size-reported :: size_kb=0 at 2026-12-29T11:42:12Z (GitHub async size index not yet refreshed for this brand-new repo) pushed_at=2026-12-29T11:40:39Z permissions.push=True admin=True; remote content independently proven by partial clone (6 commits / 4231 files) and local object store is 2083
+[2026-12-29T11:42:13Z] [OK] PASS github.branches-only-main :: branches=main topSha=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:42:15Z] [OK] PASS clone.partial-clone-succeeded :: exit=0 dir=E:\save-sync-mod-test\seed-repo\verify-clone
+[2026-12-29T11:42:15Z] [OK] PASS clone.head-equals-local-head :: 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:42:15Z] [OK] PASS clone.all-batch-commits-present :: remote clone rev-list --count=6 (expected 6)
+[2026-12-29T11:42:15Z] [OK] PASS clone.commit-chain-identical :: remoteCommits=6 localCommits=6
+[2026-12-29T11:42:16Z] [OK] PASS clone.tree-identical-to-local :: remoteCloneTree=4231 localTree=4231 path+mode+sha equal=True
+[2026-12-29T11:42:16Z] [OK] PASS clone.no-forbidden-paths :: forbidden paths in remote clone tree = 0
+[2026-12-29T11:42:17Z] [OK] PASS clone.remote-gitignore-blob-fetched :: git show HEAD:.gitignore exit=0
+[2026-12-29T11:42:18Z] [OK] PASS clone.remote-level.dat-blob-fetched :: remote level.dat blob size=18245; local level.dat blob size=18245; public partial-clone lazy blob fetch works
+[2026-12-29T11:42:18Z] [INFO] Clone dir size: 0.1 MiB (blob:none; only commit/tree objects + 2 fetched blobs)
+[2026-12-29T11:42:18Z] [INFO] STORAGE .git=2083 MiB; E free=907.8 MiB (0.89 GiB); count-objects: count: 1582; size: 2.03 GiB; in-pack: 0; packs: 0; size-pack: 0 bytes; prune-packable: 0; garbage: 0; size-garbage: 0 bytes
+[2026-12-29T11:42:18Z] [OK] PASS storage.e-free-above-600MiB :: free=907.8 MiB
+[2026-12-29T11:42:18Z] [OK] PASS storage.git-dir-size-positive :: 2083 MiB
+[2026-12-29T11:42:18Z] [OK] PASS secret.not-in-remote-url-config-or-logs :: token and base64 absent from remote URL, .git/config and test-logs/seed/**
+[2026-12-29T11:42:18Z] [INFO] VERIFY RESULT: passed=41 failed=0 total=41; head=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a; treeFiles=4231; treeBytes=2190312624; maxBlob=16.19 MiB ('region/r.4.-8.mca'); .git=2083 MiB; free=907.8 MiB
+[2026-12-29T11:42:18Z] [OK] VERIFY OK: all checks passed.

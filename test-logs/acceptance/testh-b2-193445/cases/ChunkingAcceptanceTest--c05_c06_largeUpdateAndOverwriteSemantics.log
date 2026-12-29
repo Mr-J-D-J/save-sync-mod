@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=ChunkingAcceptanceTest#c05_c06_largeUpdateAndOverwriteSemantics
+# runId=testh-b2-193445
+# utc=2026-12-29T11:35:15.816763400Z
+# ----
+[11:35:04.689] === ChunkingAcceptanceTest#c05_c06_largeUpdateAndOverwriteSemantics ===
+[11:35:04.690] runId=testh-b2-193445 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-b2-193445\cases
+[11:35:12.952] commit1=d158738a9c070880824426ebb604c23feb55f4a4 chunks=[a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2, 9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763, 4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399, 40c9ad44e79eadc7dfd0e21e3ecfdca35f02e727527431348fe12baac3d00d07]
+[11:35:15.563] re-chunk autoPush: success=true commits=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[11:35:15.743] manifest2: size=67762130 sha=null chunks=[a7a17e636d08831132e61dd4b7d78513fd68cbffdca2949872b6ec61c55db7f2, 9d951724940b121ff50f0f14b2a3d6e12ede848ea70aa4a867d53b2e16500763, 4a48a20c0a932b02c0c3131d1b433f7b43fbf5172903a17176e5387e9ed41399, ad5a0c9de72f46158ab98812cb0ac2e829651af54a072458fcaea5a1964222e0]

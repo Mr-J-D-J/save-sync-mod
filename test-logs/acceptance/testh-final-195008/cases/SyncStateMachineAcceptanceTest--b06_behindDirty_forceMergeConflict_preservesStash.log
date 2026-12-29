@@ -1,0 +1,31 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash
+# runId=testh-final-195008
+# utc=2026-12-29T11:52:24.161331800Z
+# ----
+[11:52:19.667] === SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash ===
+[11:52:19.667] runId=testh-final-195008 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final-195008\cases
+[11:52:21.580] fixture b06 built: base=0ec94064617fe1482a4cf8ac27a99b6ba399d565 bare=E:\save-sync-mod-test\work\testh-final-195008\state\b06\remote.git
+[11:52:21.580] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-final-195008\state\b06\remote.git]
+[11:52:22.167] setup: base=0ec94064617fe1482a4cf8ac27a99b6ba399d565 remoteCommit=84580a40cbe1d6c971491fbbe8618ff1414671be localCommits=1 remoteCommits=2 stashBefore=[]
+[11:52:23.821] conflict result: state=BEHIND_DIRTY outcome=ERROR error=STASH_CONFLICT enter=false stashCreated=true stashMessage=save-sync-auto-stash-20261229T115223Z pending=0 msg=强制更新合并出现冲突：本地改动已保留在 git stash（stash@{0}，消息 save-sync-auto-stash-20261229T115223Z），请手动处理（如 git stash list / git stash show -p stash@{0}）后再继续；工作区当前停留在 git stash pop 的冲突状态，未自动提交/推送。
+Auto-merging level.dat
+CONFLICT (content): Merge conflict in level.dat
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   level.dat
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	本地标记.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+[11:52:23.891] stash after: [stash@{0}|On main: save-sync-auto-stash-20261229T115223Z]
+[11:52:24.031] markerOnDisk=true markerInStash=true recoverable=true
+[11:52:24.116] worktree level.dat after conflict: base-level\n<<<<<<< Updated upstream\nREMOTE-CONFLICT-LINE\n=======\nLOCAL-CONFLICT-LINE\n>>>>>>> Stashed changes\n
+[11:52:24.160] HEAD after conflict=84580a40cbe1d6c971491fbbe8618ff1414671be remote=84580a40cbe1d6c971491fbbe8618ff1414671be

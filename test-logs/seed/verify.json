@@ -1,0 +1,257 @@
+{
+    "Schema":  1,
+    "GeneratedAt":  "2026-12-29T11:42:18Z",
+    "SaveRoot":  "E:\\save-sync-save-copy\\联机",
+    "RemoteUrl":  "https://github.com/Mr-J-D-J/Structure-1.git",
+    "Summary":  {
+                    "Passed":  41,
+                    "Failed":  0,
+                    "Total":  41,
+                    "Head":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+                    "RemoteMain":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+                    "CommitCount":  6,
+                    "TreeFiles":  4231,
+                    "TreeBytes":  2190312624,
+                    "MaxBlobBytes":  16977920,
+                    "MaxBlobPath":  "region/r.4.-8.mca",
+                    "GitDirMiB":  2083,
+                    "FreeMiB":  907.8,
+                    "CloneDir":  "E:\\save-sync-mod-test\\seed-repo\\verify-clone",
+                    "RepoSizeKiB":  0,
+                    "Visibility":  "public",
+                    "DefaultBranch":  "main"
+                },
+    "Batches":  [
+                    {
+                        "sha":  "a13c2acfc528584eb5db56124bbe064257167f6a",
+                        "subject":  "Auto sync batch 1/6 2026-12-29T11:31:40Z"
+                    },
+                    {
+                        "sha":  "6de29292357861a75e350d35cde4612d9e54670a",
+                        "subject":  "Auto sync batch 2/6 2026-12-29T11:34:03Z"
+                    },
+                    {
+                        "sha":  "5274a60a1f5ae61580ca411f5ede789e2f790363",
+                        "subject":  "Auto sync batch 3/6 2026-12-29T11:35:59Z"
+                    },
+                    {
+                        "sha":  "db327267579a5ee5a084c2b97c7644df1fb4020c",
+                        "subject":  "Auto sync batch 4/6 2026-12-29T11:38:02Z"
+                    },
+                    {
+                        "sha":  "34d8c69ff839741f0be5472dfb2f1f29117ec277",
+                        "subject":  "Auto sync batch 5/6 2026-12-29T11:40:19Z"
+                    },
+                    {
+                        "sha":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+                        "subject":  "Auto sync batch 6/6 2026-12-29T11:40:30Z"
+                    }
+                ],
+    "Checks":  [
+                   {
+                       "name":  "local.is-git-worktree",
+                       "passed":  true,
+                       "detail":  "true"
+                   },
+                   {
+                       "name":  "local.head.sha",
+                       "passed":  true,
+                       "detail":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "local.branch-is-main",
+                       "passed":  true,
+                       "detail":  "main"
+                   },
+                   {
+                       "name":  "local.origin-url-token-free",
+                       "passed":  true,
+                       "detail":  "https://github.com/Mr-J-D-J/Structure-1.git"
+                   },
+                   {
+                       "name":  "local.origin-exact",
+                       "passed":  true,
+                       "detail":  "https://github.com/Mr-J-D-J/Structure-1.git"
+                   },
+                   {
+                       "name":  "local.status-clean",
+                       "passed":  true,
+                       "detail":  "records=0"
+                   },
+                   {
+                       "name":  "local.config-expected",
+                       "passed":  true,
+                       "detail":  "user/email/autocrlf/quotepath/longpaths/gc.auto/commit.gpgsign OK"
+                   },
+                   {
+                       "name":  "local.commit-count",
+                       "passed":  true,
+                       "detail":  "commits=6 expected=6"
+                   },
+                   {
+                       "name":  "local.commit-subjects-ordered",
+                       "passed":  true,
+                       "detail":  "Auto sync batch i/N in order"
+                   },
+                   {
+                       "name":  "local.head-equals-last-commit",
+                       "passed":  true,
+                       "detail":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "tree.count-and-bytes",
+                       "passed":  true,
+                       "detail":  "files=4231 bytes=2190312624 bytes (2,088.84 MiB) (expected 4231 / 2190312624)"
+                   },
+                   {
+                       "name":  "tree.max-blob-below-100MiB-limit",
+                       "passed":  true,
+                       "detail":  "maxBlob=16977920 bytes (16.19 MiB) at \u0027region/r.4.-8.mca\u0027"
+                   },
+                   {
+                       "name":  "tree.no-blob-at-or-above-40MiB",
+                       "passed":  true,
+                       "detail":  "maxBlob=16.19 MiB \u003c 40 MiB"
+                   },
+                   {
+                       "name":  "tree.sync-chunks-tracked",
+                       "passed":  true,
+                       "detail":  "tracked .sync-chunks files=0 (none exist in source; protection rule present)"
+                   },
+                   {
+                       "name":  "tree.no-forbidden-paths",
+                       "passed":  true,
+                       "detail":  "voxy/session.lock/logs/crash-reports/*.tmp/*.log/*.bak/level.dat_old/.DS_Store/Thumbs.db/.git = 0"
+                   },
+                   {
+                       "name":  "worktree.candidate-count-bytes",
+                       "passed":  true,
+                       "detail":  "files=4231 bytes=2190312624 bytes (2,088.84 MiB) (expected 4231 / 2190312624)"
+                   },
+                   {
+                       "name":  "worktree.equals-tree",
+                       "passed":  true,
+                       "detail":  "missingInTree=0 extraInTree=0 sizeMismatch=0"
+                   },
+                   {
+                       "name":  "index.equals-tree",
+                       "passed":  true,
+                       "detail":  "indexFiles=4231 treeFiles=4231"
+                   },
+                   {
+                       "name":  "excludes.gitignore-managed-block",
+                       "passed":  true,
+                       "detail":  "bytes=178 missingRules=0"
+                   },
+                   {
+                       "name":  "excludes.info-exclude-managed-block",
+                       "passed":  true,
+                       "detail":  "bytes=419 missingRules=0"
+                   },
+                   {
+                       "name":  "excludes.check-ignore-samples",
+                       "passed":  true,
+                       "detail":  "ignored 11/11"
+                   },
+                   {
+                       "name":  "excludes.protection-negation",
+                       "passed":  true,
+                       "detail":  ".sync-chunks/protection-probe.log and .gitignore are NOT ignored (check-ignore exit 1)"
+                   },
+                   {
+                       "name":  "excludes.ignored-files-are-outside-tree",
+                       "passed":  true,
+                       "detail":  "ignored total=64 (voxy=46, session.lock=1, logs/crash-reports=0)"
+                   },
+                   {
+                       "name":  "remote.ls-remote-succeeded",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "remote.only-main-head",
+                       "passed":  true,
+                       "detail":  "refs/heads/main@4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "remote.main-equals-local-head",
+                       "passed":  true,
+                       "detail":  "remote main=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a local HEAD=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "github.repo-public-not-private",
+                       "passed":  true,
+                       "detail":  "private=False visibility=public"
+                   },
+                   {
+                       "name":  "github.default-branch-main",
+                       "passed":  true,
+                       "detail":  "default_branch=main"
+                   },
+                   {
+                       "name":  "github.size-reported",
+                       "passed":  true,
+                       "detail":  "size_kb=0 at 2026-12-29T11:42:12Z (GitHub async size index not yet refreshed for this brand-new repo) pushed_at=2026-12-29T11:40:39Z permissions.push=True admin=True; remote content independently proven by partial clone (6 commits / 4231 files) and local object store is 2083"
+                   },
+                   {
+                       "name":  "github.branches-only-main",
+                       "passed":  true,
+                       "detail":  "branches=main topSha=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "clone.partial-clone-succeeded",
+                       "passed":  true,
+                       "detail":  "exit=0 dir=E:\\save-sync-mod-test\\seed-repo\\verify-clone"
+                   },
+                   {
+                       "name":  "clone.head-equals-local-head",
+                       "passed":  true,
+                       "detail":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a"
+                   },
+                   {
+                       "name":  "clone.all-batch-commits-present",
+                       "passed":  true,
+                       "detail":  "remote clone rev-list --count=6 (expected 6)"
+                   },
+                   {
+                       "name":  "clone.commit-chain-identical",
+                       "passed":  true,
+                       "detail":  "remoteCommits=6 localCommits=6"
+                   },
+                   {
+                       "name":  "clone.tree-identical-to-local",
+                       "passed":  true,
+                       "detail":  "remoteCloneTree=4231 localTree=4231 path+mode+sha equal=True"
+                   },
+                   {
+                       "name":  "clone.no-forbidden-paths",
+                       "passed":  true,
+                       "detail":  "forbidden paths in remote clone tree = 0"
+                   },
+                   {
+                       "name":  "clone.remote-gitignore-blob-fetched",
+                       "passed":  true,
+                       "detail":  "git show HEAD:.gitignore exit=0"
+                   },
+                   {
+                       "name":  "clone.remote-level.dat-blob-fetched",
+                       "passed":  true,
+                       "detail":  "remote level.dat blob size=18245; local level.dat blob size=18245; public partial-clone lazy blob fetch works"
+                   },
+                   {
+                       "name":  "storage.e-free-above-600MiB",
+                       "passed":  true,
+                       "detail":  "free=907.8 MiB"
+                   },
+                   {
+                       "name":  "storage.git-dir-size-positive",
+                       "passed":  true,
+                       "detail":  "2083 MiB"
+                   },
+                   {
+                       "name":  "secret.not-in-remote-url-config-or-logs",
+                       "passed":  true,
+                       "detail":  "token and base64 absent from remote URL, .git/config and test-logs/seed/**"
+                   }
+               ]
+}

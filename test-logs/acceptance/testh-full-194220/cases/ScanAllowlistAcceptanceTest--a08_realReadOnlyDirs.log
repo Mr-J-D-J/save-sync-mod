@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs
+# runId=testh-full-194220
+# utc=2026-12-29T11:43:39.319568700Z
+# ----
+[11:43:33.200] === ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs ===
+[11:43:33.201] runId=testh-full-194220 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full-194220\cases
+[11:43:39.310] before snapshot: save-copy entries=6441 large-test entries=1375
+[11:43:39.314] save-copy inspect: kind=MANAGED hasGit=true managed=true reason=origin 命中 allowlist，可同步（fetch 与 push URL 均受管）

@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b03_behindClean_fastForward
+# runId=testh-state-193005
+# utc=2026-12-29T11:30:20.931137100Z
+# ----
+[11:30:16.641] === SyncStateMachineAcceptanceTest#b03_behindClean_fastForward ===
+[11:30:16.641] runId=testh-state-193005 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-state-193005\cases
+[11:30:18.690] fixture b03 built: base=252771b909b1bd0a2a28be8084b81c35560e5aef bare=E:\save-sync-mod-test\work\testh-state-193005\state\b03\remote.git
+[11:30:19.263] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-state-193005\state\b03\remote.git]
+[11:30:20.721] result state=BEHIND_CLEAN outcome=FAST_FORWARDED error=NONE enter=true localHead=252771b909b1bd0a2a28be8084b81c35560e5aef remoteHead=854ec29fc9aaced2f2ffd365ba01f06e495be950 dirty=false behind=true

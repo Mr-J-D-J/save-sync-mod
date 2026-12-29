@@ -1,0 +1,21 @@
+{
+    "runId":  "e2e-sync-01",
+    "mode":  "test-instance",
+    "instanceDir":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
+    "versionName":  "1.21.1-NeoForge_21.1.268-test",
+    "world":  "SyncE2E",
+    "extraArgs":  "",
+    "java":  "D:\\JDK\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+    "xmxMb":  6144,
+    "xmsMb":  2048,
+    "account":  "offline-dummy:E2EPlayer",
+    "mainClass":  "cpw.mods.bootstraplauncher.BootstrapLauncher",
+    "classpathCount":  107,
+    "argCount":  63,
+    "argChars":  12996,
+    "startedAt":  "2026-12-29T19:27:21.7702256+08:00",
+    "stdoutLog":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\e2e-sync-01\\stdout.log",
+    "stderrLog":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\e2e-sync-01\\stderr.log",
+    "argFile":  "E:\\JavaProjects\\save-sync-mod\\test-logs\\e2e\\runs\\e2e-sync-01\\jvm-args.txt",
+    "processId":  14104
+}

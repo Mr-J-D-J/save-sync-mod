@@ -1,0 +1,9 @@
+﻿time=2026-12-29T18:59:25.4817486+08:00
+ps=5.1.26100.10248
+git=git version 2.54.0.windows.1
+java=openjdk version "21.0.11" 2026-04-21 LTS
+d-original-level.dat=size:18245 mtimeUtc:2026-12-24T14:02:50.4222475Z sha256:271fcfaafc963248759713350ca9cb40de1795dd98912ba16c4fa225375e8daf
+d-original-count=4294 bytes=3079692805
+global-config-lines=9 sha256=a54c2d5dde16dd88221ca78033218f32159af545537f2ba34177dd702bee564f
+token-present=true length=0
+save-copy-snapshot-status=running

@@ -1,0 +1,67 @@
+{
+  "runId": "e2e-sync-01",
+  "capturedAt": "2026-12-29T19:47:00+08:00",
+  "jar": {
+    "sha256": "2fd8ee8e7bea37480d932ef1b664002198ae7b3d2ecdd444c61a0909dc67af8b",
+    "size": 251838,
+    "builtAt": "2026-12-29T19:23:16+08:00",
+    "note": "candidate jar #2, NOT final build; main autoPull/autoPush chain same"
+  },
+  "scenario": "quickPlaySingleplayer SyncE2E; local HEAD 1989bbc behind local bare remote edc35cf (device-b marker commit)",
+  "asserts": [
+    {
+      "id": "A1-startup-scan",
+      "pass": true,
+      "evidence": [
+        "2026-12-29 19:27:48 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0"
+      ]
+    },
+    {
+      "id": "A2-pull-before-open",
+      "pass": true,
+      "evidence": [
+        "2026-12-29 19:27:56 [CORE] [STARTUP] fetch origin main ...",
+        "2026-12-29 19:27:57 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=1989bbca remote=edc35cfe dirty=false behind=true ahead=false matchesHistory=true largeDirty=0",
+        "2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）",
+        "2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main",
+        "2026-12-29 19:27:58 [INFO] 进入受管世界：D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\SyncE2E"
+      ]
+    },
+    {
+      "id": "A3-marker-and-head",
+      "pass": true,
+      "evidence": [
+        {
+          "syncHead": "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+          "remoteMain": "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+          "markerExists": true,
+          "markerSize": 77,
+          "sessionLockMtime": 1798543678.0688784,
+          "markerMtime": 1798543677.756166
+        }
+      ]
+    },
+    {
+      "id": "A4-world-opened-after-pull",
+      "pass": true,
+      "evidence": [
+        "[2912月2026 19:28:09.777] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 9.333679 seconds",
+        "[2912月2026 19:28:09.777] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 50.81268 seconds"
+      ]
+    },
+    {
+      "id": "A5-no-savesync-git-write-during-open",
+      "pass": true,
+      "evidence": [
+        "savesync.log has no [CORE] lines after 19:27:58 进入受管世界",
+        "git objects/refs/logs/HEAD/ORIG_HEAD/FETCH_HEAD max mtime 19:27:57.759 (before world-open 19:28:09.777)",
+        "index mtime refresh (19:28:28/19:28:52/19:31:16) was mod-h external read-only `git status --short`; not SaveSync (confirmed by mod-h)"
+      ]
+    }
+  ],
+  "blocked": [
+    "B autoPush: world still open/paused at lock screen",
+    "C entering PlainWorld/OtherRemoteWorld with mod not yet done",
+    "D commands/config UI not yet done"
+  ]
+}

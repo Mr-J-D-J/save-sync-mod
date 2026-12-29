@@ -1,0 +1,13 @@
+# SaveSync auth probe mode=pushprobe utc=2026-12-29T11:04:39.6760006Z
+# git: git version 2.54.0.windows.1
+token-file-present=true length=93 (content not logged)
+anonymous-ls-remote exit=0 headLines=1
+authenticated-ls-remote exit=0 headLines=1
+authenticated-heads=refs/heads/main
+main-sha-before=cbcbe064282ac6440636befde3cdb0d80b777708
+probe-commit=976b2f1b71679fda50757a018a4691bbd8504494 probe-ref=refs/heads/savesync-auth-probe-20261229-110439
+probe-push exit=0
+remote-probe-sha=976b2f1b71679fda50757a018a4691bbd8504494 matches=True main-unchanged=True main-sha-after=cbcbe064282ac6440636befde3cdb0d80b777708
+probe-delete exit=0
+probe-branch-deleted=True main-sha-final=cbcbe064282ac6440636befde3cdb0d80b777708 main-unchanged=True
+RESULT=PUSH_PROBE_PASS non-interactive token push to temporary branch succeeded and was cleaned up; main untouched

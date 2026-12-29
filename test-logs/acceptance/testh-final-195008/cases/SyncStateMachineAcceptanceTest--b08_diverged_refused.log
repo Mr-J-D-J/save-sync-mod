@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b08_diverged_refused
+# runId=testh-final-195008
+# utc=2026-12-29T11:52:39.596005500Z
+# ----
+[11:52:34.544] === SyncStateMachineAcceptanceTest#b08_diverged_refused ===
+[11:52:34.544] runId=testh-final-195008 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final-195008\cases
+[11:52:36.395] fixture b08 built: base=377402f0cf504c7e9c1e2bccd99ebd2669c070da bare=E:\save-sync-mod-test\work\testh-final-195008\state\b08\remote.git
+[11:52:37.062] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-final-195008\state\b08\remote.git]
+[11:52:38.150] diverged: state=DIVERGED outcome=DIVERGED_REFUSED error=DIVERGED enter=false local=eec3bef1de23ee9343d8924910218d9f4385225d remote=0421a2a69abbb1a16eaec3a23f0f1a4c624b90d5 msg=本地与远端已分叉（各自有新提交）；禁止自动 reset/merge，未做任何修改。请在退出世界后手动 git 处理（或备份本地存档后重建），不要强推远端。
+[11:52:39.437] diverged force: state=DIVERGED outcome=DIVERGED_REFUSED error=DIVERGED enter=false

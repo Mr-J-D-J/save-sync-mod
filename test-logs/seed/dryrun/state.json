@@ -1,0 +1,66 @@
+{
+    "schema":  1,
+    "saveRoot":  "E:\\save-sync-mod-test\\seed-repo\\dryrun\\save",
+    "remoteUrl":  "E:\\save-sync-mod-test\\seed-repo\\dryrun\\remote.git",
+    "planHash":  "393025520ba9ca93a4cded39d86dcb6cf039c2041d704bdb92f30469868cb4b3",
+    "batchBytes":  1048576,
+    "batchMaxFiles":  5,
+    "startedAt":  "2026-12-29T11:30:01Z",
+    "updatedAt":  "2026-12-29T11:30:47Z",
+    "initializedAt":  "2026-12-29T11:30:01Z",
+    "completedAt":  "2026-12-29T11:30:47Z",
+    "defaultsFixed":  false,
+    "probeBranchesDeleted":  [
+
+                             ],
+    "probeCleanupVerified":  false,
+    "lastError":  "",
+    "batches":  [
+                    {
+                        "index":  1,
+                        "freeMiBAfter":  3028.2,
+                        "committedAt":  "2026-12-29T11:30:02Z",
+                        "message":  "Auto sync batch 1/4 2026-12-29T11:30:02Z",
+                        "files":  5,
+                        "sha":  "68e342e3e30922be7c83c8a297e62a07f4840485",
+                        "pushedAt":  "2026-12-29T11:30:02Z",
+                        "bytes":  151195,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  2,
+                        "freeMiBAfter":  3028.2,
+                        "committedAt":  "2026-12-29T11:30:03Z",
+                        "message":  "Auto sync batch 2/4 2026-12-29T11:30:02Z",
+                        "files":  5,
+                        "sha":  "2e754d6e7ff966d5fd6cd2b3cd7ce32fad49938d",
+                        "pushedAt":  "2026-12-29T11:30:03Z",
+                        "bytes":  750000,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  3,
+                        "freeMiBAfter":  3023.5,
+                        "committedAt":  "2026-12-29T11:30:28Z",
+                        "message":  "Auto sync batch 3/4 2026-12-29T11:30:28Z",
+                        "files":  5,
+                        "sha":  "12de99fe1bd9e835b5282198e5dc94cb2766e75c",
+                        "pushedAt":  "2026-12-29T11:30:28Z",
+                        "bytes":  750000,
+                        "pushed":  true
+                    },
+                    {
+                        "index":  4,
+                        "freeMiBAfter":  3023.5,
+                        "committedAt":  "2026-12-29T11:30:29Z",
+                        "message":  "Auto sync batch 4/4 2026-12-29T11:30:28Z",
+                        "files":  2,
+                        "sha":  "7bd9c70dfe31a09961c493e5d4bfda8700474afc",
+                        "pushedAt":  "2026-12-29T11:30:29Z",
+                        "bytes":  300000,
+                        "pushed":  true
+                    }
+                ],
+    "finalHead":  "7bd9c70dfe31a09961c493e5d4bfda8700474afc",
+    "finalRemoteMain":  "7bd9c70dfe31a09961c493e5d4bfda8700474afc"
+}

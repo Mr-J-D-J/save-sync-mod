@@ -1,0 +1,33 @@
+﻿{
+    "comparison":  "pre (19:27:11) vs in-world (19:30:06), SaveSync running with SyncE2E open",
+    "plainWorld":  {
+                       "changed":  [
+
+                                   ],
+                       "countAfter":  90,
+                       "hasGit":  false,
+                       "countBefore":  90
+                   },
+    "otherRemoteWorld":  {
+                             "countBefore":  84,
+                             "countAfter":  84,
+                             "changed":  [
+
+                                         ],
+                             "originAfter":  "E:/save-sync-mod-test/e2e/remote/other-not-managed.git",
+                             "headBefore":  "0bcf3d5fad4a82c75f88ca19623ce42962b73c01",
+                             "originBefore":  "E:/save-sync-mod-test/e2e/remote/other-not-managed.git",
+                             "gitFilesChanged":  [
+
+                                                 ],
+                             "headAfter":  "0bcf3d5fad4a82c75f88ca19623ce42962b73c01"
+                         },
+    "otherBare":  {
+                      "mainBefore":  "0bcf3d5fad4a82c75f88ca19623ce42962b73c01",
+                      "mainAfter":  "0bcf3d5fad4a82c75f88ca19623ce42962b73c01"
+                  },
+    "syncBare":  {
+                     "mainBefore":  "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288",
+                     "mainAfter":  "edc35cfe0d2dbb66cc5f8478bb8ca7f25d07c288"
+                 }
+}

@@ -1,0 +1,2073 @@
+[2026-12-29T11:31:35Z] [INFO] Secret loaded from file into child-process env (token length=93, prefixClass=github_pat); never written to logs/argv/remote.
+[2026-12-29T11:31:36Z] [INFO] PLAN saveRoot=E:\save-sync-save-copy\联机
+[2026-12-29T11:31:36Z] [INFO] PLAN all: files=4294 bytes=3079692805 (2,937.02 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN voxy excluded: files=46 bytes=889263166 (848.07 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN other managed excludes: files=18 bytes=117193 (0.11 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN candidates: files=4231 bytes=2190312624 (2,088.84 MiB) planHash=5694758c3a530927f398369befb14f4a66578b6619faec6af005351d602c0c16
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 1/6: files=819 bytes=535791828 (510.97 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 2/6: files=159 bytes=535937024 (511.11 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 3/6: files=1168 bytes=530963839 (506.37 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 4/6: files=236 bytes=536420352 (511.57 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 5/6: files=1500 bytes=49774159 (47.47 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN batch 6/6: files=349 bytes=1425422 (1.36 MiB)
+[2026-12-29T11:31:36Z] [INFO] PLAN written: E:\JavaProjects\save-sync-mod\test-logs\seed\plan.json
+[2026-12-29T11:31:37Z] [INFO] SPACE phase=run-start freeMiB=3017.8 gitDirMiB=0
+[2026-12-29T11:31:37Z] [INFO] INIT precheck: freeMiB=3017.8; candidate=2,088.84 MiB; conservative .git estimate=2.26 GiB -> projected free ~703.6 MiB; MinFree=600 MiB
+[2026-12-29T11:31:37Z] [INFO] git init -b main exit=0
+[2026-12-29T11:31:37Z] [INFO] Remote origin = https://github.com/Mr-J-D-J/Structure-1.git (no credentials embedded)
+[2026-12-29T11:31:37Z] [INFO] Wrote .gitignore (178 bytes, existedBefore=False; managed block + preserved outside content)
+[2026-12-29T11:31:37Z] [INFO] Wrote .git/info/exclude (419 bytes, existedBefore=True; same managed block, local-only)
+[2026-12-29T11:31:37Z] [INFO] Ignore self-check OK: 11 forbidden samples ignored; .sync-chunks/** and .gitignore not ignored.
+[2026-12-29T11:31:37Z] [INFO] SPACE phase=after-init freeMiB=3017.7 gitDirMiB=0
+[2026-12-29T11:31:38Z] [INFO] GitHub precheck: full_name=Mr-J-D-J/Structure-1 private=False visibility=public default_branch=probe/seeder-h-20261229-112249 size_kb=0 push=True admin=True
+[2026-12-29T11:31:40Z] [INFO] Remote heads before run: refs/heads/probe/seeder-h-20261229-112249@70a8353dec5d810838b4eea6f7abe32216ce8192
+[2026-12-29T11:31:40Z] [INFO] Batch 1/6: start files=819 bytes=535791828 (510.97 MiB); freeMiB=3017.7; projectedFreeMiB=2422.3
+[2026-12-29T11:31:40Z] [INFO] Batch 1/6: staging 819 explicit paths (510.97 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-01.paths
+[2026-12-29T11:31:48Z] [INFO] Batch 1/6: add done in 7.7s; staged=819 files
+[2026-12-29T11:31:48Z] [OK] Batch 1/6: committed a13c2acfc528584eb5db56124bbe064257167f6a (819 files, 510.97 MiB) subject='Auto sync batch 1/6 2026-12-29T11:31:40Z'
+[2026-12-29T11:31:48Z] [INFO] SPACE phase=after-commit-batch-01 freeMiB=2504.4 gitDirMiB=511.2
+[2026-12-29T11:31:48Z] [INFO] PUSH -> origin a13c2acfc528584eb5db56124bbe064257167f6a:refs/heads/main (no force)
+[2026-12-29T11:31:49Z] [GIT] Enumerating objects: 541, done.
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   0% (1/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   1% (6/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   2% (11/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   3% (17/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   4% (22/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   5% (28/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   6% (33/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   7% (38/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   8% (44/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:   9% (49/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  10% (55/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  11% (60/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  12% (65/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  13% (71/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  14% (76/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  15% (82/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  16% (87/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  17% (92/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  18% (98/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  19% (103/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  20% (109/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  21% (114/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  22% (120/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  23% (125/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  24% (130/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  25% (136/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  26% (141/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  27% (147/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  28% (152/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  29% (157/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  30% (163/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  31% (168/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  32% (174/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  33% (179/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  34% (184/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  35% (190/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  36% (195/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  37% (201/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  38% (206/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  39% (211/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  40% (217/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  41% (222/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  42% (228/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  43% (233/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  44% (239/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  45% (244/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  46% (249/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  47% (255/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  48% (260/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  49% (266/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  50% (271/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  51% (276/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  52% (282/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  53% (287/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  54% (293/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  55% (298/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  56% (303/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  57% (309/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  58% (314/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  59% (320/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  60% (325/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  61% (331/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  62% (336/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  63% (341/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  64% (347/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  65% (352/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  66% (358/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  67% (363/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  68% (368/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  69% (374/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  70% (379/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  71% (385/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  72% (390/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  73% (395/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  74% (401/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  75% (406/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  76% (412/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  77% (417/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  78% (422/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  79% (428/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  80% (433/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  81% (439/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  82% (444/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  83% (450/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  84% (455/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  85% (460/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  86% (466/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  87% (471/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  88% (477/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  89% (482/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  90% (487/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  91% (493/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  92% (498/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  93% (504/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  94% (509/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  95% (514/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  96% (520/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  97% (525/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  98% (531/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects:  99% (536/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects: 100% (541/541)
+[2026-12-29T11:31:49Z] [GIT] Counting objects: 100% (541/541), done.
+[2026-12-29T11:31:49Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   0% (1/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   1% (6/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   2% (11/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   3% (16/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   4% (22/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   5% (27/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   6% (32/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   7% (37/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   8% (43/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:   9% (48/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  10% (53/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  11% (58/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  12% (64/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  13% (69/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  14% (74/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  15% (79/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  16% (85/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  17% (90/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  18% (95/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  19% (100/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  20% (106/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  21% (111/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  22% (116/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  23% (121/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  24% (127/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  25% (132/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  26% (137/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  27% (143/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  28% (148/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  29% (153/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  30% (158/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  31% (164/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  32% (169/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  33% (174/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  34% (179/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  35% (185/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  36% (190/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  37% (195/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  38% (200/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  39% (206/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  40% (211/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  41% (216/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  42% (221/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  43% (227/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  44% (232/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  45% (237/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  46% (242/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  47% (248/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  48% (253/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  49% (258/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  50% (263/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  51% (269/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  52% (274/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  53% (279/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  54% (285/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  55% (290/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  56% (295/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  57% (300/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  58% (306/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  59% (311/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  60% (316/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  61% (321/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  62% (327/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  63% (332/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  64% (337/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  65% (342/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  66% (348/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  67% (353/526)
+[2026-12-29T11:31:49Z] [GIT] Compressing objects:  68% (358/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  69% (363/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  70% (369/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  71% (374/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  71% (376/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  72% (379/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  73% (384/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  74% (390/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  75% (395/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  76% (400/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  77% (406/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  78% (411/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  79% (416/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  80% (421/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  81% (427/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  82% (432/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  83% (437/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  84% (442/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  85% (448/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  86% (453/526)
+[2026-12-29T11:31:50Z] [GIT] Compressing objects:  87% (458/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  88% (463/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  89% (469/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  90% (474/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  91% (479/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  92% (484/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  93% (490/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  94% (495/526)
+[2026-12-29T11:31:51Z] [GIT] Compressing objects:  95% (500/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects:  96% (505/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects:  97% (511/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects:  98% (516/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects:  99% (521/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects:  99% (522/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects: 100% (526/526)
+[2026-12-29T11:31:52Z] [GIT] Compressing objects: 100% (526/526), done.
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   0% (1/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   1% (6/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   2% (11/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   3% (17/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   4% (24/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   5% (28/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   6% (34/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   7% (38/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   8% (44/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:   9% (49/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:  10% (55/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:  11% (61/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:  12% (65/541)
+[2026-12-29T11:31:52Z] [GIT] Writing objects:  13% (71/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:52Z] [GIT] Writing objects:  14% (76/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  15% (83/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  16% (88/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  17% (92/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  18% (98/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  19% (103/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  20% (109/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  21% (114/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  22% (120/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  22% (121/541), 51.30 MiB | 98.25 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  23% (125/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  24% (130/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  25% (136/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  26% (142/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  27% (147/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  28% (152/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  29% (157/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  30% (163/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  31% (168/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  32% (174/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  33% (179/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  34% (184/541), 90.22 MiB | 88.09 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  35% (190/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  36% (195/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  37% (201/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:53Z] [GIT] Writing objects:  38% (206/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  39% (211/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  40% (219/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  41% (222/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  42% (229/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  42% (230/541), 114.09 MiB | 73.99 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  43% (234/541), 177.07 MiB | 86.68 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  44% (239/541), 177.07 MiB | 86.68 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  45% (244/541), 177.07 MiB | 86.68 MiB/s
+[2026-12-29T11:31:54Z] [GIT] Writing objects:  46% (249/541), 177.07 MiB | 86.68 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  47% (255/541), 239.42 MiB | 94.16 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  48% (260/541), 239.42 MiB | 94.16 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  49% (266/541), 239.42 MiB | 94.16 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  49% (270/541), 239.42 MiB | 94.16 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  50% (271/541), 239.42 MiB | 94.16 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  51% (276/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  52% (282/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  53% (287/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  54% (293/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  55% (298/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  56% (303/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  57% (309/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  58% (314/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:55Z] [GIT] Writing objects:  59% (320/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:56Z] [GIT] Writing objects:  60% (326/541), 317.65 MiB | 104.40 MiB/s
+[2026-12-29T11:31:56Z] [GIT] Writing objects:  61% (331/541), 328.27 MiB | 92.36 MiB/s
+[2026-12-29T11:31:56Z] [GIT] Writing objects:  61% (333/541), 331.77 MiB | 81.75 MiB/s
+[2026-12-29T11:31:56Z] [GIT] Writing objects:  62% (336/541), 331.77 MiB | 81.75 MiB/s
+[2026-12-29T11:31:57Z] [GIT] Writing objects:  63% (341/541), 331.77 MiB | 81.75 MiB/s
+[2026-12-29T11:31:57Z] [GIT] Writing objects:  64% (348/541), 334.14 MiB | 72.65 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  65% (353/541), 338.64 MiB | 61.95 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  66% (358/541), 343.76 MiB | 53.85 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  67% (363/541), 343.76 MiB | 53.85 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  67% (365/541), 343.76 MiB | 53.85 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  68% (368/541), 343.76 MiB | 53.85 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  69% (375/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  70% (379/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  71% (385/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  72% (390/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  73% (395/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  74% (401/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  75% (406/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  76% (412/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  77% (417/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  78% (422/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  79% (428/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  80% (433/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  81% (439/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  82% (444/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  83% (450/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  84% (455/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  85% (460/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  86% (466/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  87% (471/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  88% (477/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  89% (482/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  90% (487/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  91% (493/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  92% (498/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  93% (504/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  94% (509/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  95% (514/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  96% (520/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  97% (525/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  98% (531/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects:  99% (536/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects: 100% (541/541), 346.58 MiB | 49.48 MiB/s
+[2026-12-29T11:31:58Z] [GIT] Writing objects: 100% (541/541), 348.96 MiB | 55.50 MiB/s, done.
+[2026-12-29T11:31:58Z] [GIT] Total 541 (delta 278), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   0% (0/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   1% (3/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   2% (6/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   3% (9/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   4% (12/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   5% (14/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   6% (17/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   7% (20/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   8% (23/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:   9% (26/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  10% (28/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  11% (31/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  12% (34/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  13% (37/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  14% (39/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  15% (42/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  16% (45/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  17% (48/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  18% (51/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  19% (53/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  20% (56/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  21% (59/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  22% (62/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  23% (64/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  24% (67/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  25% (70/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  26% (73/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  27% (76/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  28% (78/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  29% (81/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  30% (84/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  31% (87/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  32% (89/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  33% (92/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  34% (95/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  35% (98/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  36% (101/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  37% (103/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  38% (106/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  39% (109/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  40% (112/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  41% (114/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  42% (117/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  43% (120/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  44% (123/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  45% (126/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  46% (128/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  47% (131/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  48% (134/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  49% (137/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  50% (139/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  51% (142/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  52% (145/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  53% (148/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  54% (151/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  55% (153/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  56% (156/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  57% (159/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  58% (162/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  59% (165/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  60% (167/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  61% (170/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  62% (173/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  63% (176/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  64% (178/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  65% (181/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  66% (184/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  67% (187/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  68% (190/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  69% (192/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  70% (195/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  71% (198/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  72% (201/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  73% (203/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  74% (206/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  75% (209/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  76% (212/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  77% (215/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  78% (217/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  79% (220/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  80% (223/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  81% (226/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  82% (228/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  83% (231/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  84% (234/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  85% (237/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  86% (240/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  87% (242/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  88% (245/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  89% (248/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  90% (251/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  91% (253/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  92% (256/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  93% (259/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  94% (262/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  95% (265/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  96% (267/278)
+[2026-12-29T11:33:54Z] [GIT] remote: Resolving deltas:  97% (270/278)
+[2026-12-29T11:33:55Z] [GIT] remote: Resolving deltas:  98% (273/278)
+[2026-12-29T11:33:55Z] [GIT] remote: Resolving deltas:  99% (276/278)
+[2026-12-29T11:33:55Z] [GIT] remote: Resolving deltas: 100% (278/278)
+[2026-12-29T11:33:55Z] [GIT] remote: Resolving deltas: 100% (278/278), done.
+[2026-12-29T11:34:01Z] [GIT] remote:
+[2026-12-29T11:34:01Z] [GIT] remote: Create a pull request for 'main' on GitHub by visiting:
+[2026-12-29T11:34:01Z] [GIT] remote:      https://github.com/Mr-J-D-J/Structure-1/pull/new/main
+[2026-12-29T11:34:01Z] [GIT] remote:
+[2026-12-29T11:34:02Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:34:02Z] [GIT] *	a13c2acfc528584eb5db56124bbe064257167f6a:refs/heads/main	[new branch]
+[2026-12-29T11:34:02Z] [GIT] Done
+[2026-12-29T11:34:02Z] [INFO] PUSH exit=0 elapsed=133.7s for a13c2acfc528584eb5db56124bbe064257167f6a
+[2026-12-29T11:34:03Z] [INFO] SPACE phase=after-push-batch-01 freeMiB=2497 gitDirMiB=511.2
+[2026-12-29T11:34:03Z] [OK] Batch 1/6: pushed and verified on origin/main at a13c2acfc528584eb5db56124bbe064257167f6a; freeMiB=2497
+[2026-12-29T11:34:03Z] [INFO] Batch 2/6: start files=159 bytes=535937024 (511.11 MiB); freeMiB=2497; projectedFreeMiB=1901.4
+[2026-12-29T11:34:03Z] [INFO] Batch 2/6: staging 159 explicit paths (511.11 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-02.paths
+[2026-12-29T11:34:11Z] [INFO] Batch 2/6: add done in 7.8s; staged=159 files
+[2026-12-29T11:34:11Z] [OK] Batch 2/6: committed 6de29292357861a75e350d35cde4612d9e54670a (159 files, 511.11 MiB) subject='Auto sync batch 2/6 2026-12-29T11:34:03Z'
+[2026-12-29T11:34:11Z] [INFO] SPACE phase=after-commit-batch-02 freeMiB=1984.6 gitDirMiB=1022.4
+[2026-12-29T11:34:11Z] [INFO] PUSH -> origin 6de29292357861a75e350d35cde4612d9e54670a:refs/heads/main (no force)
+[2026-12-29T11:34:11Z] [GIT] Enumerating objects: 140, done.
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   0% (1/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   1% (2/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   2% (3/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   3% (5/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   4% (6/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   5% (7/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   6% (9/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   7% (10/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   8% (12/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:   9% (13/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  10% (14/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  11% (16/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  12% (17/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  13% (19/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  14% (20/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  15% (21/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  16% (23/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  17% (24/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  18% (26/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  19% (27/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  20% (28/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  21% (30/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  22% (31/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  23% (33/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  24% (34/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  25% (35/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  26% (37/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  27% (38/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  28% (40/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  29% (41/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  30% (42/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  31% (44/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  32% (45/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  33% (47/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  34% (48/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  35% (49/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  36% (51/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  37% (52/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  38% (54/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  39% (55/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  40% (56/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  41% (58/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  42% (59/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  43% (61/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  44% (62/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  45% (63/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  46% (65/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  47% (66/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  48% (68/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  49% (69/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  50% (70/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  51% (72/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  52% (73/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  53% (75/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  54% (76/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  55% (77/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  56% (79/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  57% (80/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  58% (82/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  59% (83/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  60% (84/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  61% (86/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  62% (87/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  63% (89/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  64% (90/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  65% (91/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  66% (93/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  67% (94/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  68% (96/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  69% (97/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  70% (98/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  71% (100/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  72% (101/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  73% (103/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  74% (104/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  75% (105/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  76% (107/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  77% (108/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  78% (110/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  79% (111/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  80% (112/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  81% (114/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  82% (115/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  83% (117/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  84% (118/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  85% (119/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  86% (121/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  87% (122/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  88% (124/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  89% (125/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  90% (126/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  91% (128/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  92% (129/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  93% (131/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  94% (132/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  95% (133/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  96% (135/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  97% (136/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  98% (138/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects:  99% (139/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects: 100% (140/140)
+[2026-12-29T11:34:11Z] [GIT] Counting objects: 100% (140/140), done.
+[2026-12-29T11:34:11Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   0% (1/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   1% (2/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   2% (3/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   3% (5/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   4% (6/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   5% (7/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   6% (9/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   7% (10/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   8% (11/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:   9% (13/135)
+[2026-12-29T11:34:11Z] [GIT] Compressing objects:  10% (14/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  11% (15/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  12% (17/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  13% (18/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  14% (19/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  15% (21/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  16% (22/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  17% (23/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  18% (25/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  19% (26/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  20% (27/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  21% (29/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  22% (30/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  23% (32/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  24% (33/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  25% (34/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  26% (36/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  27% (37/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  28% (38/135)
+[2026-12-29T11:34:12Z] [GIT] Compressing objects:  29% (40/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  30% (41/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  31% (42/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  32% (44/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  33% (45/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  34% (46/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  35% (48/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  36% (49/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  37% (50/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  38% (52/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  39% (53/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  40% (54/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  41% (56/135)
+[2026-12-29T11:34:13Z] [GIT] Compressing objects:  42% (57/135)
+[2026-12-29T11:34:14Z] [GIT] Compressing objects:  43% (59/135)
+[2026-12-29T11:34:14Z] [GIT] Compressing objects:  44% (60/135)
+[2026-12-29T11:34:14Z] [GIT] Compressing objects:  45% (61/135)
+[2026-12-29T11:34:14Z] [GIT] Compressing objects:  46% (63/135)
+[2026-12-29T11:34:15Z] [GIT] Compressing objects:  47% (64/135)
+[2026-12-29T11:34:15Z] [GIT] Compressing objects:  48% (65/135)
+[2026-12-29T11:34:15Z] [GIT] Compressing objects:  49% (67/135)
+[2026-12-29T11:34:15Z] [GIT] Compressing objects:  50% (68/135)
+[2026-12-29T11:34:15Z] [GIT] Compressing objects:  51% (69/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  52% (71/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  53% (72/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  54% (73/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  55% (75/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  56% (76/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  57% (77/135)
+[2026-12-29T11:34:16Z] [GIT] Compressing objects:  58% (79/135)
+[2026-12-29T11:34:17Z] [GIT] Compressing objects:  59% (80/135)
+[2026-12-29T11:34:17Z] [GIT] Compressing objects:  60% (81/135)
+[2026-12-29T11:34:17Z] [GIT] Compressing objects:  61% (83/135)
+[2026-12-29T11:34:17Z] [GIT] Compressing objects:  62% (84/135)
+[2026-12-29T11:34:17Z] [GIT] Compressing objects:  63% (86/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  64% (87/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  65% (88/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  65% (89/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  66% (90/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  67% (91/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  68% (92/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  69% (94/135)
+[2026-12-29T11:34:18Z] [GIT] Compressing objects:  70% (95/135)
+[2026-12-29T11:34:19Z] [GIT] Compressing objects:  71% (96/135)
+[2026-12-29T11:34:19Z] [GIT] Compressing objects:  72% (98/135)
+[2026-12-29T11:34:19Z] [GIT] Compressing objects:  73% (99/135)
+[2026-12-29T11:34:19Z] [GIT] Compressing objects:  74% (100/135)
+[2026-12-29T11:34:19Z] [GIT] Compressing objects:  75% (102/135)
+[2026-12-29T11:34:20Z] [GIT] Compressing objects:  76% (103/135)
+[2026-12-29T11:34:20Z] [GIT] Compressing objects:  77% (104/135)
+[2026-12-29T11:34:20Z] [GIT] Compressing objects:  78% (106/135)
+[2026-12-29T11:34:20Z] [GIT] Compressing objects:  79% (107/135)
+[2026-12-29T11:34:21Z] [GIT] Compressing objects:  80% (108/135)
+[2026-12-29T11:34:21Z] [GIT] Compressing objects:  80% (109/135)
+[2026-12-29T11:34:21Z] [GIT] Compressing objects:  81% (110/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  82% (111/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  83% (113/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  84% (114/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  85% (115/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  86% (117/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  87% (118/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  88% (119/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  89% (121/135)
+[2026-12-29T11:34:22Z] [GIT] Compressing objects:  90% (122/135)
+[2026-12-29T11:34:23Z] [GIT] Compressing objects:  91% (123/135)
+[2026-12-29T11:34:23Z] [GIT] Compressing objects:  92% (125/135)
+[2026-12-29T11:34:23Z] [GIT] Compressing objects:  93% (126/135)
+[2026-12-29T11:34:23Z] [GIT] Compressing objects:  94% (127/135)
+[2026-12-29T11:34:23Z] [GIT] Compressing objects:  95% (129/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects:  96% (130/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects:  97% (131/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects:  98% (133/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects:  99% (134/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects: 100% (135/135)
+[2026-12-29T11:34:24Z] [GIT] Compressing objects: 100% (135/135), done.
+[2026-12-29T11:34:24Z] [GIT] Writing objects:   0% (1/135)
+[2026-12-29T11:34:24Z] [GIT] Writing objects:   1% (2/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   2% (3/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   4% (6/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   5% (7/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   6% (9/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   8% (11/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:   9% (13/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  10% (14/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  11% (15/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  14% (19/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  15% (21/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  16% (22/135)
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  17% (23/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  18% (25/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  20% (27/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  22% (30/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  23% (32/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  24% (33/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:25Z] [GIT] Writing objects:  25% (34/135), 68.35 MiB | 136.58 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  25% (35/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  26% (36/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  27% (37/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  28% (38/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  29% (40/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  31% (43/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  32% (44/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  33% (45/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  34% (46/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  36% (49/135), 123.90 MiB | 123.83 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  37% (50/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  38% (52/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  39% (53/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  40% (54/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  42% (57/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  43% (59/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:26Z] [GIT] Writing objects:  44% (60/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  45% (61/135), 182.88 MiB | 121.88 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  47% (64/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  48% (65/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  49% (67/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  50% (68/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  51% (69/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  52% (71/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  53% (72/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  54% (73/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  55% (75/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  56% (76/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  57% (78/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  58% (79/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  59% (80/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  60% (81/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  61% (83/135), 252.54 MiB | 125.57 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  62% (84/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  63% (86/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  64% (87/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  65% (88/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  66% (90/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  68% (92/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  69% (94/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  70% (95/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  71% (96/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  72% (98/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  73% (99/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:27Z] [GIT] Writing objects:  74% (100/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  75% (102/135), 355.14 MiB | 141.42 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  77% (104/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  78% (106/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  79% (107/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  80% (108/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  81% (110/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  82% (111/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  83% (113/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  84% (114/135), 435.05 MiB | 143.87 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  85% (115/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  86% (117/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  88% (119/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  89% (121/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  90% (122/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:28Z] [GIT] Writing objects:  91% (123/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  92% (125/135), 438.55 MiB | 124.45 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  92% (125/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  93% (126/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  94% (127/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  95% (129/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  96% (130/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  97% (131/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  98% (133/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects:  99% (134/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects: 100% (135/135), 442.98 MiB | 108.71 MiB/s
+[2026-12-29T11:34:29Z] [GIT] Writing objects: 100% (135/135), 446.19 MiB | 99.65 MiB/s, done.
+[2026-12-29T11:34:29Z] [GIT] Total 135 (delta 53), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   0% (0/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   1% (1/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   3% (2/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   5% (3/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   7% (4/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:   9% (5/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  11% (6/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  13% (7/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  15% (8/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  16% (9/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  18% (10/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  20% (11/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  22% (12/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  24% (13/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  26% (14/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  28% (15/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  30% (16/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  32% (17/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  33% (18/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  35% (19/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  37% (20/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  39% (21/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  41% (22/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  43% (23/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  45% (24/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  47% (25/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  49% (26/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  50% (27/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  52% (28/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  54% (29/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  56% (30/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  58% (31/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  60% (32/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  62% (33/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  64% (34/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  66% (35/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  67% (36/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  69% (37/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  71% (38/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  73% (39/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  75% (40/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  77% (41/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  79% (42/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  81% (43/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  83% (44/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  84% (45/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  86% (46/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  88% (47/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  90% (48/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  92% (49/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  94% (50/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  96% (51/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas:  98% (52/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas: 100% (53/53)
+[2026-12-29T11:35:49Z] [GIT] remote: Resolving deltas: 100% (53/53), completed with 4 local objects.
+[2026-12-29T11:35:57Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:35:57Z] [GIT]  	6de29292357861a75e350d35cde4612d9e54670a:refs/heads/main	a13c2ac..6de2929
+[2026-12-29T11:35:57Z] [GIT] Done
+[2026-12-29T11:35:57Z] [INFO] PUSH exit=0 elapsed=106.7s for 6de29292357861a75e350d35cde4612d9e54670a
+[2026-12-29T11:35:59Z] [INFO] SPACE phase=after-push-batch-02 freeMiB=1991.1 gitDirMiB=1022.4
+[2026-12-29T11:35:59Z] [OK] Batch 2/6: pushed and verified on origin/main at 6de29292357861a75e350d35cde4612d9e54670a; freeMiB=1991.1
+[2026-12-29T11:35:59Z] [INFO] Batch 3/6: start files=1168 bytes=530963839 (506.37 MiB); freeMiB=1991.1; projectedFreeMiB=1400.5
+[2026-12-29T11:35:59Z] [INFO] Batch 3/6: staging 1168 explicit paths (506.37 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-03.paths
+[2026-12-29T11:36:07Z] [INFO] Batch 3/6: add done in 8.7s; staged=1168 files
+[2026-12-29T11:36:08Z] [OK] Batch 3/6: committed 5274a60a1f5ae61580ca411f5ede789e2f790363 (1168 files, 506.37 MiB) subject='Auto sync batch 3/6 2026-12-29T11:35:59Z'
+[2026-12-29T11:36:08Z] [INFO] SPACE phase=after-commit-batch-03 freeMiB=1482.1 gitDirMiB=1529
+[2026-12-29T11:36:08Z] [INFO] PUSH -> origin 5274a60a1f5ae61580ca411f5ede789e2f790363:refs/heads/main (no force)
+[2026-12-29T11:36:09Z] [GIT] Enumerating objects: 615, done.
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   0% (1/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   1% (7/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   2% (13/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   3% (19/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   4% (25/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   5% (31/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   6% (37/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   7% (44/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   8% (50/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:   9% (56/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  10% (62/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  11% (68/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  12% (74/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  13% (80/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  14% (87/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  15% (93/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  16% (99/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  17% (105/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  18% (111/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  19% (117/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  20% (123/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  21% (130/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  22% (136/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  23% (142/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  24% (148/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  25% (154/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  26% (160/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  27% (167/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  28% (173/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  29% (179/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  30% (185/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  31% (191/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  32% (197/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  33% (203/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  34% (210/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  35% (216/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  36% (222/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  37% (228/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  38% (234/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  39% (240/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  40% (246/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  41% (253/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  42% (259/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  43% (265/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  44% (271/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  45% (277/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  46% (283/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  47% (290/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  48% (296/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  49% (302/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  50% (308/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  51% (314/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  52% (320/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  53% (326/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  54% (333/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  55% (339/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  56% (345/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  57% (351/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  58% (357/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  59% (363/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  60% (369/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  61% (376/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  62% (382/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  63% (388/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  64% (394/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  65% (400/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  66% (406/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  67% (413/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  68% (419/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  69% (425/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  70% (431/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  71% (437/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  72% (443/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  73% (449/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  74% (456/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  75% (462/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  76% (468/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  77% (474/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  78% (480/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  79% (486/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  80% (492/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  81% (499/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  82% (505/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  83% (511/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  84% (517/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  85% (523/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  86% (529/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  87% (536/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  88% (542/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  89% (548/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  90% (554/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  91% (560/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  92% (566/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  93% (572/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  94% (579/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  95% (585/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  96% (591/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  97% (597/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  98% (603/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects:  99% (609/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects: 100% (615/615)
+[2026-12-29T11:36:09Z] [GIT] Counting objects: 100% (615/615), done.
+[2026-12-29T11:36:09Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   0% (1/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   1% (6/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   2% (12/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   3% (17/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   4% (23/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   5% (29/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   6% (34/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   7% (40/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   8% (46/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:   9% (51/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  10% (57/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  11% (63/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  12% (68/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  13% (74/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  14% (79/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  15% (85/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  16% (91/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  17% (96/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  18% (102/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  19% (108/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  20% (113/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  21% (119/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  22% (125/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  23% (130/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  24% (136/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  25% (141/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  26% (147/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  27% (153/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  28% (158/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  29% (164/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  30% (170/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  31% (175/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  32% (181/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  33% (187/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  34% (192/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  35% (198/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  36% (204/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  37% (209/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  38% (215/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  39% (220/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  40% (226/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  41% (232/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  42% (237/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  43% (243/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  44% (249/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  45% (254/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  46% (260/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  47% (266/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  48% (271/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  49% (277/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  50% (282/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  51% (288/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  52% (294/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  53% (299/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  54% (305/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  55% (311/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  56% (316/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  57% (322/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  58% (328/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  59% (333/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  60% (339/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  61% (345/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  62% (350/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  63% (356/564)
+[2026-12-29T11:36:09Z] [GIT] Compressing objects:  64% (361/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  65% (367/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  66% (373/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  67% (378/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  68% (384/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  69% (390/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  70% (395/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  71% (401/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  72% (407/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  73% (412/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  74% (418/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  75% (423/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  76% (429/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  76% (432/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  77% (435/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  78% (440/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  79% (446/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  80% (452/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  81% (457/564)
+[2026-12-29T11:36:10Z] [GIT] Compressing objects:  82% (463/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  83% (469/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  84% (474/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  85% (480/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  86% (486/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  87% (491/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  88% (497/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  89% (502/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  90% (508/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  91% (514/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  92% (519/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  92% (522/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  93% (525/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  94% (531/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  95% (536/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  96% (542/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  97% (548/564)
+[2026-12-29T11:36:11Z] [GIT] Compressing objects:  98% (553/564)
+[2026-12-29T11:36:12Z] [GIT] Compressing objects:  99% (559/564)
+[2026-12-29T11:36:12Z] [GIT] Compressing objects: 100% (564/564)
+[2026-12-29T11:36:12Z] [GIT] Compressing objects: 100% (564/564), done.
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   0% (1/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   1% (7/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   2% (13/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   3% (19/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   4% (25/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   5% (31/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   6% (38/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   7% (43/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   8% (49/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:   9% (56/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:  10% (63/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:  11% (68/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:  12% (74/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:  13% (80/612)
+[2026-12-29T11:36:12Z] [GIT] Writing objects:  14% (86/612), 70.41 MiB | 140.70 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  15% (92/612), 70.41 MiB | 140.70 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  16% (98/612), 70.41 MiB | 140.70 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  16% (103/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  17% (105/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  18% (111/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  19% (117/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  20% (123/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  21% (129/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  22% (135/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  23% (141/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  24% (147/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  25% (153/612), 156.01 MiB | 155.95 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  26% (160/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  27% (166/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  28% (173/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  29% (178/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  30% (184/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  31% (190/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  32% (196/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  33% (202/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:13Z] [GIT] Writing objects:  34% (209/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  35% (215/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  36% (223/612), 181.07 MiB | 120.43 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  36% (225/612), 211.49 MiB | 105.20 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  37% (229/612), 211.49 MiB | 105.20 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  38% (233/612), 211.49 MiB | 105.20 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  39% (239/612), 211.49 MiB | 105.20 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  40% (247/612), 211.49 MiB | 105.20 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  41% (251/612), 277.72 MiB | 110.16 MiB/s
+[2026-12-29T11:36:14Z] [GIT] Writing objects:  42% (258/612), 277.72 MiB | 110.16 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  43% (264/612), 277.72 MiB | 110.16 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  44% (270/612), 277.72 MiB | 110.16 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  44% (270/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  45% (276/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  46% (282/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  47% (288/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  48% (294/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  49% (300/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  50% (306/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  51% (313/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  52% (319/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  53% (325/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  54% (331/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  55% (337/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  56% (343/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  57% (349/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  58% (355/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  59% (362/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  60% (368/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  61% (374/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  62% (380/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  63% (386/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  64% (392/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  65% (398/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  66% (404/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  67% (411/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  68% (417/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  69% (423/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  70% (429/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  71% (435/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  72% (441/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  73% (447/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  74% (454/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  75% (459/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  76% (466/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  77% (472/612), 360.45 MiB | 118.89 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  78% (478/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  79% (485/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  80% (490/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  81% (496/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  82% (502/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  83% (508/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  84% (515/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  85% (521/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  86% (527/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  87% (534/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  88% (539/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  89% (545/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  90% (551/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  91% (557/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  92% (564/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  93% (570/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  94% (576/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  95% (582/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  96% (588/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:15Z] [GIT] Writing objects:  97% (594/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:16Z] [GIT] Writing objects:  98% (600/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:16Z] [GIT] Writing objects:  99% (606/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:16Z] [GIT] Writing objects:  99% (609/612), 368.94 MiB | 103.80 MiB/s
+[2026-12-29T11:36:16Z] [GIT] Writing objects: 100% (612/612), 437.36 MiB | 107.59 MiB/s
+[2026-12-29T11:36:16Z] [GIT] Writing objects: 100% (612/612), 456.11 MiB | 109.87 MiB/s, done.
+[2026-12-29T11:36:16Z] [GIT] Total 612 (delta 325), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   0% (0/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   1% (4/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   2% (7/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   3% (10/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   4% (13/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   5% (17/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   6% (20/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   7% (23/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   8% (26/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:   9% (30/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  10% (33/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  11% (36/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  12% (39/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  13% (43/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  14% (46/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  15% (49/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  16% (52/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  17% (56/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  18% (59/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  19% (62/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  20% (65/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  21% (69/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  22% (72/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  23% (75/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  24% (78/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  25% (82/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  26% (85/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  27% (88/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  28% (91/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  29% (95/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  30% (98/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  31% (101/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  32% (104/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  33% (108/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  34% (111/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  35% (114/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  36% (117/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  37% (121/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  38% (124/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  39% (127/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  40% (130/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  41% (134/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  42% (137/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  43% (140/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  44% (143/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  45% (147/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  46% (150/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  47% (153/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  48% (156/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  49% (160/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  50% (163/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  51% (166/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  52% (169/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  53% (173/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  54% (176/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  55% (179/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  56% (182/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  57% (186/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  58% (189/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  59% (192/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  60% (195/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  61% (199/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  62% (202/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  63% (205/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  64% (208/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  65% (212/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  66% (215/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  67% (218/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  68% (221/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  69% (225/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  70% (228/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  71% (231/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  72% (234/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  73% (238/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  74% (241/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  75% (244/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  76% (247/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  77% (251/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  78% (254/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  79% (257/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  80% (260/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  81% (264/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  82% (267/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  83% (270/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  84% (273/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  85% (277/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  86% (280/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  87% (283/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  88% (286/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  89% (290/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  90% (293/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  91% (296/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  92% (299/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  93% (303/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  94% (306/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  95% (309/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  96% (312/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  97% (316/325)
+[2026-12-29T11:37:48Z] [GIT] remote: Resolving deltas:  98% (319/325)
+[2026-12-29T11:37:49Z] [GIT] remote: Resolving deltas:  99% (322/325)
+[2026-12-29T11:37:49Z] [GIT] remote: Resolving deltas: 100% (325/325)
+[2026-12-29T11:37:49Z] [GIT] remote: Resolving deltas: 100% (325/325), completed with 1 local object.
+[2026-12-29T11:38:01Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:38:01Z] [GIT]  	5274a60a1f5ae61580ca411f5ede789e2f790363:refs/heads/main	6de2929..5274a60
+[2026-12-29T11:38:01Z] [GIT] Done
+[2026-12-29T11:38:01Z] [INFO] PUSH exit=0 elapsed=113.0s for 5274a60a1f5ae61580ca411f5ede789e2f790363
+[2026-12-29T11:38:02Z] [INFO] SPACE phase=after-push-batch-03 freeMiB=1446.2 gitDirMiB=1529
+[2026-12-29T11:38:02Z] [OK] Batch 3/6: pushed and verified on origin/main at 5274a60a1f5ae61580ca411f5ede789e2f790363; freeMiB=1446.2
+[2026-12-29T11:38:02Z] [INFO] Batch 4/6: start files=236 bytes=536420352 (511.57 MiB); freeMiB=1381.6; projectedFreeMiB=785.6
+[2026-12-29T11:38:02Z] [INFO] Batch 4/6: staging 236 explicit paths (511.57 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-04.paths
+[2026-12-29T11:38:11Z] [INFO] Batch 4/6: add done in 8.7s; staged=236 files
+[2026-12-29T11:38:11Z] [OK] Batch 4/6: committed db327267579a5ee5a084c2b97c7644df1fb4020c (236 files, 511.57 MiB) subject='Auto sync batch 4/6 2026-12-29T11:38:02Z'
+[2026-12-29T11:38:11Z] [INFO] SPACE phase=after-commit-batch-04 freeMiB=739.7 gitDirMiB=2040.7
+[2026-12-29T11:38:11Z] [INFO] PUSH -> origin db327267579a5ee5a084c2b97c7644df1fb4020c:refs/heads/main (no force)
+[2026-12-29T11:38:12Z] [GIT] Enumerating objects: 198, done.
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   0% (1/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   1% (2/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   2% (4/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   3% (6/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   4% (8/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   5% (10/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   6% (12/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   7% (14/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   8% (16/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:   9% (18/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  10% (20/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  11% (22/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  12% (24/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  13% (26/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  14% (28/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  15% (30/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  16% (32/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  17% (34/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  18% (36/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  19% (38/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  20% (40/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  21% (42/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  22% (44/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  23% (46/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  24% (48/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  25% (50/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  26% (52/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  27% (54/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  28% (56/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  29% (58/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  30% (60/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  31% (62/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  32% (64/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  33% (66/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  34% (68/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  35% (70/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  36% (72/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  37% (74/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  38% (76/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  39% (78/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  40% (80/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  41% (82/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  42% (84/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  43% (86/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  44% (88/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  45% (90/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  46% (92/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  47% (94/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  48% (96/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  49% (98/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  50% (99/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  51% (101/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  52% (103/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  53% (105/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  54% (107/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  55% (109/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  56% (111/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  57% (113/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  58% (115/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  59% (117/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  60% (119/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  61% (121/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  62% (123/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  63% (125/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  64% (127/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  65% (129/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  66% (131/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  67% (133/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  68% (135/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  69% (137/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  70% (139/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  71% (141/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  72% (143/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  73% (145/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  74% (147/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  75% (149/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  76% (151/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  77% (153/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  78% (155/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  79% (157/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  80% (159/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  81% (161/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  82% (163/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  83% (165/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  84% (167/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  85% (169/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  86% (171/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  87% (173/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  88% (175/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  89% (177/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  90% (179/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  91% (181/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  92% (183/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  93% (185/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  94% (187/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  95% (189/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  96% (191/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  97% (193/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  98% (195/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects:  99% (197/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects: 100% (198/198)
+[2026-12-29T11:38:12Z] [GIT] Counting objects: 100% (198/198), done.
+[2026-12-29T11:38:12Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   0% (1/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   1% (2/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   2% (4/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   3% (6/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   4% (8/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   5% (10/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   6% (12/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   7% (14/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   8% (16/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:   9% (18/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  10% (20/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  11% (22/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  12% (24/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  13% (26/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  14% (28/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  15% (30/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  16% (32/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  17% (34/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  18% (36/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  19% (38/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  20% (40/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  21% (42/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  22% (44/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  23% (46/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  24% (48/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  25% (49/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  26% (51/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  27% (53/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  28% (55/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  29% (57/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  30% (59/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  31% (61/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  32% (63/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  33% (65/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  34% (67/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  35% (69/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  36% (71/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  37% (73/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  38% (75/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  39% (77/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  40% (79/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  41% (81/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  42% (83/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  43% (85/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  44% (87/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  45% (89/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  46% (91/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  47% (93/196)
+[2026-12-29T11:38:12Z] [GIT] Compressing objects:  48% (95/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  49% (97/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  50% (98/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  51% (100/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  52% (102/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  53% (104/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  54% (106/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  55% (108/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  56% (110/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  57% (112/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  58% (114/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  59% (116/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  60% (118/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  61% (120/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  62% (122/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  62% (123/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  63% (124/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  64% (126/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  65% (128/196)
+[2026-12-29T11:38:13Z] [GIT] Compressing objects:  66% (130/196)
+[2026-12-29T11:38:14Z] [GIT] Compressing objects:  67% (132/196)
+[2026-12-29T11:38:14Z] [GIT] Compressing objects:  68% (134/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  69% (136/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  70% (138/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  71% (140/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  72% (142/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  73% (144/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  74% (146/196)
+[2026-12-29T11:38:15Z] [GIT] Compressing objects:  75% (147/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  76% (149/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  77% (151/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  78% (153/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  79% (155/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  80% (157/196)
+[2026-12-29T11:38:16Z] [GIT] Compressing objects:  80% (158/196)
+[2026-12-29T11:38:17Z] [GIT] Compressing objects:  81% (159/196)
+[2026-12-29T11:38:17Z] [GIT] Compressing objects:  82% (161/196)
+[2026-12-29T11:38:18Z] [GIT] Compressing objects:  83% (163/196)
+[2026-12-29T11:38:18Z] [GIT] Compressing objects:  84% (165/196)
+[2026-12-29T11:38:18Z] [GIT] Compressing objects:  84% (166/196)
+[2026-12-29T11:38:18Z] [GIT] Compressing objects:  85% (167/196)
+[2026-12-29T11:38:19Z] [GIT] Compressing objects:  86% (169/196)
+[2026-12-29T11:38:19Z] [GIT] Compressing objects:  86% (170/196)
+[2026-12-29T11:38:20Z] [GIT] Compressing objects:  87% (171/196)
+[2026-12-29T11:38:20Z] [GIT] Compressing objects:  88% (173/196)
+[2026-12-29T11:38:21Z] [GIT] Compressing objects:  88% (174/196)
+[2026-12-29T11:38:21Z] [GIT] Compressing objects:  89% (175/196)
+[2026-12-29T11:38:21Z] [GIT] Compressing objects:  89% (176/196)
+[2026-12-29T11:38:22Z] [GIT] Compressing objects:  90% (177/196)
+[2026-12-29T11:38:23Z] [GIT] Compressing objects:  90% (178/196)
+[2026-12-29T11:38:23Z] [GIT] Compressing objects:  91% (179/196)
+[2026-12-29T11:38:23Z] [GIT] Compressing objects:  91% (180/196)
+[2026-12-29T11:38:24Z] [GIT] Compressing objects:  92% (181/196)
+[2026-12-29T11:38:24Z] [GIT] Compressing objects:  92% (182/196)
+[2026-12-29T11:38:26Z] [GIT] Compressing objects:  93% (183/196)
+[2026-12-29T11:38:27Z] [GIT] Compressing objects:  93% (184/196)
+[2026-12-29T11:38:29Z] [GIT] Compressing objects:  94% (185/196)
+[2026-12-29T11:38:30Z] [GIT] Compressing objects:  95% (187/196)
+[2026-12-29T11:38:32Z] [GIT] Compressing objects:  96% (189/196)
+[2026-12-29T11:38:32Z] [GIT] Compressing objects:  97% (191/196)
+[2026-12-29T11:38:33Z] [GIT] Compressing objects:  97% (192/196)
+[2026-12-29T11:38:35Z] [GIT] Compressing objects:  98% (193/196)
+[2026-12-29T11:38:35Z] [GIT] Compressing objects:  98% (194/196)
+[2026-12-29T11:38:35Z] [GIT] Compressing objects:  99% (195/196)
+[2026-12-29T11:38:35Z] [GIT] Compressing objects: 100% (196/196)
+[2026-12-29T11:38:35Z] [GIT] Compressing objects: 100% (196/196), done.
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   0% (1/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   1% (2/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   2% (4/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   3% (6/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   4% (8/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   5% (10/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   6% (12/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   7% (14/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:   8% (16/196)
+[2026-12-29T11:38:35Z] [GIT] Writing objects:  10% (20/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  14% (28/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  15% (30/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  16% (32/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  17% (34/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  18% (36/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  19% (38/196), 90.72 MiB | 177.50 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  20% (40/196), 164.76 MiB | 161.85 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  21% (42/196), 164.76 MiB | 161.85 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  25% (49/196), 164.76 MiB | 161.85 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  26% (51/196), 164.76 MiB | 161.85 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  27% (54/196), 164.76 MiB | 161.85 MiB/s
+[2026-12-29T11:38:36Z] [GIT] Writing objects:  28% (55/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  29% (58/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  30% (59/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  31% (61/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  32% (63/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  33% (65/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  34% (67/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  35% (70/196), 220.37 MiB | 141.44 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  35% (70/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  37% (74/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  38% (76/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  39% (78/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  40% (80/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  41% (82/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  42% (83/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  43% (85/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  44% (88/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  45% (90/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  46% (91/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  47% (93/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  48% (95/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  49% (97/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  50% (98/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  51% (100/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  52% (102/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  53% (104/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  54% (106/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  55% (108/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:37Z] [GIT] Writing objects:  56% (110/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  57% (112/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  58% (114/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  59% (116/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  60% (119/196), 268.16 MiB | 127.51 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  61% (121/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  62% (123/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  63% (124/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  64% (126/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  65% (129/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  66% (131/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  67% (132/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  68% (134/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  69% (136/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  70% (138/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  71% (140/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  72% (142/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  73% (144/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  74% (146/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  75% (147/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  76% (149/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  77% (151/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  78% (153/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  79% (155/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  80% (157/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  81% (159/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  83% (163/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  84% (165/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  86% (169/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  87% (171/196), 269.60 MiB | 102.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  88% (173/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  90% (177/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  91% (179/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  92% (181/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:38Z] [GIT] Writing objects:  93% (183/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  94% (185/196), 300.34 MiB | 95.64 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  95% (187/196), 359.88 MiB | 98.60 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  96% (189/196), 359.88 MiB | 98.60 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  97% (191/196), 359.88 MiB | 98.60 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  98% (193/196), 359.88 MiB | 98.60 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects:  99% (195/196), 449.48 MiB | 108.31 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects: 100% (196/196), 449.48 MiB | 108.31 MiB/s
+[2026-12-29T11:38:39Z] [GIT] Writing objects: 100% (196/196), 466.61 MiB | 109.76 MiB/s, done.
+[2026-12-29T11:38:39Z] [GIT] Total 196 (delta 126), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   0% (0/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   1% (2/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   2% (3/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   3% (4/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   4% (6/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   5% (7/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   6% (8/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   7% (9/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   8% (11/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:   9% (12/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  10% (13/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  11% (14/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  12% (16/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  13% (17/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  14% (18/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  15% (19/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  16% (21/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  17% (22/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  18% (23/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  19% (24/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  20% (26/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  21% (27/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  22% (28/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  23% (29/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  24% (31/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  25% (32/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  26% (33/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  27% (35/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  28% (36/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  29% (37/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  30% (38/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  31% (40/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  32% (41/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  33% (42/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  34% (43/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  35% (45/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  36% (46/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  37% (47/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  38% (48/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  39% (50/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  40% (51/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  41% (52/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  42% (53/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  43% (55/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  44% (56/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  45% (57/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  46% (58/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  47% (60/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  48% (61/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  49% (62/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  50% (63/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  51% (65/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  52% (66/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  53% (67/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  54% (69/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  55% (70/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  56% (71/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  57% (72/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  58% (74/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  59% (75/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  60% (76/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  61% (77/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  62% (79/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  63% (80/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  64% (81/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  65% (82/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  66% (84/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  67% (85/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  68% (86/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  69% (87/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  70% (89/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  71% (90/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  72% (91/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  73% (92/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  74% (94/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  75% (95/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  76% (96/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  77% (98/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  78% (99/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  79% (100/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  80% (101/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  81% (103/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  82% (104/126)
+[2026-12-29T11:40:07Z] [GIT] remote: Resolving deltas:  83% (105/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  84% (106/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  85% (108/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  86% (109/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  87% (110/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  88% (111/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  89% (113/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  90% (114/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  91% (115/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  92% (116/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  93% (118/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  94% (119/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  95% (120/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  96% (121/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  97% (123/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  98% (124/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas:  99% (125/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas: 100% (126/126)
+[2026-12-29T11:40:08Z] [GIT] remote: Resolving deltas: 100% (126/126), completed with 1 local object.
+[2026-12-29T11:40:18Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:40:18Z] [GIT]  	db327267579a5ee5a084c2b97c7644df1fb4020c:refs/heads/main	5274a60..db32726
+[2026-12-29T11:40:18Z] [GIT] Done
+[2026-12-29T11:40:18Z] [INFO] PUSH exit=0 elapsed=126.9s for db327267579a5ee5a084c2b97c7644df1fb4020c
+[2026-12-29T11:40:19Z] [INFO] SPACE phase=after-push-batch-04 freeMiB=930.1 gitDirMiB=2040.7
+[2026-12-29T11:40:19Z] [OK] Batch 4/6: pushed and verified on origin/main at db327267579a5ee5a084c2b97c7644df1fb4020c; freeMiB=930.1
+[2026-12-29T11:40:19Z] [INFO] Batch 5/6: start files=1500 bytes=49774159 (47.47 MiB); freeMiB=930.1; projectedFreeMiB=816.7
+[2026-12-29T11:40:19Z] [INFO] Batch 5/6: staging 1500 explicit paths (47.47 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-05.paths
+[2026-12-29T11:40:21Z] [INFO] Batch 5/6: add done in 1.3s; staged=1500 files
+[2026-12-29T11:40:21Z] [OK] Batch 5/6: committed 34d8c69ff839741f0be5472dfb2f1f29117ec277 (1500 files, 47.47 MiB) subject='Auto sync batch 5/6 2026-12-29T11:40:19Z'
+[2026-12-29T11:40:21Z] [INFO] SPACE phase=after-commit-batch-05 freeMiB=887.7 gitDirMiB=2082.8
+[2026-12-29T11:40:21Z] [INFO] PUSH -> origin 34d8c69ff839741f0be5472dfb2f1f29117ec277:refs/heads/main (no force)
+[2026-12-29T11:40:22Z] [GIT] Enumerating objects: 105, done.
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   0% (1/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   1% (2/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   2% (3/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   3% (4/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   4% (5/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   5% (6/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   6% (7/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   7% (8/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   8% (9/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:   9% (10/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  10% (11/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  11% (12/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  12% (13/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  13% (14/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  14% (15/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  15% (16/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  16% (17/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  17% (18/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  18% (19/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  19% (20/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  20% (21/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  21% (23/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  22% (24/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  23% (25/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  24% (26/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  25% (27/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  26% (28/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  27% (29/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  28% (30/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  29% (31/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  30% (32/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  31% (33/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  32% (34/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  33% (35/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  34% (36/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  35% (37/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  36% (38/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  37% (39/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  38% (40/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  39% (41/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  40% (42/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  41% (44/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  42% (45/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  43% (46/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  44% (47/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  45% (48/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  46% (49/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  47% (50/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  48% (51/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  49% (52/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  50% (53/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  51% (54/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  52% (55/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  53% (56/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  54% (57/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  55% (58/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  56% (59/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  57% (60/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  58% (61/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  59% (62/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  60% (63/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  61% (65/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  62% (66/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  63% (67/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  64% (68/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  65% (69/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  66% (70/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  67% (71/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  68% (72/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  69% (73/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  70% (74/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  71% (75/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  72% (76/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  73% (77/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  74% (78/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  75% (79/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  76% (80/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  77% (81/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  78% (82/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  79% (83/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  80% (84/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  81% (86/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  82% (87/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  83% (88/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  84% (89/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  85% (90/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  86% (91/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  87% (92/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  88% (93/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  89% (94/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  90% (95/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  91% (96/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  92% (97/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  93% (98/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  94% (99/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  95% (100/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  96% (101/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  97% (102/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  98% (103/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects:  99% (104/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects: 100% (105/105)
+[2026-12-29T11:40:22Z] [GIT] Counting objects: 100% (105/105), done.
+[2026-12-29T11:40:22Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   1% (1/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   2% (2/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   3% (3/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   4% (4/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   5% (5/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   6% (6/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   7% (7/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   8% (8/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:   9% (9/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  10% (10/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  11% (11/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  12% (12/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  13% (13/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  14% (14/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  15% (15/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  16% (16/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  17% (17/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  18% (18/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  19% (19/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  20% (20/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  21% (21/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  22% (22/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  23% (23/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  24% (24/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  25% (25/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  26% (26/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  27% (27/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  28% (28/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  29% (29/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  30% (30/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  31% (31/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  32% (32/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  33% (33/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  34% (34/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  35% (35/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  36% (36/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  37% (37/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  38% (38/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  39% (39/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  40% (40/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  41% (41/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  42% (42/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  43% (43/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  44% (44/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  45% (45/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  46% (46/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  47% (47/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  48% (48/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  49% (49/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  50% (50/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  51% (51/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  52% (52/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  53% (53/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  54% (54/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  55% (55/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  56% (56/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  57% (57/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  58% (58/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  59% (59/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  60% (60/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  61% (61/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  62% (62/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  63% (63/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  64% (64/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  65% (65/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  66% (66/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  67% (67/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  68% (68/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  69% (69/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  70% (70/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  71% (71/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  72% (72/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  73% (73/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  74% (74/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  75% (75/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  76% (76/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  77% (77/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  78% (78/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  79% (79/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  80% (80/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  81% (81/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  82% (82/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  83% (83/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  84% (84/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  85% (85/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  86% (86/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  87% (87/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  88% (88/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  89% (89/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  90% (90/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  91% (91/99)
+[2026-12-29T11:40:22Z] [GIT] Compressing objects:  92% (92/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  93% (93/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  94% (94/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  95% (95/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  96% (96/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  97% (97/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects:  98% (98/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects: 100% (99/99)
+[2026-12-29T11:40:23Z] [GIT] Compressing objects: 100% (99/99), done.
+[2026-12-29T11:40:23Z] [GIT] Writing objects:   0% (1/103)
+[2026-12-29T11:40:23Z] [GIT] Writing objects:   1% (2/103)
+[2026-12-29T11:40:23Z] [GIT] Writing objects:   2% (3/103)
+[2026-12-29T11:40:23Z] [GIT] Writing objects:   3% (4/103)
+[2026-12-29T11:40:23Z] [GIT] Writing objects:   6% (7/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:   8% (9/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  12% (13/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  14% (15/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  16% (17/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  18% (19/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  20% (21/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  21% (22/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  23% (24/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  25% (26/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  26% (27/103)
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  28% (29/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  29% (30/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  31% (32/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  33% (34/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  35% (37/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  36% (38/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  38% (40/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  39% (41/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  41% (43/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  43% (45/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  45% (47/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  46% (48/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  47% (49/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  48% (50/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  49% (51/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  50% (52/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  51% (53/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  52% (54/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  53% (55/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  54% (56/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  55% (57/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  56% (58/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  57% (59/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  58% (60/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  59% (61/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  60% (62/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  61% (63/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  62% (64/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  63% (65/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  65% (67/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  66% (68/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  67% (70/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  68% (71/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  69% (72/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  70% (73/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  71% (74/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  72% (75/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  73% (76/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  74% (77/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  75% (78/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  76% (79/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  77% (80/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  78% (81/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  79% (82/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  80% (83/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  81% (84/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  82% (85/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  83% (86/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  85% (88/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  86% (89/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  87% (90/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  88% (91/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  89% (92/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  90% (93/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  92% (95/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  93% (96/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  95% (98/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  96% (99/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  97% (100/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects:  99% (102/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects: 100% (103/103), 4.69 MiB | 9.05 MiB/s
+[2026-12-29T11:40:24Z] [GIT] Writing objects: 100% (103/103), 14.59 MiB | 19.98 MiB/s, done.
+[2026-12-29T11:40:24Z] [GIT] Total 103 (delta 49), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:   0% (0/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:   2% (1/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:   4% (2/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:   6% (3/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:   8% (4/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  10% (5/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  12% (6/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  14% (7/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  16% (8/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  18% (9/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  20% (10/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  22% (11/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  24% (12/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  26% (13/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  28% (14/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  30% (15/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  32% (16/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  34% (17/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  36% (18/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  38% (19/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  40% (20/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  42% (21/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  44% (22/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  46% (23/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  48% (24/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  51% (25/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  53% (26/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  55% (27/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  57% (28/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  59% (29/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  61% (30/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  63% (31/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  65% (32/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  67% (33/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  69% (34/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  71% (35/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  73% (36/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  75% (37/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  77% (38/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  79% (39/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  81% (40/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  83% (41/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  85% (42/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  87% (43/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  89% (44/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  91% (45/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  93% (46/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  95% (47/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas:  97% (48/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas: 100% (49/49)
+[2026-12-29T11:40:28Z] [GIT] remote: Resolving deltas: 100% (49/49), completed with 2 local objects.
+[2026-12-29T11:40:29Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:40:29Z] [GIT]  	34d8c69ff839741f0be5472dfb2f1f29117ec277:refs/heads/main	db32726..34d8c69
+[2026-12-29T11:40:29Z] [GIT] Done
+[2026-12-29T11:40:29Z] [INFO] PUSH exit=0 elapsed=8.1s for 34d8c69ff839741f0be5472dfb2f1f29117ec277
+[2026-12-29T11:40:30Z] [INFO] SPACE phase=after-push-batch-05 freeMiB=887.2 gitDirMiB=2082.8
+[2026-12-29T11:40:30Z] [OK] Batch 5/6: pushed and verified on origin/main at 34d8c69ff839741f0be5472dfb2f1f29117ec277; freeMiB=887.2
+[2026-12-29T11:40:30Z] [INFO] Batch 6/6: start files=349 bytes=1425422 (1.36 MiB); freeMiB=887.2; projectedFreeMiB=821.8
+[2026-12-29T11:40:30Z] [INFO] Batch 6/6: staging 349 explicit paths (1.36 MiB) via NUL pathspec file E:\save-sync-save-copy\联机\.git\savesync-seed\batch-06.paths
+[2026-12-29T11:40:31Z] [INFO] Batch 6/6: add done in 0.2s; staged=349 files
+[2026-12-29T11:40:31Z] [OK] Batch 6/6: committed 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a (349 files, 1.36 MiB) subject='Auto sync batch 6/6 2026-12-29T11:40:30Z'
+[2026-12-29T11:40:31Z] [INFO] SPACE phase=after-commit-batch-06 freeMiB=887.1 gitDirMiB=2083
+[2026-12-29T11:40:31Z] [INFO] PUSH -> origin 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a:refs/heads/main (no force)
+[2026-12-29T11:40:32Z] [GIT] Enumerating objects: 6, done.
+[2026-12-29T11:40:32Z] [GIT] Counting objects:  16% (1/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects:  33% (2/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects:  50% (3/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects:  66% (4/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects:  83% (5/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects: 100% (6/6)
+[2026-12-29T11:40:32Z] [GIT] Counting objects: 100% (6/6), done.
+[2026-12-29T11:40:32Z] [GIT] Delta compression using up to 16 threads
+[2026-12-29T11:40:32Z] [GIT] Compressing objects:  33% (1/3)
+[2026-12-29T11:40:32Z] [GIT] Compressing objects:  66% (2/3)
+[2026-12-29T11:40:32Z] [GIT] Compressing objects: 100% (3/3)
+[2026-12-29T11:40:32Z] [GIT] Compressing objects: 100% (3/3), done.
+[2026-12-29T11:40:32Z] [GIT] Writing objects:  25% (1/4)
+[2026-12-29T11:40:32Z] [GIT] Writing objects:  50% (2/4)
+[2026-12-29T11:40:32Z] [GIT] Writing objects:  75% (3/4)
+[2026-12-29T11:40:32Z] [GIT] Writing objects: 100% (4/4)
+[2026-12-29T11:40:32Z] [GIT] Writing objects: 100% (4/4), 2.49 KiB | 2.49 MiB/s, done.
+[2026-12-29T11:40:32Z] [GIT] Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-29T11:40:33Z] [GIT] remote: Resolving deltas:   0% (0/2)
+[2026-12-29T11:40:33Z] [GIT] remote: Resolving deltas:  50% (1/2)
+[2026-12-29T11:40:33Z] [GIT] remote: Resolving deltas: 100% (2/2)
+[2026-12-29T11:40:33Z] [GIT] remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+[2026-12-29T11:40:33Z] [GIT] To https://github.com/Mr-J-D-J/Structure-1.git
+[2026-12-29T11:40:33Z] [GIT]  	4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a:refs/heads/main	34d8c69..4678a4d
+[2026-12-29T11:40:33Z] [GIT] Done
+[2026-12-29T11:40:33Z] [INFO] PUSH exit=0 elapsed=1.7s for 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:40:34Z] [INFO] SPACE phase=after-push-batch-06 freeMiB=887.1 gitDirMiB=2083
+[2026-12-29T11:40:34Z] [OK] Batch 6/6: pushed and verified on origin/main at 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a; freeMiB=887.1
+[2026-12-29T11:40:35Z] [INFO] Local history (6 commits):
+[2026-12-29T11:40:35Z] [INFO]   4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a Auto sync batch 6/6 2026-12-29T11:40:30Z
+[2026-12-29T11:40:35Z] [INFO]   34d8c69ff839741f0be5472dfb2f1f29117ec277 Auto sync batch 5/6 2026-12-29T11:40:19Z
+[2026-12-29T11:40:35Z] [INFO]   db327267579a5ee5a084c2b97c7644df1fb4020c Auto sync batch 4/6 2026-12-29T11:38:02Z
+[2026-12-29T11:40:35Z] [INFO]   5274a60a1f5ae61580ca411f5ede789e2f790363 Auto sync batch 3/6 2026-12-29T11:35:59Z
+[2026-12-29T11:40:35Z] [INFO]   6de29292357861a75e350d35cde4612d9e54670a Auto sync batch 2/6 2026-12-29T11:34:03Z
+[2026-12-29T11:40:35Z] [INFO]   a13c2acfc528584eb5db56124bbe064257167f6a Auto sync batch 1/6 2026-12-29T11:31:40Z
+[2026-12-29T11:40:36Z] [WARN] GitHub default_branch is 'probe/seeder-h-20261229-112249' (empty repo adopted the first pushed branch); PATCHing default_branch -> main while main=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a exists.
+[2026-12-29T11:40:38Z] [OK] PATCH default_branch done: default_branch=main
+[2026-12-29T11:40:39Z] [INFO] Deleting leftover probe branch refs/heads/probe/seeder-h-20261229-112249 (non-force; default branch is now main)
+[2026-12-29T11:40:40Z] [OK] Probe branch deleted: probe/seeder-h-20261229-112249
+[2026-12-29T11:40:42Z] [INFO] Remote heads now: refs/heads/main
+[2026-12-29T11:40:43Z] [OK] Remote cleanup verified: only refs/heads/main exists, default_branch=main, private=false, main=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a
+[2026-12-29T11:40:43Z] [INFO] SPACE phase=import-complete freeMiB=887.1 gitDirMiB=2083
+[2026-12-29T11:40:43Z] [OK] IMPORT COMPLETE: batches=6/6, local HEAD == remote main == 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a, working tree clean.
