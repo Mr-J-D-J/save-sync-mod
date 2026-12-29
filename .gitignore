@@ -1,0 +1,77 @@
+# --- Gradle ---
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+# --- Minecraft / NeoForge run and scratch directories ---
+run/
+runs/
+run-data/
+run-data-*/
+run-*/
+**/run/
+**/runs/
+*.tmp
+*.bak
+/tmp/
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+bin/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets: NEVER commit credentials or token files ---
+# The real GitHub token and any other secret live OUTSIDE this repository
+# (E:\save-sync-mod-secrets\), never in the working tree.
+secrets/
+**/secrets/
+**/secrets/**
+*secret*/
+*.secret
+*.secrets
+*secret*.txt
+*secret*.json
+*secret*.yaml
+*secret*.yml
+*secret*.properties
+*secret*.env
+*token*.txt
+*token*.json
+*token*.yaml
+*token*.yml
+*token*.properties
+*_token
+*.token
+*.pat
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+auth*.json
+
+# --- Local logs / captures (the sanitized baseline build log is intentionally tracked) ---
+*.log.tmp
+test-logs/**/*.tmp

@@ -1,0 +1,52 @@
+// Local-only Gradle init script: rewrite unreachable repository hosts to reachable mirrors.
+//
+// On the author's network maven.neoforged.net and (slow) maven.parchmentmc.org are not
+// reliably reachable, while NeoForged's official CDN mirror is. This script rewrites the
+// repository host at resolution time only; it never edits project files and is not used by CI.
+//
+// Usage (PowerShell):
+//   .\gradlew.bat -I .\tools\init-mirrors.gradle --console=plain build
+//
+// repos.all { } is deliberate: ModDevGradle injects its own repositories while configuring,
+// so rewriting only the repositories declared in build.gradle would miss them.
+
+def rewrite = { String u ->
+    if (u == null) return null
+    def s = u.toString()
+    // NeoForged official maven -> official CDN mirror, keeping releases / mojang-meta paths.
+    if (s.contains('maven.neoforged.net')) {
+        return s.replace('maven.neoforged.net', 'neoforged.forgecdn.net')
+    }
+    // ParchmentMC -> the same artifacts hosted under the mirror's /releases/ path.
+    if (s.contains('maven.parchmentmc.org')) {
+        return s.replace('https://maven.parchmentmc.org/', 'https://neoforged.forgecdn.net/releases/')
+    }
+    return null
+}
+
+def fixRepos = { repos ->
+    repos.all { repo ->
+        if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository) {
+            def oldUrl = repo.url.toString()
+            def newUrl = rewrite(oldUrl)
+            if (newUrl != null && newUrl != oldUrl) {
+                repo.url = new URI(newUrl)
+            }
+        }
+    }
+}
+
+allprojects { p ->
+    fixRepos(p.repositories)
+    fixRepos(p.buildscript.repositories)
+}
+
+settingsEvaluated { settings ->
+    fixRepos(settings.pluginManagement.repositories)
+    fixRepos(settings.buildscript.repositories)
+    try {
+        fixRepos(settings.dependencyResolutionManagement.repositories)
+    } catch (Throwable ignored) {
+        // dependencyResolutionManagement may not be present on every settings implementation.
+    }
+}
