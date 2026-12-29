@@ -1,8 +1,19 @@
 # SaveSync 实机客户端 E2E 报告（NeoForge 1.21.1 / 真实 Minecraft 客户端）
 
-> 状态：**A 已实测 PASS；B（真实客户端 autoPush）与 D 因用户主动锁屏 BLOCKED；C 为 PARTIAL（扫描分类 + 未触碰证据，实际进入未做）；最终 jar 复测待解锁。**
-> 最后更新：2026-12-29 20:00 +08:00（桌面锁屏持续中，UI 步骤暂停，等待解锁；游戏 pid 14104 保持暂停不杀）。
-> **最新最终 jar（尚未安装/复测）**：`build/libs/savesync-0.1.0.jar` 2026-12-29 19:56:11、253149 B、SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`（builder-h 全量 75/75 测试绿；副本 `E:\save-sync-mod-test\e2e\jars\savesync-0.1.0-FE21ACD6.jar`）。当前 `-test\mods` 与正在运行的 pid 14104 仍是**旧候选** `2FD8EE8E`（19:23:16、251838 B）；本报告 A 的 PASS 属于该候选，不是最终包。
+> **最终状态（2026-12-29 20:10 +08:00，BLOCKED 结项版）**：
+> - **A（受管世界打开前自动拉取）：PASS** —— 真实 `-test` 客户端、候选 jar `2FD8EE8E`（19:23:16），证据见 §4。最终 jar `FE21ACD6` 未及复测。
+> - **B（真实客户端退出世界→autoPush→远端新 commit）：BLOCKED（用户主动锁屏）** —— 已进世界并暂停，未执行退出世界；autoPush 未触发。非 UI 运行夹具 33/33 PASS 仅作交叉证据（§5.1），不替代。
+> - **C（非受管世界不被拦截/操作）：PARTIAL** —— 启动扫描分类正确 + 打开 SyncE2E 期间 `PlainWorld`/`OtherRemoteWorld` 0 变化、0 .git 变化（§6）；带模组实际进入两世界未做（锁屏）。
+> - **D（命令/Config 界面）：BLOCKED（锁屏）** —— 未开始；quickPlay 路径绕过标题界面，需另起不带 quickPlay 的运行。
+> - **基线烟测：PASS**（旧占位 jar，进/退 PlainWorld；§3）。
+> - 证据与复现脚本已归档（§8、§10）；解锁后可续跑。
+>
+> 最后更新：2026-12-29 20:10 +08:00（桌面锁屏持续中；游戏 pid 14104 保持暂停未杀、未重启；remote `savesync-e2e.git` 仍 `edc35cf`）。
+> **最终 jar（已定型、尚未安装/复测）**：`build/libs/savesync-0.1.0.jar`，2026-12-29 19:56:11、253149 B、SHA-256 `FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3`；builder-h 全量 75/75 测试绿，已随 main commit `e0156624c7b7fc6d5b0da67ea92941cd1d4f2941` 入库；副本 `E:\save-sync-mod-test\e2e\jars\savesync-0.1.0-FE21ACD6.jar`。当前 `-test\mods` 与运行中的 pid 14104 仍是**旧候选** `2FD8EE8E`（19:23:16、251838 B）；本报告 A 的 PASS 属于该候选，不是最终包。
+
+## 0. 结项结论（一句话）
+
+在真实 Minecraft 1.21.1 / NeoForge 21.1.268 的 `-test` 实例上，**“打开受管存档前自动 fetch + fast-forward、marker 在 `session.lock` 创建前落盘、随后才加载世界”已实测通过（A PASS，候选 jar 2FD8EE8E）**；由于用户在进入世界后主动锁定 Windows 桌面（Win32 前台为 `LockApp | Windows 默认锁屏界面`，而 `cua.getCapabilities().sessionLocked` 误报 false），按约定立即停止一切 UI/键鼠输入、不绕过锁屏、不强杀游戏进程，因此 **B（退出→autoPush）、D（命令/配置界面）未执行，C 仅完成扫描与未触碰证明**；最终 jar `FE21ACD6` 未及实机复测。解锁后可按 §5/§6/§7/§10 继续，预计 10–15 分钟补齐并重跑最终包。
 
 ## 1. 结论汇总（当前）
 

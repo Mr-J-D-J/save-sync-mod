@@ -2,7 +2,14 @@
 #
 # Date            : 2026-12-29 20:01:18 (Asia/Shanghai)
 # Repository      : E:\JavaProjects\save-sync-mod
-# Git base        : 7397b4f (previous main tip; this release is the next commit(s) on main)
+# Git base        : 7397b4f (previous main tip)
+# Release commits : e0156624c7b7fc6d5b0da67ea92941cd1d4f2941 - source, tests, build/CI, docs and evidence
+#                   b6238c92597acc4009a49e2bbaa67336f9389bfb - CI fix (gradlew mode 100755, chmod +x, portable core
+#                   tests using tmpdir outside Windows + assumption skip for the author-machine 64.62 MiB sst) and
+#                   final docs. Production sources were not changed after e015662, so the JAR is unchanged:
+#                   after b6238c9 the tests affected by the test-source edit were re-run (core 17 + mod 28 = 45/45
+#                   PASSED, 1m45s) and the JAR SHA-256 below was re-checked.
+#                   Later commits are docs-only (final E2E report status, this log line).
 # Command         : .\gradlew.bat clean build -I .\tools\init-mirrors.gradle --no-build-cache --console=plain
 # Gradle          : 9.8.2 (wrapper; build cache disabled for this run so compilation and all tests really executed)
 # JDK             : openjdk version "21.0.11" 2026-04-21 LTS (Temurin 21.0.11+10), D:\JDK\jdk-21.0.11.10-hotspot
