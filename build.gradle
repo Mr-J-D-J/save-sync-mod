@@ -55,9 +55,17 @@ neoForge {
 }
 
 dependencies {
+    // Mixin annotations at compile time. NeoForge 21.1.268 already brings
+    // net.fabricmc:sponge-mixin:0.16.4+mixin.0.8.7 transitively onto the compile classpath
+    // (and ships the same version at runtime); pin it explicitly so mixin code cannot
+    // silently compile against a different version. No jar is bundled into the mod JAR.
+    compileOnly 'net.fabricmc:sponge-mixin:0.16.4+mixin.0.8.7'
+
     testImplementation platform('org.junit:junit-bom:5.10.1')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // testImplementation (not only testRuntimeOnly): StandaloneAcceptanceRunner uses the
+    // JUnit Platform Launcher API directly at compile time.
+    testImplementation 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -76,6 +84,21 @@ tasks.named('test') {
 // Expand only the mod metadata template. Do NOT apply Groovy `expand` to other resources:
 // any dollar-brace sequence elsewhere would be evaluated as a Groovy expression.
 tasks.named('processResources') {
+    // Declare the expansion values as task inputs explicitly: without this Gradle may treat
+    // processResources as UP-TO-DATE after gradle.properties changes and keep stale metadata
+    // (e.g. an old mod_description) inside the built jar.
+    inputs.properties(
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            mod_license            : mod_license,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range
+    )
     filesMatching('META-INF/neoforge.mods.toml') {
         expand(
                 mod_id                 : mod_id,
