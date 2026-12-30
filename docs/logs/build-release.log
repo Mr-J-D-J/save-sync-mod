@@ -78,8 +78,12 @@
 #                   guard (159 tests, 54 skipped, 0 failed). The only failure was the workflow's own JAR guard
 #                   false-positive on the legitimate class dev/savesync/helper/TokenSource.class ("token" in
 #                   the name); the allowlist in .github/workflows/build.yml now excludes TokenProvider |
-#                   TokenSource | CancelToken | SecretRedactor. Run #12 on the CI-fix head is the final
-#                   verification; its URL is recorded in the final docs commit / Actions list.
+#                   TokenSource | CancelToken | SecretRedactor.
+#                   RESULT: run #12 (head f3d865b3a07342e8de8232423ea34d672fb79a60) = SUCCESS:
+#                   https://github.com/Mr-J-D-J/save-sync-mod/actions/runs/52730911787 - all steps green
+#                   (Toolchain versions, Build and test, Verify JAR contents, Upload JAR artifact).
+#                   This docs-only commit records that result; sources/JAR are unchanged (C88F1EC6) and the
+#                   final CI run on this head re-verifies the same code (runs are listed under Actions).
 #                   (Earlier 2026-12-29 runs #6/#7 were green - documented in the section below.)
 # Hygiene         : synthetic canary tokens (obviously fake ghp_* strings) exist only in two test SOURCE files
 #                   (helper/HelperIpcTest.java, acceptance/PushJournalResumeAcceptanceTest.java) for leak
