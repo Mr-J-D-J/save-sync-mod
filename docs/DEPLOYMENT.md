@@ -1,5 +1,7 @@
 # SaveSync 部署、导入与 D 盘适配计划（DEPLOYMENT）
 
+> **⚠ 备份删除通知（2026-12-30 22:00）**：按用户要求，`D:\save-sync-backup-20261230\`（含 `联机` 临时备份、`Structure-1-pre-archive-20261230.bundle`、旧 JAR 备份）已删除；用户自备网盘存档备份。下文 §D 等处提到该备份“存在/可用于回滚”的描述仅作历史记录，**现已不存在**，不要再依赖该路径。详见 [BACKUP-REMOVAL-20261230.md](BACKUP-REMOVAL-20261230.md)。
+
 > 受众：项目维护者 / 服主。本文记录 **已完成** 的 E 盘实验副本初始化与 `Structure-1` 导入、`-test` 实例验证方法，以及 **D 盘原始存档适配（已于 2026-12-30 18:22–18:24 执行完成；正式游戏首次启动仍待用户验收）**。下文 §D 保留原审批计划并补充执行结果/回滚说明。
 >
 > 最后更新：2026-12-30 18:40 +08:00（含 2026-12-30 追加：PCL 跨版本扫描默认关闭、门禁 20 秒超时/取消确认、独立 helper + 托盘通知、冲突保护、journal/续推/续取消、helper 总超时（T10–T14）；验证状态见各报告，未实测项已标注）。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；helper 见 [HELPER-NOTES.md](HELPER-NOTES.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。

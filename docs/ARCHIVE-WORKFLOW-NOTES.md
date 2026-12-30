@@ -1,5 +1,7 @@
 # 归档重开 · 线上 Actions 发布 Workflow 说明与实测记录（v3）
 
+> **⚠ 备份删除通知（2026-12-30 22:00）**：按用户要求，`D:\save-sync-backup-20261230\` 及 `Structure-1-pre-archive-20261230.bundle` 已删除（用户自备网盘存档备份）；下文凡称该 bundle/备份“完好/可用”仅作当时记录，**现已不存在**。详见 [BACKUP-REMOVAL-20261230.md](BACKUP-REMOVAL-20261230.md)。
+
 > 适用契约：`docs/ARCHIVE-REOPEN.md` §2、§3、§8（v1，2026-12-30）。
 > Owner：workflow-h（T17/T18 线上发布部分）。相关：core-h（worker 调用方）、e2e-h（实机归档重开）、seeder-h（Structure-1 仓库/权限/安装/清理）、docs-h（文档口径）、test-h（独立验收）。
 > 状态（2026-12-30 21:45 定稿）：**v3 模板已部署到 Structure-1 `main`（`384914aa…`），并在真实 Actions 上成功跑通：小树 2 片多片发布、e2e 真实归档重开（1 片）、main 全量快照 24 片（part_mib=64，archive 1,555,492,294 B，449s）、3 类失败/拒绝（part_mib=2000、不存在的 source_ref、已存在 tag 拒绝覆盖）与清理；本地 mock 54 断言全绿。全部测试 release/tag/temp ref 已清理，最终远端仅 `main@384914aa…`（releases=0、tags=0、archive refs=0、无 archive-e2e）**。证据在 `test-logs/archive-workflow/`。
@@ -298,7 +300,7 @@ e2e-h 的 worker 发起：run **52757949599**，`created 13:16:57Z → updated 1
 
 - 我的测试产物：run3 release 503955752 + tag + `refs/savesync-archive/test-small2`（我清理，`real/run3-…/cleanup.json`）；run4/5/6 无产物；run7 release 503972127 + tag（seeder 清理）；`refs/savesync-archive/test-big1`（seeder 清扫）。
 - e2e 的 run2 产物：release 503958906 + tag `0-adf4db…-21.15` + `archive-e2e` 分支（e2e 21:35 指示后由 seeder 于 13:35:33–54Z 清理；e2e 记录 `test-logs/archive-reopen/platform/cleanup-evidence.json`）。
-- **最终远端**（`real/final-remote-state.json`，workflow-h 复核 + seeder 21:38Z 复核）：仅 `refs/heads/main` = `384914aa02bd0093fc212f02fdcf97568ac7d24e`；无其它分支；`releases=0`、`tags=0`、`refs/savesync-archive/*=0`；workflows=1（SaveSync Archive active）；runs 共 7 条（3 success + 4 failure，全是本次测试）；E 副本与 D 正式存档 clean@`384914a`、D 原 4294 文件哈希未变；bundle `D:\save-sync-backup-20261230\Structure-1-pre-archive-20261230.bundle` 完好；**未做正式归档/重开 main**。
+- **最终远端**（`real/final-remote-state.json`，workflow-h 复核 + seeder 21:38Z 复核）：仅 `refs/heads/main` = `384914aa02bd0093fc212f02fdcf97568ac7d24e`；无其它分支；`releases=0`、`tags=0`、`refs/savesync-archive/*=0`；workflows=1（SaveSync Archive active）；runs 共 7 条（3 success + 4 failure，全是本次测试）；E 副本与 D 正式存档 clean@`384914a`、D 原 4294 文件哈希未变；bundle 当时记为完好，**但已于 2026-12-30 22:00 按用户要求删除（连同整个 D:\save-sync-backup-20261230；用户自备网盘存档备份）**；**未做正式归档/重开 main**。
 
 ---
 

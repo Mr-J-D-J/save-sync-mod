@@ -1,5 +1,7 @@
 # SaveSync 安全、隐私与 token 说明（SECURITY）
 
+> **⚠ 备份删除通知（2026-12-30 22:00）**：按用户要求，`D:\save-sync-backup-20261230\`（存档临时备份、`Structure-1-pre-archive-20261230.bundle`、旧 JAR 备份）已删除；用户自备网盘存档备份。下文提到该备份/回滚路径仅作历史记录，**现已不存在**。详见 [BACKUP-REMOVAL-20261230.md](BACKUP-REMOVAL-20261230.md)。
+
 > 受众：使用者与维护者。本文说明 SaveSync 的凭据处理、公开存档仓的隐私边界、静态审计项与**残余风险**。实现细节以代码为准（`TokenProvider.java`、`GitClient.java`、`SecretRedactor.java`、`Log.java`、`RemotePolicy.java`、`SaveSyncConfig.java`）；部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，操作见 [USER-GUIDE.md](USER-GUIDE.md)。
 >
 > 最后更新：2026-12-30 21:55 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。

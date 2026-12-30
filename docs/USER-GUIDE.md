@@ -1,5 +1,7 @@
 # SaveSync 用户手册（USER-GUIDE）
 
+> **⚠ 备份删除通知（2026-12-30 22:00）**：按用户要求，`D:\save-sync-backup-20261230\` 存档/仓库临时备份已删除；用户自备网盘存档备份。下文提到该备份路径仅作历史记录，**现已不存在**。详见 [BACKUP-REMOVAL-20261230.md](BACKUP-REMOVAL-20261230.md)。
+
 > 面向玩家与服主/群主的使用指南。配置键的权威定义见 [SaveSyncConfig.java](../src/main/java/dev/savesync/mod/SaveSyncConfig.java) 与 [README.zh-CN.md](../README.zh-CN.md#配置)；部署/导入/D 盘适配见 [DEPLOYMENT.md](DEPLOYMENT.md)；安全与 token 见 [SECURITY.md](SECURITY.md)。
 >
 > 适用版本：SaveSync `0.1.0`、Minecraft `1.21.1`、NeoForge `21.1.268`、Java `21`。最后更新：2026-12-30 18:20 +08:00（含 2026-12-30 追加：PCL 跨版本扫描默认关闭、门禁 20 秒倒计时/取消确认/超时警告、独立 helper + 托盘通知、冲突保护、分片推送 journal 与续推/续取消、helper 总超时（T10–T14）；验证状态见各报告，未实测项已标注）。
