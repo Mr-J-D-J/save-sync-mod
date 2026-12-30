@@ -82,7 +82,7 @@ SaveSync 把「共享存档」当成一个普通的 Git 仓库来同步：
 | `Structure-1` 首次导入（E 盘实验副本） | **导入已完成**：seeder 6/6 批全部推送，`main = 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a`；4231 个候选文件 / 2,190,312,624 B（2,088.84 MiB）；最大 blob 16.19 MiB；禁传路径 0；远端 `main` = 本地 HEAD；仓库 `public`、默认分支 `main`、仅 `main` 分支 | [docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md)、`test-logs/seed/state.json`、`test-logs/seed/verify.*` |
 | 真实 HTTPS + token 写入 `Structure-1` | 由 seeder 的临时 probe 分支推送/删除与 6 批全量导入证明（**不是**模组运行时 E2E）；E2E 的自动拉取/推送用本地 bare remote、不带 token | `test-logs/seed/probe.log`、`test-logs/seed/import.log`、`test-logs/seed/verify.log` |
 | 模组运行时经真实 GitHub HTTPS 完成 fetch/push | **未验证**（待验证/待复测）；真实 HTTPS token 写入只由脚本与探针证明 | [docs/E2E-REPORT.md](docs/E2E-REPORT.md) |
-| D 盘原始存档适配 | **未执行**：待用户最终确认后按 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 的计划执行 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| D 盘原始存档适配 | **已完成（2026-12-30 18:22–18:24）**：先只读备份（`D:\save-sync-backup-20261230\联机`，4294 文件 / 3,079,692,805 B，全量 SHA-256 逐文件一致）；仅新增 `.git`（1613 文件 / 2083 MiB）与 `.gitignore`，原 4294 个存档文件一字节未改；`git status` clean、`HEAD=4678a4d`、`git fsck` 通过；正式实例安装最终 jar `C88F1EC6…` 并静默复制 token；**未首次启动正式游戏**（待用户启动验收） | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)、`test-logs/d-adapt/report.md`、`dgo-*.json` |
 
 **不要把这些结论混为一谈**：导入完成 ≠ 全部实机 E2E 通过；脚本用 token 推送成功 ≠ 模组运行时已经端到端验证过真实 GitHub；旧包 `FE21ACD6` 的 A/B/C/D PASS 只对 12-29 的 75/75 包有效，**不等于 T10–T14 新功能（20s 门禁/helper/冲突/journal）已实测通过**；`traySupported/trayShown=true` 是 helper 自报的日志值，不等于 Windows 气泡已被人眼确认；新 jar 的最终测试/E2E/审计状态以最新报告与 `build-release.log` 为准。
 
@@ -227,7 +227,7 @@ SaveSync 把「共享存档」当成一个普通的 Git 仓库来同步：
 
 > **新设备/新朋友第一次拿到存档**：用普通 Git 把公开存档仓克隆到该实例的 `saves/` 下（例如 `git clone https://github.com/Mr-J-D-J/Structure-1.git "saves/联机"`；公开仓可匿名克隆）。克隆出的目录自带 `.git`、`origin` 就是默认白名单里的 URL，于是受管；首次打开世界时门禁会校验/拉取最新，缺失的大文件从 `.sync-chunks/` 还原。`voxy/` 不在仓库里，由 voxy 模组在本地重新生成（可重建、不影响存档核心）。详见 [docs/USER-GUIDE.md](docs/USER-GUIDE.md#首次在新设备上拿到存档)。
 
-> **当前本机状态（2026-12-29）**：E 盘实验副本 `E:\save-sync-save-copy\联机` 已完成初始化与首次导入；D 盘原始存档 `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` **尚未适配**，在用户最终确认前不会改动；`-test` 实例（`…\versions\1.21.1-NeoForge_21.1.268-test`）用于实机验证。适配计划与验证方法见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+> **当前本机状态（2026-12-30 更新）**：E 盘实验副本 `E:\save-sync-save-copy\联机` 已完成初始化与首次导入；D 盘原始存档 `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` **已完成适配与校验**（18:22–18:24：备份在 `D:\save-sync-backup-20261230\联机`，仅新增 `.git`/`.gitignore`，原 4294 文件一字节未改，`git status` clean、`HEAD=4678a4d`）；正式实例已装入最终 jar `C88F1EC6…` 与 token，但**尚未首次启动正式游戏、未在运行时开启自动同步**（待用户启动验收）。`-test` 实例（`…\versions\1.21.1-NeoForge_21.1.268-test`）用于实机验证（现为本地 bare 测试配置）。执行记录与回滚见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 与 `test-logs/d-adapt/report.md`。
 
 ---
 
@@ -587,7 +587,7 @@ SaveSync **不提供**跨设备的远端锁。多人/多设备轮流玩同一存
 - **`[helper]` 与 `[general]` 的联动**：`autoPush=false` 视为关闭自动推送（不启动 helper，也不做进程内退出自动推送）；只保留手动 `/savesync push`/`retry`。`[helper].enabled=false` 只关闭 helper，进程内 autoPush 仍生效。`[helper].pollSeconds` 越小越及时，但轮询越频繁（5–120，默认 15）；`[helper].timeoutSeconds` 是单次同步总时限（60–86400，默认 3600；从实际开始同步起算、不含等待游戏退出），不是“等游戏退出”的时限。
 - **分片推送 journal 的位置与边界（T14）**：`<存档>/.git/savesync/push-journal.json` 在 `.git` 内、不进工作区、不被提交、不含存档内容/token；随 `.git` 走（删 `.git`/换机/仅拷工作区不会带走）；终态 `COMPLETED`/`CANCELLED` 留在磁盘但不再挡门禁。**不要手工编辑 journal**；若 `.git/savesync/` 被删，未完成记录丢失 → 门禁按正常流程处理（已推提交不会重推，剩余本地提交可能被正常 autoPush 补推）。续推 helper 与正常 helper 一样会按当前配置/排除/分批规则提交并推送剩余工作区改动。
 - **journal 界面/续取消的等待**： 「继续取消并返回」最多等 `cancelSeconds`（20–180 秒，按剩余字节）；超时保持 `CANCEL_PENDING` 回列表，需下次再点继续取消；「继续推送并返回」的 resume helper 总时限按 `resumePushSeconds`（30–3600 秒）计算；两者都不阻塞渲染线程、都不自动打开世界。取消/超时**不会回滚已推批次或已应用拉取**；已创建的本地提交保留；下次正常门禁/autoPush/`--resume` 可能补推剩余本地提交（彻底不自动推设 `autoPush=false`）。
-- **D 盘原始存档 `…\versions\1.21.1-NeoForge_21.1.268\saves\联机` 尚未适配**；在用户最终确认前不要动它。适配计划见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+- **D 盘原始存档 `…\versions\1.21.1-NeoForge_21.1.268\saves\联机` 已于 2026-12-30 18:22–18:24 适配**：先全量只读备份到 `D:\save-sync-backup-20261230\联机`，仅新增 `.git` 与 `.gitignore`，原 4294 文件全量 SHA-256 未变；正式实例已装最终 jar `C88F1EC6…` + token，**未首次启动正式游戏**。不要重复执行适配/不要 `reset`/`clean`；回滚与执行记录见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) 与 `test-logs/d-adapt/report.md`。
 - **Windows 为主要测试平台**；代码是纯 Java + `PATH` 中的 `git`，其它平台理论可用但未验证（换行由仓库级 `core.autocrlf=false` 处理）。
 - **门禁是唯一自动拉取入口**：Mixin `require=0`，若被其它模组干扰/签名不符会静默跳过（不崩溃）→ 退化为手动命令/界面；此时 `autoPush=true` 退出仍会兜底尝试推送（但打开前不会自动拉取）。
 - **扫描快照时效**：门禁与 `autoPush` 依赖最近一次扫描快照；游戏中新克隆/新加入的受管存档需先 `/savesync scan`（或重开标题/世界列表/管理界面触发刷新）再打开；未在快照中的世界按非受管处理（只读、不触碰）。
@@ -613,17 +613,17 @@ SaveSync **不提供**跨设备的远端锁。多人/多设备轮流玩同一存
 3. **托盘气泡视觉未验证**：helper 日志 `traySupported=true`、`[NOTIFY] trayShown=true` 仅表示 `SystemTray` 可用且已调用 `displayMessage`；**Windows 气泡是否真正显示未经人眼/截图确认**（cua 仅窗口截图）。headless/无托盘只写日志（`traySupported=false`）。
 4. **取消超时强制退出 / 续取消活跃 helper 的 CLI 端到端**：`CANCEL_PENDING`/`markCancelled`/outcomeUnknown、cancel watcher 超预算分支（ack `CANCEL_FAILED`、state `FAILED`、exit 1、journal `CANCEL_PENDING`）由 helper 单测/harness/纯逻辑覆盖；未用真实“卡 >20 s”的 Git 做独立 CLI 端到端；真实客户端「继续取消并返回」待 e2e 复测。
 5. **模组运行时经真实 GitHub HTTPS（带 token）对 `Structure-1` 的 fetch/push**：尚未实机验证。真实 HTTPS token 写入由 seeder 的临时 probe 分支推送/删除（`test-logs/seed/probe.log`）与 6 批全量导入（`test-logs/seed/import.log`）证明；E2E 自动同步用本地 bare remote、无 token。
-6. **D 盘原始存档的适配**：未执行（待用户最终确认）。D 原始存档当前既没有 `.git` 也没有同步基线。
+6. **D 盘原始存档的适配**：**已执行**（2026-12-30 18:22–18:24）：备份+`.git`/`.gitignore` 复制+全量校验通过，原 4294 文件未改；正式实例已装最终 jar `C88F1EC6…` 与 token。**未完成**：正式游戏首次启动/运行时自动同步（首次启动会自动生成默认 `savesync-common.toml`，allowlist=Structure-1；真实 GitHub HTTPS 运行时端到端仍属未验证）。详见 `test-logs/d-adapt/report.md`。
 7. **真实客户端上的 `autoPull=false, autoPush=true` 兜底**：运行 harness 已覆盖（`autoPull=false` 时退回标题仍进程内 autoPush）；真实客户端未专项实测。
 8. **真实客户端上的 `force_merge` 冲突恢复、`DIVERGED`、离线跳过**：core 验收/harness 覆盖 stash 保留与拒绝逻辑；真实客户端分支自动化未全部做。
 9. **真实 GitHub API / 仓库配额**：GitHub API 当时对仓库 `size` 返回 0（异常/未更新），故不以 API size 为据；文件数/提交 SHA/禁传路径以本地与 fresh partial clone 核对为准。[docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md)。
 10. **多设备真实并发/同时写的冲突处理**：只做单写者约定与本地 bare 双设备模拟，未做公网并发实测；冲突/journal 保护只覆盖**同机同 `gameDir` 同用户**（不同实例/电脑仍靠约定）。
 11. **非 Windows 平台**、**专用服务器自动同步**（设计上不支持）、**SSH remote 的认证注入**（未验证；推荐 HTTPS + token）未验证；helper 的托盘在 Linux/macOS 未验证。
-12. **e2e 之外的真实存档**：E 盘实验副本已导入且与远端一致；未在正式实例上开启自动同步（D 未适配）。
+12. **e2e 之外的真实存档**：E 盘实验副本已导入且与远端一致；D 正式存档已适配并装入最终 jar/token（见第 6 条），但**未首次启动正式游戏、未在运行时开启自动同步**（待用户启动验收）。
 13. **旧包 `FE21ACD6` 的基线复测（2026-12-30）**：A PASS、B PASS（两次）、C PASS、D 基本 PASS（Config 屏分组/选项标题曾显示未翻译 key `savesync.configuration.*` 的 UI 小瑕疵；新 jar 已补 `.translation` + lang 98/98，e2e 已在 `5E9E1F12` 实测 Config 界面全中文 PASS）。旧包结论仅对 `FE21ACD6` 有效。
 14. **最终 JAR 审计**：最终 clean build 由 builder-h 执行（159/159、28 suites）；提交清单/体积/合成 canary 夹具排除由 builder-h 审计（见 `build-release.log` 最新段与提交说明）；`test-logs/helper/**/token/` 是**合成 canary 夹具（非真实 token）**、不入库；最终 JAR 的 token 模式独立重扫以 builder/lead 审计为准。
 
-> 截至最后更新（2026-12-30 18:40）的证据状态：**最终交付**——源码冻结 18:05:34；最终 jar `C88F1EC6…`（392,151 B，18:08:43）；clean build **159/159 PASS（28 suites：acceptance 51 + core 23 + helper 20 + mod 63 + Smoke 2）**、`BUILD SUCCESSFUL in 7m 18s`；G 组 4/4、helper harness 8/8、mod 63/63、T14 验收 3/3；旧包 `run-full-195008.log` 75/75 与旧包 E2E A/B/C/D PASS；main `18158fc`、CI #13 SUCCESS（builder）。**E2E 最终（E2E-REPORT §15 终稿 88,179 B / SHA-256 `281D34DD…`）**：旧候选实测 PASS 项（见上）+ **最终 jar fresh-config PASS、A/helper 启动 PASS**；**慢推取消实机复测 BLOCKED（18:13 起锁屏，已安全收尾）；T14 TIMED_OUT/journal/续推/续取消实机未执行；最终 jar 上 helper 完整独占推送未跑完（5CC9/EC4F PASS）；outcomeUnknown 无真实网络故障 E2E；托盘气泡视觉未验证**——不写“新功能全部实机通过”。Structure-1 导入 6/6 批完成（`main = 4678a4d`、4231 文件 / 2,088.84 MiB、禁传 0）；D 未适配。
+> 截至最后更新（2026-12-30 18:40）的证据状态：**最终交付**——源码冻结 18:05:34；最终 jar `C88F1EC6…`（392,151 B，18:08:43）；clean build **159/159 PASS（28 suites：acceptance 51 + core 23 + helper 20 + mod 63 + Smoke 2）**、`BUILD SUCCESSFUL in 7m 18s`；G 组 4/4、helper harness 8/8、mod 63/63、T14 验收 3/3；旧包 `run-full-195008.log` 75/75 与旧包 E2E A/B/C/D PASS；main `18158fc`、CI #13 SUCCESS（builder）。**E2E 最终（E2E-REPORT §15 终稿 88,179 B / SHA-256 `281D34DD…`）**：旧候选实测 PASS 项（见上）+ **最终 jar fresh-config PASS、A/helper 启动 PASS**；**慢推取消实机复测 BLOCKED（18:13 起锁屏，已安全收尾）；T14 TIMED_OUT/journal/续推/续取消实机未执行；最终 jar 上 helper 完整独占推送未跑完（5CC9/EC4F PASS）；outcomeUnknown 无真实网络故障 E2E；托盘气泡视觉未验证**——不写“新功能全部实机通过”。Structure-1 导入 6/6 批完成（`main = 4678a4d`、4231 文件 / 2,088.84 MiB、禁传 0）；**D 已适配**（只读备份 4294 文件全量哈希一致；仅新增 `.git`/`.gitignore`，原文件未改；最终 jar+token 已装入正式实例；正式游戏未首次启动）。
 
 ---
 ## 从源码构建（开发者）
@@ -660,7 +660,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 | --- | --- |
 | [README.md](README.md) | English README（构建/发布维护者维护） |
 | [docs/USER-GUIDE.md](docs/USER-GUIDE.md) | 从安装到第一次同步、双设备轮流、门禁确认三种选择、双设备/断网/锁屏/push 失败怎么办、命令与配置速查、日志排障 |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | E 盘实验存档初始化与 `Structure-1` 导入流程、`-test` 实例验证、**D 盘原始存档适配的待确认计划**、新设备加入方法、脚本清单 |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | E 盘实验存档初始化与 `Structure-1` 导入流程、`-test` 实例验证、**D 盘原始存档适配的已执行记录/回滚**（原计划保留为审批历史）、新设备加入方法、脚本清单 |
 | [docs/SECURITY.md](docs/SECURITY.md) | token 威胁模型/存储/权限/脱敏/静态审计项/残余风险/公开存档隐私、GitHub 限制、泄露应急 |
 | [docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md) | `Structure-1` 导入实测：6 批、`main = 4678a4d`、4231 文件/2,088.84 MiB、Verify 报告与已知异常项（API size=0 等） |
 | [docs/E2E-REPORT.md](docs/E2E-REPORT.md) | 真实客户端 E2E：A PASS（候选 jar `2FD8EE8E`）、B/C/D 锁屏 BLOCKED、最终 jar `FE21ACD6…` 复测待办 |

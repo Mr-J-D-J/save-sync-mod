@@ -1,6 +1,6 @@
 # SaveSync 部署、导入与 D 盘适配计划（DEPLOYMENT）
 
-> 受众：项目维护者 / 服主。本文记录 **已完成** 的 E 盘实验副本初始化与 `Structure-1` 导入、`-test` 实例验证方法，以及 **D 盘原始存档适配计划（待用户最终确认后才执行；当前未执行）**。
+> 受众：项目维护者 / 服主。本文记录 **已完成** 的 E 盘实验副本初始化与 `Structure-1` 导入、`-test` 实例验证方法，以及 **D 盘原始存档适配（已于 2026-12-30 18:22–18:24 执行完成；正式游戏首次启动仍待用户验收）**。下文 §D 保留原审批计划并补充执行结果/回滚说明。
 >
 > 最后更新：2026-12-30 18:40 +08:00（含 2026-12-30 追加：PCL 跨版本扫描默认关闭、门禁 20 秒超时/取消确认、独立 helper + 托盘通知、冲突保护、journal/续推/续取消、helper 总超时（T10–T14）；验证状态见各报告，未实测项已标注）。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；helper 见 [HELPER-NOTES.md](HELPER-NOTES.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。
 
@@ -12,7 +12,7 @@
 4. [导入结果与独立验证](#导入结果与独立验证)
 5. [只读复核命令](#只读复核命令)
 6. [`-test` 实例：实机 E2E 验证](#-test-实例实机-e2e-验证)
-7. [D 盘原始存档适配计划（待用户最终确认后执行）](#d-盘原始存档适配计划待用户最终确认后执行)
+7. [D 盘原始存档适配计划（已于 2026-12-30 执行完成）](#d-盘原始存档适配计划待用户最终确认后执行)
 8. [正式实例上线清单（D 适配确认后）](#正式实例上线清单d-适配确认后)
 9. [新设备 / 新玩家加入](#新设备--新玩家加入)
 10. [脚本与证据索引](#脚本与证据索引)
@@ -32,7 +32,7 @@
 
 **未执行 / 红线**
 
-- ❌ **D 盘原始存档** `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` **全程未触碰、尚未适配**；正式实例 `…\versions\1.21.1-NeoForge_21.1.268` 亦未改动。**在用户/lead 最终确认前，不向 D 写入任何文件、不复制 `.git`、不运行 `git init`、不启动带本模组的正式实例去打开它。**
+- ✅ **D 盘原始存档已适配（2026-12-30 18:22–18:24，lead D GO）**：先只读备份到 `D:\save-sync-backup-20261230\联机`（4294 文件 / 3,079,692,805 B，全量 SHA-256 一致），再仅向 `…\saves\联机` 新增 `.git`（1613 文件 / 2083 MiB）与 `.gitignore`；`git status` clean、`HEAD=4678a4d`、`git fsck` 通过、原 4294 文件一字节未改。正式实例 `…\versions\1.21.1-NeoForge_21.1.268` 已装入最终 jar `C88F1EC6…` 与 `config\savesync-token.txt`，未预置 TOML、**未启动正式游戏**。执行证据：`test-logs/d-adapt/report.md`、`dgo-*.json`。**不要重复执行适配**；回滚见 §D。
 - ❌ 未在正式实例启用模组自动同步；未验证模组运行时经真实 GitHub HTTPS（带 token）的 fetch/push（真实 HTTPS token 写入只由 seeder 的临时 probe 分支推送/删除与 6 批全量导入证明，`test-logs/seed/probe.log` / `import.log`）。
 - ⏳ **2026-12-30 新功能（PCL 默认关闭/20s 门禁/helper/冲突保护）**：编写本文时新版代码与新 jar 尚在落盘/构建；其验证状态（单测、helper harness、新版 E2E、最终 jar SHA）以 [TEST-REPORT.md](TEST-REPORT.md)、[HELPER-NOTES.md](HELPER-NOTES.md)、[E2E-REPORT.md](E2E-REPORT.md) 与 `docs/logs/build-release.log` 最新版为准；**未实测的项不会写成已通过**。
 - ❌ 不向模组源码仓 `Mr-J-D-J/save-sync-mod` 写入 token/存档；源码仓由维护者用 **SSH** 提交，token 只授权 `Structure-1`。
@@ -46,7 +46,7 @@
 
 | 位置 | 作用 | 当前状态 |
 | --- | --- | --- |
-| `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268` | **正式实例**（原版实例，`saves\联机` 为 D 原始存档） | **未适配、未触碰** |
+| `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268` | **正式实例**（原版实例，`saves\联机` 为 D 原始存档） | **已适配（2026-12-30 18:22–18:24）**：新增 `.git`/`.gitignore`（原 4294 文件未改）；已装最终 jar `C88F1EC6…` + token；**未首次启动** |
 | `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test` | 实机验证实例（`saves\SyncE2E`、`PlainWorld`、`OtherRemoteWorld`、`Arnis World 1`、`测试` 等） | E2E 用；装有测试 jar；配置文件 `config\savesync-common.toml` 的 `managedRemotes` 指向**本地 bare**（不是 Structure-1）；E2E 期间临时改过 `neoforge-client.toml` 的 `showLoadWarnings`（原文件已备份） |
 | `E:\save-sync-save-copy\联机` | E 盘实验存档副本（由 D 存档复制而来，用于先做导入实验） | 已初始化 Git 并完成导入；`HEAD = main = 4678a4d…`；working tree clean；`.git` 2083 MiB；E 盘 free ≈ 887–940 MiB（波动） |
 | `E:\save-sync-mod-test\e2e\` | E2E 数据：本地 bare remote、device-b、manifests、state | 可重建（`Setup-E2E.ps1`）；**不是** Structure-1 |
@@ -231,7 +231,7 @@ Get-ChildItem (Join-Path $save 'voxy') -Recurse -File | Measure-Object -Property
 
 ## D 盘原始存档适配计划（待用户最终确认后执行）
 
-> **状态：未执行。** 以下是给用户/lead 审批的精确计划；**必须先获得用户最终确认**，再由 lead 指派执行者按步骤操作。**任何一步都不要对 D 做 `git reset --hard`、`git clean`、`git checkout`、`git stash` 或覆盖写。**
+> **状态：✅ 已于 2026-12-30 18:22–18:24 执行完成（lead “D GO”）。** 实际执行结果：只读备份 `D:\save-sync-backup-20261230\联机`（4294 文件 / 3,079,692,805 B，全量 SHA-256 `59a93b3d…1b38ba` 与源一致）；复制 E 副本 `.git`（1613 文件 / 2,184,137,124 B）+ `.gitignore` 到 D 联机；`git status --porcelain` 空、`HEAD=4678a4d6…`、`git fsck` exit 0、index 4231 文件、禁传路径 0、工作树 4294 文件全量 SHA-256 与备份一致；正式实例安装 `C88F1EC6…`（392,151 B）+ 静默复制 token（目标 93 B、未读内容、哈希一致），未预置 TOML、未启动正式游戏。证据 `test-logs/d-adapt/report.md`、`dgo-verify.json`、`dgo-install.json`、`dgo-final-check.json`；回滚：仅删除新增的 D 联机 `.git`/`.gitignore`、正式实例 `mods\savesync-0.1.0.jar`、`config\savesync-token.txt`，原 4294 文件从未被 Git 改写。**以下原计划保留为执行前审批与验收清单（已完成项不再重复执行）；任何一步都不要对 D 做 `git reset --hard`、`git clean`、`git checkout`、`git stash` 或覆盖写。**
 >
 > 目标：把 D 原始存档 `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` 接入已验证的 `main` 历史（`4678a4d`），保留全部原文件与 `voxy/`，然后在正式实例 `…\versions\1.21.1-NeoForge_21.1.268` 启用模组。
 
@@ -440,7 +440,7 @@ Get-ChildItem (Join-Path $d 'voxy') -Recurse -File | Measure-Object -Property Le
 | helper/取消/冲突/journal 的单测与 harness（2026-12-30） | **最终 clean build 全绿**：`docs/logs/build-release.log` 最新段（18:17 更新，46.5KB）——`--no-build-cache` 18:08:37–18:15:55、`BUILD SUCCESSFUL in 7m 18s`、**28 suites / 159 tests / 159 passed / 0 failed / 0 errors / 0 skipped** = acceptance 51（A7+B16+C3+D2+E5+F7+G4+H4+J/K/L 3；`acceptance/20261230-100846/cases/`）+ core 23 + helper 20 + mod 63 + Smoke 2。G 组 **G-01..G-04 全 PASS**（`run-g5-180549`：G-03 杀进程树+对账后远端/origin 不变、无残留进程；G-04 post-receive 对账为已推送、重试 noChanges 不重推）；helper CLI harness 8/8（`run-20261230-180710`）；helper 单测 20/20、core 取消 6/6、T14 验收 J/K/L 3/3、mod 63/63。历史：`run-full3-135215.log` 155/154/1 仅作中间态（G-02 测试时序 oracle，已改确定性 marker） | `docs/logs/build-release.log` 最新段、`docs/TEST-REPORT.md` §0.2–§0.6、`test-logs/acceptance/20261230-100846/cases/`、`run-g5-180549.log`、`test-logs/helper/run-20261230-180710/` |
 | 新版最终 jar | **最终**：`build/libs/savesync-0.1.0.jar`，**392,151 B**，18:08:43，**SHA-256 `C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094`**（128 条目 / 112 `.class`；lang 98/98；30 配置键；源码冻结 18:05:34；与 18:07:49 候选字节一致）；clean build 159/159（见 `build-release.log` 最新段）；`EC4F24BC…`（13:52，383,292 B）已因取消 bug 作废；旧最终包 `FE21ACD6…`（19:56，253,149 B）是 2026-12-29 的 75/75 包，**不含新功能** | `docs/logs/build-release.log` 最新段、`docs/TEST-REPORT.md` §0.6、E2E-REPORT |
 | 模组运行时经真实 GitHub HTTPS（带 token）fetch/push | **未验证** | — |
-| D 原始存档适配 | **未执行；待用户最终确认** | 本文 §7 |
-| 正式实例上线 | **未执行** | 本文 §8 |
+| D 存档适配 + 正式实例安装 | **已执行（2026-12-30 18:22–18:24）**：备份、`.git`/`.gitignore`、最终 jar、token、全量校验通过；原 4294 文件未改 | `test-logs/d-adapt/report.md`、§D |
+| 正式实例首次启动/运行时同步上线 | **未执行**（待用户启动验收；首次启动自动生成默认 TOML，allowlist=Structure-1） | 本文 §8、§D |
 
 > 汇报/对外口径（2026-12-30 18:40）：**可以说**「最终 jar `C88F1EC6…`（392,151 B）clean build **159/159 PASS（28 suites：acceptance 51 + core 23 + helper 20 + mod 63 + Smoke 2）**；旧最终包 `FE21ACD6` 实机 A/B/C/D PASS；新功能在旧候选实测 fresh-install/默认扫描/Config 翻译/门禁 20s/helper 独占推送/冲突 UI+取消回执，最终 jar fresh-config PASS；E2E 发现的取消 bug 已修复（杀进程树+只读对账+outcomeUnknown），G-03/G-04 回归 PASS；helper harness 8/8、mod 63/63」。**不能说**「慢推取消已在最终 jar 实机复测通过」「新功能全部实机通过」「最终 jar 已实机验证托盘气泡」「全量 2.8 GB 已上传」「正式实例/D 存档已启用」——**最终 jar 的 180s 慢推取消实机复测 = BLOCKED（18:13 起持续锁屏、未执行；e2e-h 18:36 已安全收尾）；T14 journal/续推/续取消/超时实机未执行；outcomeUnknown 无真实网络故障 E2E；托盘气泡视觉未验证**；最终以 E2E-REPORT §15 终稿（88,179 B / SHA-256 `281D34DD…`）、TEST-REPORT v1.1、`build-release.log` 为准。

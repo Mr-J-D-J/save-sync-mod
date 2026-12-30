@@ -54,7 +54,7 @@
 | --- | --- | --- |
 | `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test` | 实机验证用 `-test` 实例（`saves/SyncE2E`、`PlainWorld`、`OtherRemoteWorld` 等测试世界；本地 bare remote，**不是** Structure-1） | 用于 E2E；不动正式实例 |
 | `E:\save-sync-save-copy\联机` | E 盘实验存档副本；已初始化为 Git 仓并完成首次导入（`Structure-1` 的 `main` 来自它） | 已完成导入，与远端 `main = 4678a4d` 一致 |
-| `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` | **D 盘原始存档（正式）** | **尚未适配**；待用户最终确认后按 [DEPLOYMENT.md](DEPLOYMENT.md) 执行，当前不要动 |
+| `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` | **D 盘原始存档（正式）** | **已适配（2026-12-30 18:22–18:24）**：只读备份 4294 文件全量哈希一致；仅新增 `.git`/`.gitignore`，原文件未改、`git status` clean、`HEAD=4678a4d`；正式实例已装最终 jar + token；**未首次启动正式游戏**（待你启动验收） |
 | `E:\save-sync-mod-secrets\github-token.txt` | 开发/验收脚本用的 token 文件（93 B） | 仅脚本静默读取；**不是**模组默认路径，绝不入 Git/日志/文档 |
 
 > 普通玩家不需要关心开发路径：只需要「游戏目录 + 已受管的存档 + 模组 JAR + token」。
@@ -624,7 +624,7 @@ A：说明上一次游戏退出后 helper 还在后台推送这个存档（同�
 A：可以，而且**正常流程本来就要退出游戏**才会由 helper 推送（只退回标题不推）。退出后等托盘「同步成功/无需推送」或 `logs/savesync-helper.log` 的 `STAGE=DONE` 再换人；若 helper 未启动（`autoPull=false`、`helper.enabled=false`、启动失败等），退回标题时进程内 autoPush 兜底，shutdown hook 最多等 20 秒，未完成部分下次启动/手动 retry。**尽量用正常退出而不是结束进程**；强杀时进程内 autoPush 不触发，但 helper 存活时会补推已保存数据。
 
 **Q：D 盘原始存档什么时候适配？**
-A：未执行，待用户最终确认；计划见 [DEPLOYMENT.md](DEPLOYMENT.md#d-盘原始存档适配计划待用户最终确认后执行)。在确认前不要对它执行任何同步/初始化操作。
+A：**已于 2026-12-30 18:22–18:24 适配完成**：先全量只读备份到 `D:\save-sync-backup-20261230\联机`（4294 文件 / 3,079,692,805 B，SHA-256 与源一致）；只向 D 联机新增 `.git` 与 `.gitignore`，原 4294 文件一字节未改；`git status` clean、`HEAD=4678a4d`。正式实例已安装最终 jar `C88F1EC6…` 与 token，**但尚未首次启动正式游戏**。首次正常启动会自动生成默认 `savesync-common.toml`（allowlist=Structure-1）；进入受管世界即走门禁/helper 流程。详见 [DEPLOYMENT.md](DEPLOYMENT.md#d-盘原始存档适配计划待用户最终确认后执行) 与 `test-logs/d-adapt/report.md`。不要重复执行适配或对 D 联机做 `reset`/`clean`。
 
 **Q：仓库现在多大？会一直变大吗？**
 A：当前导入 4,231 个文件 / 2,088.84 MiB（不含 voxy），6 个提交。每次游玩都会产生新提交，Git 保留历史，因此仓库会随游玩增长；`voxy/`、日志、session.lock、临时文件被排除以减缓增长。达到 GitHub 建议/限制时要考虑归档旧历史或换仓（模组不做自动压缩）。

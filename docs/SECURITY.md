@@ -307,7 +307,7 @@
 - 模组运行时经真实 GitHub HTTPS（带 token）的 fetch/push；真实 token 只由 seeder/probe 验证。
 - 8 项属于“未验证/待复测”的整体验收边界见 [README.zh-CN.md#已知未验证项](../README.zh-CN.md#已知未验证项) 与 [E2E-REPORT.md](E2E-REPORT.md)。
 - 锁屏/断网/强退的真实客户端行为尚未完整 E2E（B/C/D BLOCKED/ PARTIAL）。
-- D 原始存档适配未执行（适配前不涉及 D 的安全状态变化）。
+- **D 原始存档已适配（2026-12-30 18:22–18:24）**：先全量只读备份至 `D:\save-sync-backup-20261230\联机`（4294 文件 / 3,079,692,805 B，SHA-256 与源一致）；仅新增 `.git` 与 `.gitignore`，原 4294 文件未改、`git status` clean、`HEAD=4678a4d`；正式实例已装入最终 jar `C88F1EC6…` 与 `config\savesync-token.txt`（静默复制、未读内容、不进仓库/日志），**尚未首次启动正式游戏**。适配后 D 仍仅由用户本机使用；首次运行时的真实 HTTPS token 同步仍属未验证项。
 - 最终 JAR（19:56 构建，SHA-256 `FE21ACD6…`，253,149 B）已按当前产物审计（94 条目、无配置文件类条目、token 模式 0 命中）；若之后再次重建产生新 SHA-256，需对新产物重跑本项；本审计不验证构建可复现性或签名。
 
 **已知过时表述（不构成密钥风险；已列给 lead 处理；本文不复制旧说法）**
@@ -356,7 +356,7 @@
 - [ ] `README.zh-CN.md`、`docs/USER-GUIDE.md`、`docs/DEPLOYMENT.md`、`docs/SECURITY.md`、`README.md` 的公开仓/token/init/数值口径一致；无“存档仓私有/必须私有/禁止公开 Structure-1”。
 - [ ] 测试与验证状态如实：未把 BLOCKED/PARTIAL/待验证写成 PASS；未宣称“全量 2.8 GB 已上传”；未把 API `size=0` 当作空仓/已上传依据。
 - [ ] 开发 token 权限/是否轮换已与用户确认；模组源码仓未被该 token 授权；源码仓推送走 SSH。
-- [ ] D 原始存档未在未确认时被触碰；正式实例未启用（除非已获批准并按 DEPLOYMENT §7/§8 执行）。
+- [x] D 原始存档适配已获 lead “D GO” 并执行（2026-12-30 18:22–18:24）：只读备份全量校验、原 4294 文件未改、仅新增 `.git`/`.gitignore`、`git status` clean；正式实例已装入最终 jar 与 token，**未首次启动正式游戏**。证据：`test-logs/d-adapt/report.md`、`dgo-verify.json`、`dgo-final-check.json`。
 - [ ] 最终审计结论与残余风险由 lead/发布者在报告中签署。
 
 ---
