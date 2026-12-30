@@ -1,8 +1,8 @@
 package dev.savesync.client;
 
 import dev.savesync.core.SyncResult;
+import dev.savesync.mod.GateTiming;
 import dev.savesync.mod.OpenPolicy;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -11,18 +11,24 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * 打开受管世界前的同步门禁界面（纯客户端）：同步中 / 脏工作区确认 / 错误与离线跳过。
+ * 打开受管世界前的同步门禁界面（纯客户端）：同步中（倒计时 + 伪进度条 + 阶段）/ 脏工作区确认 / 错误与离线跳过。
  *
  * <p>按钮行为全部委托给 {@link OpenGateCoordinator}；所有文字中文；任何操作都不阻塞渲染线程。
+ *
+ * <p><b>PROGRESS 计时（2026-12-30 新增）</b>：倒计时与进度条来自 {@link GateTiming} 与
+ * {@code Session.deadlineNanos}（预算 {@code [git].startupTimeoutSeconds}，默认 20 s，有效 5–300 s）。
+ * 进度是“已用时间/总预算”的<b>估算伪进度</b>（非真实下载字节进度，界面明确标注）；阶段文字按已用时间比例变化。
+ * 到点由 {@link #tick()} 调 {@link OpenGateCoordinator#onTimeout} 自动中止并显示“无法连接 GitHub”警告。
+ * 点“取消”先弹警告确认窗（{@link OpenGateCoordinator#onCancelRequested}）；CONFIRM/ERROR 阶段不计时。
  */
 public final class SyncGateScreen extends Screen {
     /** 当前阶段。 */
     enum Phase {
-        /** 后台同步中。 */
+        /** 后台同步中（倒计时/进度条/阶段生效）。 */
         PROGRESS,
-        /** 等待用户决定如何处理本地未提交改动。 */
+        /** 等待用户决定如何处理本地未提交改动（不计时）。 */
         CONFIRM,
-        /** 错误/拒绝/分叉；可重试、返回或显式离线跳过。 */
+        /** 错误/拒绝/分叉/超时/连接失败；可重试、返回或（仅白名单）显式离线跳过（不计时）。 */
         ERROR
     }
 
@@ -31,9 +37,9 @@ public final class SyncGateScreen extends Screen {
     /** 当前阶段。 */
     private Phase phase = Phase.PROGRESS;
     /** 标题（中文）。 */
-    private String titleText = "正在同步存档…";
+    private String titleText = "正在检查并同步存档…";
     /** 详情（中文，可多行）。 */
-    private String detailText = "后台检查本地与远端状态；世界尚未打开，可随时取消。";
+    private String detailText = "后台连接远端并评估本地/远端状态；世界尚未打开，可随时取消。";
     /** CONFIRM/ERROR 阶段的 core 结果（可为 null）。 */
     private SyncResult result;
     /** 是否已触发首次拉取。 */
@@ -52,7 +58,7 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
-     * 初始化控件；首次初始化时启动后台拉取。
+     * 初始化控件；首次初始化时启动后台拉取（OpenGateCoordinator.startPull 会启动倒计时）。
      */
     @Override
     protected void init() {
@@ -69,14 +75,35 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
+     * 客户端 tick：PROGRESS 阶段检查是否到达 deadline；到点只触发一次超时流程（自动取消 + “无法连接 GitHub”警告）。
+     * CONFIRM/ERROR 阶段不计时；取消确认窗显示时本界面不是当前 screen，tick 不会被调用（计时自然暂停）。
+     */
+    @Override
+    public void tick() {
+        super.tick();
+        if (phase == Phase.PROGRESS && !session.cancelled && !session.dialogOpen
+                && session.deadlineNanos != 0L && System.nanoTime() >= session.deadlineNanos) {
+            OpenGateCoordinator.onTimeout(session, this);
+        }
+    }
+
+    /**
+     * @return 当前是否处于 PROGRESS（计时/可超时）阶段
+     */
+    boolean isProgressPhase() {
+        return phase == Phase.PROGRESS;
+    }
+
+    /**
      * 按当前阶段构建按钮。
      */
     private void buildButtons() {
         int cx = this.width / 2;
         switch (phase) {
             case PROGRESS -> {
-                addButton("取消并返回", cx - 90, Math.min(this.height - 36, this.height / 2 + 56), 180, 20,
-                        b -> OpenGateCoordinator.onCancel(session, this), true);
+                // 点“取消”先弹警告确认窗（暂停倒计时）；确认后才真正中止并返回。Esc 同理（见 onClose）。
+                addButton("取消", cx - 90, Math.min(this.height - 36, this.height / 2 + 56), 180, 20,
+                        b -> OpenGateCoordinator.onCancelRequested(session, this), true);
             }
             case CONFIRM -> {
                 int y = Math.min(this.height - 118, this.height / 2 + 8);
@@ -106,7 +133,7 @@ public final class SyncGateScreen extends Screen {
             }
             case ERROR -> {
                 int y = Math.min(this.height - 100, this.height / 2 + 8);
-                addButton("重试同步", cx - 150, y, 300, 20,
+                addButton("重试", cx - 150, y, 300, 20,
                         b -> OpenGateCoordinator.onRetry(session, this), true);
                 y += 24;
                 addButton("返回存档列表", cx - 150, y, 300, 20,
@@ -141,21 +168,21 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
-     * 切到“同步中”阶段（不重建按钮）。
+     * 切到“同步中”阶段（不重建按钮；deadline 由 OpenGateCoordinator.startPull 设置）。
      *
      * @param title  标题
      * @param detail 详情
      */
     void showProgress(String title, String detail) {
         this.phase = Phase.PROGRESS;
-        this.titleText = title == null ? "正在同步存档…" : title;
+        this.titleText = title == null ? "正在检查并同步存档…" : title;
         this.detailText = detail == null ? "" : detail;
         this.result = null;
         rebuildIfCurrent();
     }
 
     /**
-     * 切到“需要确认”阶段。
+     * 切到“需要确认”阶段（不计时）。
      *
      * @param r core 结果
      */
@@ -184,11 +211,11 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
-     * 切到“错误/阻塞”阶段。
+     * 切到“错误/阻塞”阶段（不计时）。
      *
      * @param title  标题
      * @param detail 详情
-     * @param r      core 结果（可为 null）
+     * @param r      core 结果（可为 null；超时/异常时为 null，不提供离线跳过）
      */
     void showError(String title, String detail, SyncResult r) {
         this.phase = Phase.ERROR;
@@ -215,7 +242,7 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
-     * 渲染标题、详情与按钮。
+     * 渲染标题、详情、倒计时/进度条（PROGRESS）与按钮。
      *
      * @param guiGraphics 绘制上下文
      * @param mouseX      鼠标 x
@@ -234,26 +261,83 @@ public final class SyncGateScreen extends Screen {
         guiGraphics.drawCenteredString(this.font, this.titleText, cx, 18, titleColor);
         int maxWidth = Math.max(160, this.width - 48);
         List<FormattedCharSequence> lines = this.font.split(Component.literal(this.detailText), maxWidth);
-        // 估算按钮起始 y，限制文字不超过按钮区域。
-        int limit;
-        if (phase == Phase.CONFIRM) {
-            limit = Math.min(this.height - 124, this.height / 2 + 4);
-        } else if (phase == Phase.ERROR) {
-            limit = Math.min(this.height - 104, this.height / 2 + 4);
+        if (phase == Phase.PROGRESS) {
+            renderProgress(guiGraphics, cx, lines, 40);
         } else {
-            limit = Math.min(this.height - 44, this.height / 2 + 50);
-        }
-        int y = 40;
-        for (FormattedCharSequence line : lines) {
-            if (y + 9 > limit) {
-                break;
+            // 估算按钮起始 y，限制文字不超过按钮区域。
+            int limit;
+            if (phase == Phase.CONFIRM) {
+                limit = Math.min(this.height - 124, this.height / 2 + 4);
+            } else {
+                limit = Math.min(this.height - 104, this.height / 2 + 4);
             }
-            guiGraphics.drawCenteredString(this.font, line, cx, y, 0xFFE0E0E0);
-            y += 11;
+            int y = 40;
+            for (FormattedCharSequence line : lines) {
+                if (y + 9 > limit) {
+                    break;
+                }
+                guiGraphics.drawCenteredString(this.font, line, cx, y, 0xFFE0E0E0);
+                y += 11;
+            }
         }
         guiGraphics.drawCenteredString(this.font,
                 "SaveSync 自动同步门禁 · 存档[" + session.save.name() + "] · 世界尚未打开", cx, this.height - 14,
                 0xFF9A9A9A);
+    }
+
+    /**
+     * PROGRESS 阶段渲染：原有说明 + 阶段文字 + 伪进度条（已用时间/总预算）+ “剩余 N 秒” + 估算说明。
+     *
+     * <p>进度与倒计时每帧从 {@link System#nanoTime()} 与 {@code session.deadlineNanos} 直接计算，因此即使不重建控件也持续变化；
+     * 明确标注为“按等待时间估算，非真实下载字节进度”。
+     *
+     * @param g         绘制上下文
+     * @param cx        中心 x
+     * @param lines     已换行的说明文字
+     * @param startY    说明起始 y
+     */
+    private void renderProgress(GuiGraphics g, int cx, List<FormattedCharSequence> lines, int startY) {
+        long now = System.nanoTime();
+        int totalSec = Math.max(1, session.timeoutSeconds);
+        long remainingMs;
+        double fraction;
+        if (session.deadlineNanos != 0L) {
+            remainingMs = GateTiming.remainingMillis(session.deadlineNanos, now);
+            fraction = GateTiming.progressFraction(session.deadlineNanos, totalSec, now);
+        } else if (session.pausedRemainingNanos > 0L) {
+            remainingMs = (session.pausedRemainingNanos + 999_999L) / 1_000_000L;
+            fraction = 1.0 - Math.min(1.0, (double) remainingMs / (totalSec * 1000.0));
+        } else {
+            remainingMs = (long) totalSec * 1000L;
+            fraction = 0.0;
+        }
+        int remainingSec = (int) ((remainingMs + 999L) / 1000L);
+
+        int textLimit = Math.min(this.height - 128, this.height / 2 - 14);
+        int y = startY;
+        for (FormattedCharSequence line : lines) {
+            if (y + 9 > textLimit) {
+                break;
+            }
+            g.drawCenteredString(this.font, line, cx, y, 0xFFE0E0E0);
+            y += 11;
+        }
+        int stageY = Math.min(this.height - 118, Math.max(y + 8, this.height / 2 - 18));
+        g.drawCenteredString(this.font, GateTiming.stageLabelFor(fraction), cx, stageY, 0xFFB8D8FF);
+
+        int barW = Math.max(120, Math.min(420, this.width - 120));
+        int barX = cx - barW / 2;
+        int barY = stageY + 14;
+        int fill = GateTiming.barWidth(barW, fraction);
+        g.fill(barX - 1, barY - 1, barX + barW + 1, barY + 9, 0xFF5A5A5A);
+        g.fill(barX, barY, barX + barW, barY + 8, 0xFF2B2B2B);
+        if (fill > 0) {
+            g.fill(barX, barY, barX + fill, barY + 8, fraction >= 0.85 ? 0xFFFFB74D : 0xFF4FC3F7);
+        }
+
+        int countdownColor = remainingSec <= 5 ? 0xFFFF8A65 : 0xFFFFF2B2;
+        g.drawCenteredString(this.font, GateTiming.countdownLabel(remainingSec), cx, barY + 14, countdownColor);
+        g.drawCenteredString(this.font, GateTiming.progressNote(), cx, barY + 28, 0xFF9A9A9A);
     }
 
     /**
@@ -265,10 +349,16 @@ public final class SyncGateScreen extends Screen {
     }
 
     /**
-     * 按 Esc / 关闭按钮即取消并返回。
+     * Esc / 关闭按钮：PROGRESS 阶段先弹警告确认窗（暂停计时）；CONFIRM/ERROR 阶段直接取消并返回列表。
      */
     @Override
     public void onClose() {
-        OpenGateCoordinator.onCancel(session, this);
+        if (phase == Phase.PROGRESS) {
+            if (!session.dialogOpen) {
+                OpenGateCoordinator.onCancelRequested(session, this);
+            }
+        } else {
+            OpenGateCoordinator.onCancel(session, this);
+        }
     }
 }

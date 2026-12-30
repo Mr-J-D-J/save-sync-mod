@@ -106,6 +106,25 @@ public final class OpenPolicy {
     }
 
     /**
+     * 是否为“无法连接 GitHub”类网络失败（用于门禁错误标题/提示）。
+     *
+     * <p>仅 {@code outcome == ERROR} 且错误码属于 fetch 阶段的网络/超时失败：
+     * {@code FETCH_FAILED}（含 DNS/连接/远端错误）或 {@code GIT_TIMEOUT}（git 子进程超时）。
+     * 认证缺失/失败（{@code AUTH_MISSING}/{@code AUTH_FAILED}）、git 不可用、分叉、BUSY 等不算连接失败，仍按各自文案提示。
+     * 这类结果同时仍在 {@link #allowsOfflineProceed(SyncOutcome, SyncErrorCode)} 白名单内（可显式“仍要进入（不同步）”）。
+     *
+     * @param outcome core outcome（可为 null）
+     * @param errorCode core 错误码（可为 null）
+     * @return 属于网络连接失败/超时返回 true
+     */
+    public static boolean isConnectionFailure(SyncOutcome outcome, SyncErrorCode errorCode) {
+        if (outcome != SyncOutcome.ERROR || errorCode == null) {
+            return false;
+        }
+        return errorCode == SyncErrorCode.FETCH_FAILED || errorCode == SyncErrorCode.GIT_TIMEOUT;
+    }
+
+    /**
      * 是否允许在 BLOCKED 时提供「离线跳过」选项（等价于 {@code outcome==DIVERGED_REFUSED}）。
      * 保留重载仅为兼容旧调用；新代码应使用 {@link #allowsOfflineProceed(SyncOutcome, SyncErrorCode)}。
      *

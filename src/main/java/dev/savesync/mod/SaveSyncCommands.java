@@ -11,6 +11,7 @@ import dev.savesync.core.SyncOptions;
 import dev.savesync.core.SyncOutcome;
 import dev.savesync.core.SyncResult;
 import dev.savesync.core.SyncStatus;
+import dev.savesync.helper.HelperIpc;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -266,6 +267,9 @@ public final class SaveSyncCommands {
                 later(src, false, "存档「" + save.name() + "」当前正在世界中打开；禁止拉取/覆盖/重置。请先退出世界，再执行 /savesync pull。");
                 return;
             }
+            if (rejectIfBackgroundHelperBusy(src, save, "pull")) {
+                return;
+            }
             SyncOptions options;
             if (opts.merge) {
                 options = SyncOptions.of(dev.savesync.core.DirtyDecision.FORCE_MERGE);
@@ -332,6 +336,9 @@ public final class SaveSyncCommands {
                 later(src, false, "存档「" + save.name() + "」当前正在世界中打开；禁止提交/推送。请先退出世界，等待自动推送或稍后手动 push。");
                 return;
             }
+            if (rejectIfBackgroundHelperBusy(src, save, "push")) {
+                return;
+            }
             PushResult r;
             try {
                 r = runtime.pushBlocking(save);
@@ -395,6 +402,10 @@ public final class SaveSyncCommands {
                     out.append("\n  [").append(save.name()).append("] 跳过：世界打开中");
                     continue;
                 }
+                if (runtime.blockingHelperState(save) != null) {
+                    out.append("\n  [").append(save.name()).append("] 跳过：后台 helper 正在处理该存档（请稍候或先取消后台推送）");
+                    continue;
+                }
                 out.append('\n').append(retryOneText(save));
                 anyFailed |= runtime.lastOperationSummary().contains("失败");
             }
@@ -423,6 +434,9 @@ public final class SaveSyncCommands {
         }
         if (runtime.isActiveWorldSave(save.path())) {
             later(src, false, "存档「" + save.name() + "」当前正在世界中打开；禁止补推。请先退出世界。");
+            return;
+        }
+        if (rejectIfBackgroundHelperBusy(src, save, "retry")) {
             return;
         }
         String text = retryOneText(save);
@@ -494,6 +508,9 @@ public final class SaveSyncCommands {
                 later(src, false, "存档「" + save.name() + "」当前正在世界中打开；禁止初始化/排除清理。请先退出世界。");
                 return;
             }
+            if (rejectIfBackgroundHelperBusy(src, save, "init")) {
+                return;
+            }
             InitResult r;
             try {
                 r = runtime.initBlocking(save);
@@ -555,6 +572,39 @@ public final class SaveSyncCommands {
     // ------------------------------------------------------------------
     // 辅助
     // ------------------------------------------------------------------
+
+    /**
+     * task-13：若该存档存在“外部旧游戏遗留的活跃 helper”（helperPid 存活、非终态、非本进程），拒绝手动改档操作，
+     * 避免新游戏进程与后台 helper 同时对该仓库提交/推送造成读写冲突。本进程自己的 helper 不算（不会与本局并发写）。
+     *
+     * @param src 命令源
+     * @param save 受管存档
+     * @param op 操作名（pull/push/retry/init）
+     * @return 已拒绝并回复 true；可继续 false
+     */
+    private boolean rejectIfBackgroundHelperBusy(CommandSourceStack src, ScannedSave save, String op) {
+        try {
+            HelperIpc.State bg = runtime.blockingHelperState(save);
+            if (bg != null) {
+                later(src, false, "存档「" + save.name() + "」有后台 helper 正在处理（"
+                        + HelperConflict.phaseLabel(bg.phase()) + "，helperPid=" + bg.helperPid()
+                        + "）；为避免读写冲突，暂不能执行 " + op
+                        + "。请稍候；或在存档列表进入该存档时选择“等待/取消后台推送”。");
+                return true;
+            }
+            // T14：分片推送未完成 / 取消待确认（journal）时同样拒绝手动改档操作，交由进入该存档时的提示界面处理。
+            String journalLabel = runtime.pushJournalLabel(save.path());
+            if (journalLabel != null) {
+                later(src, false, "存档「" + save.name() + "」有未完成的分片推送记录（" + journalLabel
+                        + "）；为避免读写冲突，暂不能执行 " + op
+                        + "。请在存档列表进入该存档时选择“继续推送并返回/取消推送/继续取消并返回”。");
+                return true;
+            }
+        } catch (RuntimeException ignored) {
+            // 检查失败不额外拦截（无 state / 旧版 helper 时本就无冲突）。
+        }
+        return false;
+    }
 
     /**
      * 从刚扫描的列表解析选择器；失败时直接回复错误并返回 null。

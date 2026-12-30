@@ -1,5 +1,8 @@
 package dev.savesync.mod;
 
+import dev.savesync.helper.HelperIpc;
+import dev.savesync.helper.HelperTimeouts;
+import dev.savesync.helper.PushJournal;
 import dev.savesync.core.InitResult;
 import dev.savesync.core.Log;
 import dev.savesync.core.PushResult;
@@ -26,11 +29,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import org.slf4j.Logger;
@@ -110,8 +115,18 @@ public final class SaveSyncRuntime {
     private final ExecutorService worker;
     /** 每个受管存档的 SyncService 缓存。 */
     private final Map<Path, ManagedService> services = new ConcurrentHashMap<>();
-    /** 正在排队/执行的操作（存档路径 → 中文标签），用于 UI 显示与重复请求提示。 */
-    private final Map<Path, String> inFlight = new ConcurrentHashMap<>();
+    /** 一次排队/执行中的任务标识（标签 + 唯一 token；避免旧任务收尾时误删新任务的标记）。 */
+    private record Flight(String label, long token) {
+    }
+
+    /** 正在排队/执行的操作（存档路径 → Flight），用于 UI 显示与重复请求提示。 */
+    private final Map<Path, Flight> inFlight = new ConcurrentHashMap<>();
+    /** 任务标识序号。 */
+    private final AtomicLong flightSeq = new AtomicLong();
+    /** 本 JVM 会话中已成功启动 helper 的受管存档（按绝对规范路径去重；同会话重复进入不重复启动）。 */
+    private final Set<Path> helperStarted = ConcurrentHashMap.newKeySet();
+    /** 已启动 helper 的子进程句柄（存档绝对路径 → Process；仅用于实际存活检查，不 waitFor）。 */
+    private final Map<Path, Process> helperProcesses = new ConcurrentHashMap<>();
     /** 最近一次扫描快照。 */
     private volatile ScanSnapshot scanSnapshot = ScanSnapshot.empty();
     /** 是否已关闭。 */
@@ -587,6 +602,456 @@ public final class SaveSyncRuntime {
     }
 
     // ------------------------------------------------------------------
+    // 取消当前同步 / 独立 helper 启动（2026-12-30 新需求）
+    // ------------------------------------------------------------------
+
+    /**
+     * 取消某受管存档当前正在执行的同步/推送（跨线程可调用；供门禁“取消确认”与 20s 超时使用）。
+     *
+     * <p>只调用缓存中已有 {@link SyncService} 的 core {@code cancelRunning()}：取消当前 Git 子进程/等待，
+     * <b>不永久关闭</b> service，之后同一存档仍可重试（重试会复用该 service）。无运行中操作/无缓存返回 false。
+     * 注意：取消后原调用可能仍在收尾，立即重试可能得到 core 的 BUSY（门禁错误界面提示稍候重试，不卡死）。
+     *
+     * @param saveDir 存档目录（绝对或相对均可；按绝对规范路径查缓存）
+     * @return core 报告“确实取消了运行中的操作”返回 true
+     */
+    public boolean cancelRunning(Path saveDir) {
+        if (saveDir == null) {
+            return false;
+        }
+        ManagedService managed = services.get(saveDir.toAbsolutePath().normalize());
+        if (managed == null) {
+            return false;
+        }
+        try {
+            return managed.service().cancelRunning();
+        } catch (RuntimeException e) {
+            logWarn("cancelRunning 失败（" + saveDir.getFileName() + "）：" + safe(e.getMessage()));
+            return false;
+        }
+    }
+
+    /**
+     * 进入受管世界成功后启动独立 helper 进程（在线放行时由 {@code OpenGateCoordinator} 在 {@code openWorld} 返回后调用）。
+     *
+     * <p>启动条件：{@code enabled && autoPush && helper.enabled} 且运行中未关闭；按存档绝对路径在<b>本 JVM 会话</b>内去重
+     * （同一存档只启动一次；不同受管存档各自一个 helper）。使用 {@link HelperLauncher} 以 detach 方式启动
+     * {@code dev.savesync.helper.PushHelperMain}（不 waitFor、不阻塞游戏线程；stdout/stderr 丢弃）。
+     *
+     * <p>任何失败只记 WARN（不抛出、不影响进入世界），保留进程内 {@code ServerStoppedEvent} autoPush / shutdown hook 兜底。
+     *
+     * @param save 受管存档
+     * @return 本次调用确实启动了 helper 返回 true；条件不满足/重复/失败返回 false
+     */
+    public boolean startHelperForWorld(ScannedSave save) {
+        if (save == null || closed.get()) {
+            return false;
+        }
+        Path key = save.path().toAbsolutePath().normalize();
+        SyncSettings s = settings();
+        if (!s.enabled() || !s.autoPush() || !s.helperEnabled()) {
+            logInfo("helper 未启动（enabled=" + s.enabled() + "，autoPush=" + s.autoPush()
+                    + "，helper.enabled=" + s.helperEnabled() + "）：[" + save.name() + "] " + key);
+            return false;
+        }
+        // 去重：仅当本存档的 helper 仍**实际存活**时跳过；若之前的 helper 已死/已被取消（如等待阶段被取消），允许重新启动。
+        if (isHelperStarted(key)) {
+            logInfo("helper 已在本会话启动过且仍存活，跳过重复启动：[" + save.name() + "] " + key);
+            return false;
+        }
+        helperStarted.add(key);
+        try {
+            long parentPid = ProcessHandle.current().pid();
+            HelperLauncher.LaunchResult r = HelperLauncher.launch(gameDir, s, key, parentPid);
+            if (r.ok()) {
+                if (r.process() != null) {
+                    helperProcesses.put(key, r.process());
+                }
+                logInfo("helper 已启动：pid=" + r.pid() + "，parentPid=" + parentPid + "，pollSeconds="
+                        + s.helperPollSeconds() + "，repo=[" + save.name() + "] " + key
+                        + "，日志=" + r.logFile() + "，stateDir=" + helperStateDir()
+                        + "，tray=true（helper 无托盘时自行回退日志）");
+                // 不打印完整 argv（避免 managedRemotes 等配置里意外含凭据被写日志）；token 值从不进入 argv。
+                return true;
+            }
+            helperStarted.remove(key);
+            helperProcesses.remove(key);
+            logWarn("helper 启动失败（保留进程内 autoPush/ServerStoppedEvent 兜底，不影响进入世界）：" + r.message());
+            return false;
+        } catch (Throwable t) {
+            helperStarted.remove(key);
+            helperProcesses.remove(key);
+            logWarn("helper 启动异常（保留进程内 autoPush/ServerStoppedEvent 兜底，不影响进入世界）："
+                    + t.getClass().getSimpleName() + ": " + safe(t.getMessage()));
+            return false;
+        }
+    }
+
+    /**
+     * 该存档的独立 helper 当前是否<b>实际存活</b>（本 JVM 会话启动的自身 helper；不是外部旧游戏遗留的 helper）。
+     *
+     * <p>判定：优先保存的 {@link Process} 句柄 {@code isAlive()}；无句柄/句柄不可用时回退本机 IPC state：
+     * {@code gamePid == 当前 JVM pid}、非终态、{@code helperPid} 进程存活且启动时刻匹配（防 PID 复用）。
+     * helper 已退出/被取消（终态）时返回 false —— 不要把已死 helper 当作仍在跑，此时退出世界应走进程内 autoPush 兜底。
+     *
+     * @param saveDir 存档目录
+     * @return 本 JVM 启动的 helper 仍存活返回 true
+     */
+    public boolean isHelperStarted(Path saveDir) {
+        if (saveDir == null) {
+            return false;
+        }
+        Path key = saveDir.toAbsolutePath().normalize();
+        Process p = helperProcesses.get(key);
+        boolean processAlive = false;
+        if (p != null) {
+            try {
+                processAlive = p.isAlive();
+            } catch (RuntimeException ignored) {
+                // 句柄不可用：回退 state 检查。
+            }
+        }
+        HelperIpc.State st;
+        try {
+            st = readHelperState(key);
+        } catch (RuntimeException e) {
+            return false;
+        }
+        // T14：helper 已进入终态（state.final=true；可能仍在通知/dwell 的 6 秒收尾中）→ 它不会再为本局提交推送，
+        // 不算“待游戏退出后推送”的 helper；本局退出世界应走进程内 autoPush 兜底。
+        if (st != null && st.isFinal()) {
+            return false;
+        }
+        if (processAlive) {
+            return true;
+        }
+        if (st == null || st.isFinal() || st.gamePid() <= 0L) {
+            return false;
+        }
+        try {
+            return st.gamePid() == ProcessHandle.current().pid() && HelperConflict.isHelperAlive(st);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 后台 helper 冲突检查与取消 IPC（task-13；与 helper 共用 dev.savesync.helper.HelperIpc）
+    // ------------------------------------------------------------------
+
+    /**
+     * @return helper 本机 IPC 状态目录（{@code <gameDir>/config/savesync/helpers}；不创建）
+     */
+    public Path helperStateDir() {
+        return HelperIpc.helpersDir(gameDir);
+    }
+
+    /**
+     * 读取某受管存档对应后台 helper 的最近 state（缺失/损坏返回 null；<b>不</b>校验 helper 是否存活/是否本进程）。
+     *
+     * @param save 受管存档
+     * @return state 或 null
+     */
+    public HelperIpc.State readHelperState(ScannedSave save) {
+        return save == null ? null : readHelperState(save.path());
+    }
+
+    /**
+     * 读取任意存档路径对应的 helper state（供 SaveSyncScreen 列表/状态展示用；不校验存活）。
+     *
+     * @param saveDir 存档绝对路径
+     * @return state 或 null
+     */
+    public HelperIpc.State readHelperState(Path saveDir) {
+        if (saveDir == null) {
+            return null;
+        }
+        try {
+            Path repo = saveDir.toAbsolutePath().normalize();
+            return HelperIpc.readState(helperStateDir(), HelperIpc.repoKey(repo));
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * 冲突门禁查询：若该受管存档存在“活跃写者 helper”则返回其 state；否则返回 null（按原门禁流程）。
+     *
+     * <p>T14 判定（见 {@link HelperConflict#isActiveBlocker(HelperIpc.State, long)}）：非终态 + helperPid 存活 +
+     * 不是“本进程自己的 {@code WAITING_FOR_GAME_EXIT} helper”。即 {@code PUSHING}/{@code SYNC_BEGIN}/{@code GAME_EXITED}
+     * 无论 gamePid 是否当前都算活跃写者（含「继续推送并返回」启动的 resume helper，gamePid==当前 pid）；
+     * {@code WAITING_FOR_GAME_EXIT} 仅 gamePid != 当前 pid（旧游戏遗留）才算；终态/已死不挡。
+     *
+     * @param save 受管存档
+     * @return 阻塞进入的外部 helper state；无冲突返回 null
+     */
+    public HelperIpc.State blockingHelperState(ScannedSave save) {
+        HelperIpc.State st = readHelperState(save);
+        if (st == null) {
+            return null;
+        }
+        try {
+            return HelperConflict.isActiveBlocker(st, ProcessHandle.current().pid()) ? st : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * 供界面/命令展示：该存档当前是否有存活且非终态的 helper（包含本进程自己的 helper）。
+     *
+     * @param saveDir 存档绝对路径
+     * @return 短标签（如 {@code 后台同步中（正在提交并推送）}）；无活跃 helper 返回 null
+     */
+    public String helperActivityLabel(Path saveDir) {
+        HelperIpc.State st = readHelperState(saveDir);
+        if (st == null) {
+            return null;
+        }
+        try {
+            if (st.isFinal() || !HelperConflict.isHelperAlive(st)) {
+                return null;
+            }
+        } catch (RuntimeException e) {
+            return null;
+        }
+        return "后台同步中（" + HelperConflict.phaseLabel(st.phase()) + "）";
+    }
+
+    /**
+     * 取消后台 helper 请求的发起结果。
+     *
+     * @param ok        是否已成功写入 {@code <key>.control.json}
+     * @param requestId 本次 requestId（成功时非空；ack 按它匹配）
+     * @param error     失败原因（成功时为空串）
+     */
+    public record HelperCancelRequest(boolean ok, String requestId, String error) {
+    }
+
+    /**
+     * 写 {@code <key>.control.json} 请求后台 helper 取消（task-13：原子写、非阻塞；helper watcher 约 300ms 轮询）。
+     *
+     * <p>不等待 ack（调用方在 UI tick 中非阻塞轮询 {@link #readHelperAck(ScannedSave, String)}，≤4 s）。
+     *
+     * @param save 受管存档
+     * @return 发起结果（含 requestId 或错误原因）
+     */
+    public HelperCancelRequest requestHelperCancel(ScannedSave save) {
+        if (save == null) {
+            return new HelperCancelRequest(false, null, "save 为空");
+        }
+        try {
+            Path repo = save.path().toAbsolutePath().normalize();
+            String key = HelperIpc.repoKey(repo);
+            String rid = HelperIpc.newRequestId();
+            HelperIpc.writeControl(helperStateDir(), key, rid);
+            logInfo("已请求取消后台推送：requestId=" + rid + "，repo=[" + save.name() + "] " + repo
+                    + "，stateKey=" + key);
+            return new HelperCancelRequest(true, rid, "");
+        } catch (IOException | RuntimeException e) {
+            String msg = e.getClass().getSimpleName() + ": " + safe(e.getMessage());
+            logWarn("写入后台取消请求失败（control.json）：" + msg);
+            return new HelperCancelRequest(false, null, msg);
+        }
+    }
+
+    /**
+     * 读取与本次 requestId 匹配的 ack（不匹配/缺失/损坏返回 null；不抛）。
+     *
+     * @param save      受管存档
+     * @param requestId 本次请求 id
+     * @return 匹配的 ack 或 null
+     */
+    public HelperIpc.Ack readHelperAck(ScannedSave save, String requestId) {
+        if (save == null || requestId == null || requestId.isBlank()) {
+            return null;
+        }
+        try {
+            Path repo = save.path().toAbsolutePath().normalize();
+            HelperIpc.Ack ack = HelperIpc.readAck(helperStateDir(), HelperIpc.repoKey(repo));
+            return HelperConflict.isAckMatch(ack, requestId) ? ack : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // 分片推送 journal（T14：push-journal / resume / 取消待确认）
+    // ------------------------------------------------------------------
+
+    /**
+     * @param saveDir 存档目录
+     * @return 该存档的分片推送 journal 路径：{@code <repo>/.git/savesync/push-journal.json}
+     */
+    public Path pushJournalFile(Path saveDir) {
+        return PushJournal.defaultFile(saveDir.toAbsolutePath().normalize()).toAbsolutePath().normalize();
+    }
+
+    /**
+     * @param save 受管存档
+     * @return 该存档的分片推送 journal 路径
+     */
+    public Path pushJournalFile(ScannedSave save) {
+        return pushJournalFile(save.path());
+    }
+
+    /**
+     * 读取某受管存档的分片推送 journal（缺失/损坏返回 null；不抛）。
+     *
+     * @param save 受管存档
+     * @return Plan 或 null
+     */
+    public PushJournal.Plan readPushJournal(ScannedSave save) {
+        return save == null ? null : readPushJournal(save.path());
+    }
+
+    /**
+     * 读取任意存档路径的 journal（缺失/损坏返回 null；不抛）。
+     *
+     * @param saveDir 存档目录
+     * @return Plan 或 null
+     */
+    public PushJournal.Plan readPushJournal(Path saveDir) {
+        if (saveDir == null) {
+            return null;
+        }
+        try {
+            return PushJournal.read(pushJournalFile(saveDir));
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * 无活跃 helper 时由 mod 确认取消：将 journal 标为 CANCELLED（未 PUSHED 批→CANCELLED、pending/remaining→0）。
+     * 已成功推送的批次不可 force 撤回；本地提交保留。
+     *
+     * @param save   受管存档
+     * @param reason 原因（写入 lastError，供诊断；不含敏感信息）
+     * @return 写入成功返回 true
+     */
+    public boolean markPushJournalCancelled(ScannedSave save, String reason) {
+        if (save == null) {
+            return false;
+        }
+        Path file = pushJournalFile(save);
+        String why = reason == null || reason.isBlank() ? "未完成的分片推送已由用户取消（无活跃 helper）" : reason;
+        try {
+            boolean ok = PushJournal.markCancelled(file, why);
+            if (ok) {
+                logInfo("已取消未完成的分片推送计划（journal→CANCELLED）：[" + save.name() + "] " + file + "，原因=" + why);
+            } else {
+                logWarn("标记 journal 为 CANCELLED 失败（文件缺失/损坏或写入失败）：[" + save.name() + "] " + file);
+            }
+            return ok;
+        } catch (RuntimeException e) {
+            logWarn("标记 journal 为 CANCELLED 异常（" + e.getClass().getSimpleName() + "）：[" + save.name() + "] "
+                    + safe(e.getMessage()));
+            return false;
+        }
+    }
+
+    /**
+     * 读取“仍存活且非终态”的 helper state（用于“继续取消”：无论是否本进程/gamePid 都算在跑）。
+     *
+     * @param save 受管存档
+     * @return 存活非终态 state；否则 null
+     */
+    public HelperIpc.State liveHelperState(ScannedSave save) {
+        HelperIpc.State st = readHelperState(save);
+        if (st == null) {
+            return null;
+        }
+        try {
+            return (!st.isFinal() && HelperConflict.isHelperAlive(st)) ? st : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * 「继续推送并返回」启动的 resume helper 结果。
+     *
+     * @param ok             是否已成功启动（detach；不表示续推完成）
+     * @param pid            helper 进程 pid（失败 -1）
+     * @param timeoutSeconds 传给 helper 的 `--timeout-seconds`（按剩余字节估算）
+     * @param message        说明/错误原因
+     */
+    public record ResumeLaunchResult(boolean ok, long pid, int timeoutSeconds, String message) {
+    }
+
+    /**
+     * 「继续推送并返回」（T14）：为未完成 journal 启动 resume helper（{@code --resume --timeout-seconds
+     * <HelperTimeouts.resumePushSeconds(remainingBytes)> --journal-file <abs>}，detach 不等待；启动后立即返回）。
+     *
+     * <p>启动成功后：记录为自有 helper 句柄（下次点击该存档时其 state 为 PUSHING、gamePid==当前 pid → 活跃写者冲突界面），
+     * 并尝试把 journal 标为 ACTIVE（`PushJournal.markResuming`，helper 启动后自己也会写 ACTIVE；失败仅忽略）。
+     * 启动失败只记录 WARN 并返回 `ok=false`（不改变 journal；用户可重试或取消推送）。
+     *
+     * @param save 受管存档
+     * @return 启动结果
+     */
+    public ResumeLaunchResult startResumeHelper(ScannedSave save) {
+        if (save == null || closed.get()) {
+            return new ResumeLaunchResult(false, -1L, 0, "save 为空或运行时已关闭");
+        }
+        Path key = save.path().toAbsolutePath().normalize();
+        PushJournal.Plan plan = readPushJournal(save);
+        long remaining = PendingPush.remainingBytes(plan);
+        int timeout = HelperTimeouts.resumePushSeconds(remaining);
+        SyncSettings s = settings();
+        try {
+            long parentPid = ProcessHandle.current().pid();
+            HelperLauncher.LaunchResult r = HelperLauncher.launchResume(gameDir, s, key, parentPid, timeout);
+            if (!r.ok()) {
+                logWarn("启动后台续推 helper 失败（journal 保留，可重试“继续推送并返回”或选择“取消推送”）：[" + save.name()
+                        + "] " + r.message());
+                return new ResumeLaunchResult(false, -1L, timeout, r.message());
+            }
+            if (r.process() != null) {
+                helperProcesses.put(key, r.process());
+            }
+            helperStarted.add(key);
+            // 占位：尽快把 journal 从 TIMED_OUT/INTERRUPTED/FAILED 置为 ACTIVE（helper 启动后自己也会写 state→ACTIVE）。
+            boolean marked = false;
+            try {
+                marked = PushJournal.markResuming(pushJournalFile(save));
+            } catch (RuntimeException e) {
+                marked = false;
+            }
+            logInfo("已启动后台续推 helper（--resume）：pid=" + r.pid() + "，timeoutSeconds=" + timeout
+                    + "，remainingBytes=" + remaining + "，journalPhase→ACTIVE=" + marked
+                    + "，repo=[" + save.name() + "] " + key + "，日志=" + r.logFile());
+            return new ResumeLaunchResult(true, r.pid(), timeout, "resume helper 已启动");
+        } catch (Throwable t) {
+            logWarn("启动后台续推 helper 异常（journal 保留）：[" + save.name() + "] "
+                    + t.getClass().getSimpleName() + ": " + safe(t.getMessage()));
+            return new ResumeLaunchResult(false, -1L, timeout,
+                    t.getClass().getSimpleName() + ": " + safe(t.getMessage()));
+        }
+    }
+
+    /**
+     * 供界面/命令展示：该存档的 journal 是否处于未完成/取消待确认（短标签）。
+     *
+     * @param saveDir 存档目录
+     * @return 如 {@code 分片推送未完成（已推 2/5 批）} / {@code 上次取消尚未完成}；否则 null
+     */
+    public String pushJournalLabel(Path saveDir) {
+        PushJournal.Plan plan = readPushJournal(saveDir);
+        if (plan == null) {
+            return null;
+        }
+        if (plan.isCancelPending()) {
+            return "上次取消尚未完成";
+        }
+        if (plan.isUnfinished()) {
+            return "分片推送未完成（已推 " + Math.max(0, plan.pushedBatches()) + "/" + Math.max(0, plan.plannedBatches()) + " 批）";
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------
     // 任务提交
     // ------------------------------------------------------------------
 
@@ -606,26 +1071,28 @@ public final class SaveSyncRuntime {
             return;
         }
         Path key = saveDir == null ? null : saveDir.toAbsolutePath().normalize();
-        if (key != null) {
-            inFlight.put(key, label == null ? "同步中" : label);
+        Flight flight = key == null ? null : new Flight(label == null ? "同步中" : label, flightSeq.incrementAndGet());
+        if (flight != null) {
+            inFlight.put(key, flight);
         }
         try {
             worker.execute(() -> {
-                String oldSummary = lastOperationSummary;
+                // 双保险：上一次任务被 cancelRunning() 中断后可能残留中断标志；清除后再执行新任务。
+                Thread.interrupted();
                 try {
                     task.run();
                 } catch (Throwable t) {
                     String msg = "后台任务「" + (label == null ? "同步" : label) + "」异常：" + safe(t.getMessage());
                     chat(FeedbackKind.ERROR, msg);
                 } finally {
-                    if (key != null) {
-                        inFlight.remove(key, label == null ? "同步中" : label);
+                    if (flight != null) {
+                        inFlight.remove(key, flight);
                     }
                 }
             });
         } catch (RuntimeException e) {
-            if (key != null) {
-                inFlight.remove(key, label == null ? "同步中" : label);
+            if (flight != null) {
+                inFlight.remove(key, flight);
             }
             chat(FeedbackKind.ERROR, "无法提交后台任务：" + safe(e.getMessage()));
         }
@@ -650,7 +1117,8 @@ public final class SaveSyncRuntime {
         if (saveDir == null) {
             return null;
         }
-        return inFlight.get(saveDir.toAbsolutePath().normalize());
+        Flight flight = inFlight.get(saveDir.toAbsolutePath().normalize());
+        return flight == null ? null : flight.label();
     }
 
     /**
@@ -805,6 +1273,23 @@ public final class SaveSyncRuntime {
             remember("[" + name + "] 退出世界（未启用自动推送）");
             return;
         }
+        // task-13（lead 裁决）：本存档的独立 helper 已启动且仍存活 → 退出世界（回标题）时**不**做进程内 autoPush，
+        // 由 helper 在游戏进程真正退出后提交推送；这样“旧游戏退出后 helper 仍在推送”的冲突场景才真实存在。
+        // helper 未启动 / 已死 / 已被取消（终态）→ 继续走下面的进程内 autoPush 兜底。
+        boolean helperAlive;
+        try {
+            helperAlive = isHelperStarted(stopped);
+        } catch (RuntimeException e) {
+            helperAlive = false;
+        }
+        if (helperAlive) {
+            chat(FeedbackKind.INFO, "[" + name + "] 世界已关闭；已交给独立 helper，待游戏进程退出后提交推送"
+                    + "（若 helper 异常退出，下次启动/退出仍会补推）。");
+            remember("[" + name + "] 退出世界（交给独立 helper 在游戏进程退出后提交推送）");
+            logInfo("退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；"
+                    + "跳过进程内 autoPush：" + stopped);
+            return;
+        }
         chat(FeedbackKind.INFO, "[" + name + "] 世界已关闭，开始后台自动提交与推送…");
         submit("自动推送", stopped, () -> {
             PushResult result;
@@ -861,6 +1346,22 @@ public final class SaveSyncRuntime {
                     return;
                 }
                 try {
+                    // task-13：外部旧游戏遗留的活跃 helper 可能正在提交/推送该存档 → 跳过启动补推，避免并发写。
+                    HelperIpc.State bg = blockingHelperState(save);
+                    if (bg != null) {
+                        logInfo("启动补推跳过：后台 helper 正在处理该存档（"
+                                + HelperConflict.summary(bg, System.currentTimeMillis()) + "）：[" + save.name() + "]");
+                        continue;
+                    }
+                    // T14：存在未完成/取消待确认的分片推送 journal → 不自行补推；由用户进入该存档时的提示界面处理
+                    // （继续推送 / 取消推送 / 继续取消）。
+                    PushJournal.Plan jp = readPushJournal(save);
+                    if (jp != null && jp.isUnfinished()) {
+                        logInfo("启动补推跳过：存在未完成的分片推送记录（journal phase=" + jp.phase() + "；"
+                                + PendingPush.summary(jp) + "）：[" + save.name()
+                                + "]；请进入该存档时选择“继续推送并返回/取消推送/继续取消并返回”");
+                        continue;
+                    }
                     SyncStatus status = statusBlocking(save);
                     if (status != null && status.state == SyncState.AHEAD) {
                         int pushed = pushPendingBlocking(save);

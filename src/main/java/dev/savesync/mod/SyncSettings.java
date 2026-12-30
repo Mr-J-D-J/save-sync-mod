@@ -20,7 +20,7 @@ import java.util.Locale;
  * @param managedRemotes         allowlist 原始条目
  * @param pushBlockedRemotes     额外禁写名单原始条目
  * @param includeGameSaves       扫描当前实例 {@code <gameDir>/saves}
- * @param includePclVersionSaves 扫描 PCL2/官方启动器其他版本 saves
+ * @param includePclVersionSaves 扫描 PCL2/官方启动器其他版本 saves（默认 {@code false}；仅显式开启时扫描）
  * @param extraSaveRoots         额外 saves 根目录
  * @param sameCommitPolicy       prompt CASE 2 策略：confirm | keep_local | overwrite_local
  * @param behindPolicy           prompt CASE 4 策略：confirm | keep_local | force_merge | overwrite_local
@@ -39,6 +39,10 @@ import java.util.Locale;
  * @param showPauseMenuButton    暂停菜单显示 SaveSync 按钮
  * @param allowPublicRemoteSync  是否显式允许向 known-public 的模组源码仓同步；默认 false
  *                               （不影响 allowlist 中的公开存档仓库 Structure-1）
+ * @param startupTimeoutSeconds  打开受管世界门禁“更新检查/拉取”单次尝试的总超时（秒，默认 20；有效范围 5–300，越界回退默认值）
+ * @param helperEnabled          进入受管世界成功后是否启动独立 helper 进程（默认 true；还要求 enabled && autoPush）
+ * @param helperPollSeconds      helper 轮询游戏进程退出的间隔（秒，默认 15；有效范围 5–120，越界回退默认值）
+ * @param helperTimeoutSeconds   helper 总时限（秒，默认 3600；有效范围 60–86400，越界回退默认值）：到点自动取消当前推送并保留未完成批次
  */
 public record SyncSettings(
         boolean enabled,
@@ -66,7 +70,11 @@ public record SyncSettings(
         List<String> extraPatterns,
         boolean showTitleScreenButton,
         boolean showPauseMenuButton,
-        boolean allowPublicRemoteSync) {
+        boolean allowPublicRemoteSync,
+        int startupTimeoutSeconds,
+        boolean helperEnabled,
+        int helperPollSeconds,
+        int helperTimeoutSeconds) {
 
     /** sameCommit 合法值。 */
     public static final List<String> SAME_COMMIT_VALUES = List.of("confirm", "keep_local", "overwrite_local");
@@ -78,6 +86,24 @@ public record SyncSettings(
     public static final String DEFAULT_TOKEN_FILE = "config/savesync-token.txt";
     /** 默认分支。 */
     public static final String DEFAULT_BRANCH = "main";
+    /** 门禁更新检查默认总超时（秒）。 */
+    public static final int DEFAULT_STARTUP_TIMEOUT_SECONDS = 20;
+    /** 门禁更新检查超时下限（秒）。 */
+    public static final int MIN_STARTUP_TIMEOUT_SECONDS = 5;
+    /** 门禁更新检查超时上限（秒）。 */
+    public static final int MAX_STARTUP_TIMEOUT_SECONDS = 300;
+    /** helper 轮询默认间隔（秒）。 */
+    public static final int DEFAULT_HELPER_POLL_SECONDS = 15;
+    /** helper 轮询间隔下限（秒）。 */
+    public static final int MIN_HELPER_POLL_SECONDS = 5;
+    /** helper 轮询间隔上限（秒）。 */
+    public static final int MAX_HELPER_POLL_SECONDS = 120;
+    /** helper 总时限默认值（秒，1 小时）。 */
+    public static final int DEFAULT_HELPER_TIMEOUT_SECONDS = 3600;
+    /** helper 总时限下限（秒）。 */
+    public static final int MIN_HELPER_TIMEOUT_SECONDS = 60;
+    /** helper 总时限上限（秒，24 小时）。 */
+    public static final int MAX_HELPER_TIMEOUT_SECONDS = 86_400;
 
     /**
      * 紧凑构造器：null 列表归一为空列表，null/空字符串给默认值，避免配置读取失败时 NPE。
@@ -94,6 +120,12 @@ public record SyncSettings(
         tokenFile = tokenFile == null ? DEFAULT_TOKEN_FILE : tokenFile.trim();
         gitExecutable = blankTo(gitExecutable, "git");
         extraPatterns = extraPatterns == null ? List.of() : List.copyOf(extraPatterns);
+        startupTimeoutSeconds = clampInt(startupTimeoutSeconds, MIN_STARTUP_TIMEOUT_SECONDS,
+                MAX_STARTUP_TIMEOUT_SECONDS, DEFAULT_STARTUP_TIMEOUT_SECONDS);
+        helperPollSeconds = clampInt(helperPollSeconds, MIN_HELPER_POLL_SECONDS,
+                MAX_HELPER_POLL_SECONDS, DEFAULT_HELPER_POLL_SECONDS);
+        helperTimeoutSeconds = clampInt(helperTimeoutSeconds, MIN_HELPER_TIMEOUT_SECONDS,
+                MAX_HELPER_TIMEOUT_SECONDS, DEFAULT_HELPER_TIMEOUT_SECONDS);
     }
 
     /**
@@ -107,14 +139,16 @@ public record SyncSettings(
                 DEFAULT_BRANCH,
                 List.of(RemotePolicy.DEFAULT_SAVE_REPO),
                 List.of(),
-                true, true, List.of(),
+                true, false, List.of(),
                 "confirm", "confirm",
                 "x-access-token", DEFAULT_TOKEN_ENV, DEFAULT_TOKEN_FILE, "git",
                 300, 1800,
                 40, 20, 512, 1500,
                 List.of(),
                 true, true,
-                false);
+                false,
+                DEFAULT_STARTUP_TIMEOUT_SECONDS, true, DEFAULT_HELPER_POLL_SECONDS,
+                DEFAULT_HELPER_TIMEOUT_SECONDS);
     }
 
     /**
@@ -225,5 +259,18 @@ public record SyncSettings(
      */
     private static String blankTo(String value, String fallback) {
         return value == null || value.isBlank() ? fallback : value.trim();
+    }
+
+    /**
+     * 把整数钳制/回退到合法范围：越界（或明显非法）值回退默认值。
+     *
+     * @param value    原值
+     * @param min      下限（含）
+     * @param max      上限（含）
+     * @param fallback 非法时回退值
+     * @return 合法值
+     */
+    private static int clampInt(int value, int min, int max, int fallback) {
+        return value < min || value > max ? fallback : value;
     }
 }

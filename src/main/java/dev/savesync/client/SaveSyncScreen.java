@@ -106,7 +106,23 @@ public final class SaveSyncScreen extends Screen {
         for (int i = start; i < end; i++) {
             ScannedSave save = saves.get(i);
             String prefix = i == selectedIndex ? "▶ " : "   ";
-            String label = prefix + (i + 1) + ". " + save.name() + "  [" + save.kind().label() + "]  · " + save.rootLabel();
+            // task-13 加分项：列表直接标出“后台同步中”（helper 存活且非终态；含本局 helper 等待游戏退出）。
+            String activity = "";
+            try {
+                String act = runtime.helperActivityLabel(save.path());
+                if (act != null && !act.isBlank()) {
+                    activity += "  · " + act;
+                }
+                // T14：分片推送未完成 / 上次取消尚未完成 的 journal 标记。
+                String jl = runtime.pushJournalLabel(save.path());
+                if (jl != null && !jl.isBlank()) {
+                    activity += "  · " + jl;
+                }
+            } catch (RuntimeException ignored) {
+                // 状态读取失败不影响列表。
+            }
+            String label = prefix + (i + 1) + ". " + save.name() + "  [" + save.kind().label() + "]  · "
+                    + save.rootLabel() + activity;
             final int index = i;
             Button row = Button.builder(Component.literal(label), b -> {
                         selectedIndex = index;
@@ -126,7 +142,11 @@ public final class SaveSyncScreen extends Screen {
         boolean hasSelection = selected != null;
         boolean busy = hasSelection && runtime.isBusy(selected.path());
         boolean worldLocked = hasSelection && runtime.isActiveWorldSave(selected.path());
-        boolean actionEnabled = hasSelection && selected.managed() && !busy && !worldLocked;
+        // task-13：外部旧游戏遗留的活跃 helper 正在提交/推送该存档时，禁用手动改档操作（避免跨进程并发写）。
+        boolean helperBusy = hasSelection && runtime.blockingHelperState(selected) != null;
+        // T14：journal 未完成 / 取消待确认时也禁用手动改档操作（应由进入该存档时的提示界面处理）。
+        boolean journalPending = hasSelection && runtime.pushJournalLabel(selected.path()) != null;
+        boolean actionEnabled = hasSelection && selected.managed() && !busy && !worldLocked && !helperBusy && !journalPending;
         boolean confirming = pendingConfirm != null && hasSelection && selected.path().equals(pendingConfirmPath);
 
         int row1Y = this.height - 50;
@@ -504,6 +524,19 @@ public final class SaveSyncScreen extends Screen {
             rebuildIfCurrent();
             return false;
         }
+        if (runtime.blockingHelperState(save) != null) {
+            statusText = "存档 [" + save.name() + "] 有后台 helper 正在提交/推送（"
+                    + runtime.helperActivityLabel(save.path()) + "）；为避免跨进程读写冲突，暂不能手动拉取/推送/重试/初始化。\n请稍候；进入该存档时门禁会提示“等待/取消后台推送”。";
+            rebuildIfCurrent();
+            return false;
+        }
+        String journalLabel = runtime.pushJournalLabel(save.path());
+        if (journalLabel != null) {
+            statusText = "存档 [" + save.name() + "] 有未完成的分片推送记录：" + journalLabel
+                    + "；为避免冲突，暂不能手动拉取/推送/重试/初始化。\n请进入该存档时在提示界面选择“继续推送并返回” / “取消推送” / “继续取消并返回”。";
+            rebuildIfCurrent();
+            return false;
+        }
         return true;
     }
 
@@ -527,10 +560,10 @@ public final class SaveSyncScreen extends Screen {
         List<ScannedSave> saves = snapshot == null ? List.of() : snapshot.saves();
         if (snapshot != null && saves.isEmpty()) {
             guiGraphics.drawCenteredString(this.font,
-                    "未发现存档。请检查配置 scan.includeGameSaves / includePclVersionSaves / extraSaveRoots；",
+                    "未发现存档。默认只扫描当前实例 saves 与 extraSaveRoots（PCL 其他版本需开启 scan.includePclVersionSaves）；",
                     cx, 64, 0xFFFFD866);
             guiGraphics.drawCenteredString(this.font,
-                    "并把世界放入当前实例的 saves 目录，或把额外 saves 目录加入扫描范围后点击「重新扫描」。",
+                    "请把世界放入当前实例的 saves 目录，或把额外 saves 目录加入扫描范围 / 显式开启 PCL 扫描后点击「重新扫描」。",
                     cx, 78, 0xFFBFBFBF);
         }
         ScannedSave selected = selected();
@@ -578,6 +611,12 @@ public final class SaveSyncScreen extends Screen {
                 hint = "此存档当前正在世界中打开：禁止拉取/推送/初始化；请退出世界后再操作。";
             } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().isBusy(selected.path())) {
                 hint = "此存档有操作正在进行：" + SaveSyncRuntime.get().busyLabel(selected.path());
+            } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().helperActivityLabel(selected.path()) != null) {
+                hint = "此存档有后台 helper 正在运行：" + SaveSyncRuntime.get().helperActivityLabel(selected.path())
+                        + "；进入前会先检查冲突，可能需要等待或取消后台推送。";
+            } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().pushJournalLabel(selected.path()) != null) {
+                hint = "此存档有分片推送记录：" + SaveSyncRuntime.get().pushJournalLabel(selected.path())
+                        + "；进入前会提示“继续推送并返回/取消推送”（或“继续取消并返回”），不会直接打开世界。";
             } else {
                 hint = "受管存档：可拉取/推送/重试/初始化；遇到本地脏改动会先要求确认，不会静默覆盖。";
             }
