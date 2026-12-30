@@ -1,0 +1,172 @@
+[
+ {
+  "check": "release exists for tag",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "release published (draft=false)",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "check": "release tag_name == tag_name input",
+  "ok": true,
+  "detail": "test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26"
+ },
+ {
+  "check": "release prerelease=false",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "check": "release target_commitish == target_sha",
+  "ok": true,
+  "detail": "2faf479827c6efbca5509c3c88f855d1ec2f323f"
+ },
+ {
+  "check": "git tag -> target_sha C",
+  "ok": true,
+  "detail": "2faf479827c6efbca5509c3c88f855d1ec2f323f"
+ },
+ {
+  "check": "assets = contiguous <seq>-part-001..N.zip + <seq>-SHA256SUMS.txt",
+  "ok": true,
+  "detail": "['0-SHA256SUMS.txt', '0-part-001.zip', '0-part-002.zip', '0-part-003.zip', '0-part-004.zip', '0-part-005.zip', '0-part-006.zip', '0-part-007.zip', '0-part-008.zip', '0-part-009.zip', '0-part-010.zip', '0-part-011.zip', '0-part-012.zip', '0-part-013.zip', '0-part-014.zip', '0-part-015.zip', '0-part-016.zip', '0-part-017.zip', '0-part-018.zip', '0-part-019.zip', '0-part-020.zip', '0-part-021.zip', '0-part-022.zip', '0-part-023.zip', '0-part-024.zip']"
+ },
+ {
+  "check": "asset count >= 2 parts (multi-part)",
+  "ok": true,
+  "detail": "24"
+ },
+ {
+  "check": "every part 0 < size <= part_mib bytes",
+  "ok": true,
+  "detail": "[67108864, 67108864, 67108864, '...', 67108864, 11988422]"
+ },
+ {
+  "check": "every part size < 2 GiB (2147483648)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "all non-final parts exactly == part_mib bytes",
+  "ok": true,
+  "detail": "23 parts @ 67108864 bytes"
+ },
+ {
+  "check": "all assets state=uploaded",
+  "ok": true,
+  "detail": "{'uploaded'}"
+ },
+ {
+  "check": "all assets expose sha256 digest",
+  "ok": true,
+  "detail": "{'0-part-001.zip': 'sha256:6b204d7c4f011', '0-part-002.zip': 'sha256:c00b444f2a824', '0-part-003.zip': 'sha256:e6ad378a22fc5', '0-part-004.zip': 'sha256:c0ab9d462b62b', '0-part-005.zip': 'sha256:0d7de4d152cb7', '0-part-006.zip': 'sha256:509675cc65998', '0-part-007.zip': 'sha256:57c0493576f50', '0-part-008.zip': 'sha256:61d59db12b9a0', '0-part-009.zip': 'sha256:fbaed6ee756d8', '0-part-010.zip': 'sha256:c226bf5266c07', '0-part-011.zip': 'sha256:dc6ef742657d3', '0-part-012.zip': 'sha256:40bba2633acb8', '0-part-013.zip': 'sha256:40f038f3ba6cc', '0-part-014.zip': 'sha256:0c8e366722128', '0-part-015.zip': 'sha256:979da88b27634', '0-part-016.zip': 'sha256:3ba03aaff4e29', '0-part-017.zip': 'sha256:ece2c56ee1eed', '0-part-018.zip': 'sha256:72530bf270a05', '0-part-019.zip': 'sha256:8f5e6ffb23d19', '0-part-020.zip': 'sha256:9b5919d3bb99b', '0-part-021.zip': 'sha256:37a7d154b7f9d', '0-part-022.zip': 'sha256:2d84c8e1c6094', '0-part-023.zip': 'sha256:f64b77d9ae1fd', '0-part-024.zip': 'sha256:0d30fdb2929af', '0-SHA256SUMS.txt': 'sha256:cd3912b21bed5'}"
+ },
+ {
+  "check": "SHA256SUMS lists exactly the part assets",
+  "ok": true,
+  "detail": "['0-part-001.zip', '0-part-002.zip', '0-part-003.zip']"
+ },
+ {
+  "check": "asset digest == SHA256SUMS sha256 for every part",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "SHA256SUMS uses plain \"sha256  filename\" format (no * marker)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "run log contains SAVESYNC_ARCHIVE_SUMMARY JSON",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.ok=true",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.tag == tag",
+  "ok": true,
+  "detail": "test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26"
+ },
+ {
+  "check": "summary.target_sha == C",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.tag_sha == C",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.release_id == release id",
+  "ok": true,
+  "detail": "(503972127, 503972127)"
+ },
+ {
+  "check": "summary.part_count == #part assets",
+  "ok": true,
+  "detail": "(24, 24)"
+ },
+ {
+  "check": "summary.asset_count == #assets",
+  "ok": true,
+  "detail": "(25, 25)"
+ },
+ {
+  "check": "sum(part sizes) == summary.archive_size_bytes",
+  "ok": true,
+  "detail": "(1555492294, 1555492294)"
+ },
+ {
+  "check": "summary archive_sha256 is 64 hex",
+  "ok": true,
+  "detail": "f3890b3a79d439e2f106ca3864668a64449c59de4606c2f96aa86c6dc217fac2"
+ },
+ {
+  "check": "summary parts sha256 match SHA256SUMS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "elapsed/package/upload timings recorded",
+  "ok": true,
+  "detail": "{'package_seconds': 61, 'upload_seconds': 267, 'elapsed_seconds': 332}"
+ },
+ {
+  "check": "release notes contain tag/C/seq/requester/part list/recovery instructions",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "release notes contain windows copy /b listing all parts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes name the archive zip sha256",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "main unchanged (== pre-test main_sha)",
+  "ok": true,
+  "detail": "('384914aa02bd0093fc212f02fdcf97568ac7d24e', '384914aa02bd0093fc212f02fdcf97568ac7d24e')"
+ },
+ {
+  "check": "temp source_ref still exists (workflow does not delete it)",
+  "ok": true,
+  "detail": "2faf479827c6efbca5509c3c88f855d1ec2f323f\trefs/savesync-archive/test-big1"
+ },
+ {
+  "check": "no branch created/modified by the archive run",
+  "ok": true,
+  "detail": "['archive-e2e', 'main'] vs ['archive-e2e', 'main']"
+ }
+]

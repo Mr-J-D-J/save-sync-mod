@@ -1,4 +1,4 @@
-import dev.savesync.helper.HelperIpc;
+﻿import dev.savesync.helper.HelperIpc;
 import dev.savesync.mod.HelperConflict;
 import dev.savesync.mod.HelperLauncher;
 import dev.savesync.mod.SaveSyncRuntime;
@@ -70,7 +70,7 @@ public final class T13HelperHarness {
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 120, 300, 40, 20, 512, 1500, List.of(),
                 false, false, false,
-                20, true, 5, 3600); // helper.enabled=true, pollSeconds=5（测试加速）
+                20, true, 5, 3600, true, 1800); // helper.enabled=true, pollSeconds=5（测试加速）
         Path helpersDir = HelperIpc.helpersDir(instance);
         String key = HelperIpc.repoKey(save);
         Path stateFile = HelperIpc.stateFile(helpersDir, key);

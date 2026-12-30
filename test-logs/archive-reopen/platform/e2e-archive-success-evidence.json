@@ -1,0 +1,177 @@
+{
+    "capturedAtUtc":  "2026-12-30T13:20:04Z",
+    "note":  "e2e-h real archive on archive-e2e (v3 workflow, main 384914a): SUCCESS. Release created (tag 0-adf4db...), archive-e2e force-pushed to C=adf4db23... by worker (seq 0-\u003e1), staging ref deleted by worker. Cleanup awaits e2e-h go (ADOPT/cleanup). main untouched.",
+    "run":  {
+                "id":  52757949599,
+                "display_title":  "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                "event":  "workflow_dispatch",
+                "status":  "completed",
+                "conclusion":  "success",
+                "head_sha":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+                "run_started_at":  "2026-12-30T13:16:57Z",
+                "updated_at":  "2026-12-30T13:18:52Z",
+                "html_url":  "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52757949599"
+            },
+    "jobs":  [
+                 {
+                     "id":  163291084063,
+                     "name":  "Archive snapshot and publish release",
+                     "conclusion":  "success",
+                     "steps":  [
+                                   {
+                                       "number":  1,
+                                       "name":  "Set up job",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  2,
+                                       "name":  "Checkout workflow repository (default branch, depth 1)",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  3,
+                                       "name":  "Validate inputs, fetch and verify target snapshot",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  4,
+                                       "name":  "Package snapshot into split zip parts and SHA256SUMS",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  5,
+                                       "name":  "Publish release (tag -\u003e draft -\u003e upload -\u003e verify -\u003e publish)",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  6,
+                                       "name":  "Fallback cleanup on failure/cancel (best-effort)",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  12,
+                                       "name":  "Post Checkout workflow repository (default branch, depth 1)",
+                                       "conclusion":  "success"
+                                   },
+                                   {
+                                       "number":  13,
+                                       "name":  "Complete job",
+                                       "conclusion":  "success"
+                                   }
+                               ]
+                 }
+             ],
+    "releases":  [
+                     {
+                         "id":  503955752,
+                         "tag_name":  "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+                         "target_commitish":  "56ba73227d091817e86a51fb9adca67d9de7fcdf",
+                         "draft":  false,
+                         "created_at":  "2026-12-30T13:14:02Z",
+                         "published_at":  "2026-12-30T13:16:23Z",
+                         "html_url":  "https://github.com/Mr-J-D-J/Structure-1/releases/tag/test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+                         "assets":  [
+                                        {
+                                            "name":  "0-part-001.zip",
+                                            "size":  1048576,
+                                            "state":  "uploaded",
+                                            "digest":  "sha256:2a7e0cd5e0a86b420f1100aae6fa07030584f76824fd5af257efaecd15fe635e"
+                                        },
+                                        {
+                                            "name":  "0-part-002.zip",
+                                            "size":  902613,
+                                            "state":  "uploaded",
+                                            "digest":  "sha256:c204e7982a44e95ccea9349e1972daace3a9f9dc41be6e2f5495f6795d557b02"
+                                        },
+                                        {
+                                            "name":  "0-SHA256SUMS.txt",
+                                            "size":  162,
+                                            "state":  "uploaded",
+                                            "digest":  "sha256:91654675be7d5f34a0323f684aa1740339081ca1e614dd370aff81a1cf23a50b"
+                                        }
+                                    ]
+                     },
+                     {
+                         "id":  503958906,
+                         "tag_name":  "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                         "target_commitish":  "adf4db23610d6ab88edd612851bb8c786b03eb20",
+                         "draft":  false,
+                         "created_at":  "2026-12-30T13:15:53Z",
+                         "published_at":  "2026-12-30T13:18:47Z",
+                         "html_url":  "https://github.com/Mr-J-D-J/Structure-1/releases/tag/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                         "assets":  [
+                                        {
+                                            "name":  "0-part-001.zip",
+                                            "size":  1951189,
+                                            "state":  "uploaded",
+                                            "digest":  "sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+                                        },
+                                        {
+                                            "name":  "0-SHA256SUMS.txt",
+                                            "size":  81,
+                                            "state":  "uploaded",
+                                            "digest":  "sha256:9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821"
+                                        }
+                                    ]
+                     }
+                 ],
+    "tags":  [
+                 {
+                     "name":  "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+                     "sha":  "56ba73227d091817e86a51fb9adca67d9de7fcdf"
+                 },
+                 {
+                     "name":  "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                     "sha":  "adf4db23610d6ab88edd612851bb8c786b03eb20"
+                 }
+             ],
+    "remoteRefs":  [
+                       "384914aa02bd0093fc212f02fdcf97568ac7d24e\tHEAD",
+                       "adf4db23610d6ab88edd612851bb8c786b03eb20\trefs/heads/archive-e2e",
+                       "384914aa02bd0093fc212f02fdcf97568ac7d24e\trefs/heads/main",
+                       "56ba73227d091817e86a51fb9adca67d9de7fcdf\trefs/savesync-archive/test-small2",
+                       "adf4db23610d6ab88edd612851bb8c786b03eb20\trefs/tags/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                       "56ba73227d091817e86a51fb9adca67d9de7fcdf\trefs/tags/test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14"
+                   ],
+    "archiveC":  {
+                     "sha":  "adf4db23610d6ab88edd612851bb8c786b03eb20",
+                     "rootCommit":  true,
+                     "parentCount":  0,
+                     "seqContent":  "1",
+                     "files":  25,
+                     "bytes":  4328328,
+                     "workflowBlob":  "b8b924dc27532ce012637546c8ee8321eeb25458",
+                     "seqBlob":  "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+                     "topLevel":  [
+                                      ".github",
+                                      ".gitignore",
+                                      "archive-e2e-snapshot.txt",
+                                      "data",
+                                      "icon.png",
+                                      "level.dat",
+                                      "metadata.json",
+                                      "region",
+                                      "savesync-archive-seq.txt",
+                                      "serverconfig"
+                                  ]
+                 },
+    "archiveE2eRef":  [
+                          "adf4db23610d6ab88edd612851bb8c786b03eb20\trefs/heads/archive-e2e"
+                      ],
+    "mainRef":  [
+                    "384914aa02bd0093fc212f02fdcf97568ac7d24e\trefs/heads/main"
+                ],
+    "stagingRefs":  [
+                        "56ba73227d091817e86a51fb9adca67d9de7fcdf\trefs/savesync-archive/test-small2"
+                    ],
+    "testOp":  {
+                   "saveName":  "ArchiveE2E",
+                   "mode":  "ARCHIVE",
+                   "phase":  "COMPLETED",
+                   "seq":  0,
+                   "tagName":  "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                   "targetSha":  "adf4db23610d6ab88edd612851bb8c786b03eb20",
+                   "runId":  "beffc790-e42b-4a74-bc27-85c628417c26",
+                   "updatedAtMs":  1798636746406
+               }
+}

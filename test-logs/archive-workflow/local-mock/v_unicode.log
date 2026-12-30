@@ -1,0 +1,203 @@
+======================================================================
+STEP 0 rc=0
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=b8005786c82a69fac683f15b6fac287f13315d2a
+source_ref=refs/savesync-archive/test-v_unicode
+archive_seq=0 tag_name=0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 part_mib=1
+requester=鐜╁ "Alice" <a@b> run_id=5add05f5-0f47-4aa2-b500-1703a9e96768
+tag_name OK: seq=0 sha=b8005786c82a69fac683f15b6fac287f13315d2a user='娴嬭瘯鐢ㄦ埛' date=2026-12-30-21.05 test_prefix=''
+tag/release absence OK: 0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_unicode from origin ...
+checkout OK: HEAD=b8005786c82a69fac683f15b6fac287f13315d2a worktree clean
+snapshot metadata OK: workflow present, savesync-archive-seq.txt=1 (= 0 + 1)
+snapshot tree: 6 files, 228 bytes root tree
+validation OK
+
+--- STDERR ---
+From D:/savesync-work/mock/cases/v_unicode/remote
+ * branch            refs/savesync-archive/test-v_unicode -> FETCH_HEAD
+HEAD is now at b800578 SaveSync archive snapshot
+
+======================================================================
+STEP 1 rc=0
+======================================================================
+---- disk before packaging ----
+D:              122G   97G   26G  80% /d
+D:/git2_54/Git  122G   97G   26G  80% /
+Filesystem      Size  Used Avail Use% Mounted on
+---- disk after freeing the verified worktree ----
+Filesystem      Size  Used Avail Use% Mounted on
+D:/git2_54/Git  122G   97G   26G  80% /
+Creating archive.zip from b8005786c82a69fac683f15b6fac287f13315d2a (excluding .github/ and savesync-archive-seq.txt; .git is never archived) ...
+archive.zip: 2102199 bytes
+Testing archive.zip integrity ...
+No errors detected in compressed data of D:/savesync-work/mock/runner_tmp/v_unicode/savesync-archive-out-5add05f5-0f47-4aa2-b500-1703a9e96768/archive.zip.
+zip file entries=4 expected=4 (tree=6 excluded=2)
+zip contents audit OK (no .github/, no savesync-archive-seq.txt, no .git/)
+archive_sha256=9d66abb9418613f01339fe8d98abbdff5c270b9970cf92cc0c3ab0d74c94c312
+Splitting into 1 MiB parts (expected 3 part(s)) ...
+part 0-part-001.zip: 1048576 bytes (1.00 MiB)
+part 0-part-002.zip: 1048576 bytes (1.00 MiB)
+part 0-part-003.zip: 5047 bytes (0.00 MiB)
+0-part-001.zip: OK
+0-part-002.zip: OK
+0-part-003.zip: OK
+reassembly check OK: cat parts | sha256sum == 9d66abb9418613f01339fe8d98abbdff5c270b9970cf92cc0c3ab0d74c94c312
+---- disk after packaging ----
+Filesystem      Size  Used Avail Use% Mounted on
+D:/git2_54/Git  122G   97G   26G  80% /
+output files:
+total 2057
+-rw-r--r-- 1 MEO 197121     243 Dec 30 21:39 0-SHA256SUMS.txt
+-rw-r--r-- 1 MEO 197121 1048576 Dec 30 21:39 0-part-001.zip
+-rw-r--r-- 1 MEO 197121 1048576 Dec 30 21:39 0-part-002.zip
+-rw-r--r-- 1 MEO 197121    5047 Dec 30 21:39 0-part-003.zip
+packaging OK in 1s: 3 part(s), total 2102199 bytes
+
+--- STDERR ---
+
+======================================================================
+STEP 2 rc=0
+======================================================================
+Generating release notes ...
+---- release notes preview (first 40 lines) ----
+# SaveSync 归档快照 · `0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05`
+
+本 Release 由 SaveSync 归档重开（Archive & Reopen）流程自动生成，是**旧存档仓库快照的备份**。
+Release tag 指向归档提交 C（`b8005786c82a69fac683f15b6fac287f13315d2a`）；附件是 C 的工作树 zip 分片，**不含 `.git` 历史**。
+
+## 归档信息
+
+| 项 | 值 |
+|---|---|
+| Release tag | `0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05` |
+| 归档序号 archive_seq | `0`（提交 C 内的 `savesync-archive-seq.txt` 为 `1`） |
+| 目标提交 target_sha (C) | `b8005786c82a69fac683f15b6fac287f13315d2a` |
+| 发起者 requester（git user.name） | `鐜╁ "Alice" <a@b>` |
+| 创建时间（UTC） | 2026-12-30T13:40:00Z |
+| 仓库 | `Mr-J-D-J/Structure-1` |
+| 分片大小 part_mib | 1 MiB（每片均 < 2 GiB） |
+| 分片数 | 3 |
+| 合并后 zip 大小 | 2102199 bytes（0.00 GiB） |
+| 合并后 zip SHA-256 | `9d66abb9418613f01339fe8d98abbdff5c270b9970cf92cc0c3ab0d74c94c312` |
+| Workflow run | https://github.com/Mr-J-D-J/Structure-1/actions/runs/987654321 |
+
+## 附件
+
+| 文件 | 大小（bytes） | SHA-256 |
+|---|---:|---|
+| `0-part-001.zip` | 1048576（1.00 MiB） | `6c5bfdaac980c1cd6470efe8dd32179b1346cd11f74e23e5fc3be4f60de1e260` |
+| `0-part-002.zip` | 1048576（1.00 MiB） | `64354be74497b4949fbdf0526cc084c85f3d758dd511926c0f7c2013eeae7978` |
+| `0-part-003.zip` | 5047（0.00 MiB） | `c15100d6adede192722a28400e7648006f2b346c2e2cd2d1bdf608fbfb7073ad` |
+| `0-SHA256SUMS.txt` | - | 上述分片的 SHA-256 清单（`sha256sum -c` 格式） |
+
+分片合计 2102199 bytes（0.00 GiB），与合并后 zip 大小一致。
+
+## 恢复方法
+
+这是一个**仓库快照 zip**：内容为该存档当时的受管文件（不含 `.git`、`.github/`、`savesync-archive-seq.txt`）。
+`voxy/`、`session.lock`、`logs/`、`crash-reports/`、`*.log`、`*.tmp`、`*.bak`、`level.dat_old` 等受管排除文件不在快照内（其中 voxy 按原规则重建，其余会自动重新生成）。
+
+1. **下载**：把本 Release 的**全部**分片和一个 `0-SHA256SUMS.txt` 下载到同一目录。
+2. **校验分片**（可选但推荐）：
+   - Linux/macOS：`sha256sum -c 0-SHA256SUMS.txt`
+Creating tag refs/tags/0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 -> b8005786c82a69fac683f15b6fac287f13315d2a ...
+tag created OK: refs/tags/0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 -> b8005786c82a69fac683f15b6fac287f13315d2a
+Creating DRAFT release for 0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 -> b8005786c82a69fac683f15b6fac287f13315d2a ...
+draft release created: id=1001 tag_name=0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 draft=True html_url=https://github.com/Mr-J-D-J/Structure-1/releases/tag/untagged-0000000003e9
+draft release id=1001
+Uploading 4 assets to draft release id=1001 ('0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05') ...
+uploaded 0-part-001.zip: id=50000 size=1048576 state=uploaded digest=sha256:6c5bfdaac980c1cd6470efe8dd32179b1346cd11f74e23e5fc3be4f60de1e260
+uploaded 0-part-002.zip: id=50001 size=1048576 state=uploaded digest=sha256:64354be74497b4949fbdf0526cc084c85f3d758dd511926c0f7c2013eeae7978
+uploaded 0-part-003.zip: id=50002 size=5047 state=uploaded digest=sha256:c15100d6adede192722a28400e7648006f2b346c2e2cd2d1bdf608fbfb7073ad
+uploaded 0-SHA256SUMS.txt: id=50003 size=243 state=uploaded digest=sha256:43a85d0a1e398f76f24c3d1342d9b6313b5d091f424e6c2e9fcc3852c576b1ea
+upload finished in 1s
+Verifying uploaded assets against SHA256SUMS ...
+asset verification OK: 4 assets, 2102442 bytes, remote digest present on all: True
+Publishing release id=1001 (draft -> published) ...
+release published: id=1001 draft=False tag=0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05
+final release state OK: id=1001 draft=False tag=0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 target_commitish='b8005786c82a69fac683f15b6fac287f13315d2a' html_url=https://github.com/Mr-J-D-J/Structure-1/releases/tag/untagged-0000000003e9
+asset verification OK: 4 assets, 2102442 bytes, remote digest present on all: True
+tag target OK: refs/tags/0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05 -> b8005786c82a69fac683f15b6fac287f13315d2a
+SAVESYNC_ARCHIVE_SUMMARY_BEGIN
+{"archive_seq": "0", "archive_sha256": "9d66abb9418613f01339fe8d98abbdff5c270b9970cf92cc0c3ab0d74c94c312", "archive_size_bytes": 2102199, "asset_bytes_total": 2102442, "asset_count": 4, "assets": [{"name": "0-SHA256SUMS.txt", "remote_digest": "sha256:43a85d0a1e398f76f24c3d1342d9b6313b5d091f424e6c2e9fcc3852c576b1ea", "sha256": "43a85d0a1e398f76f24c3d1342d9b6313b5d091f424e6c2e9fcc3852c576b1ea", "size": 243, "state": "uploaded"}, {"name": "0-part-001.zip", "remote_digest": "sha256:6c5bfdaac980c1cd6470efe8dd32179b1346cd11f74e23e5fc3be4f60de1e260", "sha256": "6c5bfdaac980c1cd6470efe8dd32179b1346cd11f74e23e5fc3be4f60de1e260", "size": 1048576, "state": "uploaded"}, {"name": "0-part-002.zip", "remote_digest": "sha256:64354be74497b4949fbdf0526cc084c85f3d758dd511926c0f7c2013eeae7978", "sha256": "64354be74497b4949fbdf0526cc084c85f3d758dd511926c0f7c2013eeae7978", "size": 1048576, "state": "uploaded"}, {"name": "0-part-003.zip", "remote_digest": "sha256:c15100d6adede192722a28400e7648006f2b346c2e2cd2d1bdf608fbfb7073ad", "sha256": "c15100d6adede192722a28400e7648006f2b346c2e2cd2d1bdf608fbfb7073ad", "size": 5047, "state": "uploaded"}], "elapsed_seconds": 4, "ok": true, "package_seconds": 1, "part_count": 3, "part_mib": 1, "release_draft": false, "release_id": 1001, "release_prerelease": false, "release_target_commitish": "b8005786c82a69fac683f15b6fac287f13315d2a", "release_url": "https://github.com/Mr-J-D-J/Structure-1/releases/tag/untagged-0000000003e9", "remote_digest_present_on_all": true, "requester": "鐜╁ \"Alice\" <a@b>", "run_id_input": "5add05f5-0f47-4aa2-b500-1703a9e96768", "source_ref": "refs/savesync-archive/test-v_unicode", "tag": "0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05", "tag_sha": "b8005786c82a69fac683f15b6fac287f13315d2a", "target_sha": "b8005786c82a69fac683f15b6fac287f13315d2a", "upload_seconds": 1, "workflow": "savesync-archive.yml", "workflow_run_attempt": "1", "workflow_run_id": "987654321", "workflow_run_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/987654321"}
+SAVESYNC_ARCHIVE_SUMMARY_END
+publish OK: release '0-b8005786c82a69fac683f15b6fac287f13315d2a-娴嬭瘯鐢ㄦ埛-2026-12-30-21.05' published with 3 part(s) + SHA256SUMS.txt; tag -> b8005786c82a69fac683f15b6fac287f13315d2a
+cleanup: release was published and verified; nothing to clean
+
+--- STDERR ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python311\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+STEP 3 rc=0
+======================================================================
+cleanup: release was published and verified; nothing to clean
+
+--- STDERR ---

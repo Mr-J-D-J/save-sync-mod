@@ -1,0 +1,19 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=48a91808b62153a92bfc0d430bf68a15b61a51c0
+source_ref=refs/savesync-archive/test-v_no_wf
+archive_seq=0 tag_name=test-v_no_wf-0-48a91808b62153a92bfc0d430bf68a15b61a51c0-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=52e97537-19c3-495c-adb4-7991f382abe3
+tag_name OK: seq=0 sha=48a91808b62153a92bfc0d430bf68a15b61a51c0 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_no_wf-'
+tag/release absence OK: test-v_no_wf-0-48a91808b62153a92bfc0d430bf68a15b61a51c0-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_no_wf from origin ...
+checkout OK: HEAD=48a91808b62153a92bfc0d430bf68a15b61a51c0 worktree clean
+
+--- STDERR ---
+From D:/savesync-work/mock/cases/v_no_wf/remote
+ * branch            refs/savesync-archive/test-v_no_wf -> FETCH_HEAD
+HEAD is now at 48a9180 SaveSync archive snapshot
+::error::target snapshot is missing .github/workflows/savesync-archive.yml (C must retain the workflow)

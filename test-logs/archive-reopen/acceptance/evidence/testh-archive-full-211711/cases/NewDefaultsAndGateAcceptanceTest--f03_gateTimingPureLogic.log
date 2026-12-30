@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f03_gateTimingPureLogic
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:21:36.872130800Z
+# ----
+[13:21:36.872] === NewDefaultsAndGateAcceptanceTest#f03_gateTimingPureLogic ===
+[13:21:36.872] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:21:36.872] F-03 PASS: GateTiming deadline/countdown/progress/stages/barWidth/clamp verified for 20s and custom 7s budget

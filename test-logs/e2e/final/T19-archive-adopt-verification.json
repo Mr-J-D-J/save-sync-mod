@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-30T21:24:03.8441896+08:00",
+  "adoptRemoteSeq": 1,
+  "remoteMainSha": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+  "newHead": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+  "newSeq": "1",
+  "newStatus": null,
+  "oldMarkerAbsent": true,
+  "newWorkflowPresent": true,
+  "backupPath": "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-backups\\ArchiveOldLocal-seq0-20261230-212314",
+  "backupHead": "bc9f08afe0be9e0df9134c47af5bfc953a188e52",
+  "backupSeq": "0",
+  "backupStatus": null,
+  "backupOldMarker": "ArchiveOldLocal old local history before ADOPT - 2026-12-30T21:15:26.8385818+08:00",
+  "backupOldMarkerHash": "88266BA6556500DBC94E6E72D62315D2618427C782781F18805A5FE784B94DAA",
+  "preHeadMatch": true,
+  "tmpEntries": [],
+  "workerLogLines": [
+    "[2026-12-30T13:19:06Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=ArchiveE2E：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=true",
+    "[2026-12-30T13:23:24Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=ArchiveOldLocal mode=ADOPT phase=QUEUED seq=1 createdAtMs=1798636994032",
+    "[2026-12-30T13:23:24Z] [INFO] [STAGE=ADOPT] 开始采纳: save=ArchiveOldLocal subStage=CLONING remoteSeq=1 remoteMain=adf4db23 branch=archive-e2e",
+    "[2026-12-30T13:23:24Z] [INFO] [STAGE=ADOPT_PRECHECK] 校验 helper/journal/session.lock: save=ArchiveOldLocal",
+    "[2026-12-30T13:23:24Z] [INFO] [STAGE=ADOPT_CLONE] git clone --depth 1 --single-branch --branch archive-e2e → D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-tmp\\b30b84274f0b8ca1-d9f0ba2d-f1a7-4373-87c4-cceb5f2c7b05",
+    "[2026-12-30T13:23:43Z] [INFO] [STAGE=ADOPT_CLONE] 克隆校验通过: HEAD=adf4db23 seq=1 单 root",
+    "[2026-12-30T13:23:43Z] [INFO] [STAGE=ADOPT_BACKUP] 旧存档整目录移动: D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\ArchiveOldLocal → D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-backups\\ArchiveOldLocal-seq0-20261230-212314",
+    "[2026-12-30T13:23:43Z] [INFO] [STAGE=ADOPT_SWAP] 克隆目录换入原存档路径: D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-tmp\\b30b84274f0b8ca1-d9f0ba2d-f1a7-4373-87c4-cceb5f2c7b05 → D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\ArchiveOldLocal",
+    "[2026-12-30T13:23:43Z] [INFO] [STAGE=COMPLETED] ADOPT 完成: save=ArchiveOldLocal seq=1 HEAD=adf4db23 backup=D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-backups\\ArchiveOldLocal-seq0-20261230-212314",
+    "[2026-12-30T13:23:43Z] [INFO] [NOTIFY] title=SaveSync 归档已采纳 | body=ArchiveOldLocal：已替换为远端归档 seq=1，旧存档已备份。 | trayShown=true",
+    "[2026-12-30T13:23:43Z] [INFO] [STAGE=DONE] 处理结束 op=ArchiveOldLocal mode=ADOPT elapsedMs=18882"
+  ]
+}

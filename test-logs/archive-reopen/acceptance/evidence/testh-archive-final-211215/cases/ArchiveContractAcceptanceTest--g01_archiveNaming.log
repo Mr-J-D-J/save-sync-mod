@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g01_archiveNaming
+# runId=testh-archive-final-211215
+# utc=2026-12-30T13:12:36.688853100Z
+# ----
+[13:12:36.672] === ArchiveContractAcceptanceTest#g01_archiveNaming ===
+[13:12:36.672] runId=testh-archive-final-211215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-final-211215\cases
+[13:12:36.672] sanitizeUser(bad name~^:?*[\]/x..y@{z) = bad-name-]-x-y-{z
+[13:12:36.672] sanitizeUser(联机 存档) = 联机-存档
+[13:12:36.688] tagName(7,C,SaveSync) = 7-0123456789abcdef0123456789abcdef01234567-SaveSync-2026-12-29-21.20
+[13:12:36.688] G-01 PASS: ArchiveNaming sanitize/tag/part/sums/runName verified

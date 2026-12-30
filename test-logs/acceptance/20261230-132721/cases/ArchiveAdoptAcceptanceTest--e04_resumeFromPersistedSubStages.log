@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=ArchiveAdoptAcceptanceTest#e04_resumeFromPersistedSubStages
+# runId=20261230-132721
+# utc=2026-12-30T13:27:38.807896400Z
+# ----
+[13:27:33.204] === ArchiveAdoptAcceptanceTest#e04_resumeFromPersistedSubStages ===
+[13:27:33.204] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:27:35.634] [resume@CLONED] exit=0 op=ArchiveOp{mode=ADOPT, phase=COMPLETED, save=联机, seq=5, target=0fc21adf, runId=33733c1f-7d53-4018-baa5-07afae29a044}
+[13:27:38.415] [resume@BACKED_UP] exit=0 op=ArchiveOp{mode=ADOPT, phase=COMPLETED, save=联机, seq=5, target=fdf86a7f, runId=7b34a7ca-6674-4f6b-a11f-bf246cedd022}
+[13:27:38.807] E-04 PASS: resume from persisted CLONED and BACKED_UP stages both complete with old save intact in backup

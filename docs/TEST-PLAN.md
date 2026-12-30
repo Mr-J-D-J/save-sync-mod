@@ -179,3 +179,46 @@ Phase 0 资料读取、快照、本计划 → Phase 1 夹具与 harness、扫描
 - **磁盘**：E 盘仅约 3.44 GB 可用；分批夹具（333 MB worktree + git 对象 + bare）与分片夹具约需 1–1.5 GB；若空间不足，分批项改用 large-test 中较小的真实文件子集并如实记录（不得伪称覆盖 664 文件场景）。
 - **Windows 路径/编码**：中文路径与 260 字符限制风险，用例使用中文目录并验证 `ls-tree -z`；如遇 Java/Git 编码缺陷按 bug 报。
 - **游戏内 E2E**：本轮不验证 Minecraft 事件时机，仅交接本地 bare + 夹具 + 脚本；实机 `runClient/runServer` 由 e2e 队员执行，相关风险不在本轮 PASS 范围。
+
+---
+
+## 8. 2026-12-30 追加验收：归档重开（Archive & Reopen，T15–T21）
+
+> 契约：[ARCHIVE-REOPEN.md](ARCHIVE-REOPEN.md) v1；实现补充：[ARCHIVE-CORE-NOTES.md](ARCHIVE-CORE-NOTES.md)、[MOD-NOTES.md](MOD-NOTES.md)（T16 增补）、[ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)；结果以 **`docs/ARCHIVE-TEST-REPORT.md`**（test-h 新建）、`docs/E2E-REPORT.md`、`docs/logs/build-release.log` 最新段为准。**以下为验收计划/矩阵；实测范围与未验证项以报告为准，不预先写通过。**
+
+### 8.1 范围与原则
+
+- 独立 oracle：本地 bare remote + `git ls-remote`/`rev-parse`/`cat-file`/`ls-tree`；**mock GitHub API**（`ArchiveMockGitHub`：dispatches/runs/releases/assets/contents）+ `ArchiveWorkerHarnessMain`（JDK HttpServer，不触网、不进默认 gradle test）；**真实 Actions workflow** 用 `test-<id>-` 前缀 tag/release + `refs/savesync-archive/test-*` 临时 ref（**不动 Structure-1 main、不改 D/E 存档**；真实 main 归档仅 lead 批准）。
+- 不改生产代码；发现缺陷仅最小复现 + 报 owner（core-h/mod-h/workflow-h），修复后复测。
+- 测试数据：小仓库（几百 KB–数 MB；中文路径/`.gitignore`/`.sync-chunks`/voxel 排除样例）；既有夹具根 `E:\save-sync-mod-test`（注意磁盘）。
+
+### 8.2 验收矩阵
+
+| 组 | 用例 | 期望 | 层 |
+| --- | --- | --- | --- |
+| A 命名/seq/tag | A-01 seq 文件缺失/非法→0、`readLocalSeq`、`enqueueArchive` 预留 seq（max(根目录,预留)）、失败留空号、成功后 `seq+1` | 按契约 §1/§3.3；本地文件失败不变 | 单测/验收 |
+| | A-02 tag = `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>`（时间=op.createdAtMs 本地时区分钟；tagUser=`git config user.name` 清洗：空白/`~^:?*[\\/`/`..`/`@{`/控制字符→`-`、去首尾、压缩、截断 32、空→`SaveSync`；tag<100）；**非 GitHub 登录名**；release/run 名 `SaveSync Archive <tag>` | 与 `ArchiveNaming` 单测一致；原始 requester 写 notes | 单测/验收 |
+| | A-03 附件名 `<seq>-part-001.zip`…、`<seq>-SHA256SUMS.txt`、`sha256sum` 标准格式；`part_mib` 1–1999 | 命名/格式/边界 | 单测/workflow |
+| B 单提交 C / zip | B-01 C 无父（root）、tree=工作树+`.github/workflows/savesync-archive.yml`+`savesync-archive-seq.txt`=`seq+1`、无 `.git`；不改工作区；SHA 发布前已知 | `git cat-file -p`/`ls-tree` | 单测/验收 |
+| | B-02 zip 内容=C 快照但排除 `.git`/`.github`/seq 文件；voxy/日志/session.lock 等受管排除不在；含 `.gitignore`/`.sync-chunks`；`unzip -t` 通过；条目数=tree 文件数−排除项 | zip 与 tree 对照 | workflow/验收 |
+| C Worker ARCHIVE | C-01 正常两阶段（mock API）：QUEUED→…→COMPLETED；staging 分片推送（chunk 链；chunk-bytes 小值触发多片）；run 复用不重复派发；release 资产存在校验；force push main=C；本地 reset C/seq=seq+1/clean；staging ref 删除 | 状态/远端/本地/证据 | harness/验收 |
+| | C-02 断电/超时/重跑续跑：staging 重跑（==C 跳过；==某片续；未知从 0）；dispatch 已发不重复（run 名）；force push 已=C 跳过；超时保存 active 原 phase 退出、下次续；不写 FAILED | 幂等、无重复副作用 | harness/验收 |
+| | C-03 失败分支：PREPARING 本地落后/分叉、dirty、缺 workflow、缺 `.git`/非受管、活跃 helper/journal、session.lock 占用 → FAILED 无远端副作用；run failure/cancelled/timed_out、release 不存在、缺 part 或缺 SHA256SUMS → 清理 staging/半成品 release，**main 不变、绝不强推**；`FAILED` 终态 | 失败安全、main 不动 | harness/验收 |
+| | C-04 并发/锁/队列：worker.lock 单 worker；多 op 按 createdAt 串行；抢锁失败约 6s 退出；无待办退出；终态 op 保留 | 串行、无并发写 | 单测/harness |
+| | C-05 父进程计时：parent 存活不超时；退出/`--no-parent-wait` 后每步超时=timeoutSeconds；超时不判失败 | 计时语义 | harness |
+| D ADOPT | D-01 remoteSeq>localSeq → 预检提示；ADOPT：clone --depth 1 到 tmp（不改旧仓）→ 校验 HEAD/seq/root/非空 → 备份旧存档到 `savesync-archive-backups/<name>-seq<localSeq>-<ts>` → 换入 → COMPLETED；local seq=remoteSeq、HEAD=remoteMainSha、clean；下次预检相等；备份保留 | 备份先行、可回滚 | harness/验收 |
+| | D-02 ADOPT 中断/失败：subStage/backupPath/tmpPath 持久化续跑；已移旧未换入→继续或回滚；失败尽量恢复旧存档→FAILED（seq 仍不匹配，下次仍提示） | 不丢旧存档 | harness/验收 |
+| | D-03 预检比较：相等/均0/缺失 seq→legacy 正常门禁；remote<local 不 ADOPT；`read` 失败→交回原门禁；`archive.enabled=false` 不预检；`autoPull=false` 不预检 | 门禁边界 | 单测/验收 |
+| E 命令/门禁/界面逻辑 | E-01 `ArchiveCommandPolicy` 全部错误/顺序/文案：DISABLED→NOT_IN_WORLD→NO_TARGET→NOT_FOUND→NOT_MANAGED→CURRENT_WORLD→ALREADY_ARCHIVING→ACTIVE_HELPER→UNFINISHED_JOURNAL；`enabled=false` 禁用；目标=当前世界拒绝；别名 archive-reopen；帮助行 | 与 CONTRACT §12.6 原文一致 | mod 单测/验收 |
+| | E-02 `ArchiveConfirmTiming`：HOLD_MS=5000 从建窗起算；`继续（5 秒）`…→`继续`；倒计时文案；重绘不重置；到期才可点 | 5 s 防误触 | mod 单测 |
+| | E-03 `ArchiveGatePolicy`：active op Block 最高优先（任意开关）；CANCEL_PENDING/helper/journal 顺序；预检仅 enabled&&autoPull；MISMATCH 仅 remote>local；DISABLED；legacy；`isActivePhase`/`phaseLabel` | 门禁顺序/标签 | mod 单测/验收 |
+| | E-04 `ArchiveLauncher`：argv 固定/轻量 JVM/`--branch`/`--dispatch-ref`/token 仅 env|file/不 waitFor/DISCARD；日志路径；`workerAlive` 复用不重复 spawn；`start()` 对 active op 自动 ensure；失败返回错误不吞 | 启动/参数/复用 | mod 单测/验收 |
+| | E-05 客户端界面（实机，e2e-h）：确认窗 5 s/取消/Esc/继续；Block 屏（唯一返回、不打开世界）；Checking 屏（取消/迟到丢弃）；Mismatch 屏（取消不变/强行覆盖→ADOPT）；存档列表归档标签/禁用；聊天 INFO/ERROR；确认失败重试；ADOPT 后进入 | 按 USER-GUIDE/CONTRACT | E2E |
+| F Workflow（真实 Actions） | F-01 校验拒绝：坏 SHA/ref/tag/seq/非 root/缺 workflow 或 seq 值错 → 无远端副作用；F-02 分片/校验和/资产名/大小<2GiB/片数≤999/重组 SHA；F-03 **v3：先建 tag→C → 建 draft 并从响应取 id → python3 流式上传 → 校验 → 发布 → 核对**（run success 时 release 必为 published 且资产齐全）；F-04 失败清理（同名 release/指向 target 的 tag）；F-05 run 名 `SaveSync Archive <tag>` 可按 display_title 查；F-06 权限（GITHUB_TOKEN contents:write；不接收 PAT）；F-07 并发/超过 120min 失败、陈旧 draft/tag 拒绝 | `test-` 前缀 tag/release + `refs/savesync-archive/test-*`；**不动 main**；真实 main 正式归档仅 lead 批准 | workflow-h |
+| G E2E 实机 | 命令输入→5s 确认→后台运行→目标 Block→COMPLETED 后可进；ADOPT（小仓/测试分支）→备份→替换→进入；失败通知；重启续跑；取消/不改本地 | 真实客户端；非 main 测试分支（如 `archive-e2e`） | e2e-h |
+| H 回归 | 既有 159 tests（T1–T14）保持全绿 + 新增 archive 测试；最终 clean build 全量（builder-h） | 最终总数/报告 | test-h/builder-h |
+
+### 8.3 证据与未验证项
+
+- 证据：`test-logs/archive/`（worker harness 场景：s1…s10…）、`test-logs/t16-*`（mod 单测/夹具）、`test-logs/run-*archive*`、`test-logs/archive-reopen/`（platform/E2E 准备）、`docs/ARCHIVE-TEST-REPORT.md`、`ARCHIVE-WORKFLOW-NOTES.md`、`E2E-REPORT.md`、`build-release.log` 最新段。
+- **未验证/受限（以报告为准）**：真实 Structure-1 正式归档/真实 Release/真实 force push main（仅 lead 批准）；真实 Actions 失败清理/权限/限流/大资产/并发/120min 超时；ADOPT 真实失败回滚；`actions/checkout@v4` 未 pin；classic PAT 组合；`ArchiveCheckingScreen` 无倒计时；Block 屏无重试/取消；Mismatch 无 5 s；`outcome` 无独立字段；E2E 若被锁屏/时间限制未完成则如实标 BLOCKED。

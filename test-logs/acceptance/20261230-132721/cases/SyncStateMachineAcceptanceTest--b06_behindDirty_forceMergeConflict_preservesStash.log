@@ -1,0 +1,31 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash
+# runId=20261230-132721
+# utc=2026-12-30T13:32:48.353820800Z
+# ----
+[13:32:44.656] === SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash ===
+[13:32:44.656] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:32:46.232] fixture b06 built: base=789fefaf73804ff7f205deafd904166f033eadcf bare=E:\save-sync-mod-test\work\pid-9428\state\b06\remote.git
+[13:32:46.232] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\pid-9428\state\b06\remote.git]
+[13:32:46.687] setup: base=789fefaf73804ff7f205deafd904166f033eadcf remoteCommit=751e02798fa14508bfb2aaedefb321fa41c53b53 localCommits=1 remoteCommits=2 stashBefore=[]
+[13:32:48.054] conflict result: state=BEHIND_DIRTY outcome=ERROR error=STASH_CONFLICT enter=false stashCreated=true stashMessage=save-sync-auto-stash-20261230T133247Z pending=0 msg=强制更新合并出现冲突：本地改动已保留在 git stash（stash@{0}，消息 save-sync-auto-stash-20261230T133247Z），请手动处理（如 git stash list / git stash show -p stash@{0}）后再继续；工作区当前停留在 git stash pop 的冲突状态，未自动提交/推送。
+Auto-merging level.dat
+CONFLICT (content): Merge conflict in level.dat
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   level.dat
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	本地标记.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+[13:32:48.115] stash after: [stash@{0}|On main: save-sync-auto-stash-20261230T133247Z]
+[13:32:48.231] markerOnDisk=true markerInStash=true recoverable=true
+[13:32:48.307] worktree level.dat after conflict: base-level\n<<<<<<< Updated upstream\nREMOTE-CONFLICT-LINE\n=======\nLOCAL-CONFLICT-LINE\n>>>>>>> Stashed changes\n
+[13:32:48.353] HEAD after conflict=751e02798fa14508bfb2aaedefb321fa41c53b53 remote=751e02798fa14508bfb2aaedefb321fa41c53b53

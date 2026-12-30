@@ -1,0 +1,46 @@
+{
+    "DoneAtUtc":  "2026-12-30T12:49:27Z",
+    "OldMain":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "NewMain":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "DHeadAfter":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "DStatusAfter":  0,
+    "DFetchHead":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "DMergeExit":  0,
+    "DMergeSeconds":  0.06,
+    "DIffOldToNew":  [
+                         "A\t.github/workflows/savesync-archive.yml",
+                         "A\tsavesync-archive-seq.txt"
+                     ],
+    "DTreeFiles":  4233,
+    "DForbidden":  0,
+    "DWorkflowBlob":  "a15026246d21c22dc0c64ae81797cda29f417442",
+    "DSeqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "DOriginalFiles":  4294,
+    "DOriginalDirs":  260,
+    "DOriginalManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "DWorktreeEqualsBackup":  true,
+    "DNewNonGitEntries":  [
+                              ".github/",
+                              ".gitignore",
+                              "savesync-archive-seq.txt"
+                          ],
+    "DFsckExit":  0,
+    "DFsckOutput":  [
+
+                    ],
+    "DGitFiles":  1621,
+    "DGitBytes":  2184181152,
+    "EGitFiles":  1625,
+    "EGitBytes":  2184182810,
+    "BackupFiles":  4294,
+    "BackupBytes":  3079692805,
+    "EFreeMiB":  837.1,
+    "DFreeMiB":  25752.1,
+    "StrayArtifactRemoved":  ".github/workflows/d-sync.json (1426 B, seeder temp file; removed after D sync; D status now clean)",
+    "DNonGitFilesTotal":  4297,
+    "DNonGitBytesTotal":  3079734556,
+    "DStatusAfterCleanup":  0,
+    "DPostCleanupManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "DPostCleanupEqualsBackup":  true,
+    "CleanupCheckedAtUtc":  "2026-12-30T12:53:14Z"
+}

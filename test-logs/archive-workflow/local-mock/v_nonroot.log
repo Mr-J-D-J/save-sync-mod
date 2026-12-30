@@ -1,0 +1,17 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=8607608ab88628017688de7a961371e53b667009
+source_ref=refs/savesync-archive/test-v_nonroot
+archive_seq=0 tag_name=test-v_nonroot-0-8607608ab88628017688de7a961371e53b667009-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=dd016206-1566-4c93-8377-515adb2f3e1e
+tag_name OK: seq=0 sha=8607608ab88628017688de7a961371e53b667009 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_nonroot-'
+tag/release absence OK: test-v_nonroot-0-8607608ab88628017688de7a961371e53b667009-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_nonroot from origin ...
+
+--- STDERR ---
+From D:/savesync-work/mock/cases/v_nonroot/remote
+ * branch            refs/savesync-archive/test-v_nonroot -> FETCH_HEAD
+::error::target_sha must be a root commit with no parents (archive commit C); found parents: 7c17651311b25b0a615f3c387e1e7892732cbcc5

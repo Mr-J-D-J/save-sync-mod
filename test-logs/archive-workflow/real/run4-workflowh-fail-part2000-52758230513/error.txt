@@ -1,0 +1,1 @@
+##[error]part_mib=2000 rejected: must be 1..1999 MiB (2000 MiB and above are rejected so that every asset stays below 2 GiB; default 1800)

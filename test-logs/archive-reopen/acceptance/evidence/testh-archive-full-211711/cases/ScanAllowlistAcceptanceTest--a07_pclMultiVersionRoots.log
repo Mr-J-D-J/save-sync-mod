@@ -1,0 +1,18 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:22:08.775795200Z
+# ----
+[13:22:06.490] === ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots ===
+[13:22:06.490] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:22:08.656] resolved roots=[E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves, E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\额外 存档根\中文目录] warnings=[]
+[13:22:08.670]   pcl entry 本地未纳管 kind=NO_GIT path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\本地未纳管
+[13:22:08.670]   pcl entry 联机 kind=MANAGED path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机
+[13:22:08.670]   pcl entry 公开仓存档 kind=PUSH_BLOCKED_PUBLIC_REPO path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\公开仓存档
+[13:22:08.670]   pcl entry 联机-其他版本 kind=MANAGED path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\联机-其他版本
+[13:22:08.670]   pcl entry 额外-无.git kind=NO_GIT path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\额外 存档根\中文目录\额外-无.git
+[13:22:08.670]   pcl entry 额外-联机-受管 kind=MANAGED path=E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\额外 存档根\中文目录\额外-联机-受管
+[13:22:08.670] only-current roots=[E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves]
+[13:22:08.704] PCL 多版本扫描只读快照一致(前两段): entries=216
+[13:22:08.740] from .minecraft roots=[E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\saves, E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\testh-archive-full-211711\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves]
+[13:22:08.771] PCL .minecraft 根解析只读快照一致: entries=217

@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#d03_enqueueRejectedWhenActiveHelperJournalOrOp
+# runId=20261230-132721
+# utc=2026-12-30T13:28:55.232462200Z
+# ----
+[13:28:54.188] === ArchiveReopenAcceptanceTest#d03_enqueueRejectedWhenActiveHelperJournalOrOp ===
+[13:28:54.188] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:28:55.201] active helper -> 入队失败：该存档有正在运行的后台同步 helper（phase=WAITING_FOR_GAME_EXIT），请等待其结束
+[13:28:55.201] unfinished journal -> 入队失败：该存档有未完成的分片推送（journal=TIMED_OUT，pending=1），请先完成/取消后台推送
+[13:28:55.201] enqueue ok: runId=9214eabc-e3c1-47e0-9ee3-cac64823fc1e seq=0
+[13:28:55.201] duplicate active op -> 入队失败：该存档已有进行中的归档操作（QUEUED，seq=0）
+[13:28:55.210] D-03 PASS: active helper / unfinished journal / duplicate active op rejected with ArchiveException; terminal op allows re-enqueue

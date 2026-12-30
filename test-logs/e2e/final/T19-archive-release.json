@@ -1,0 +1,28 @@
+{
+  "id": 503958906,
+  "tag_name": "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+  "name": "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-30T13:18:47Z",
+  "created_at": "2026-12-30T13:15:53Z",
+  "target_commitish": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+  "html_url": "https://github.com/Mr-J-D-J/Structure-1/releases/tag/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+  "assets": [
+    {
+      "name": "0-part-001.zip",
+      "size": 1951189,
+      "state": "uploaded",
+      "digest": "sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2",
+      "browser_download_url": "https://github.com/Mr-J-D-J/Structure-1/releases/download/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15/0-part-001.zip"
+    },
+    {
+      "name": "0-SHA256SUMS.txt",
+      "size": 81,
+      "state": "uploaded",
+      "digest": "sha256:9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821",
+      "browser_download_url": "https://github.com/Mr-J-D-J/Structure-1/releases/download/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15/0-SHA256SUMS.txt"
+    }
+  ],
+  "body_excerpt": "# SaveSync 归档快照 · `0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15`\n\n本 Release 由 SaveSync 归档重开（Archive & Reopen）流程自动生成，是**旧存档仓库快照的备份**。\nRelease tag 指向归档提交 C（`adf4db23610d6ab88edd612851bb8c786b03eb20`）；附件是 C 的工作树 zip 分片，**不含 `.git` 历史**。\n\n## 归档信息\n\n| 项 | 值 |\n|---|---|\n| Release tag | `0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15` |\n| 归档序号 archive_seq | `0`（提交 C 内的 `savesync-archive-seq.txt` 为 `1`） |\n| 目标提交 target_sha (C) | `adf4db23610d6ab88edd612851bb8c786b03eb20` |\n| 发起者 requester（git user.name） | `SaveSync` |\n| 创建时间（UTC） | 2026-12-30T13:18:43Z |\n| 仓库 | `Mr-J-D-J/Structure-1` |\n| 分片大小 part_mib | 1800 MiB（每片均 < 2 GiB） |\n| 分片数 | 1 |\n| 合并后 zip 大小 | 1951189 bytes（0.00 GiB） |\n| 合并后 zip SHA-256 | `2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2` |\n| Workflow run | https://github.com/Mr-J-D-J/Structure-1/actions/runs/52757949599 |\n\n## 附件\n\n| 文件 | 大小（bytes） | SHA-256 |\n|---|---:|---|\n| `0-part-001.zip` | 1951189（1.86 MiB） | `2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2` |\n| `0-SHA256SUMS.txt` | - | 上述分片的 SHA-256 清单（`sha256sum -c` 格式） |\n\n分片合计 1951189 bytes（0.00 GiB），与合并后 zip 大小一致。\n\n## 恢复方法\n\n这是一个**仓库快照 zip**：内容为"
+}

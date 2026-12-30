@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g04_archiveOpPhaseSemantics
+# runId=testh-archive-all-210650
+# utc=2026-12-30T13:07:16.791762800Z
+# ----
+[13:07:16.791] === ArchiveContractAcceptanceTest#g04_archiveOpPhaseSemantics ===
+[13:07:16.791] runId=testh-archive-all-210650 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-all-210650\cases
+[13:07:16.791] G-04 PASS: ArchiveOp phase semantics (8 active phases; 3 terminal phases; completed/failed/cancelled exclusive; with immutable)

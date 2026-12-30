@@ -1,8 +1,8 @@
 # D 原存档适配报告
 
-**当前状态：阶段 1（只读备份）✅ 完成；阶段 2（D GO 后：复制 E `.git`+`.gitignore` → D 联机、装最终 jar、静默放 token）✅ 完成（2026-12-30 18:22:07–18:23:49 +08:00 / `10:22:07Z–10:23:49Z`）；D 存档内容文件一字节未改，未启动正式游戏。** 阶段 2 实际执行记录见 **§5**。
+**当前状态：阶段 1（只读备份）✅、阶段 2（D GO：复制 E `.git`+`.gitignore` → D 联机、装 jar、静默放 token）✅、阶段 3（归档重开收尾：D 联机 ff 至 main `384914aa…`，并把正式实例 jar 更新为最终 `ACD654C0…` / 527,719 B，旧 C88 jar 备份）✅ 全部完成（2026-12-30 18:22–21:38 +08:00）；D 存档原始 4294 文件一字节未改（全量 SHA-256=`59a93b3d…`=备份），未启动正式游戏。** 阶段 2 见 **§5**；阶段 3 见 **§6**。
 
-- 初版生成：2026-12-30 18:19（UTC+8）/ `2026-12-30T10:19Z`；D GO 阶段追加：18:24（`10:24Z`）
+- 初版生成：2026-12-30 18:19（UTC+8）/ `2026-12-30T10:19Z`；D GO 阶段追加：18:24（`10:24Z`）；归档重开/最终 jar 阶段追加：21:38（`13:38Z`）
 - 执行人：seeder-h
 - 正式实例：`D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268`
 - D 原存档：`D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机`
@@ -209,3 +209,39 @@ Copy-Item 'E:\save-sync-save-copy\联机\.gitignore' '<D联机>\.gitignore'
 （未生成含 token 的日志；`dgo-*` 仅记录路径/长度/布尔值/哈希摘要。）
 
 **D 适配阶段 2 完成。** 后续由正常首次启动生成默认 TOML 并实测同步（本任务未启动游戏）。
+
+---
+
+## 6. 阶段 3（归档重开收尾，2026-12-30 21:38 +08:00 / `13:38Z`）：jar 更新为 `ACD654C0…` + D 联机同步至 `384914aa…`
+
+> 背景：D 联机在 20:54–21:12 已随 Structure-1 main 三次 ff：`4678a4d` → `1908cc8` → `b3e7d01` → **`384914aa`**（仅新增/更新 `.github/workflows/savesync-archive.yml` 与 `savesync-archive-seq.txt`；详见 `test-logs/archive-reopen/platform/report.md`）。本阶段只做「最终 jar 更新 + 复核」；**不启动游戏、不写 D 存档内容、不预置 TOML**。
+
+### 6.1 最终 jar 更新（21:38:37–21:38:39）
+- 源：`E:\JavaProjects\save-sync-mod\build\libs\savesync-0.1.0.jar`，**527,719 B**，SHA-256 **`acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d`**（= lead 给定 `ACD654C0…`；mtime 21:27:18）→ 已核对一致。
+- D 原 jar（旧）：`mods\savesync-0.1.0.jar` 392,151 B / SHA-256 `c88f1ec6…531094`（旧 `C88F1EC6` 归档前 jar）。
+- **旧 jar 备份**：`D:\save-sync-backup-20261230\instance-pre-adapt\mods\savesync-0.1.0.jar.old-c88f1ec6.bak`（392,151 B，SHA 与旧 jar 相同；位于 D 备份根、不在 saves/实例内）。
+- 安装：`Copy-Item` 覆盖 → `D:\…\1.21.1-NeoForge_21.1.268\mods\savesync-0.1.0.jar`，回读 **527,719 B / SHA-256 `acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d`**（匹配；复制 0.002 s）。
+- `mods\`：**246 → 246 个 jar**，savesync 相关仅 `savesync-0.1.0.jar` 1 个（527,719 B，mtime 21:27:18）；其他 245 个 jar 未动。
+
+### 6.2 D 正式存档 / 配置复核（21:38:37 起）
+| 检查 | 结果 |
+|---|---|
+| `git -C D联机 rev-parse HEAD` | **`384914aa02bd0093fc212f02fdcf97568ac7d24e`** |
+| `git status --porcelain=v1` | **0 条（clean）** |
+| `refs/remotes/origin/main` | `384914aa…`（= main） |
+| `.github/workflows/savesync-archive.yml` | 存在；**49,120 B / sha256 `a8e74d6d334106b79c1ff2a9057fa14687bf0dbed852d1b8603d584b9c4b09ee`**（v3 最终版） |
+| `savesync-archive-seq.txt` | 存在；2 B；hex `30-0A`（`0\n`） |
+| `.gitignore` | 存在（178 B 受管块，早前 D 适配新增） |
+| D 原始 4294 文件/260 目录全量 SHA-256 | `59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba` = 备份 manifest（`Compare-Object` 全等） |
+| D 非 `.git` 工作树 | 4297 files / 3,079,742,105 B = 原 4294 + `.gitignore` + workflow 49,120 + seq 2 |
+| `config\` savesync 相关 | **仅 `savesync-token.txt`（93 B，mtime 19:00:53，未读取内容）**；**无 `savesync*.toml`/json（未预置）** |
+| 正式实例 java/javaw 进程 | 0（未启动游戏） |
+| D 备份 `联机` | 4294 / 3,079,692,805 B（未动）；bundle `Structure-1-pre-archive-20261230.bundle` 1,813,148,048 B / `187fc45d…`（未动） |
+| E 副本 | HEAD=`384914aa…`、clean |
+| 空间 | E free **791.1 MiB**；D free **25,650.2 MiB** |
+
+### 6.3 阶段 3 证据
+- `test-logs/d-adapt/final-jar-update.json`（源/旧/新 jar SHA+字节、旧 jar 备份路径、mods 计数、D HEAD/status、D 原始 4294 digest、workflow/seq、token 字节、无 toml、无 java 进程、空间）。
+- 归档重开仓库侧（main `384914aa`、workflow v3、archive-e2e 创建/归档/清理）见 `test-logs/archive-reopen/platform/report.md`。
+
+**阶段 3 完成：正式实例 jar = `ACD654C0…`（527,719 B），旧 C88 jar 已备份；D 联机 clean@`384914aa`（workflow v3 + seq 0）、原 4294 文件哈希=备份；token 保持 93 B、无 TOML、未启动游戏。D 正式实例现已与冻结的 main/workflow/jar 对齐，可交给用户首次启动（自动生成默认 TOML：默认 allowlist=Structure-1）。**

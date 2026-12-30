@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=HelperIpcAcceptanceTest#i04_alreadyDoneAck_andNotRunningAction
+# runId=20261230-132721
+# utc=2026-12-30T13:31:38.310105800Z
+# ----
+[13:31:22.755] === HelperIpcAcceptanceTest#i04_alreadyDoneAck_andNotRunningAction ===
+[13:31:22.755] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:31:26.579] final state before control: phase=DONE final=true localHead=a1043875f1fbbce34a1806d0a036665cca83e7a9 commits=1 helperAlive=true
+[13:31:26.944] already-done ack: requestId=630c4baf-9de4-40fb-9193-fbaf68393f71 status=ALREADY_DONE message=后台同步已结束（phase=DONE）
+[13:31:27.321] non-cancel action ack: requestId=806c6dbe-ca1b-42e6-9a77-6c9284d059b6 status=NOT_RUNNING message=不支持的 action，未执行取消
+[13:31:36.744] helper exit after dwell=0
+[13:31:38.257] I-04 PASS: ALREADY_DONE ack during dwell, NOT_RUNNING for non-cancel action, state stays DONE, exit 0; post-exit control has no ack (state.final=true, helperPid dead → mod should rely on state)

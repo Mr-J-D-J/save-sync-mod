@@ -1,0 +1,24 @@
+{
+    "createdAtUtc":  "2026-12-30T13:13:23Z",
+    "mainSha":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "testBranch":  "archive-e2e",
+    "branchSha":  "8a7348317f24946d68eb46915acf3019c1603724",
+    "previousBranchSha":  "510c9b7e13446879d81506ef8c7e24b3eaa6bee2",
+    "tree":  "dff1fd3ce2564407781764c25a197661f381b953",
+    "rootCommit":  true,
+    "parentCount":  0,
+    "files":  25,
+    "bytes":  4328328,
+    "workflowBlob":  "b8b924dc27532ce012637546c8ee8321eeb25458",
+    "workflowSha256":  "a8e74d6d334106b79c1ff2a9057fa14687bf0dbed852d1b8603d584b9c4b09ee",
+    "workflowBytes":  49120,
+    "seqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "seqContent":  "0\\n",
+    "gitignoreBlob":  "6430c201539f9663a826e80b562cb76615ffc3ab",
+    "snapshotSource":  "E:\\save-sync-mod-test\\e2e\\archive\\seed-ArchiveE2E (22 files, 4279028 B)",
+    "buildDir":  "D:\\save-sync-archive-e2e-build\\repo",
+    "releaseTags":  [
+
+                    ],
+    "notes":  "archive-e2e (v3, workflow a8e74d6d/49120B) reserved for e2e-h; old tips 62b78b68 and 510c9b7e superseded; cleanup via scripts/archive-reopen-platform/Clear-ArchiveE2E.ps1 with -ReleaseTags recorded by e2e-h."
+}

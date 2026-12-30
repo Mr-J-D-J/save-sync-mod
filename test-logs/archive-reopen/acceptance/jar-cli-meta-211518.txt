@@ -1,0 +1,1 @@
+﻿jar=E:\JavaProjects\save-sync-mod\build\libs\savesync-0.1.0.jar sha256=acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d helpExit=1 helpBytes=908

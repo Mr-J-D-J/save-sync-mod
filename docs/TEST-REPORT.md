@@ -1,6 +1,7 @@
 # SaveSync 独立验收测试报告（TEST-REPORT）
 
-- 版本：v1.1（2026-12-30 18:00 追加 T11/T13/T14 验收；§1–§9 为首轮 2026-12-29 v1.0 记录；追加部分见 §0）
+- 版本：v1.2（2026-12-30 21:xx 追加 T17 归档重开独立验收；§1–§9 为首轮 2026-12-29 v1.0 记录；T11–T14 追加部分见 §0；**T17 归档重开独立验收另见 `docs/ARCHIVE-TEST-REPORT.md`**）
+- T17 归档重开（2026-12-30，见 `docs/ARCHIVE-TEST-REPORT.md`）：独立验收新增 22 测（`ArchiveReopenAcceptanceTest` 13 + `ArchiveAdoptAcceptanceTest` 4 + `ArchiveContractAcceptanceTest` 5，本地 bare + 独立 mock GitHub API + 独立 JVM worker）全部 PASS；**全量 `gradlew test`（`test-logs/archive-reopen/acceptance/run-full-211711.log`）= 38 suites / 222 tests / 222 passed / 0 failed / 0 errors / 0 skipped**（acceptance 73 + core 39 + helper 20 + mod 88 + Smoke 2；旧 159 基线 +63）。最终 clean build 以 builder-h `docs/logs/build-release.log` 新段为准（详见 ARCHIVE-TEST-REPORT §6）。
 - 被测对象：`E:\JavaProjects\save-sync-mod`（NeoForge 21.1.268 / MC 1.21.1，JDK 21）
 - 验收口径：需求 prompt §4.2–4.7 + `docs/CONTRACT.md` v0.9.3（默认 allowlist=公开存档仓 `Mr-J-D-J/Structure-1`；`known-public` 仅源码仓 `save-sync-mod`；`voxy/` 彻底排除、大文件零上传零分片）
 - 独立原则：验收测试只通过公开 API（`SaveScanner`/`RemotePolicy`/`ScanRoots`/`SyncService` 等）驱动被测实现；期望值来自 prompt/契约而非实现；用系统 `git` CLI、裸仓 `update` hook 日志、独立 SHA-256 作 oracle；不改生产代码；不改真实只读数据；不输出 token。

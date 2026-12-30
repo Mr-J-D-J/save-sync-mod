@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#d02_dirtyWorktree_failsAndPreservesLocalChanges
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:57:14.807393600Z
+# ----
+[12:57:12.722] === ArchiveReopenAcceptanceTest#d02_dirtyWorktree_failsAndPreservesLocalChanges ===
+[12:57:12.722] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases
+[12:57:14.526] dirty exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=-, runId=5e532e4a-cbb2-48d2-b7ee-91bf46649ebf} reason=预检失败：目标存档工作区不干净（有未提交改动/未跟踪文件）；请先同步/清理后再归档
+[12:57:14.779] D-02 PASS: dirty -> FAILED, no stash/commit, local edits & untracked preserved, zero remote side effects

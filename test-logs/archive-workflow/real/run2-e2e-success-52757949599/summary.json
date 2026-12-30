@@ -1,0 +1,45 @@
+{
+ "archive_seq": "0",
+ "archive_sha256": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2",
+ "archive_size_bytes": 1951189,
+ "asset_bytes_total": 1951270,
+ "asset_count": 2,
+ "assets": [
+  {
+   "name": "0-SHA256SUMS.txt",
+   "remote_digest": "sha256:9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821",
+   "sha256": "9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821",
+   "size": 81,
+   "state": "uploaded"
+  },
+  {
+   "name": "0-part-001.zip",
+   "remote_digest": "sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2",
+   "sha256": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2",
+   "size": 1951189,
+   "state": "uploaded"
+  }
+ ],
+ "elapsed_seconds": 6,
+ "ok": true,
+ "package_seconds": 0,
+ "part_count": 1,
+ "part_mib": 1800,
+ "release_draft": false,
+ "release_id": 503958906,
+ "release_prerelease": false,
+ "release_target_commitish": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+ "release_url": "https://github.com/Mr-J-D-J/Structure-1/releases/tag/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+ "remote_digest_present_on_all": true,
+ "requester": "SaveSync",
+ "run_id_input": "beffc790-e42b-4a74-bc27-85c628417c26",
+ "source_ref": "refs/savesync-archive/beffc790-e42b-4a74-bc27-85c628417c26",
+ "tag": "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+ "tag_sha": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+ "target_sha": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+ "upload_seconds": 2,
+ "workflow": "savesync-archive.yml",
+ "workflow_run_attempt": "1",
+ "workflow_run_id": "52757949599",
+ "workflow_run_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52757949599"
+}

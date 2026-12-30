@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#f02_queueCrashRestart_resumesRemainingOp_onlyOnce
+# runId=20261230-132721
+# utc=2026-12-30T13:29:17.246211700Z
+# ----
+[13:29:06.780] === ArchiveReopenAcceptanceTest#f02_queueCrashRestart_resumesRemainingOp_onlyOnce ===
+[13:29:06.780] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:29:12.430] before kill: op1.phase=COMPLETED op2.phase=PREPARING op2.chunksPushed=0 workerAlive=true
+[13:29:12.818] after kill: op2.phase=PREPARING active=true dispatches=1 stagingRefs2={}
+[13:29:16.529] resume exit=0 op1=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=a21c3a9c, runId=307ab687-ab3e-480a-9a18-7aba7f3900d9} op2=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=第二存档, seq=0, target=c48dabd4, runId=ca5d939b-ef4a-4121-81a2-15104b1482b8}
+[13:29:17.183] F-02 PASS: killed while op2 active (phase=PREPARING, dispatchesBeforeResume=1); resume completed op2 only; op1 intact C1=a21c3a9c; op2 C2=c48dabd4; dispatch=2, main push 1 each

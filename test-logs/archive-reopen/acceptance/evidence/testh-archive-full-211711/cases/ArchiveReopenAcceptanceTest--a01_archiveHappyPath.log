@@ -1,0 +1,88 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#a01_archiveHappyPath
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:17:43.148463200Z
+# ----
+[13:17:36.835] === ArchiveReopenAcceptanceTest#a01_archiveHappyPath ===
+[13:17:36.835] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:17:37.788] queued: ArchiveOp{mode=ARCHIVE, phase=QUEUED, save=联机, seq=0, target=-, runId=3b8bd0be-da94-4b10-888e-82c5687fe08b}
+[13:17:37.794] enqueue: runId=3b8bd0be-da94-4b10-888e-82c5687fe08b seq=0 tagUser=null
+[13:17:41.989] worker exit=0 op=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=3cb557ef, runId=3b8bd0be-da94-4b10-888e-82c5687fe08b}
+[13:17:41.989] worker log:
+[2026-12-30T13:17:37Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=23172 gameDir=E:\save-sync-mod-test\work\testh-archive-full-211711\archive\a01-happy\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:49849 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:17:37Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:17:37Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:17:37Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=23172）
+[2026-12-30T13:17:37Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=QUEUED seq=0 createdAtMs=1798636657788
+[2026-12-30T13:17:37Z] [INFO] [STAGE=ARCHIVE_PREPARE] 开始预检与构造单提交 C: save=联机 runId=3b8bd0be-da94-4b10-888e-82c5687fe08b
+[2026-12-30T13:17:38Z] [INFO] [STAGE=PRECHECK] 受管远端通过 kind=MANAGED branch=main workflow=.github/workflows/savesync-archive.yml
+[2026-12-30T13:17:38Z] [INFO] [STAGE=ARCHIVE_PREPARE] C 构造完成: seq=0 C=3cb557ef tree=62d9a8a1 tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 branch=main local=5420b949 remote=5420b949
+[2026-12-30T13:17:38Z] [INFO] [STAGE=UPLOAD_PLAN] 规划分片: C=3cb557ef chunkBytes=120
+[2026-12-30T13:17:38Z] [INFO] [STAGE=UPLOAD_PLAN] tree 叶子 15 个，分片 3 片（chunkBytes=120）
+[2026-12-30T13:17:39Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 1/3: commit=972e61ef → refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[2026-12-30T13:17:39Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 1/3 完成（已持久化 chunksPushed=1）
+[2026-12-30T13:17:39Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 2/3: commit=6ce3cdd8 → refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[2026-12-30T13:17:39Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 2/3 完成（已持久化 chunksPushed=2）
+[2026-12-30T13:17:39Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 3/3: commit=f76641e5 → refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[2026-12-30T13:17:40Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 3/3 完成（已持久化 chunksPushed=3）
+[2026-12-30T13:17:40Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: 3cb557ef → refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[2026-12-30T13:17:40Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 3 片）
+[2026-12-30T13:17:40Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=3cb557ef source_ref=refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b archive_seq=0 tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 part_mib=2
+[2026-12-30T13:17:40Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17）
+[2026-12-30T13:17:40Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=queued conclusion=null title=SaveSync Archive 0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17
+[2026-12-30T13:17:40Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:17:40Z] [INFO] [STAGE=RELEASE_READY] release 就绪 id=5004 tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 url=http://127.0.0.1:49849/Owner/Repo/releases/tag/0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]
+[2026-12-30T13:17:40Z] [INFO] [STAGE=FORCE_PUSH] 开始强制推送 C=3cb557ef → refs/heads/main
+[2026-12-30T13:17:41Z] [INFO] [STAGE=FORCE_PUSH] force push 成功：远端 main → C=3cb557ef
+[2026-12-30T13:17:41Z] [INFO] [STAGE=FINALIZE] 删除 staging ref refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b → exit=0
+[2026-12-30T13:17:41Z] [INFO] [STAGE=COMPLETED] ARCHIVE 完成: save=联机 seq=0→1 C=3cb557ef tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 release=http://127.0.0.1:49849/Owner/Repo/releases/tag/0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17
+[2026-12-30T13:17:41Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=联机：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=false
+[2026-12-30T13:17:41Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=3544
+[2026-12-30T13:17:41Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:17:42.006] C=3cb557ef926f1105883aa1cb9758b10dbed677ad tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 plannedChunks=3 chunksPushed=3 chunkShas=[972e61ef050207925b11ce9650c4860031e08c99, 6ce3cdd8c6889902e5415acb5d93ad97058a9e17, f76641e5c8db2e4ed0a17b1ca345605f5973248d]
+[13:17:42.047] C commit object:
+tree 62d9a8a1bca62ddc4c9063475628d8baf4bbf472
+author SaveSync <savesync@localhost> 1798636657 +0000
+committer SaveSync <savesync@localhost> 1798636657 +0000
+
+SaveSync Archive seq=0
+
+run=3b8bd0be-da94-4b10-888e-82c5687fe08b
+
+[13:17:42.137] C tree=[.github/workflows/savesync-archive.yml, data/part-01.txt, data/part-02.txt, data/part-03.txt, data/part-04.txt, data/part-05.txt, data/part-06.txt, data/part-07.txt, data/part-08.txt, data/part-09.txt, data/part-10.txt, data/中文文件.txt, level.dat, region/r.0.0.mca, savesync-archive-seq.txt]
+[13:17:42.262] push log entries=6
+[13:17:42.262]   push: 00000000 -> 972e61ef refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[13:17:42.262]   push: 972e61ef -> 6ce3cdd8 refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[13:17:42.262]   push: 6ce3cdd8 -> f76641e5 refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[13:17:42.262]   push: f76641e5 -> 3cb557ef refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[13:17:42.262]   push: 5420b949 -> 3cb557ef refs/heads/main
+[13:17:42.262]   push: 3cb557ef -> 00000000 refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b
+[13:17:42.480] dispatch inputs={target_sha=3cb557ef926f1105883aa1cb9758b10dbed677ad, source_ref=refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b, archive_seq=0, tag_name=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17, requester=SaveSync, part_mib=2, run_id=3b8bd0be-da94-4b10-888e-82c5687fe08b} body={"ref":"main","inputs":{"target_sha":"3cb557ef926f1105883aa1cb9758b10dbed677ad","source_ref":"refs/savesync-archive/3b8bd0be-da94-4b10-888e-82c5687fe08b","archive_seq":"0","tag_name":"0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17","requester":"SaveSync","part_mib":"2","run_id":"3b8bd0be-da94-4b10-888e-82c5687fe08b"}}
+[13:17:42.480] release assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]
+[13:17:43.098] op state JSON (tail)=\remote.git",
+  "localHeadBefore": "5420b949279c9d0bd87e9a219411da740a95c8f9",
+  "remoteMainBefore": "5420b949279c9d0bd87e9a219411da740a95c8f9",
+  "plannedChunks": 3,
+  "chunkShas": [
+    "972e61ef050207925b11ce9650c4860031e08c99",
+    "6ce3cdd8c6889902e5415acb5d93ad97058a9e17",
+    "f76641e5c8db2e4ed0a17b1ca345605f5973248d"
+  ],
+  "chunksPushed": 3,
+  "stagingFinalPushed": true,
+  "owner": "Owner",
+  "repo": "Repo",
+  "lastDispatchAtMs": 1798636660635,
+  "dispatchSent": true,
+  "dispatchAttempts": 1,
+  "runUrl": "http://127.0.0.1:49849/Owner/Repo/actions/runs/1001",
+  "githubRunId": 1001,
+  "releaseUrl": "http://127.0.0.1:49849/Owner/Repo/releases/tag/0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17",
+  "releaseId": 5004,
+  "remoteMainAfter": "3cb557ef926f1105883aa1cb9758b10dbed677ad",
+  "seqAfter": 1,
+  "localHeadAfter": "3cb557ef926f1105883aa1cb9758b10dbed677ad"
+}
+
+[13:17:43.113] A-01 PASS: C root=3cb557ef tag=0-3cb557ef926f1105883aa1cb9758b10dbed677ad-SaveSync-2026-12-30-21.17 stagedChunks=3 stagingPushes=4 mainForcePush=5420b949->C; local HEAD=C seq=1 clean; release assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]

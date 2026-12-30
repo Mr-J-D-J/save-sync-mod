@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#d01_localBehindOrDiverged_failsWithoutRemoteSideEffects
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:57:12.722156700Z
+# ----
+[12:57:09.809] === ArchiveReopenAcceptanceTest#d01_localBehindOrDiverged_failsWithoutRemoteSideEffects ===
+[12:57:09.809] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases
+[12:57:12.516] [behind] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=-, runId=6b285ee2-2436-4ed8-8b15-d83a3ab8138c} reason=预检失败：本地落后/分叉（远端 59eaf3b3 不是本地 HEAD 4071ddc2 的祖先）；请先同步到最新后再归档

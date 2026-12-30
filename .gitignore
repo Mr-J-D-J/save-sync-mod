@@ -82,3 +82,6 @@ test-logs/**/classes/
 test-logs/e2e/backup/*.jar*
 # Synthetic canary token fixtures written by the helper harness must never be committed.
 test-logs/helper/**/token/
+# Archive-reopen test scratch (T15-T21): compiled harness classes / ad-hoc class dirs stay local.
+test-logs/**/*.class
+test-logs/**/*-classes/

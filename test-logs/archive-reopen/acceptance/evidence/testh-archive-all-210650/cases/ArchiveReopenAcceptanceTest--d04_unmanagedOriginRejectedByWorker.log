@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#d04_unmanagedOriginRejectedByWorker
+# runId=testh-archive-all-210650
+# utc=2026-12-30T13:08:30.777341800Z
+# ----
+[13:08:29.059] === ArchiveReopenAcceptanceTest#d04_unmanagedOriginRejectedByWorker ===
+[13:08:29.059] runId=testh-archive-all-210650 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-all-210650\cases
+[13:08:30.343] unmanaged exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=-, runId=3031668f-2cc7-4211-99fc-d9cda90af1c2} reason=预检失败：远端不是受管存档仓库（REMOTE_NOT_ALLOWED；不在 allowlist 或被阻止）
+[13:08:30.750] D-04 PASS: unmanaged origin -> FAILED (预检失败：远端不是受管存档仓库（REMOTE_NOT_ALLOWED；不在 allowlist 或被阻止）), zero API/push side effects

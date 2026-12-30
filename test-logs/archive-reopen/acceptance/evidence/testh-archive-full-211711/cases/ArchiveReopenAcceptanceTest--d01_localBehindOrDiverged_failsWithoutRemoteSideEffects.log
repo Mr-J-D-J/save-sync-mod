@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#d01_localBehindOrDiverged_failsWithoutRemoteSideEffects
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:18:45.532762900Z
+# ----
+[13:18:39.406] === ArchiveReopenAcceptanceTest#d01_localBehindOrDiverged_failsWithoutRemoteSideEffects ===
+[13:18:39.406] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:18:41.976] [behind] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=-, runId=ce31b36c-38b5-412b-85b0-426a50c873ce} reason=预检失败：本地落后/分叉（远端 f8d1b241 不是本地 HEAD 403e6841 的祖先）；请先同步到最新后再归档
+[13:18:45.103] [diverged] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=-, runId=1c6f049c-44a7-4403-97cd-ec6c7864b969} reason=预检失败：本地落后/分叉（远端 56d15f87 不是本地 HEAD 4b82dff8 的祖先）；请先同步到最新后再归档
+[13:18:45.532] D-01 PASS: local behind -> FAILED; local diverged -> FAILED; zero remote/API/push side effects, local HEAD/seq intact

@@ -18,7 +18,8 @@ public final class ShutdownBoundHarness {
                 "confirm", "confirm",
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 120, 300, 40, 20, 512, 1500, List.of(),
-                false, false, false);
+                false, false, false,
+                20, true, 15, 3600, true, 1800);
         SaveSyncRuntime rt = new SaveSyncRuntime(instance, () -> s);
         rt.submit("长任务（模拟慢推送）", null, () -> {
             try {

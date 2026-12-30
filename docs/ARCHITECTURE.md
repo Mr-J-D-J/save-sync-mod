@@ -461,7 +461,91 @@ batches[i].state: PENDING → COMMITTED（commit 后记录 sha）→ PUSHED（pu
 
 ---
 
-## 8. 参考
+## 8. 2026-12-30 追加架构：归档重开（Archive & Reopen，T15–T21）
+
+> 权威契约：[ARCHIVE-REOPEN.md](ARCHIVE-REOPEN.md)（v1；实现补充见 [ARCHIVE-CORE-NOTES.md](ARCHIVE-CORE-NOTES.md)、[ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)）；用户流程见 [USER-GUIDE](USER-GUIDE.md#归档重开archive--reopen)；部署/权限见 [DEPLOYMENT](DEPLOYMENT.md#归档重开archive--reopen部署与仓库设置)、[SECURITY](SECURITY.md#归档重开archive--reopen的安全说明t20)。本节只给组件、状态机、不变量与边界；**验证状态以最新报告为准，不预先声称通过**。
+
+### 8.1 组件地图
+
+| 层 | 新增/变更 | 职责 |
+| --- | --- | --- |
+| 命名/常量 | `archive/ArchiveNaming`、`ArchiveOp`、`ArchiveException` | `savesync-archive-seq.txt`、`savesync-archive.yml`、run-name `SaveSync Archive <tag>`、tag `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>`（tagUser=`git config user.name` 清洗；时间=op.createdAtMs 本地时区分钟）、资产 `<seq>-part-NNN.zip`/`<seq>-SHA256SUMS.txt`；mode `ARCHIVE`/`ADOPT`；phase 枚举；op 字段 |
+| 存储/队列 | `archive/ArchiveStore` | stateDir `<gameDir>/config/savesync/archive/`、`<repoKey>.op.json`（`HelperIpc.repoKey`）、`worker.lock`（`pid`/`startedAtMs` 两行）、入队/读/列/更新、`enqueueArchive`/`enqueueAdopt`、本地校验（saveDir 存在+`.git`、无 active op/活跃 helper/未完成 journal） |
+| 远端预检 | `archive/ArchiveRemote` | `read(repo, branch, tokenFile[, apiBase])`：远端 main SHA + `savesync-archive-seq.txt`——本地 origin（路径/`file://`）用 `git ls-remote` + `git -C <origin> show <sha>:file`；GitHub 用 REST `GET /git/ref/heads/<branch>` + `GET /contents/savesync-archive-seq.txt?ref=<branch>`（raw；404→seq=0/absent；认证/网络/分支不存在→`ArchiveException`）；**不 fetch 全仓**；`readLocalSeq(repo)` 缺失/非法按 0 |
+| 归档引擎/worker | `archive/ArchiveEngine`、`ArchiveWorkerMain`（+ helpers）、`JournalTracker` 等 | 独立 JVM：ARCHIVE 两阶段（PREPARING→UPLOADING_CHUNKS→DISPATCHED→WAITING_RELEASE→RELEASE_READY→FORCE_PUSHING→FINALIZING→COMPLETED）、ADOPT（clone/校验/备份/换入/校验）、排队/锁/续跑/超时、GitHub API、git 子进程、托盘通知、日志 `logs/savesync-archive.log`；正式 argv `--game-dir --parent-pid --timeout-seconds --token-file --token-env --tray true --workflow savesync-archive.yml --branch <目标分支> --dispatch-ref main --allowed-remote …`（+ `--push-blocked-remote`/`--allow-public-remote-sync`；测试用 `--api-base/--owner/--repo/--part-mib/--chunk-bytes/--poll-ms/--tray false/--no-parent-wait/--log-file/--dwell-seconds`） |
+| mod 纯逻辑 | `mod/ArchiveCommandPolicy`、`ArchiveGatePolicy`、`ArchiveConfirmTiming` | 命令校验顺序/错误消息（DISABLED/NOT_IN_WORLD/NO_TARGET/TARGET_NOT_FOUND/TARGET_NOT_MANAGED/TARGET_IS_CURRENT_WORLD/ALREADY_ARCHIVING/ACTIVE_HELPER/UNFINISHED_JOURNAL）；门禁顺序判定（active op→Block 最高优先；预检仅 `archive.enabled && enabled && autoPull`；MISMATCH 判定）；确认窗 5 s（`HOLD_MS=5000`，从建窗起算；`buttonLabel`「继续（N 秒）」→「继续」；`countdownLabel` 文案） |
+| mod 运行时/启动 | `SaveSyncRuntime`、`ArchiveLauncher`、`ArchiveClientBridge`、`SaveSyncCommands`、`SaveSyncScreen`、`OpenGateCoordinator` | `/savesync archive`（+别名 `archive-reopen`）命令；`ArchiveLauncher.ensureWorker`（确认/ADOPT 时与启动扫描到非终态 op 时拉起 worker，单 worker；轻量 JVM）；读取 op/seq、预检结果处理、入队/启动/重试；存档屏归档状态/禁用按钮；门禁整合 |
+| client 界面 | `ArchiveConfirmScreen`、`ArchiveBlockScreen`、`ArchiveCheckingScreen`、`ArchiveMismatchScreen`（+ `ArchiveClientBridge`） | 确认窗（目标/local seq→本次 seq/tag 预览/两阶段/后果；「取消」/「继续」5 s）；Block（“该存档正在归档重开，不能进入”，唯一「返回存档列表」）；Checking（「正在检查归档序号…」+「取消（返回存档列表）」）；Mismatch（remote/local seq、远端单提交 SHA、警告；「取消（返回存档列表）」/「强行覆盖本地并继续」；「重试启动 worker」） |
+| Workflow | 存档仓 `.github/workflows/savesync-archive.yml`；模板/参照 `scripts/archive-workflow/savesync-archive.yml`（workflow-h 维护）；**模组源码仓不保留该 workflow** | `workflow_dispatch`（v3）：校验→checkout C→`git archive` zip（排除 `.github`/seq）→分片+`SHA256SUMS`→**先 API 建 tag→C → `POST /releases` 建 draft 并从响应取 id → python3 流式上传 → 校验 → 发布 → 核对**；失败 trap 清理（同名 release + 仅指向 target 的 tag）；`permissions: {contents: write}`、`timeout-minutes: 120`、concurrency 同 tag 串行；模板 `scripts/archive-workflow/savesync-archive.yml`（v3 49,120 B/`a8e74d6d…`） |
+| 测试/证据 | `archive/{ArchiveStoreTest,ArchiveRemoteTest,ArchiveNamingTest,ArchiveWorkerHarnessMain,…}`、`mod/{ArchiveGatePolicyTest,ArchiveCommandPolicyTest,ArchiveConfirmTimingTest,ArchiveLauncherTest}`、`acceptance/ArchiveReopenAcceptanceTest`+`ArchiveMockGitHub`+`ArchiveReopenSupport`、`test-logs/archive/`、`docs/ARCHIVE-TEST-REPORT.md` | 单测 + mock GitHub API + 本地 bare 的 worker/验收；workflow 真实测试（test- 前缀）；E2E 实机（e2e-h） |
+
+### 8.2 状态机
+
+```
+ARCHIVE（op.mode=ARCHIVE）:
+ QUEUED ──▶ PREPARING ──▶ UPLOADING_CHUNKS ──▶ DISPATCHED ──▶ WAITING_RELEASE ──▶ RELEASE_READY
+   │            │                 │                    │                 │                 │
+   │            │                 │                    │                 │                 ▼
+   │            ▼                 ▼                    ▼                 ▼            FORCE_PUSHING
+   │         FAILED            可续/FAILED          可续/FAILED       FAILED(清理)          │
+   │        (无副作用)        (state 续跑)          (清理后 FAILED)     不改 main            ▼
+   └────────────────────────────────────────────────────────────────────────────────▶ FINALIZING ──▶ COMPLETED
+   超时/被杀/可重试网络失败：保持 active 原 phase、保存 state 退出 → 下次 worker 续跑；FAILED 为终态需重跑
+ADOPT（op.mode=ADOPT）: QUEUED → PREPARING(校验远端/seq) → UPLOADING?/… → [clone tmp → 校验 → 备份旧存档 → 换入 → 校验] → COMPLETED（失败尽量回滚→FAILED；中断按 subStage/backupPath/tmpPath 续）
+```
+
+- **终态**：`COMPLETED` / `FAILED`（`failureReason`）/ `CANCELLED`；`active()`=非终态。**无独立 `outcome`/`unknown` 字段**；成功=COMPLETED、明确失败=FAILED、超时/被杀/可重试网络失败=保持原 phase 不写失败结论。
+
+### 8.3 命名/数据/存储
+
+- **seq**：`savesync-archive-seq.txt`（存档根目录、受管/随提交；默认 0，缺失/非法按 0）。分配 `max(根目录值, 上次失败预留值)`；tag/zip 前缀用旧 `seq`；成功后 C 内/本地=`seq+1`；失败/取消不改本地 seq、不改 main、C 不发布（留空号可能）。
+- **C**：无父（root）commit；tree=受管工作树 + `.github/workflows/savesync-archive.yml` + `savesync-archive-seq.txt`=`seq+1`；不含 `.git`；plumbing 构造（临时 index/`write-tree`/`commit-tree`），不 checkout 旧历史；SHA 发布前已知；tag/release/main 均指向 C。**zip**= C 快照排除 `.git`/`.github`/seq（voxy/日志/session.lock 等随受管排除），`git archive` 生成（含目录条目），非 git bundle。
+- **staging**：临时 ref `refs/savesync-archive/<runId>`；分片提交链（每片临时 commit，父=上一片，含累计树；`--chunk-bytes` 默认 256 MiB）；每片 push 成功落盘 SHA；重跑 `ls-remote`：==C 跳过 / ==某片从下一片续 / 未知从 0 重推（仅临时 ref force）；成功后 best-effort 删除。
+- **worker/state**：`<gameDir>/config/savesync/archive/<repoKey>.op.json`（终态保留）；`worker.lock`；队列按 `createdAtMs` 升序单进程串行；抢锁失败短重试约 6 s 退出；无待办退出；日志 `logs/savesync-archive.log`。
+- **超时**：父进程存活→每步不设超时（约 24 h 上限）；父退出/`--no-parent-wait`→每步/每片/每轮询单独超时=`--timeout-seconds`（= `[archive].chunkTimeoutSeconds`，默认 1800，60–7200）；超时→保存 state（active 原 phase）退出、下次续；**core 不负责游戏启动自动拉起**（mod `ArchiveLauncher` 负责）。
+- **ADOPT**：`git clone --depth 1 --single-branch --branch <branch> <originUrl> <gameDir>/savesync-archive-tmp/<repoKey>-<runId>`（token env）→校验 clone HEAD==remoteMainSha、seq==remoteSeq、root、非空→旧存档整目录 rename 到 `<gameDir>/savesync-archive-backups/<saveName>-seq<localSeq>-<yyyyMMdd-HHmmss>`→clone rename 到原存档路径→清理 tmp→校验→COMPLETED；失败回滚；备份不自动删除；成功后本地 seq=remoteSeq、HEAD=remoteMainSha、clean。
+
+### 8.4 门禁整合（`OpenGateCoordinator.tryIntercept`）
+
+```
+受管存档（扫描快照命中）→
+  ⓪ active archive op（非终态；任何开关）           → ArchiveBlockScreen（最高优先；不 startSync/openWorld）
+  ① journal CANCEL_PENDING                          → PendingPushScreen(cancelPending=true)
+  ② 活跃写者 helper                                  → HelperConflictScreen
+  ③ 未完成 journal                                  → PendingPushScreen(cancelPending=false)
+  ④ archive.enabled && enabled && autoPull          → ArchiveCheckingScreen（异步只读 ArchiveRemote.read）
+       ├─ remoteSeq > localSeq                      → ArchiveMismatchScreen（取消 / 强行覆盖→ADOPT）
+       ├─ 相等/均0/缺失 seq                          → 继续 ⑤
+       └─ 读取失败/超时                              → 交回 ⑤（20 s 更新检查会报连接错误/超时，不误开）
+  ⑤ 原同步门禁（PROGRESS/CONFIRM/ERROR）
+```
+
+- `archive.enabled=false`：命令禁用；**active op 仍挡**；不做 ④（不预检/不提示 ADOPT）。`autoPull=false`/`enabled=false`：不做 ④，但 ⓪①②③ 仍执行。
+- 预检在后台守护线程（不阻塞渲染），结果回主线程；预检期间取消→回列表。预检**不下载存档内容、不改本地、不 startSync**。`ArchiveCheckingScreen` 有「取消（返回存档列表）」。
+- `/savesync pull|push|retry|init` 守卫与 `SaveSyncScreen` 按钮禁用扩展：活跃 archive op（及未完成 journal/活跃 helper）时拒绝/禁用；`SaveSyncScreen` 显示归档中状态（以实际实现为准）。
+
+### 8.5 不变量与安全边界（T20）
+
+1. **main 只在 `FORCE_PUSHING` 改变**；`RELEASE_READY` 之前任何失败/超时/被杀都不改 main（`DISPATCHED`/`WAITING_RELEASE` 失败清理临时 ref/半成品 release/tag，仍不改 main）。
+2. **先 Release 后强推**：worker 校验 Release 存在且至少 1 个 `<seq>-part-` 附件（并要求 part+SHA256SUMS 存在）才进入 `FORCE_PUSHING`；workflow 失败/无 release/缺附件 → `FAILED`，不进入强推。
+3. **C 一致**：tag、Release、main 最终都指向同一个 C（root commit）；强推后本地 `reset --hard C` 并校验 `HEAD==C`、seq 文件=`seq+1`、clean 才 `COMPLETED`；重试先 `ls-remote`（main==C 跳过）。
+4. **seq 单调 + 预留**：失败留空号不回退；成功 `+1`；`remoteSeq > localSeq` 才提示 ADOPT；`savesync-archive-seq.txt` 缺失/非法按 0（legacy）。
+5. **ADOPT 先备份再换入**：旧存档整目录备份到 `savesync-archive-backups` 成功后才换入；失败尽量回滚；备份不自动删。
+6. **active 即锁**：任何非终态 op 使目标被 `ArchiveBlockScreen` 挡住（即使功能关闭/autoPull=false）；不可打断；终态后放行（`FAILED` 重试；`COMPLETED` 正常门禁）。
+7. **模板/生效副本**：真正生效的 workflow 只在存档仓默认分支（Structure-1 `.github/workflows/savesync-archive.yml`）；模组仓只有 `scripts/archive-workflow/savesync-archive.yml` 模板/参照；C 保留 `.github` 使下次归档仍可派发；zip 不含 `.github`。
+8. **权限最小化**：fine-grained PAT（仅该仓；Contents/Actions/Workflows R/W + Metadata R）；`GITHUB_TOKEN` 仅 workflow 内（`permissions: {contents: write}`）；PAT 不入 workflow/release/日志/state/argv。
+
+### 8.6 风险与限制（T20；以最新报告为准）
+
+- 真实 GitHub 端到端：真实 Structure-1 正式归档/Release/Actions/force push 仅 lead 批准；自动化覆盖 mock API + 本地 bare 的 worker/队列/恢复/ADOPT/门禁；workflow 真实测试范围（`test-` 前缀 tag/release + `refs/savesync-archive/test-*`，不动 main）见 ARCHIVE-WORKFLOW-NOTES；**未实测项不写成通过**。
+- runner 磁盘实测 145G total / 85G avail（checkout 后；早期保守假设 ~14 GB 已由实测更新）、每次 run 先 clone main（~1.75 GB）再 fetch target、job `timeout-minutes: 120`、单附件 <2 GiB、release ≤1000 附件、分片 ≤999、`part_mib` 1–1999；当前约 2 GB 级→2 片；更大规模需评估。
+- `actions/checkout@v4` 未 pin SHA；同名陈旧 draft/tag 会拒绝；公开仓 Release 公开可下载；旧历史仅靠 Release zip/tag（删 release 不可恢复）；ADOPT 备份/临时目录耗磁盘；无游戏关闭后的常驻守护（下次游戏启动续）；`FAILED` 终态需重试；`outcome` 无独立字段。
+- 测试/证据：`test-logs/archive/`、`ARCHIVE-TEST-REPORT.md`、`ARCHIVE-WORKFLOW-NOTES.md`、`ARCHIVE-CORE-NOTES.md`、E2E-REPORT、`build-release.log` 最新段。
+
+---
+
+## 9. 参考
+
 
 - 需求：`E:\save-sync-mod-dsh-prompt.md`；demo：`E:\save-sync-demo`（README、SyncEngine、GitClient、LargeFileChunker、PushBatcher）；测试数据：`E:\save-sync-save-copy`、`E:\save-sync-large-test`、`E:\save-sync-java-state`、`E:\save-sync-test-logs`。
 - 参考项目：`E:\save-sync-references\worldarchive`（Minecraft 世界退出/锁/作业）、`mineturn-sync`（单写者锁）、`git-chunks`（分批 push）、`GitChunk`（分片清单）、`server_lan_mine_github`、`gitcraft`、`gitbackup_mcdr`、`skeewa`。

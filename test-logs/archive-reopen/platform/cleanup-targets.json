@@ -1,0 +1,105 @@
+{
+    "recordedAtUtc":  "2026-12-30T13:22:21Z",
+    "note":  "run2 real archive (e2e) targets for final cleanup. Do NOT delete while UI/ADOPT retest pending. archive-e2e currently = C (adf4db23); if e2e asks for UI/ADOPT retest, reset branch to prebuilt root 8a734831 (D build repo) first.",
+    "expectedMain":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "targets":  [
+                    {
+                        "kind":  "release+tag",
+                        "tag":  "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                        "releaseId":  503958906,
+                        "targetC":  "adf4db23610d6ab88edd612851bb8c786b03eb20",
+                        "draft":  false,
+                        "assets":  [
+                                       {
+                                           "name":  "0-part-001.zip",
+                                           "size":  1951189,
+                                           "state":  "uploaded",
+                                           "digest":  "sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+                                       },
+                                       {
+                                           "name":  "0-SHA256SUMS.txt",
+                                           "size":  81,
+                                           "state":  "uploaded",
+                                           "digest":  "sha256:9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821"
+                                       }
+                                   ],
+                        "runId":  52757949599,
+                        "archiveSeqOld":  0,
+                        "archiveSeqNew":  1,
+                        "recordedBy":  "e2e-h + seeder-h API/log observation"
+                    }
+                ],
+    "archiveBranch":  [
+                          "refs/heads/archive-e2e"
+                      ],
+    "stagingRefs":  [
+
+                    ],
+    "expectedAfterCleanup":  {
+                                 "headsOnly":  "refs/heads/main@384914a",
+                                 "archiveRefs":  0,
+                                 "releases":  0,
+                                 "tags":  0,
+                                 "e2eTestArtifactsInTestInstance":  "e2e-h cleans -test side"
+                             },
+    "rebuildReady":  {
+                         "rootCommit":  "8a7348317f24946d68eb46915acf3019c1603724",
+                         "tree":  "dff1fd3ce2564407781764c25a197661f381b953",
+                         "files":  25,
+                         "bytes":  4328328,
+                         "workflowBlob":  "b8b924dc27532ce012637546c8ee8321eeb25458",
+                         "seq":  "0\\n",
+                         "localBuildRepo":  "D:\\save-sync-archive-e2e-build\\repo",
+                         "action":  "force-with-lease refs/heads/archive-e2e:\u003ccurrent C\u003e -\u003e 8a734831"
+                     },
+    "workflowHIndependentCheck":  "PASS 48 items",
+    "adoptCli":  "DONE (e2e-h): ArchiveOldLocal -\u003e C, seq=1, old dir backup ArchiveOldLocal-seq0-20261230-212314, op COMPLETED",
+    "removeBuildDir":  "not requested (keep D:\\save-sync-archive-e2e-build)",
+    "run2Result":  {
+                       "cleanedAtUtc":  "2026-12-30T13:35:54Z",
+                       "mode":  "EXECUTE",
+                       "exit":  0,
+                       "mainBefore":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+                       "mainAfter":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+                       "deletedReleaseId":  503958906,
+                       "deletedTag":  "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+                       "deletedBranch":  "refs/heads/archive-e2e",
+                       "deletedArchiveRefs":  [
+                                                  "refs/savesync-archive/test-big1"
+                                              ],
+                       "headsAfter":  [
+                                          "refs/heads/main@384914aa02bd0093fc212f02fdcf97568ac7d24e"
+                                      ],
+                       "releasesAfter":  [
+                                             "test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26"
+                                         ],
+                       "tagsAfter":  [
+                                         "test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26"
+                                     ],
+                       "archiveRefsAfter":  0,
+                       "note":  "run2 cleanup complete. Remaining test-big1 release/tag belong to workflow-h big test; staging ref test-big1 deleted during archive-ref sweep; release/tag await workflow-h/lead decision (not e2e run2).",
+                       "evidence":  "cleanup-evidence.json / cleanup.log / test-big1-leftover-evidence.json"
+                   },
+    "status":  "FINAL CLEANED / FROZEN (main only; 0 release/tag/branch/archive refs)",
+    "finalState":  {
+                       "status":  "FINAL CLEANED / FROZEN",
+                       "cleanedAtUtc":  "2026-12-30T13:37:46Z",
+                       "main":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+                       "branches":  [
+                                        "main"
+                                    ],
+                       "releases":  0,
+                       "tags":  0,
+                       "archiveRefs":  0,
+                       "stagingRefs":  0,
+                       "e2eRun2":  "cleaned 13:35:54Z (release 503958906, tag 0-adf4db..., branch archive-e2e)",
+                       "workflowHTestBig1":  "cleaned 13:37:46Z (release 503972127, tag test-big1-...-21.26; 24 parts/1,555,494,238 B evidence in test-big1-leftover-evidence.json + cleanup-evidence-test-big1.json)",
+                       "workflowHTestSmall2":  "cleaned by workflow-h earlier",
+                       "testInstance":  "-test side cleaned by e2e-h (config local bare, token removed, test saves/backups/state removed)",
+                       "artifactsToKeep":  "main history (4 commits), D backup 联机 + bundle, test-logs evidence, D build dir",
+                       "jarUpdate":  "formal instance jar updated 21:38 to ACD654C0/527719B; old C88 jar backed up in D:\\save-sync-backup-20261230\\instance-pre-adapt\\mods\\",
+                       "eFreeMiB":  791.1,
+                       "dFreeMiB":  25650.2
+                   },
+    "updatedAtUtc":  "2026-12-30T13:38:57Z"
+}

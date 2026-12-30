@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g01_archiveNaming
+# runId=testh-archive-contract-205559
+# utc=2026-12-30T12:56:01.033158100Z
+# ----
+[12:56:01.017] === ArchiveContractAcceptanceTest#g01_archiveNaming ===
+[12:56:01.017] runId=testh-archive-contract-205559 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-contract-205559\cases
+[12:56:01.026] sanitizeUser(bad name~^:?*[\]/x..y@{z) = bad-name-]-x-y-{z

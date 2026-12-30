@@ -1,0 +1,12 @@
+{
+    "CheckedAtUtc":  "2026-12-30T12:38:53Z",
+    "BaseSha":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "ProbeCommit":  "b0f5d2bc19b81caabed0746d9963dd5f9854af90",
+    "ProbeRef":  "refs/savesync-archive/permcheck-wf-20261230-123845",
+    "PushExit":  0,
+    "Result":  "ALLOWED",
+    "RefDeleted":  true,
+    "RemoteHeadsAfter":  [
+                             "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a\trefs/heads/main"
+                         ]
+}

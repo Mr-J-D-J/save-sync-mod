@@ -1,4 +1,4 @@
-import dev.savesync.mod.SaveSyncRuntime;
+﻿import dev.savesync.mod.SaveSyncRuntime;
 import dev.savesync.mod.ScanSnapshot;
 import dev.savesync.mod.ScannedSave;
 import dev.savesync.mod.SyncSettings;
@@ -191,7 +191,7 @@ public final class RuntimeHarness {
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 120, 300, 40, 20, 512, 1500, List.of(),
                 false, false, false,
-                20, false, 15, 3600);
+                20, false, 15, 3600, true, 1800);
     }
 
     private static void check(String name, boolean ok) {

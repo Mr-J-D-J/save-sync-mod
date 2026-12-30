@@ -1,0 +1,12 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=45efba1fd4dfc8c1895cf81f2a386c0394b93de2
+source_ref=refs/savesync-archive/test-v_part0
+archive_seq=0 tag_name=test-v_part0-0-45efba1fd4dfc8c1895cf81f2a386c0394b93de2-SaveSync-2026-12-30-21.05 part_mib=0
+requester=SaveSync run_id=1188bc92-bd4c-4682-9d3b-405127f874e8
+
+--- STDERR ---
+::error::invalid part_mib: expected integer 1..1999

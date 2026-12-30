@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g05_modArchivePoliciesAndLauncher
+# runId=testh-archive-all-210650
+# utc=2026-12-30T13:07:16.811694900Z
+# ----
+[13:07:16.791] === ArchiveContractAcceptanceTest#g05_modArchivePoliciesAndLauncher ===
+[13:07:16.791] runId=testh-archive-all-210650 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-all-210650\cases
+[13:07:16.807] ArchiveConfirmTiming labels: start=[继续（5 秒）] mid=[继续（3 秒）] ready=[继续] countdown0=[请先阅读以上说明：「继续」按钮还需等待 5 秒才可点击（防止误触）。]
+[13:07:16.811] ArchiveLauncher.buildCommand -> C:/jdk-21/bin/java.exe -Xms16m -Xmx96m -XX:MaxMetaspaceSize=96m -XX:CompressedClassSpaceSize=32m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8 -Djavax.net.ssl.trustStoreType=WINDOWS-ROOT -cp C:/proj/build/classes/java/main dev.savesync.archive.ArchiveWorkerMain --game-dir E:\save-sync-mod-test\work\testh-archive-all-210650\archive\g05-launcher --parent-pid 4242 --timeout-seconds 1800 --token-env SAVESYNC_GITHUB_TOKEN --token-file E:\save-sync-mod-test\work\testh-archive-all-210650\archive\g05-launcher\config\savesync-token.txt --tray true --workflow savesync-archive.yml --branch main --dispatch-ref main --allowed-remote https://github.com/Mr-J-D-J/Structure-1.git --allow-public-remote-sync false
+[13:07:16.811] env-hook cmd -> C:/jdk-21/bin/java.exe -Xms16m -Xmx96m -XX:MaxMetaspaceSize=96m -XX:CompressedClassSpaceSize=32m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8 -Djavax.net.ssl.trustStoreType=WINDOWS-ROOT -cp C:/proj/build/classes/java/main dev.savesync.archive.ArchiveWorkerMain --game-dir E:\save-sync-mod-test\work\testh-archive-all-210650\archive\g05-launcher --parent-pid 1 --timeout-seconds 1800 --token-env SAVESYNC_GITHUB_TOKEN --tray true --workflow savesync-archive.yml --branch main --dispatch-ref develop --allowed-remote https://github.com/Mr-J-D-J/Structure-1.git --allow-public-remote-sync false --api-base http://127.0.0.1:54321 --owner Owner --repo Repo --part-mib 2 --poll-seconds 1
+[13:07:16.811] G-05 PASS: ArchiveGatePolicy / ArchiveCommandPolicy / ArchiveConfirmTiming(5s) / ArchiveLauncher params verified

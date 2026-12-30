@@ -1,0 +1,45 @@
+{
+    "DoneAtUtc":  "2026-12-30T12:46:35Z",
+    "OldMain":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "NewMain":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "Parent":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "Tree":  "0ebddc8d786a4ba4bd9bbc6b453e19c3ab407c2c",
+    "CommitMessage":  "chore(archive): add Archive \u0026 Reopen workflow and sequence file",
+    "AuthorName":  "SaveSync",
+    "AuthorEmail":  "savesync@localhost",
+    "CommitDate":  "2026-12-30T20:46:25+08:00",
+    "WorkflowSource":  "E:\\JavaProjects\\save-sync-mod\\.github\\workflows\\savesync-archive.yml",
+    "WorkflowBytes":  41571,
+    "WorkflowSha256":  "ee9c34f5dcd30789f352615ff7af159eaea432d7021495adb9b443369cde6cf8",
+    "WorkflowBlob":  "a15026246d21c22dc0c64ae81797cda29f417442",
+    "SeqFileBytes":  2,
+    "SeqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "TreeFilesBefore":  4231,
+    "TreeFilesAfter":  4233,
+    "TreeBytesAfter":  2190354197,
+    "ChangedOrMissingOldFiles":  0,
+    "AddedPaths":  [
+                       ".github/workflows/savesync-archive.yml",
+                       "savesync-archive-seq.txt"
+                   ],
+    "EHeadAfter":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "EStatusAfter":  0,
+    "RemoteMain":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "LocalRemoteTracking":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "PushExit":  0,
+    "EFfreeMiB":  837,
+    "DFfreeMiB":  25773.8,
+    "DiffNameStatus":  [
+                           "A\t.github/workflows/savesync-archive.yml",
+                           "A\tsavesync-archive-seq.txt"
+                       ],
+    "DiffShortStat":  " 2 files changed, 727 insertions(+)",
+    "DiffNumStat":  [
+                        "726\t0\t.github/workflows/savesync-archive.yml",
+                        "1\t0\tsavesync-archive-seq.txt"
+                    ],
+    "RemoteHeadsAfter":  [
+                             "1908cc865771644be97674d765dad9b592f73a1a\trefs/heads/main"
+                         ],
+    "EStatusAfterCommit":  0
+}

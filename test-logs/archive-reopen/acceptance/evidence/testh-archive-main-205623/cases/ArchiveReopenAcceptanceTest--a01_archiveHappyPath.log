@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#a01_archiveHappyPath
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:56:40.598997300Z
+# ----
+[12:56:39.585] === ArchiveReopenAcceptanceTest#a01_archiveHappyPath ===
+[12:56:39.585] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases
+[12:56:40.569] queued: ArchiveOp{mode=ARCHIVE, phase=QUEUED, save=联机, seq=0, target=-, runId=1b8638fe-b369-4f41-947c-468c2c32ec39}

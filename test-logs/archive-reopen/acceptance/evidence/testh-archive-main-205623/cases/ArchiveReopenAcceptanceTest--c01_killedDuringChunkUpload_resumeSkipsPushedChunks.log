@@ -1,0 +1,7 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#c01_killedDuringChunkUpload_resumeSkipsPushedChunks
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:56:54.943333800Z
+# ----
+[12:56:53.582] === ArchiveReopenAcceptanceTest#c01_killedDuringChunkUpload_resumeSkipsPushedChunks ===
+[12:56:53.582] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases

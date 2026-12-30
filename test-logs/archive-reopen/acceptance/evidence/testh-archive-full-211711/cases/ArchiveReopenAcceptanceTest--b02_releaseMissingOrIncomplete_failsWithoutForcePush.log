@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#b02_releaseMissingOrIncomplete_failsWithoutForcePush
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:18:09.136674700Z
+# ----
+[13:17:53.064] === ArchiveReopenAcceptanceTest#b02_releaseMissingOrIncomplete_failsWithoutForcePush ===
+[13:17:53.070] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:17:57.779] [b02-no-release] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=6f2a0007, runId=0f65b03a-8438-48c1-80a9-e58affbc1074} reason=workflow 成功但 release 不存在（tag=0-6f2a0007c0c5ae49fec1704447e32a1d97ef9a85-SaveSync-2026-12-30-21.17）（run id=1001）
+[13:18:03.407] [b02-missing-part] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=12a5eb9d, runId=efb8e822-b63b-44b8-9cdc-b5ac0faf2276} reason=workflow 成功但 release 缺少分片附件（0-part-*.zip）（run id=1001）
+[13:18:08.630] [b02-missing-sums] exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=50305007, runId=41d8b72c-253e-474c-afbd-3cb6312b8a1b} reason=workflow 成功但 release 缺少校验和附件（0-SHA256SUMS.txt）（run id=1001）
+[13:18:09.136] B-02 PASS: success-without-release / missing-part / missing-SUMS all -> FAILED, no FORCE_PUSHING, main unchanged

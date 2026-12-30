@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveAdoptAcceptanceTest#e03_killDuringAdoptClone_resumeCompletes
+# runId=20261230-132721
+# utc=2026-12-30T13:27:33.204438200Z
+# ----
+[13:27:29.267] === ArchiveAdoptAcceptanceTest#e03_killDuringAdoptClone_resumeCompletes ===
+[13:27:29.267] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:27:31.816] attempt 1: killed worker during ADOPT; afterKill phase=PREPARING subStage=CLONING active=true
+[13:27:31.904] after kill: oldAtPath=true oldInBackup=false remoteInstalled=false backupPath=null
+[13:27:32.675] attempt 1 resume exit=0 op=ArchiveOp{mode=ADOPT, phase=COMPLETED, save=联机, seq=5, target=04fcceb6, runId=adf60ff9-91f4-4454-b198-34caffb4fdfd}
+[13:27:33.153] E-03 PASS (attempt 1): worker killed mid-ADOPT (subStage=CLONING), old save intact/recoverable; resume -> COMPLETED C=04fcceb6 seq=5 clean, backup oldHead=468ea17b

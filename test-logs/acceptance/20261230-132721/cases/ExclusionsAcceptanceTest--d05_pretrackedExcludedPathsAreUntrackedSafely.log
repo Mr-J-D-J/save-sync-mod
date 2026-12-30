@@ -1,0 +1,15 @@
+# SaveSync acceptance evidence
+# test=ExclusionsAcceptanceTest#d05_pretrackedExcludedPathsAreUntrackedSafely
+# runId=20261230-132721
+# utc=2026-12-30T13:30:36.478385900Z
+# ----
+[13:30:29.731] === ExclusionsAcceptanceTest#d05_pretrackedExcludedPathsAreUntrackedSafely ===
+[13:30:29.731] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:30:32.236] legacy commit=c82ee4a3ab16607e659dab8c5d33bd5fc4840b48 tracked(excluded)=[level.dat, level.dat_old, logs/legacy.log, region/r.0.0.mca, session.lock, voxy/legacy-cache.bin]
+[13:30:32.714] init on existing HEAD: success=true alreadyInitialized=true commitsCreated=0 commitsPushed=0 pendingRemaining=1 error=NONE msg=已初始化（已有 HEAD）：已完成受管排除块与误跟踪清理；不自动 commit/push。 已 untrack 4 个路径，请运行 /savesync push（autoPush）提交这些清理。 当前有 1 个未推提交，可运行 pushPending/autoPush 补推。 warnings=[已从 index 移除 4 个受管排除路径（工作区文件保留）: [level.dat_old, logs/legacy.log, session.lock, voxy/legacy-cache.bin]]
+[13:30:32.835] after init tracked=[level.dat, region/r.0.0.mca]
+[13:30:34.702] autoPush after init: success=true commits=1 batches=1 pending=0 error=NONE warnings=[] msg=提交并推送完成：新建 1 个提交、推送 1 个新批次，并补推 1 个遗留提交
+[13:30:34.860] remote tree after cleanup: [.gitignore, level.dat, region/r.0.0.mca]
+[13:30:35.410] D-05 cleanup push push[1]: c82ee4a3 -> 5c8f0a76
+[13:30:36.409] second autoPush: success=true noChanges=true commits=0
+[13:30:36.447] D-05 PASS: legacy=c82ee4a3ab16607e659dab8c5d33bd5fc4840b48 cleaned=5c8f0a764c45bcc9544473b0a72a5eeed958c077

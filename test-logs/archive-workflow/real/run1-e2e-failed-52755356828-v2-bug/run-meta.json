@@ -1,0 +1,17 @@
+{
+ "run_id": 52755356828,
+ "run_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52755356828",
+ "display_title": "SaveSync Archive 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58",
+ "target_sha": "c26db27eee351aa438702b860a55c9e1969a835e",
+ "workflow_version": "v2 (42,348 B / sha256 e28eb4d9… / blob 17855b55…)",
+ "conclusion": "failure",
+ "run_started_at": "2026-12-30T13:01:33Z",
+ "updated_at": "2026-12-30T13:03:19Z",
+ "failed_step": "Publish release (draft -> upload -> verify -> publish)",
+ "error": "could not resolve draft release id for <tag>: gh release create --draft --target created an untagged draft (tag_name empty, URL releases/tag/untagged-8e4ec845…); list-releases lookup by tag_name found nothing",
+ "archive_zip_bytes": 1951189,
+ "archive_zip_sha256": null,
+ "parts": 1,
+ "cleanup": "fallback cleanup deleted release id=503939235; verified no release and no tag remain; main unchanged; staging ref cleaned by worker",
+ "note": "Root cause fixed in v3: create tag ref first, create draft release via REST and capture id from response; upload by release id; publish via PATCH draft=false."
+}

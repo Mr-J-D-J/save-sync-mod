@@ -1,0 +1,32 @@
+{
+    "CreatedAtUtc":  "2026-12-30T12:37:26Z",
+    "Bundle":  "D:\\save-sync-backup-20261230\\Structure-1-pre-archive-20261230.bundle",
+    "Bytes":  1813148048,
+    "Sha256":  "187fc45da0cba01d3f7c8d809835660a78f721aefc0f280da0a8cad39782193d",
+    "GitBundleCreateExit":  0,
+    "CreateSeconds":  28.28,
+    "VerifyExit":  0,
+    "VerifyOutput":  [
+                         "The bundle contains these 3 refs:",
+                         "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/heads/main",
+                         "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/remotes/origin/main",
+                         "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a HEAD",
+                         "The bundle records a complete history.",
+                         "The bundle uses this hash algorithm: sha1",
+                         "D:/save-sync-backup-20261230/Structure-1-pre-archive-20261230.bundle is okay"
+                     ],
+    "ListHeads":  [
+                      "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/heads/main",
+                      "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/remotes/origin/main",
+                      "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a HEAD"
+                  ],
+    "RestoreCloneExit":  0,
+    "RestoreHead":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "RestoreTree":  "c71a4a0561de9fd5b73cef358e8153edf0027d94",
+    "RestoreCommitCount":  "6",
+    "RestoreFiles":  4231,
+    "RestoreFsckExit":  0,
+    "RestoreTempRemoved":  true,
+    "DFfreeMiB":  25804.8,
+    "EFreeMiB":  842.2
+}

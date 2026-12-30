@@ -1,0 +1,14 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=4f0ac15d4fea20d74b99acf85dd1322204af0fe8
+source_ref=refs/savesync-archive/test-v_ref_missing
+archive_seq=0 tag_name=test-v_ref_missing-0-4f0ac15d4fea20d74b99acf85dd1322204af0fe8-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=55738faa-d1ab-41a9-8417-dc2aef48f7dd
+tag_name OK: seq=0 sha=4f0ac15d4fea20d74b99acf85dd1322204af0fe8 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_ref_missing-'
+tag/release absence OK: test-v_ref_missing-0-4f0ac15d4fea20d74b99acf85dd1322204af0fe8-SaveSync-2026-12-30-21.05 is new
+
+--- STDERR ---
+::error::source_ref does not exist on remote: refs/savesync-archive/test-v_ref_missing

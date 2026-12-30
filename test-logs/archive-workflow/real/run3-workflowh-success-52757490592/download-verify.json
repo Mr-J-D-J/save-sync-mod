@@ -1,0 +1,32 @@
+[
+ {
+  "check": "download+sha256 0-part-001.zip",
+  "ok": true,
+  "detail": "1048576 bytes sha256=2a7e0cd5e0a86b420f1100aae6fa07030584f76824fd5af257efaecd15fe635e"
+ },
+ {
+  "check": "download+sha256 0-part-002.zip",
+  "ok": true,
+  "detail": "902613 bytes sha256=c204e7982a44e95ccea9349e1972daace3a9f9dc41be6e2f5495f6795d557b02"
+ },
+ {
+  "check": "reassembled merged.zip sha256 == summary.archive_sha256",
+  "ok": true,
+  "detail": "1951189 bytes sha256=6967c5ed898c776cbb834121b7e91e851dca6490ba952794eaf61aed6f7fae9a"
+ },
+ {
+  "check": "merged zip readable, testzip OK, excludes .github/.git/seq, contains level.dat/.gitignore/region",
+  "ok": true,
+  "detail": "files=23 entries=26 bad=None"
+ },
+ {
+  "check": "merged zip contains no voxy/, logs/, session.lock, crash-reports/",
+  "ok": true,
+  "detail": []
+ },
+ {
+  "check": "download seconds",
+  "ok": true,
+  "detail": 8.3
+ }
+]

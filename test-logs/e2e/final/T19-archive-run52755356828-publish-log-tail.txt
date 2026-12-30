@@ -1,0 +1,45 @@
+2026-12-30T13:03:12.6807062Z 本 Release 由 SaveSync 归档重开（Archive & Reopen）流程自动生成，是**旧存档仓库快照的备份**。
+2026-12-30T13:03:12.6808269Z Release tag 指向归档提交 C（`c26db27eee351aa438702b860a55c9e1969a835e`）；附件是 C 的工作树 zip 分片，**不含 `.git` 历史**。
+2026-12-30T13:03:12.6808993Z 
+2026-12-30T13:03:12.6809231Z ## 归档信息
+2026-12-30T13:03:12.6809591Z 
+2026-12-30T13:03:12.6809862Z | 项 | 值 |
+2026-12-30T13:03:12.6810348Z |---|---|
+2026-12-30T13:03:12.6811159Z | Release tag | `0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58` |
+2026-12-30T13:03:12.6812012Z | 归档序号 archive_seq | `0`（提交 C 内的 `savesync-archive-seq.txt` 为 `1`） |
+2026-12-30T13:03:12.6812596Z | 目标提交 target_sha (C) | `c26db27eee351aa438702b860a55c9e1969a835e` |
+2026-12-30T13:03:12.6813092Z | 发起者 requester（git user.name） | `SaveSync` |
+2026-12-30T13:03:12.6813501Z | 创建时间（UTC） | 2026-12-30T13:03:12Z |
+2026-12-30T13:03:12.6813854Z | 仓库 | `Mr-J-D-J/Structure-1` |
+2026-12-30T13:03:12.6814436Z | 分片大小 part_mib | 1800 MiB（每片均 < 2 GiB） |
+2026-12-30T13:03:12.6814781Z | 分片数 | 1 |
+2026-12-30T13:03:12.6815064Z | 合并后 zip 大小 | 1951189 bytes（0.00 GiB） |
+2026-12-30T13:03:12.6815705Z | 合并后 zip SHA-256 | `7ed9fa5d5c42f9298b1cc4f1cefb3c4aa67183e60d13396da2c16fff3cf3e5c0` |
+2026-12-30T13:03:12.6816482Z | Workflow run | https://github.com/Mr-J-D-J/Structure-1/actions/runs/52755356828 |
+2026-12-30T13:03:12.6816980Z 
+2026-12-30T13:03:12.6817282Z ## 附件
+2026-12-30T13:03:12.6817416Z 
+2026-12-30T13:03:12.6817631Z | 文件 | 大小（bytes） | SHA-256 |
+2026-12-30T13:03:12.6817941Z |---|---:|---|
+2026-12-30T13:03:12.6818606Z | `0-part-001.zip` | 1951189（1.86 MiB） | `7ed9fa5d5c42f9298b1cc4f1cefb3c4aa67183e60d13396da2c16fff3cf3e5c0` |
+2026-12-30T13:03:12.6819554Z | `0-SHA256SUMS.txt` | - | 上述分片的 SHA-256 清单（`sha256sum -c` 格式） |
+2026-12-30T13:03:12.6819834Z 
+2026-12-30T13:03:12.6820015Z 分片合计 1951189 bytes（0.00 GiB），与合并后 zip 大小一致。
+2026-12-30T13:03:12.6820341Z 
+2026-12-30T13:03:12.6820456Z ## 恢复方法
+2026-12-30T13:03:12.6820562Z 
+2026-12-30T13:03:12.6820915Z 这是一个**仓库快照 zip**：内容为该存档当时的受管文件（不含 `.git`、`.github/`、`savesync-archive-seq.txt`）。
+2026-12-30T13:03:12.6821826Z `voxy/`、`session.lock`、`logs/`、`crash-reports/`、`*.log`、`*.tmp`、`*.bak`、`level.dat_old` 等受管排除文件不在快照内（其中 voxy 按原规则重建，其余会自动重新生成）。
+2026-12-30T13:03:12.6822320Z 
+2026-12-30T13:03:12.6822612Z 1. **下载**：把本 Release 的**全部**分片和一个 `0-SHA256SUMS.txt` 下载到同一目录。
+2026-12-30T13:03:12.6823039Z 2. **校验分片**（可选但推荐）：
+2026-12-30T13:03:12.6823396Z    - Linux/macOS：`sha256sum -c 0-SHA256SUMS.txt`
+2026-12-30T13:03:12.6824061Z    - Windows PowerShell：对每个文件 `Get-FileHash -Algorithm SHA256 <文件名>`，与上表（或 SHA256SUMS.txt）中的值比对。
+2026-12-30T13:03:12.6824680Z 3. **按编号顺序合并分片**：
+2026-12-30T13:03:12.6825411Z Creating DRAFT release '0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58' -> target c26db27eee351aa438702b860a55c9e1969a835e ...
+2026-12-30T13:03:13.2940764Z https://github.com/Mr-J-D-J/Structure-1/releases/tag/untagged-8e4ec845dda2d4946746
+2026-12-30T13:03:13.6250395Z ##[error]could not resolve draft release id for 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58
+2026-12-30T13:03:13.6262424Z ##[warning]publish step failed or was interrupted (rc=1); running best-effort cleanup
+2026-12-30T13:03:13.6264503Z cleanup: removing half-created release/tag for '0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58' (best-effort)
+2026-12-30T13:03:14.8291015Z ##[warning]cleanup incomplete: remaining release ids='503939235' tag='' (manual cleanup may be required)
+2026-12-30T13:03:14.8297059Z ##[error]Process completed with exit code 1.

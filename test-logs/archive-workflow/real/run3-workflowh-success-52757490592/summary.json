@@ -1,0 +1,52 @@
+{
+ "archive_seq": "0",
+ "archive_sha256": "6967c5ed898c776cbb834121b7e91e851dca6490ba952794eaf61aed6f7fae9a",
+ "archive_size_bytes": 1951189,
+ "asset_bytes_total": 1951351,
+ "asset_count": 3,
+ "assets": [
+  {
+   "name": "0-SHA256SUMS.txt",
+   "remote_digest": "sha256:91654675be7d5f34a0323f684aa1740339081ca1e614dd370aff81a1cf23a50b",
+   "sha256": "91654675be7d5f34a0323f684aa1740339081ca1e614dd370aff81a1cf23a50b",
+   "size": 162,
+   "state": "uploaded"
+  },
+  {
+   "name": "0-part-001.zip",
+   "remote_digest": "sha256:2a7e0cd5e0a86b420f1100aae6fa07030584f76824fd5af257efaecd15fe635e",
+   "sha256": "2a7e0cd5e0a86b420f1100aae6fa07030584f76824fd5af257efaecd15fe635e",
+   "size": 1048576,
+   "state": "uploaded"
+  },
+  {
+   "name": "0-part-002.zip",
+   "remote_digest": "sha256:c204e7982a44e95ccea9349e1972daace3a9f9dc41be6e2f5495f6795d557b02",
+   "sha256": "c204e7982a44e95ccea9349e1972daace3a9f9dc41be6e2f5495f6795d557b02",
+   "size": 902613,
+   "state": "uploaded"
+  }
+ ],
+ "elapsed_seconds": 9,
+ "ok": true,
+ "package_seconds": 0,
+ "part_count": 2,
+ "part_mib": 1,
+ "release_draft": false,
+ "release_id": 503955752,
+ "release_prerelease": false,
+ "release_target_commitish": "56ba73227d091817e86a51fb9adca67d9de7fcdf",
+ "release_url": "https://github.com/Mr-J-D-J/Structure-1/releases/tag/test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+ "remote_digest_present_on_all": true,
+ "requester": "SaveSync",
+ "run_id_input": "580d9e0b-7e08-4953-b3a0-0267b0d211e5",
+ "source_ref": "refs/savesync-archive/test-small2",
+ "tag": "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+ "tag_sha": "56ba73227d091817e86a51fb9adca67d9de7fcdf",
+ "target_sha": "56ba73227d091817e86a51fb9adca67d9de7fcdf",
+ "upload_seconds": 5,
+ "workflow": "savesync-archive.yml",
+ "workflow_run_attempt": "1",
+ "workflow_run_id": "52757490592",
+ "workflow_run_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52757490592"
+}

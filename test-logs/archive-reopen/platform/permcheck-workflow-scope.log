@@ -1,0 +1,14 @@
+now=2026-12-30T12:38:45Z probeRef=refs/savesync-archive/permcheck-wf-20261230-123845
+probeCommit=b0f5d2bc19b81caabed0746d9963dd5f9854af90 parent=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a probeBlob=c75456d3ba67b0c01409515276a921a5da95e561 tree=20e0d91923b34d9bbb6484ac4df04e3f275e97f7 (worktree/HEAD untouched)
+push-workflow-probe exit=0
+  | To https://github.com/Mr-J-D-J/Structure-1.git
+  | *	b0f5d2bc19b81caabed0746d9963dd5f9854af90:refs/savesync-archive/permcheck-wf-20261230-123845	[new reference]
+  | Done
+ls-remote: b0f5d2bc19b81caabed0746d9963dd5f9854af90	refs/savesync-archive/permcheck-wf-20261230-123845
+delete workflow temp ref exit=0
+  | To https://github.com/Mr-J-D-J/Structure-1.git
+  | -	:refs/savesync-archive/permcheck-wf-20261230-123845	[deleted]
+  | Done
+after delete ls-remote count=0
+workflow-scope-probe result=ALLOWED
+remote heads now: 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a	refs/heads/main

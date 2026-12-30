@@ -1,0 +1,20 @@
+# SaveSync acceptance evidence
+# test=HelperIpcAcceptanceTest#i03_pushingCancel_afterFirstBatchPushed_keepsPushedAndLocal_thenRetry
+# runId=20261230-132721
+# utc=2026-12-30T13:31:22.755057500Z
+# ----
+[13:31:10.801] === HelperIpcAcceptanceTest#i03_pushingCancel_afterFirstBatchPushed_keepsPushedAndLocal_thenRetry ===
+[13:31:10.801] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:31:18.263] after first batch: pushes=1 observedPhases=[PUSHING] helperAlive=true
+[13:31:18.965] during second batch: state.phase=PUSHING final=false commits=0 batchesPushed=0 pendingRemaining=0
+[13:31:18.967] wrote control cancel requestId=0225df63-d99b-4c54-a7b3-2066ca9a86a4 at phase=PUSHING
+[13:31:19.431] ack: requestId=0225df63-d99b-4c54-a7b3-2066ca9a86a4 status=CANCELLED message=已取消后台推送；已推批次与本地提交保留（2 个本地提交已保留）
+[13:31:19.901] final state: phase=CANCELLED final=true cancelRequested=true errorCode=CANCELLED commits=2 batchesPlanned=5 batchesPushed=1 pendingPushed=0 pendingRemaining=1 localHead=b36b28a0db544946a67beaf1f6d3ab0fa8a87e31 remoteHead=ee1c4b40bd62bc0410f84626fce503dec67f5a8c
+[13:31:19.970] localHead=b36b28a0db544946a67beaf1f6d3ab0fa8a87e31 remoteHead=ee1c4b40bd62bc0410f84626fce503dec67f5a8c pushes=1
+[13:31:19.970] state SHAs: localHead=b36b28a0db544946a67beaf1f6d3ab0fa8a87e31 remoteHead=ee1c4b40bd62bc0410f84626fce503dec67f5a8c (null 允许；独立 oracle: local=b36b28a0db544946a67beaf1f6d3ab0fa8a87e31 remote=ee1c4b40bd62bc0410f84626fce503dec67f5a8c)
+[13:31:19.970] IPC 首批已推（取消前） push[1]: c909e78b -> ee1c4b40 refs/heads/main
+[13:31:22.186] retry autoPush: success=true error=NONE commits=1 pendingPushed=1 pendingRemaining=0 msg=提交并推送完成：新建 1 个提交、推送 1 个新批次，并补推 1 个遗留提交
+[13:31:22.266] 取消取消后重试补推（连续 ff，不重写已推历史） push[1]: c909e78b -> ee1c4b40 refs/heads/main
+[13:31:22.266] 取消取消后重试补推（连续 ff，不重写已推历史） push[2]: ee1c4b40 -> b36b28a0 refs/heads/main
+[13:31:22.266] 取消取消后重试补推（连续 ff，不重写已推历史） push[3]: b36b28a0 -> 060934dd refs/heads/main
+[13:31:22.696] I-03 PASS: first pushed batch ee1c4b40 kept (ancestor of 060934dd); cancel during second slow push -> ack CANCELLED/state CANCELLED/exit 0; retry completed remaining ff without rewriting

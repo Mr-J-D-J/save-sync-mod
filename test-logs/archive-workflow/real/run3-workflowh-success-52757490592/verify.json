@@ -1,0 +1,172 @@
+[
+ {
+  "check": "release exists for tag",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "release published (draft=false)",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "check": "release tag_name == tag_name input",
+  "ok": true,
+  "detail": "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14"
+ },
+ {
+  "check": "release prerelease=false",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "check": "release target_commitish == target_sha",
+  "ok": true,
+  "detail": "56ba73227d091817e86a51fb9adca67d9de7fcdf"
+ },
+ {
+  "check": "git tag -> target_sha C",
+  "ok": true,
+  "detail": "56ba73227d091817e86a51fb9adca67d9de7fcdf"
+ },
+ {
+  "check": "assets = contiguous <seq>-part-001..N.zip + <seq>-SHA256SUMS.txt",
+  "ok": true,
+  "detail": "['0-SHA256SUMS.txt', '0-part-001.zip', '0-part-002.zip']"
+ },
+ {
+  "check": "asset count >= 2 parts (multi-part)",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "check": "every part 0 < size <= part_mib bytes",
+  "ok": true,
+  "detail": "[1048576, 902613, '...', 1048576, 902613]"
+ },
+ {
+  "check": "every part size < 2 GiB (2147483648)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "all non-final parts exactly == part_mib bytes",
+  "ok": true,
+  "detail": "1 parts @ 1048576 bytes"
+ },
+ {
+  "check": "all assets state=uploaded",
+  "ok": true,
+  "detail": "{'uploaded'}"
+ },
+ {
+  "check": "all assets expose sha256 digest",
+  "ok": true,
+  "detail": "{'0-part-001.zip': 'sha256:2a7e0cd5e0a86', '0-part-002.zip': 'sha256:c204e7982a44e', '0-SHA256SUMS.txt': 'sha256:91654675be7d5'}"
+ },
+ {
+  "check": "SHA256SUMS lists exactly the part assets",
+  "ok": true,
+  "detail": "['0-part-001.zip', '0-part-002.zip']"
+ },
+ {
+  "check": "asset digest == SHA256SUMS sha256 for every part",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "SHA256SUMS uses plain \"sha256  filename\" format (no * marker)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "run log contains SAVESYNC_ARCHIVE_SUMMARY JSON",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.ok=true",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.tag == tag",
+  "ok": true,
+  "detail": "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14"
+ },
+ {
+  "check": "summary.target_sha == C",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.tag_sha == C",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.release_id == release id",
+  "ok": true,
+  "detail": "(503955752, 503955752)"
+ },
+ {
+  "check": "summary.part_count == #part assets",
+  "ok": true,
+  "detail": "(2, 2)"
+ },
+ {
+  "check": "summary.asset_count == #assets",
+  "ok": true,
+  "detail": "(3, 3)"
+ },
+ {
+  "check": "sum(part sizes) == summary.archive_size_bytes",
+  "ok": true,
+  "detail": "(1951189, 1951189)"
+ },
+ {
+  "check": "summary archive_sha256 is 64 hex",
+  "ok": true,
+  "detail": "6967c5ed898c776cbb834121b7e91e851dca6490ba952794eaf61aed6f7fae9a"
+ },
+ {
+  "check": "summary parts sha256 match SHA256SUMS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "elapsed/package/upload timings recorded",
+  "ok": true,
+  "detail": "{'package_seconds': 0, 'upload_seconds': 5, 'elapsed_seconds': 9}"
+ },
+ {
+  "check": "release notes contain tag/C/seq/requester/part list/recovery instructions",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "release notes contain windows copy /b listing all parts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes name the archive zip sha256",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "main unchanged (== pre-test main_sha)",
+  "ok": true,
+  "detail": "('384914aa02bd0093fc212f02fdcf97568ac7d24e', '384914aa02bd0093fc212f02fdcf97568ac7d24e')"
+ },
+ {
+  "check": "temp source_ref still exists (workflow does not delete it)",
+  "ok": true,
+  "detail": "56ba73227d091817e86a51fb9adca67d9de7fcdf\trefs/savesync-archive/test-small2"
+ },
+ {
+  "check": "no branch created/modified by the archive run",
+  "ok": true,
+  "detail": "['archive-e2e', 'main'] vs ['archive-e2e', 'main']"
+ }
+]

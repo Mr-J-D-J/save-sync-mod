@@ -1,0 +1,19 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=175e2d95510e7ac9c49e2f7750665a92a83a0d66
+source_ref=refs/savesync-archive/test-v_seq_missing
+archive_seq=0 tag_name=test-v_seq_missing-0-175e2d95510e7ac9c49e2f7750665a92a83a0d66-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=93183ebe-584e-43a7-a1a3-b0f22658f858
+tag_name OK: seq=0 sha=175e2d95510e7ac9c49e2f7750665a92a83a0d66 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_seq_missing-'
+tag/release absence OK: test-v_seq_missing-0-175e2d95510e7ac9c49e2f7750665a92a83a0d66-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_seq_missing from origin ...
+checkout OK: HEAD=175e2d95510e7ac9c49e2f7750665a92a83a0d66 worktree clean
+
+--- STDERR ---
+From D:/savesync-work/mock/cases/v_seq_missing/remote
+ * branch            refs/savesync-archive/test-v_seq_missing -> FETCH_HEAD
+HEAD is now at 175e2d9 SaveSync archive snapshot
+::error::target snapshot is missing savesync-archive-seq.txt

@@ -1,0 +1,14 @@
+--- verify ---
+The bundle contains these 3 refs:
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/heads/main
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/remotes/origin/main
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+D:/save-sync-backup-20261230/Structure-1-pre-archive-20261230.bundle is okay
+--- heads ---
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/heads/main
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a refs/remotes/origin/main
+4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a HEAD
+--- restore ---
+restore HEAD=4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a tree=c71a4a0561de9fd5b73cef358e8153edf0027d94 commits=6 files=4231 fsck=0

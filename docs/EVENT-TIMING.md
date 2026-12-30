@@ -562,3 +562,97 @@ side = "CLIENT"               # 纯客户端模组；或 BOTH（若 @Mod dist=CL
 
 - A/B/C/D 的旧最终 jar 实测（`e2e-final-01/02`、`e2e-final-c-plain/other`）验证的是 **2026-12-29 的 75/75 包**（无 20s 门禁/helper/冲突/journal）；时间线见 `E2E-REPORT.md §12`。
 - 新增功能的事件时机以本节 + `ARCHITECTURE §7` 为准；实机结果等新 jar E2E 后补入 `E2E-REPORT.md` 新章节与 README/DEPLOYMENT 状态表。
+
+---
+
+## 12. 2026-12-30 追加事件时机（T15–T21：归档重开 Archive & Reopen / ADOPT）
+
+> 契约：[ARCHIVE-REOPEN.md](ARCHIVE-REOPEN.md)；实现：[ARCHIVE-CORE-NOTES.md](ARCHIVE-CORE-NOTES.md)、[MOD-NOTES.md](MOD-NOTES.md)（T16 增补）、[ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)；用户流程：[USER-GUIDE](USER-GUIDE.md#归档重开archive--reopen)。以下为设计/实现时机；**实测结果以 ARCHIVE-TEST-REPORT / E2E-REPORT / 最新报告为准，未实测项不写“已验证”**。
+
+### 12.1 命令 → 5 秒确认窗（模组主线程/worker 线程）
+
+1. 玩家在世界内输入 `/savesync archive <存档名>`（别名 `archive-reopen`；仅世界内、目标≠当前世界）。命令在 **worker 线程**执行 `scanNow` + `ArchiveCommandPolicy` 校验：`[archive].enabled` → 世界内 → 给了目标 → `SaveSelector` 命中 → 受管 → 目标≠当前世界 → 无活跃 archive op → 无活跃 helper → 无未完成 journal。任一失败：聊天栏**红字** `sendFailure(ArchiveCommandPolicy.message(...))`、**不开窗、不入队、不写文件**（顺序见 CONTRACT §12.6 / USER-GUIDE）。
+2. 全部通过 → 回客户端主线程打开 `ArchiveConfirmScreen`（窗口 `SaveSync · 归档重开确认`，主标题 `归档重开确认（ARCHIVE）`）。**此时不入队、不写文件、不启动 worker**。
+3. 确认窗打开时记 `startNanos = System.nanoTime()`（`ArchiveConfirmTiming.HOLD_MS=5000`）；每帧 tick 计算 `remaining = deadline - now`：按钮 `继续（N 秒）`（N=5→1，向上取整、禁用）→ 到期变 `继续` 并可点；提示 `请先阅读以上说明：「继续」按钮还需等待 N 秒才可点击（防止误触）。` → 到期 `已可点击「继续」；确认后将立即开始，且没有取消入口。`。计时从**建窗**起算，不因重绘/失焦重置；重开窗口重新计 5 秒。
+4. 「取消」/Esc：仅关闭窗口回游戏（无任何修改）。点「继续」（仅到期后可点）→ 入队 + 启动 worker（`ArchiveLauncher`）：`startArchive` → `ArchiveStore.enqueueArchive`（写 `QUEUED`，预留 seq）→ `ensureWorker`。成功：聊天 INFO `[X] 归档重开已开始（ARCHIVE，seq=<seq>）：…；后台将先发布 Release，成功后才强推单提交；期间该存档不可进入、确认后不可取消；游戏退出后可续跑；日志：<gameDir>/logs/savesync-archive.log`，关闭窗口。入队失败 → 红字标题「归档重开未能开始」+「重试」/「关闭」+ 聊天 ERROR；已入队但 worker 未起 → 标题「归档任务已入队，但后台 worker 未启动」+「重试启动 worker」/「关闭」（不重复入队；目标已被 Block）。**确认后无取消入口**。
+5. 确认后 → 目标在整个 op 活跃期间被 `ArchiveBlockScreen` 挡住（门禁⓪，最高优先；不 startSync/不 openWorld），且启动补推/退出自动推送/启动 helper 跳过该存档。
+
+### 12.2 Worker 生命周期与计时（独立 JVM）
+
+- `ArchiveLauncher.ensureWorker`：先 `ArchiveStore.workerAlive(gameDir)`（`worker.lock` tryLock）→ 有活 worker 直接复用（`alreadyAlive=true`，不重复 spawn）；否则 detach spawn `ArchiveWorkerMain`（`stdout/stderr=DISCARD`、`stdin` 关闭、不 `waitFor`；cwd=gameDir；轻量 JVM `-Xms16m -Xmx96m -XX:MaxMetaspaceSize=96m …`；日志 `<gameDir>/logs/savesync-archive.log`）。调用点：确认归档/ADOPT（`startArchive`/`startAdopt`）与 **`SaveSyncRuntime.start()` 发现 `ArchiveStore.listActive(gameDir)` 非空时自动 ensure**（重启续跑）。
+- worker 启动：抢 `worker.lock`（两行 `pid`/`startedAtMs`；抢不到短重试约 6 s 后退出）；扫描 stateDir 非终态 op，按 `createdAtMs` 升序**单进程串行**；无待办退出；终态 op 保留。
+- **父进程计时**：worker 以 `--parent-pid` 监视游戏进程——**父进程存活时每步不设超时**（约 24 h 上限）；**父进程退出后**（或 `--no-parent-wait`）从下一步/分片/轮询开始，每步单独超时 = `--timeout-seconds`（=`[archive].chunkTimeoutSeconds`，默认 1800 s，60–7200）。**超时 → 保存 state（保持 active 原 phase）后退出；不写失败结论、不改 main**；下次 worker 启动按 state 续跑。父进程退出后 worker 本身继续运行（独立 JVM），直到无待办或超时/失败退出。
+- 托盘通知（core worker）：归档成功/失败/超时、覆盖成功；`traySupported=false` 只写日志。模组聊天 INFO/ERROR 只在开始/拒绝/失败时发（不轮询 worker 状态）。
+
+### 12.3 ARCHIVE 时序（两阶段）
+
+```
+t0 确认「继续」→ enqueue QUEUED（seq= max(根目录, 预留)）→ ensureWorker（worker 起来即 QUEUED→PREPARING）
+PREPARING: 安全前置复核（受管 allowlist、无活跃 helper/journal、session.lock 可锁、worktree 必须 clean、
+            HEAD 含 .github/workflows/<workflow>、remote main 是本地 HEAD 祖先；否则 FAILED 无远端副作用）
+           读 seq；构造 C（root commit：工作树 + workflow + seq+1）；写 state（targetSha/tagName/runId/stagingRef/chunk plan）
+UPLOADING_CHUNKS: 分片提交链 push 到 refs/savesync-archive/<runId>（chunk 默认 256 MiB；每片成功落盘）
+           重跑 ls-remote：==C 跳过 / ==某片从下一片续 / 未知从 0（仅临时 ref force）；最后推 C 到 staging ref
+DISPATCHED: 查既有 run（display_title == "SaveSync Archive <tag>"）→ 无则 POST workflow dispatch（ref=main；
+            inputs target_sha/source_ref/archive_seq/tag_name/requester/part_mib/run_id）；记录 githubRunId/runUrl
+WAITING_RELEASE: 每 ~5 s 轮询 run 状态（直到 success 或 failure/cancelled/timed_out/超时）
+           success → GET releases/tags/<tag>：存在且 ≥1 个 <seq>-part- 附件（另校验 part+SHA256SUMS 存在）→ RELEASE_READY
+           失败/缺 release/缺附件 → 清理 staging ref + 力所能及的半成品 release → FAILED（不改 main，绝不强推）
+RELEASE_READY → FORCE_PUSHING: git push --force origin C:refs/heads/<branch>（C 已在 staging ref；重试先 ls-remote==C 则跳过）
+FINALIZING: 本地 reset --hard C（仅目标存档；此时 Block/无 helper/未打开世界）→ 校验 HEAD==C、seq 文件==seq+1、clean
+           → best-effort 删 staging ref → COMPLETED → 托盘通知
+```
+
+- workflow 侧（`workflow_dispatch` 触发后）：校验输入/tag/ref/C（root、含 workflow+seq）→ checkout C → `git archive` zip（排除 `.github`/seq）→ 分片 + `SHA256SUMS` → 校验 → **v3：先 API 建 tag→C → `POST /releases` 建 draft 并从响应取 id → python3 流式上传 → 校验 → `PATCH draft=false` 发布 → 核对 `releases/tags/<tag>` + `ls-remote` tag==C → 摘要 JSON**（run success 时 release 必为 published 且资产齐全）；失败 trap 清理同名 release 与仅指向 target 的 tag。**只有发布成功且 worker 查到 release 后才强推**。
+- 幂等：每步/每片完成即原子写 op；重试按远端查询（stagingRef SHA、main SHA、tag/release 存在、run 名唯一）避免重复副作用；重复 dispatch 由 run 名唯一性避免；重复 force push 同 C 幂等。
+
+### 12.4 ADOPT 时序（其他设备 remote seq > local seq）
+
+```
+门禁预检 remoteSeq > localSeq → ArchiveMismatchScreen（无 5 s 倒计时）
+  「取消（返回存档列表）」→ 无修改；下次仍提示
+  「强行覆盖本地并继续」→ enqueueAdopt（记录 remoteSeq/remoteMainSha/runId）→ ensureWorker；确认后不可取消；目标 Block
+ADOPT worker: PREPARING（校验远端/seq；要求无活跃 helper/journal、session.lock 可锁）
+  → git clone --depth 1 --single-branch --branch <branch> <originUrl> <gameDir>/savesync-archive-tmp/<repoKey>-<runId>（token env）
+  → 校验 clone HEAD==remoteMainSha、seq==remoteSeq、单提交 root、非空
+  → 旧存档整目录 rename 到 <gameDir>/savesync-archive-backups/<saveName>-seq<localSeq>-<yyyyMMdd-HHmmss>
+  → clone 目录 rename 到原 save 路径 → 清理 state tmpPath → 校验 → COMPLETED → 托盘通知
+中断：state 记 subStage/backupPath/tmpPath；重启续跑；已移旧未换入 → 继续或回滚 backup；失败尽量恢复旧存档 → FAILED
+成功后：local seq=remoteSeq、HEAD=remoteMainSha、clean；下次点存档预检相等 → 正常门禁（UP_TO_DATE_CLEAN）
+```
+
+### 12.5 门禁预检时序（`OpenGateCoordinator.tryIntercept`，主线程 + 后台守护线程）
+
+```
+点受管存档（保存世界列表旧 screen 供返回）
+ ⓪ ArchiveStore.read(gameDir, save) active? → ArchiveBlockScreen（不 startSync/openWorld）
+ ① CANCEL_PENDING → PendingPushScreen(true)
+ ② blockingHelperState → HelperConflictScreen
+ ③ needsUnfinishedScreen(journal) → PendingPushScreen(false)
+ ④ archiveEnabled && enabled && autoPull:
+       setScreen(ArchiveCheckingScreen) → 守护线程 ArchiveRemote.read(repo, branch, tokenString)（不阻塞渲染）
+       → mc.execute(onArchivePrecheckResult)（generation 匹配且未 cancelled；迟到/取消后结果丢弃）
+            MISMATCH → ArchiveMismatchScreen
+            EQUAL/LEGACY → 原同步门禁（SyncGateScreen，重新按 20 s 计时）
+            read 失败/超时/异常 → 原同步门禁（其 20 s 更新检查显示「无法连接 GitHub」，不直接 openWorld）
+       预检期间「取消（返回存档列表）」/Esc → cancelled、generation++、回列表、不打开世界、无 worldActive 残留
+ ⑤ SyncGateScreen（原 PROGRESS/CONFIRM/ERROR；20 s 预算、取消确认、helper/journal 规则不变）
+```
+
+- 预检网络耗时：本地 `ls-remote`/`show`（≤约 20 s 超时）；GitHub REST（connect 5 s/请求 15 s）；`ArchiveCheckingScreen` **无倒计时**（依赖 core 网络超时），可随时取消。预检只读：不下载存档内容、不改本地、不 startSync。
+- `archive.enabled=false`：命令 DISABLED；⓪ 仍 Block；不做 ④（不预检/不提示 ADOPT）；①–③ 不变。`autoPull=false`/`enabled=false`：⓪–③ 仍查；不做 ④；无 active op 时按原逻辑放行原版（`autoPull=false` 保留进程内 autoPush 兜底）。
+
+### 12.6 游戏退出/重启/被杀与归档 worker
+
+- 归档 worker 是**独立 JVM**：游戏退出（正常/强杀/崩溃）**不会终止它**（它只监视 parent 用于“父存活→无超时；父退出→每步超时”）。游戏退出后 worker 继续当前步；若某步/分片/轮询超过 `chunkTimeoutSeconds` → 保存 state（active 原 phase）退出；下次启动游戏（`SaveSyncRuntime.start()` 扫到非终态 op）→ `ensureWorker` 续跑。
+- 关机/强杀 worker/崩溃：下次启动游戏自动续（ADOPT 按 subStage/backupPath/tmpPath；ARCHIVE 按 staging ls-remote/main/tag/release/run 状态）；`worker.lock` 若残留旧 pid 则视为无活 worker（`workerAlive` 核对 pid/startInstant）。
+- `FAILED` 终态不会自动续；需重新执行命令。强推前失败保证 main 未动；强推后失败以 `ls-remote`/state 判断。
+- 没有“游戏关闭后常驻守护/定时重试”：完全关机后无人运行，靠下次启动游戏续；token 用文件最稳。
+
+### 12.7 证据与未验证项
+
+- 自动化：core 单测（`ArchiveStoreTest`/`ArchiveRemoteTest`/`ArchiveNamingTest` + `ArchiveWorkerHarnessMain` 的 mock GitHub API + 本地 bare，覆盖归档/失败清理/续跑/ADOPT/幂等）、mod 单测（`ArchiveGatePolicyTest`/`ArchiveCommandPolicyTest`/`ArchiveConfirmTimingTest`/`ArchiveLauncherTest`）、验收（`ArchiveReopenAcceptanceTest` + `ArchiveMockGitHub`/`ArchiveReopenSupport`）；日志 `test-logs/archive/`、`test-logs/t16-*`、`test-logs/run-*archive*`；报告 `docs/ARCHIVE-TEST-REPORT.md`、`docs/ARCHIVE-CORE-NOTES.md`、`docs/MOD-NOTES.md`（T16 增补）。
+- Workflow：真实 Actions 测试（`test-` 前缀 tag/release + `refs/savesync-archive/test-*`；不动 main）见 `docs/ARCHIVE-WORKFLOW-NOTES.md`。
+- 实机 E2E：真实客户端 `/savesync archive` → 确认窗 5 s → 后台 → Block → 完成/续跑；Mismatch→ADOPT/取消；**UI 因锁屏未执行（BLOCKED）**；真实 GitHub 主链路/ADOPT 已由 CLI worker 路径实测（`E2E-REPORT.md §16`：run2 `52757949599` COMPLETED、ADOPT `run3-cli-adopt` PASS）。\n- 自动化结果：test-h 全量 `run-full-211711.log` = 38 suites/222 tests/222 passed/0 failed/0 errors/0 skipped（8m38s；acceptance 73 + core 39 + helper 20 + mod 88 + Smoke 2）；test-h Archive 22/22、jar CLI 3/3；core archive 16/16+harness 9/9；mod 88/88+T16 49/49；**builder 最终 clean build 完成（21:27:10–21:35:42，8m31s，EXIT 0）：222/222、38 suites；最终 jar `ACD654C0…`（527,719 B / 21:27:18 / 167 entries / 150 classes）**；E2E-REPORT §16 = 108,371 B / SHA `66A3C54C…`。
+- **真实测试（21:25）**：run1 `52755356828`（v2）失败于 draft-id bug（worker 失败路径/清理正确、main 未动）；v3 修复后 **run2 `52757949599` = COMPLETED**（非 main `archive-e2e`；C=`adf4db23…`、tag `0-adf4db23…-SaveSync-2026-12-30-21.15`、Release 503958906、assets `0-part-001.zip` 1.95MB + `0-SHA256SUMS.txt`、main `384914a` 未变、本地 HEAD=C/seq=1/clean、trayShown=true）；**真实 ADOPT（CLI worker 路径）= PASS**（旧 `ArchiveOldLocal` → 备份 `ArchiveOldLocal-seq0-20261230-212314` → 换入 C/seq1、trayShown=true）；workflow-h 另有 v3 `test-` 成功 run `52757490592`（多片 2 片/34 项核对 PASS、测后清理）及真实 run4 `part_mib=2000` 拒绝、run5 不存在 source_ref 拒绝、run6 拒绝覆盖已存在 tag（既有 release 字节级未变）——均无 main 改动；**未在真实 Actions 注入**上传中途失败/发布后核对失败/PATCH 失败（本地 mock 三类故障注入全 PASS）、cancel/超时 trap；**正式 main 全量归档（2.19GB、默认 part_mib=1800）未做**；最接近为 run7=`test-big1`（main 全量树 C + part_mib=64 → **24 分片（24×64MiB 场景，约 1.5 GB 资产）、release 503972127，success 后已清理**；以 ARCHIVE-WORKFLOW-NOTES §10.7 为准）；**全部 UI 实机因桌面锁屏未执行（BLOCKED by lock screen）**。
+- **未验证（如实）**：真实 Structure-1 **正式 main** 归档/Release/Actions/force push 端到端（仅 lead 批准；仅 `archive-e2e` 测试分支实测）；UI 实机因锁屏未执行；真实 Actions 失败清理/权限/大资产/超时/并发；ADOPT 真实失败回滚；`actions/checkout@v4` 未 pin；classic PAT 组合；`outcome` 无独立字段；`ArchiveCheckingScreen` 无倒计时；Block 屏无取消/重试（仅返回列表）；Mismatch 无 5 s；以上以最新报告为准，**不预先写通过**。

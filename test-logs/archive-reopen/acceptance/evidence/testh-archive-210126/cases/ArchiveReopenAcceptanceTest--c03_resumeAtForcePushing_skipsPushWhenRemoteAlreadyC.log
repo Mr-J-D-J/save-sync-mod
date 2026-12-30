@@ -1,0 +1,40 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#c03_resumeAtForcePushing_skipsPushWhenRemoteAlreadyC
+# runId=testh-archive-210126
+# utc=2026-12-30T13:02:36.234275700Z
+# ----
+[13:02:29.543] === ArchiveReopenAcceptanceTest#c03_resumeAtForcePushing_skipsPushWhenRemoteAlreadyC ===
+[13:02:29.543] runId=testh-archive-210126 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-210126\cases
+[13:02:35.797] resume@FORCE_PUSHING exit=0 op=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=5aa43977, runId=d13e3116-16c3-40a7-a086-7fc20bde1907}
+log tail:
+6-12-30T13:02:32Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 2/3 完成（已持久化 chunksPushed=2）
+[2026-12-30T13:02:32Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 3/3: commit=b572ab0c → refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907
+[2026-12-30T13:02:32Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 3/3 完成（已持久化 chunksPushed=3）
+[2026-12-30T13:02:32Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: 5aa43977 → refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907
+[2026-12-30T13:02:33Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 3 片）
+[2026-12-30T13:02:33Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=5aa43977 source_ref=refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907 archive_seq=0 tag=0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02 part_mib=2
+[2026-12-30T13:02:33Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02）
+[2026-12-30T13:02:33Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=queued conclusion=null title=SaveSync Archive 0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02
+[2026-12-30T13:02:33Z] [INFO] [STAGE=RELEASE_READY] release 就绪 id=5004 tag=0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02 url=http://127.0.0.1:58872/Owner/Repo/releases/tag/0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02 assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]
+[2026-12-30T13:02:33Z] [INFO] [STAGE=FORCE_PUSH] 开始强制推送 C=5aa43977 → refs/heads/main
+[2026-12-30T13:02:34Z] [INFO] [STAGE=FORCE_PUSH] force push 成功：远端 main → C=5aa43977
+[2026-12-30T13:02:34Z] [INFO] [STAGE=FINALIZE] 删除 staging ref refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907 → exit=0
+[2026-12-30T13:02:34Z] [INFO] [STAGE=COMPLETED] ARCHIVE 完成: save=联机 seq=0→1 C=5aa43977 tag=0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02 release=http://127.0.0.1:58872/Owner/Repo/releases/tag/0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02
+[2026-12-30T13:02:34Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=联机：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=false
+[2026-12-30T13:02:34Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=3987
+[2026-12-30T13:02:34Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+[2026-12-30T13:02:35Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=24584 gameDir=E:\save-sync-mod-test\work\testh-archive-210126\archive\c03-force-skip\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:58872 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:02:35Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:02:35Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:02:35Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=24584）
+[2026-12-30T13:02:35Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=FORCE_PUSHING seq=0 createdAtMs=1798635750503
+[2026-12-30T13:02:35Z] [INFO] [STAGE=FORCE_PUSH] 开始强制推送 C=5aa43977 → refs/heads/main
+[2026-12-30T13:02:35Z] [INFO] [STAGE=FORCE_PUSH] 远端分支 main 已 == C，跳过重复 push（幂等）
+[2026-12-30T13:02:35Z] [INFO] [STAGE=FINALIZE] 删除 staging ref refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907 → exit=0
+[2026-12-30T13:02:35Z] [INFO] [STAGE=COMPLETED] ARCHIVE 完成: save=联机 seq=0→1 C=5aa43977 tag=0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02 release=http://127.0.0.1:58872/Owner/Repo/releases/tag/0-5aa439773265418df150a44d0a65ef1ff7212991-SaveSync-2026-12-30-21.02
+[2026-12-30T13:02:35Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=联机：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=false
+[2026-12-30T13:02:35Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=408
+[2026-12-30T13:02:35Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:02:36.108] pushes during force-skip resume=[000000->000000@refs/savesync-archive/d13e3116-16c3-40a7-a086-7fc20bde1907]
+[13:02:36.202] C-03 PASS: resume at FORCE_PUSHING with remote main==C -> skipped force push (0 main pushes), finalize COMPLETED

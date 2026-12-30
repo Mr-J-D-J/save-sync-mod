@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#b02_releaseMissingOrIncomplete_failsWithoutForcePush
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:56:53.578696500Z
+# ----
+[12:56:52.124] === ArchiveReopenAcceptanceTest#b02_releaseMissingOrIncomplete_failsWithoutForcePush ===
+[12:56:52.124] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases
+[12:56:53.540] [b02-no-release] exit=1 op=ArchiveOp{mode=ARCHIVE, phase=QUEUED, save=联机, seq=0, target=-, runId=a2244b19-d5ff-4187-b52a-c304b651b14c} reason=null

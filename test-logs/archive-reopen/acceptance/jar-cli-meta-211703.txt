@@ -1,0 +1,5 @@
+﻿jar=E:\JavaProjects\save-sync-mod\build\libs\savesync-0.1.0.jar
+sha256=acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d
+helpExit=0
+helpBytes=3158
+helpFirstLines=SaveSync Archive Worker (dev.savesync.archive.ArchiveWorkerMain) | 用法: |   --game-dir <abs>              游戏实例目录（必填；state=config/savesync/archive，日志=logs/savesync-archive.log）

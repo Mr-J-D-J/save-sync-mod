@@ -1,0 +1,39 @@
+{
+ "tag": "test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14",
+ "actions": [
+  "tag test-small2-0-56ba73227d091817e86a51fb9adca67d9de7fcdf-SaveSync-2026-12-30-21.14 already absent",
+  "git push delete refs/savesync-archive/test-small2 rc=0"
+ ],
+ "checks": [
+  {
+   "check": "release gone",
+   "ok": true,
+   "detail": "release id None"
+  },
+  {
+   "check": "tag gone",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "check": "temp ref gone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "main unchanged == pre-test main_sha",
+   "ok": true,
+   "detail": "384914aa02bd0093fc212f02fdcf97568ac7d24e"
+  },
+  {
+   "check": "no other release with our test tag",
+   "ok": true,
+   "detail": "['0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15']"
+  },
+  {
+   "check": "our refs/savesync-archive/test-small2 gone",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

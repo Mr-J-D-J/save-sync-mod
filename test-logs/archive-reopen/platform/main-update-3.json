@@ -1,0 +1,33 @@
+{
+    "DoneAtUtc":  "2026-12-30T13:12:11Z",
+    "OldMain":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "NewMain":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "Parent":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "Tree":  "ae08423cdfcac19913c8602693f3208e8e6e2776",
+    "CommitMessage":  "fix(archive): create draft release via REST API and publish by id",
+    "TemplateBytes":  49120,
+    "TemplateSha256":  "a8e74d6d334106b79c1ff2a9057fa14687bf0dbed852d1b8603d584b9c4b09ee",
+    "WorkflowBlob":  "b8b924dc27532ce012637546c8ee8321eeb25458",
+    "SeqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "TreeFiles":  4233,
+    "TreeBytes":  2190361746,
+    "ChangedFiles":  [
+                         ".github/workflows/savesync-archive.yml"
+                     ],
+    "AddedFiles":  [
+
+                   ],
+    "DiffNameStatus":  [
+                           "M\t.github/workflows/savesync-archive.yml"
+                       ],
+    "DiffShortStat":  " 1 file changed, 141 insertions(+), 38 deletions(-)",
+    "DiffNumStat":  [
+                        "141\t38\t.github/workflows/savesync-archive.yml"
+                    ],
+    "RemoteMain":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "PushExit":  0,
+    "EHeadAfter":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "EStatusAfter":  0,
+    "EFreeMiB":  823.4,
+    "DFreeMiB":  25711.1
+}

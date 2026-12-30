@@ -1,0 +1,12 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=75e87a0ba10bfbd4094671e0192041adef5d5117
+source_ref=refs/savesync-archive/test-v_tag_seq
+archive_seq=0 tag_name=test-vtag-7-75e87a0ba10bfbd4094671e0192041adef5d5117-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=c78a76e1-c1f6-40e9-b6ce-a37bc054803e
+
+--- STDERR ---
+::error::tag_name seq '7' does not match archive_seq '0'

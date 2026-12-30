@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-30T21:23:01.6565035+08:00",
+  "path": "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\ArchiveOldLocal",
+  "head": "bc9f08afe0be9e0df9134c47af5bfc953a188e52",
+  "branch": "archive-e2e",
+  "status": "",
+  "seq": "0",
+  "oldLocalMarker": "ArchiveOldLocal old local history before ADOPT - 2026-12-30T21:15:26.8385818+08:00\n",
+  "markerHash": "88266BA6556500DBC94E6E72D62315D2618427C782781F18805A5FE784B94DAA",
+  "trackedCount": 25,
+  "hasWorkflow": false,
+  "backupDirsBefore": []
+}

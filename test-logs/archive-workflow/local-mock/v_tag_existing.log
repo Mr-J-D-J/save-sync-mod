@@ -1,0 +1,13 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=b6b2919cf95673513bf034f452c852acd0bb99b0
+source_ref=refs/savesync-archive/test-v_tag_existing
+archive_seq=0 tag_name=test-v_tag_existing-0-b6b2919cf95673513bf034f452c852acd0bb99b0-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=f249bd6b-e909-4dca-a077-b4b2435a4fbb
+tag_name OK: seq=0 sha=b6b2919cf95673513bf034f452c852acd0bb99b0 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_tag_existing-'
+
+--- STDERR ---
+::error::refusing to overwrite: tag already exists on remote: test-v_tag_existing-0-b6b2919cf95673513bf034f452c852acd0bb99b0-SaveSync-2026-12-30-21.05 (b6b2919cf95673513bf034f452c852acd0bb99b0 )

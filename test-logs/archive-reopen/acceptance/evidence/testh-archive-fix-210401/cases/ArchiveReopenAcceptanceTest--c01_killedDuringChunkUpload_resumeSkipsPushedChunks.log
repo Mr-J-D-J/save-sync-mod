@@ -1,0 +1,48 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#c01_killedDuringChunkUpload_resumeSkipsPushedChunks
+# runId=testh-archive-fix-210401
+# utc=2026-12-30T13:04:22.992881700Z
+# ----
+[13:04:06.957] === ArchiveReopenAcceptanceTest#c01_killedDuringChunkUpload_resumeSkipsPushedChunks ===
+[13:04:06.957] runId=testh-archive-fix-210401 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-fix-210401\cases
+[13:04:10.179] before kill: phase=UPLOADING_CHUNKS chunksPushed=1 planned=3 preCount=2 workerAlive=true
+[13:04:20.252] after kill+wait: phase=UPLOADING_CHUNKS chunksPushed=1 chunkShas=[6d37fff4302c30da9d44ad99525d44f27f7a50cf, 79c74dbd25e454e4c7ce48e9d74bdd9bd13c4386, 832be44e6ee5401979ab03b163728c281bf8d959] stagingRefs={refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6=79c74dbd25e454e4c7ce48e9d74bdd9bd13c4386}
+[13:04:22.502] resume worker exit=0 op=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=61fd10d5, runId=904b7e77-1a7b-4e72-b2fa-69ca485bf1c6}
+[13:04:22.502] worker log (resume part):
+[2026-12-30T13:04:08Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=25636 gameDir=E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\c01-kill-chunks\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:62206 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:04:08Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:04:08Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:04:08Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=25636）
+[2026-12-30T13:04:08Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=QUEUED seq=0 createdAtMs=1798635847945
+[2026-12-30T13:04:08Z] [INFO] [STAGE=ARCHIVE_PREPARE] 开始预检与构造单提交 C: save=联机 runId=904b7e77-1a7b-4e72-b2fa-69ca485bf1c6
+[2026-12-30T13:04:08Z] [INFO] [STAGE=PRECHECK] 受管远端通过 kind=MANAGED branch=main workflow=.github/workflows/savesync-archive.yml
+[2026-12-30T13:04:09Z] [INFO] [STAGE=ARCHIVE_PREPARE] C 构造完成: seq=0 C=61fd10d5 tree=62d9a8a1 tag=0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04 branch=main local=16bd3baa remote=16bd3baa
+[2026-12-30T13:04:09Z] [INFO] [STAGE=UPLOAD_PLAN] 规划分片: C=61fd10d5 chunkBytes=120
+[2026-12-30T13:04:09Z] [INFO] [STAGE=UPLOAD_PLAN] tree 叶子 15 个，分片 3 片（chunkBytes=120）
+[2026-12-30T13:04:09Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 1/3: commit=6d37fff4 → refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6
+[2026-12-30T13:04:09Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 1/3 完成（已持久化 chunksPushed=1）
+[2026-12-30T13:04:09Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 2/3: commit=79c74dbd → refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6
+[2026-12-30T13:04:20Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=27772 gameDir=E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\c01-kill-chunks\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:62206 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:04:20Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:04:20Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:04:20Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=27772）
+[2026-12-30T13:04:20Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=UPLOADING_CHUNKS seq=0 createdAtMs=1798635847945
+[2026-12-30T13:04:20Z] [INFO] [STAGE=UPLOAD_CHUNK] 远端 staging 已有分片 0..1（remote=79c74dbd），从第 3 片续传
+[2026-12-30T13:04:20Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 3/3: commit=832be44e → refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6
+[2026-12-30T13:04:20Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 3/3 完成（已持久化 chunksPushed=3）
+[2026-12-30T13:04:20Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: 61fd10d5 → refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6
+[2026-12-30T13:04:21Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 3 片）
+[2026-12-30T13:04:21Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=61fd10d5 source_ref=refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6 archive_seq=0 tag=0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04 part_mib=2
+[2026-12-30T13:04:21Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04）
+[2026-12-30T13:04:21Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=queued conclusion=null title=SaveSync Archive 0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04
+[2026-12-30T13:04:21Z] [INFO] [STAGE=RELEASE_READY] release 就绪 id=5004 tag=0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04 url=http://127.0.0.1:62206/Owner/Repo/releases/tag/0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04 assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]
+[2026-12-30T13:04:21Z] [INFO] [STAGE=FORCE_PUSH] 开始强制推送 C=61fd10d5 → refs/heads/main
+[2026-12-30T13:04:21Z] [INFO] [STAGE=FORCE_PUSH] force push 成功：远端 main → C=61fd10d5
+[2026-12-30T13:04:21Z] [INFO] [STAGE=FINALIZE] 删除 staging ref refs/savesync-archive/904b7e77-1a7b-4e72-b2fa-69ca485bf1c6 → exit=0
+[2026-12-30T13:04:21Z] [INFO] [STAGE=COMPLETED] ARCHIVE 完成: save=联机 seq=0→1 C=61fd10d5 tag=0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04 release=http://127.0.0.1:62206/Owner/Repo/releases/tag/0-61fd10d523c2244cf883f39afdb06cce1980c0d4-SaveSync-2026-12-30-21.04
+[2026-12-30T13:04:21Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=联机：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=false
+[2026-12-30T13:04:21Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=1539
+[2026-12-30T13:04:21Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:04:22.934] staging pushes=[000000->6d37ff, 6d37ff->79c74d, 79c74d->832be4, 832be4->61fd10] mainPushes=1
+[13:04:22.957] C-01 PASS: killed at chunk 1/3; resumed, skipped remote chunks, plannedChunks=3 stagingPushes=4 dispatch=1 mainPush=1

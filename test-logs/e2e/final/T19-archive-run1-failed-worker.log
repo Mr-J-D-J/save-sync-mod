@@ -1,0 +1,91 @@
+[2026-12-30T12:58:57Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=26504 gameDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test parentPid=0 timeoutSeconds=1800 parentAlive=false tray=true workflow=savesync-archive.yml branch=archive-e2e dispatchRef=main apiBase=https://api.github.com allowedRemotes=1 pollMs=1000 partMib=1800 chunkBytes=268435456
+[2026-12-30T12:58:57Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_GITHUB_TOKEN；不打印内容）
+[2026-12-30T12:58:57Z] [INFO] traySupported=true
+[2026-12-30T12:58:57Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=26504）
+[2026-12-30T12:58:57Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=ArchiveE2E mode=ARCHIVE phase=QUEUED seq=0 createdAtMs=1798635500410
+[2026-12-30T12:58:57Z] [INFO] [STAGE=ARCHIVE_PREPARE] 开始预检与构造单提交 C: save=ArchiveE2E runId=b2445f2a-3861-4935-9cc6-c3d6d8dbd07e
+[2026-12-30T12:58:57Z] [INFO] [STAGE=PRECHECK] 受管远端通过 kind=MANAGED branch=archive-e2e workflow=.github/workflows/savesync-archive.yml
+[2026-12-30T12:59:05Z] [INFO] [STAGE=ARCHIVE_PREPARE] C 构造完成: seq=0 C=c26db27e tree=e56b08bd tag=0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58 branch=archive-e2e local=510c9b7e remote=510c9b7e
+[2026-12-30T12:59:05Z] [INFO] [STAGE=UPLOAD_PLAN] 规划分片: C=c26db27e chunkBytes=268435456
+[2026-12-30T12:59:05Z] [INFO] [STAGE=UPLOAD_PLAN] tree 叶子 25 个，分片 1 片（chunkBytes=268435456）
+[2026-12-30T12:59:09Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 1/1: commit=e3ba12a9 → refs/savesync-archive/b2445f2a-3861-4935-9cc6-c3d6d8dbd07e
+[2026-12-30T12:59:26Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 1/1 完成（已持久化 chunksPushed=1）
+[2026-12-30T12:59:26Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: c26db27e → refs/savesync-archive/b2445f2a-3861-4935-9cc6-c3d6d8dbd07e
+[2026-12-30T12:59:32Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 1 片）
+[2026-12-30T12:59:32Z] [WARN] [STAGE=RETRY] 可重试失败，保存 state 退出可续: op=ArchiveE2E phase=QUEUED → GitHub API 查找 run 连接失败: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to reque...
+[2026-12-30T12:59:32Z] [INFO] [STAGE=DONE] 处理结束 op=ArchiveE2E mode=ARCHIVE elapsedMs=35013
+[2026-12-30T12:59:32Z] [WARN] [STAGE=QUEUE] op=ArchiveE2E 软失败/超时：保持 active 退出，等待下次续跑
+[2026-12-30T12:59:32Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+[2026-12-30T13:01:28Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=16732 gameDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test parentPid=0 timeoutSeconds=1800 parentAlive=false tray=true workflow=savesync-archive.yml branch=archive-e2e dispatchRef=main apiBase=https://api.github.com allowedRemotes=1 pollMs=1000 partMib=1800 chunkBytes=268435456
+[2026-12-30T13:01:28Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_GITHUB_TOKEN；不打印内容）
+[2026-12-30T13:01:28Z] [INFO] traySupported=true
+[2026-12-30T13:01:28Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=16732）
+[2026-12-30T13:01:28Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=ArchiveE2E mode=ARCHIVE phase=DISPATCHED seq=0 createdAtMs=1798635500410
+[2026-12-30T13:01:31Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=c26db27e source_ref=refs/savesync-archive/b2445f2a-3861-4935-9cc6-c3d6d8dbd07e archive_seq=0 tag=0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58 part_mib=1800
+[2026-12-30T13:01:34Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58）
+[2026-12-30T13:01:39Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=52755356828 status=queued conclusion=null title=SaveSync Archive 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58
+[2026-12-30T13:01:41Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=queued conclusion=null
+[2026-12-30T13:01:45Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=queued conclusion=null
+[2026-12-30T13:01:46Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:48Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:50Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:51Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:53Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:55Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:56Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:58Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:01:59Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:01Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:03Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:05Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:06Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:08Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:10Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:12Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:13Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:15Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:17Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:19Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:22Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:23Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:25Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:27Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:28Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:30Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:32Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:33Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:35Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:38Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:40Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:41Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:43Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:44Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:46Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:47Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:49Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:51Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:53Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:55Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:56Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:02:58Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:00Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:01Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:03Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:05Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:06Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:08Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:09Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:11Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:12Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:14Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:16Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:17Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:19Z] [INFO] [STAGE=WAIT_RELEASE] run id=52755356828 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:03:20Z] [ERROR] [STAGE=WAIT_RELEASE] workflow run 失败: id=52755356828 status=completed conclusion=failure
+[2026-12-30T13:03:23Z] [INFO] [STAGE=CLEANUP] 删除 staging ref refs/savesync-archive/b2445f2a-3861-4935-9cc6-c3d6d8dbd07e → exit=0
+[2026-12-30T13:03:24Z] [INFO] [STAGE=CLEANUP] 删除 release tag ref 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58 → false
+[2026-12-30T13:03:24Z] [ERROR] [STAGE=FAILED] op=ArchiveE2E mode=ARCHIVE 失败: workflow 运行失败（conclusion=failure，run id=52755356828）（已清理 staging ref/半成品 release；远端目标分支未改动（main 未变））
+[2026-12-30T13:03:24Z] [WARN] [NOTIFY] title=SaveSync 归档重开失败 | body=ArchiveE2E：workflow 运行失败（conclusion=failure，run id=52755356828） | trayShown=true
+[2026-12-30T13:03:24Z] [INFO] [STAGE=DONE] 处理结束 op=ArchiveE2E mode=ARCHIVE elapsedMs=115279
+[2026-12-30T13:03:24Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0

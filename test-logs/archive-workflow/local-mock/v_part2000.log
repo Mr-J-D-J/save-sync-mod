@@ -1,0 +1,12 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=3773c811536adcd4fa1feb1a5e0b5ef464563de7
+source_ref=refs/savesync-archive/test-v_part2000
+archive_seq=0 tag_name=test-v_part2000-0-3773c811536adcd4fa1feb1a5e0b5ef464563de7-SaveSync-2026-12-30-21.05 part_mib=2000
+requester=SaveSync run_id=1dcfbaa0-acc8-454d-a375-0fd982065c1f
+
+--- STDERR ---
+::error::part_mib=2000 rejected: must be 1..1999 MiB (2000 MiB and above are rejected so that every asset stays below 2 GiB; default 1800)

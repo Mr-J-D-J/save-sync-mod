@@ -1,0 +1,16 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#f01_queueTwoSaves_serialSingleWorker_secondWorkerNoOp
+# runId=20261230-132721
+# utc=2026-12-30T13:29:06.780046400Z
+# ----
+[13:28:56.913] === ArchiveReopenAcceptanceTest#f01_queueTwoSaves_serialSingleWorker_secondWorkerNoOp ===
+[13:28:56.913] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:29:05.990] worker1 exit=0 worker2 exit=0
+[13:29:05.990] worker2 console:
+[2026-12-30T13:28:59Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=12500 gameDir=E:\save-sync-mod-test\work\pid-9428\archive\f01-queue\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:57712 allowedRemotes=2 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:28:59Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:28:59Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:29:05Z] [INFO] [STAGE=LOCK] 已有活跃 worker 持有 worker.lock（重试 30 次未获得）；本进程退出 0，由持有者处理队列
+
+[13:29:05.990] op1=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=2a677c82, runId=c9400940-7d04-4236-b63d-8e46a32acefa} op2=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=第二存档, seq=0, target=af48b4f9, runId=af4e4131-ae39-44ac-bc90-884523c5b87b}
+[13:29:06.684] F-01 PASS: 2 ops from 2 saves processed serially by 1 worker in createdAt order; second worker did no work (exit 0); dispatch=2, main push 1 each

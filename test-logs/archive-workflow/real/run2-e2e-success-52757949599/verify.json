@@ -1,0 +1,242 @@
+[
+ {
+  "check": "run conclusion == success",
+  "ok": true,
+  "detail": "success"
+ },
+ {
+  "check": "run display_title == SaveSync Archive <tag>",
+  "ok": true,
+  "detail": "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15"
+ },
+ {
+  "check": "run name == SaveSync Archive <tag>",
+  "ok": true,
+  "detail": "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15"
+ },
+ {
+  "check": "run head_branch == main",
+  "ok": true,
+  "detail": "main"
+ },
+ {
+  "check": "run log contains SAVESYNC_ARCHIVE_SUMMARY",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "summary.ok=true, tag/C match",
+  "ok": true,
+  "detail": "{'ok': True, 'tag': '0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15', 'target_sha': 'adf4db23610d6ab88edd612851bb8c786b03eb20', 'tag_sha': 'adf4db23610d6ab88edd612851bb8c786b03eb20'}"
+ },
+ {
+  "check": "summary part_count/asset_count/archive_size",
+  "ok": true,
+  "detail": "{'part_count': 1, 'asset_count': 2, 'archive_size_bytes': 1951189, 'archive_sha256': '2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2'}"
+ },
+ {
+  "check": "summary timings recorded",
+  "ok": true,
+  "detail": "{'package_seconds': 0, 'upload_seconds': 2, 'elapsed_seconds': 6}"
+ },
+ {
+  "check": "release id == 503958906",
+  "ok": true,
+  "detail": "503958906"
+ },
+ {
+  "check": "release published (draft=false), prerelease=false",
+  "ok": true,
+  "detail": "(False, False)"
+ },
+ {
+  "check": "release tag_name == tag",
+  "ok": true,
+  "detail": "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15"
+ },
+ {
+  "check": "release target_commitish == C",
+  "ok": true,
+  "detail": "adf4db23610d6ab88edd612851bb8c786b03eb20"
+ },
+ {
+  "check": "release html_url",
+  "ok": true,
+  "detail": "https://github.com/Mr-J-D-J/Structure-1/releases/tag/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15"
+ },
+ {
+  "check": "git tag -> C",
+  "ok": true,
+  "detail": "adf4db23610d6ab88edd612851bb8c786b03eb20"
+ },
+ {
+  "check": "assets == 0-part-001.zip + 0-SHA256SUMS.txt",
+  "ok": true,
+  "detail": "['0-SHA256SUMS.txt', '0-part-001.zip']"
+ },
+ {
+  "check": "part size == 1,951,189 (< 2 GiB)",
+  "ok": true,
+  "detail": "1951189"
+ },
+ {
+  "check": "assets state=uploaded",
+  "ok": true,
+  "detail": "['uploaded', 'uploaded']"
+ },
+ {
+  "check": "assets carry sha256 digest",
+  "ok": true,
+  "detail": "{'0-part-001.zip': 'sha256:2d4245848f3590e82', '0-SHA256SUMS.txt': 'sha256:9145647ff6a0c33bb'}"
+ },
+ {
+  "check": "SHA256SUMS content == \"2d424584...  0-part-001.zip\"",
+  "ok": true,
+  "detail": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2  0-part-001.zip"
+ },
+ {
+  "check": "downloaded part sha256 == asset digest == SHA256SUMS",
+  "ok": true,
+  "detail": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+ },
+ {
+  "check": "downloaded part size == asset size == SUMS-listed archive size",
+  "ok": true,
+  "detail": "1951189"
+ },
+ {
+  "check": "downloaded SHA256SUMS size == asset size == 81",
+  "ok": true,
+  "detail": "81"
+ },
+ {
+  "check": "downloaded part sha256 == summary.archive_sha256 (single-part archive)",
+  "ok": true,
+  "detail": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+ },
+ {
+  "check": "summary digest matches asset digest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "zip testzip OK",
+  "ok": true,
+  "detail": "None"
+ },
+ {
+  "check": "archive-e2e tip == C (worker force-pushed archive-e2e)",
+  "ok": true,
+  "detail": "adf4db23610d6ab88edd612851bb8c786b03eb20"
+ },
+ {
+  "check": "zip file list == C tree minus .github/ and savesync-archive-seq.txt (23 files)",
+  "ok": true,
+  "detail": "zip=23 expect=23"
+ },
+ {
+  "check": "zip excludes .github/, savesync-archive-seq.txt, .git/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "zip excludes voxy/, logs/, session.lock, crash-reports/",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "zip uncompressed file bytes == 4,279,206 (e2e reported)",
+  "ok": true,
+  "detail": "4279206"
+ },
+ {
+  "check": "C savesync-archive-seq.txt == 1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "C workflow blob == v3 template blob b8b924dc...",
+  "ok": true,
+  "detail": "b8b924dc27532ce012637546c8ee8321eeb25458"
+ },
+ {
+  "check": "C is a single root commit",
+  "ok": true,
+  "detail": "['adf4db23610d6ab88edd612851bb8c786b03eb20']"
+ },
+ {
+  "check": "notes contain '0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveS'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'adf4db23610d6ab88edd612851bb8c786b03eb20'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain '0'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'SaveSync'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'copy /b 0-part-001.zip merged.zip'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'cat 0-part-*.zip > merged.zip'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'voxy'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'SHA-256'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain 'savesync-archive-seq.txt'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain '2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3'",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "notes contain the actual archive sha256",
+  "ok": true,
+  "detail": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+ },
+ {
+  "check": "main unchanged == 384914aa02bd",
+  "ok": true,
+  "detail": "384914aa02bd0093fc212f02fdcf97568ac7d24e"
+ },
+ {
+  "check": "staging refs cleaned (e2e refs none left)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "release list contains our tag as published",
+  "ok": true,
+  "detail": "[('0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15', False)]"
+ },
+ {
+  "check": "repo tags == [archive tag]",
+  "ok": true,
+  "detail": "['0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15']"
+ }
+]

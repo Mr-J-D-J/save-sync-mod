@@ -1,4 +1,4 @@
-import dev.savesync.helper.PushJournal;
+﻿import dev.savesync.helper.PushJournal;
 import dev.savesync.mod.SaveSyncRuntime;
 import dev.savesync.mod.SyncSettings;
 import java.nio.file.Path;
@@ -10,7 +10,7 @@ public final class DebugT14 {
         Path save = instance.resolve("saves").resolve("T14World");
         SyncSettings s = new SyncSettings(true, false, true, true, "main", List.of(), List.of(), true, false, List.of(),
                 "confirm", "confirm", "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
-                120, 120, 40, 20, 512, 2, List.of(), false, false, false, 20, true, 5, 3600);
+                120, 120, 40, 20, 512, 2, List.of(), false, false, false, 20, true, 5, 3600, true, 1800);
         SaveSyncRuntime rt = new SaveSyncRuntime(instance, () -> s);
         System.out.println("rt.file=" + rt.pushJournalFile(save));
         System.out.println("lib.file=" + PushJournal.defaultFile(save));

@@ -1,0 +1,19 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=79fa73ca48e594e6e3b20993652e66f25512022b
+source_ref=refs/savesync-archive/test-v_seq_bad
+archive_seq=0 tag_name=test-v_seq_bad-0-79fa73ca48e594e6e3b20993652e66f25512022b-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=428ece9f-2ca7-4abb-9ce5-a8ad9e53553e
+tag_name OK: seq=0 sha=79fa73ca48e594e6e3b20993652e66f25512022b user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_seq_bad-'
+tag/release absence OK: test-v_seq_bad-0-79fa73ca48e594e6e3b20993652e66f25512022b-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_seq_bad from origin ...
+checkout OK: HEAD=79fa73ca48e594e6e3b20993652e66f25512022b worktree clean
+
+--- STDERR ---
+From D:/savesync-work/mock/cases/v_seq_bad/remote
+ * branch            refs/savesync-archive/test-v_seq_bad -> FETCH_HEAD
+HEAD is now at 79fa73c SaveSync archive snapshot
+::error::savesync-archive-seq.txt in C is 5, expected 1 (archive_seq 0 + 1)

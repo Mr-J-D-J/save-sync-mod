@@ -1,0 +1,7 @@
+# SaveSync acceptance evidence
+# test=ArchiveAdoptAcceptanceTest#e04_resumeFromPersistedSubStages
+# runId=testh-archive-main-205623
+# utc=2026-12-30T12:56:39.317532700Z
+# ----
+[12:56:37.157] === ArchiveAdoptAcceptanceTest#e04_resumeFromPersistedSubStages ===
+[12:56:37.157] runId=testh-archive-main-205623 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-main-205623\cases

@@ -2,7 +2,7 @@
 
 > 受众：使用者与维护者。本文说明 SaveSync 的凭据处理、公开存档仓的隐私边界、静态审计项与**残余风险**。实现细节以代码为准（`TokenProvider.java`、`GitClient.java`、`SecretRedactor.java`、`Log.java`、`RemotePolicy.java`、`SaveSyncConfig.java`）；部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，操作见 [USER-GUIDE.md](USER-GUIDE.md)。
 >
-> 最后更新：2026-12-30 18:40 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
+> 最后更新：2026-12-30 21:55 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
 
 ## 目录
 
@@ -13,10 +13,11 @@
 5. [Token 的存储位置与读取规则](#token-的存储位置与读取规则)
 6. [Token 在运行时的流转与保护](#token-在运行时的流转与保护)
 7. [威胁模型与缓解](#威胁模型与缓解)
-8. [静态审计项与结果](#静态审计项与结果)
-9. [残余风险与未验证项](#残余风险与未验证项)
-10. [泄露/事故应急](#泄露事故应急)
-11. [发布前安全检查清单](#发布前安全检查清单)
+8. [归档重开（Archive & Reopen）的安全说明（T20）](#归档重开archive--reopen的安全说明t20)
+9. [静态审计项与结果](#静态审计项与结果)
+10. [残余风险与未验证项](#残余风险与未验证项)
+11. [泄露/事故应急](#泄露事故应急)
+12. [发布前安全检查清单](#发布前安全检查清单)
 
 ---
 
@@ -228,9 +229,51 @@
 
 ---
 
+## 归档重开（Archive & Reopen）的安全说明（T20）
+
+> 归档重开是**重写历史**的操作：用 token 推送临时 ref/分片对象、派发 GitHub Actions workflow、force push 重写 `main`。契约见 [ARCHIVE-REOPEN.md](ARCHIVE-REOPEN.md)；Workflow 细节见 [ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)；操作见 [USER-GUIDE](USER-GUIDE.md#归档重开archive--reopen)/[DEPLOYMENT](DEPLOYMENT.md#归档重开archive--reopen部署与仓库设置)。**真实 Structure-1 正式归档/Release/Actions/force push 仅在 lead 批准后执行；自动/mock 验证不等于真实 GitHub 端到端**。
+
+### 权限与最小授权（必读）
+
+| 权限（fine-grained PAT，仅 Structure-1 仓） | 级别 | 用途 |
+| --- | --- | --- |
+| Contents | Read and write | 推送临时 ref/分片对象、force push `main`、读仓库/Release、清理临时 ref |
+| Actions | Read and write | 派发 workflow（workflow_dispatch）、查询 run 状态/结论 |
+| Workflows | Read and write | 更新/推送 `.github/workflows/savesync-archive.yml`（GitHub 对含 workflow 文件的提交/触发的权限要求） |
+| Metadata | Read | 基础只读（通常自动附带） |
+
+- **不需要**：Administration（不建仓、不改分支保护/设置）、Secrets、Variables、Pages、Packages、Pull requests、Issues、Environments、Deployments、Members、Webhooks 等。**不要用 classic `repo` 全权 token**；如只能用 classic PAT，至少 `repo` + `workflow`（且仅此仓；权限仍比 fine-grained 大）。建议单独建一个“归档用”fine-grained PAT（只对此仓、只给上表），与日常只读/推送 token 分开，便于撤销与轮换。
+- **`GITHUB_TOKEN` 仅在 workflow 内使用**：workflow 声明 `permissions: { contents: write }`（仅此一项），用它创建 draft Release、上传附件、发布/建 tag；**PAT 不传入 workflow**（workflow 不引用 secrets/PAT）；`actions: read` 也不需要（查 run 由 worker 用你的 PAT 做）。`GITHUB_TOKEN` 单 job 有效、不落盘。
+- **token 流转**：worker 只经 `--token-file`/环境变量取得 PAT（同同步 token 来源）；不写 argv 输出、日志、state、release notes、附件；`savesync-common.toml` 无 token。**游戏退出后 worker 仍需要 token**（用 token 文件最稳）。PAT 过期/撤销 → 归档失败（worker `FAILED` 或保持 active 待续），不影响同步已推内容。
+
+### 威胁与缓解（T20–T24）
+
+| # | 威胁 | 缓解 | 残余风险 |
+| --- | --- | --- | --- |
+| T20 | **PAT 权限扩大（Actions/Workflows/Contents）被滥用** | 最小权限 fine-grained PAT（仅 Structure-1、仅上表 4 项）；不需要的权限一律不给；单独 token 便于轮换/撤销；worker 不打印 token；日志/state/release/argv 不写 token | 拥有 Actions/Workflows R/W 的 token 可触发/改 workflow 并 push——**泄露影响面仅 Structure-1**（按最小权限时）；公开仓已发布内容无法撤回；GitHub 侧审计日志由 GitHub 保留 |
+| T21 | **workflow 输入注入 / 恶意 tag/ref/路径** | 所有 inputs 经 `env:` 传 bash，脚本中**无 `${{ inputs.* }}` 插值**；校验 `target_sha`=40 位小写 hex、`source_ref` 必须 `refs/savesync-archive/<id>` 且指向 target、`archive_seq` 十进制、`tag_name` 匹配 `[test-<id>-]<seq>-<sha40>-<user>-<yyyy-MM-dd-HH.mm>` 且 seq/sha 与 inputs 一致、user 1–40 字符、总长<100、`git check-ref-format`；`target` 必须 root commit；C 必须含 workflow 与 `savesync-archive-seq.txt`==seq+1；tag 不存在且无同名 release/draft；校验阶段**无远端副作用**；`part_mib` 仅 1–1999；tag 串行 concurrency；失败清理仅删同名 release 与**指向 target 的 tag** | 能 dispatch 的人本身持有 Actions 写权限（token 持有者）；`requester` 原文写入 Release notes（公开可见/无脚本执行）；资产名由 workflow 生成；公开仓 Release 可被任何人下载 |
+| T22 | **force push 破坏历史/数据丢失** | **两阶段**：仅 Release 已产出并校验至少 1 个 part（worker 还校验 part+SHA256SUMS 存在）→ 才 `FORCE_PUSHING`；失败/超时/被杀在强推前不改 main；归档 zip 即备份、tag 指向 C；其他设备 ADOPT 前**整目录备份**到 `<gameDir>/savesync-archive-backups/`、失败尽量回滚、中断可续；seq 预留/单调；重试先 `ls-remote`（main 已是 C 跳过）；active op 全程挡入口（即使开关关闭） | 旧历史在 main 不再可达（只能靠 Release zip/tag 恢复；GitHub 删除 Release/资产后不可恢复）；强推后、本地 `reset` 前失败可能短暂 main=C 而本地仍旧（`ls-remote`/续跑修复）；全程不可取消；公开仓 force push 后旧对象可能短期仍可经 API/缓存访问（GitHub 行为，不能保证立刻不可达）；`FAILED` 需手动重试 |
+| T23 | **Release/zip 公开暴露存档内容** | 与公开仓既有事实一致（用户明确 Structure-1 公开）；zip 只含受管快照（不含 `.git`/`.github`/seq/voxy/日志/session.lock，沿用受管排除）；notes 不含 token；token 不入资产 | 公开仓的 Release/tag/附件**公开可下载**（且可能被缓存/转载）；tag 含 `git config user.name`=SaveSync（用户已确认，非 GitHub 账号）；原始 requester 名写入 notes 可见；不想公开请改用私有仓并更新 allowlist |
+| T24 | **Workflow 供应链 / runner 信任** | workflow 只有 `actions/checkout@v4` 一个外部 action + runner 自带 git/gh/unzip/sha256sum/split/python3；`permissions` 仅 `contents: write`；不接收 PAT；仅 `workflow_dispatch`（无 push/PR 触发）；`concurrency` 同 tag 串行（不取消进行中）；`timeout-minutes: 120` | **`actions/checkout@v4` 未 pin commit SHA**（tag 可移动，供应链风险；建议后续 pin SHA）；依赖 GitHub 托管 runner 与 `gh`/API 行为；fork PR 不触发本 workflow（仅 dispatch）；runner 日志由 GitHub 管理（不含 PAT） |
+| T25 | **归档/ADOPT 中断造成半完成状态** | `op.json` 每步/每片原子落盘；worker 每次启动按 state 续跑（staging 按 `ls-remote` 跳过/续传/从 0 重推；ADOPT 记录 subStage/backupPath/tmpPath，先备份再换入、失败回滚）；`worker.lock` 单 worker；队列按 `createdAtMs` 串行；无待办退出 | 极端断电/强杀可能在 tmp/backup 留半成品；ADOPT 备份不自动删除（需人工清理）；`FAILED` 后需重试；**没有**游戏关闭后的常驻守护（下次启动才续）；真实失败/回滚场景的实测范围以报告为准 |
+
+### 隐私说明：tag 里的 `tagUser` 与 `requester`
+
+- tag `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>` 的 **`tagUser` 用存档仓 `git config user.name`（当前 `SaveSync`），不是 GitHub 登录名/账号名**：需求明确要求用 git 配置用户名、仓内提交身份是 `SaveSync`，且不把 GitHub 账号写进 tag（用户已确认）。清洗：空白/`~^:?*[\\/`、`..`、`@{`、控制字符 → `-`、去首尾 `-.`、压缩、截断 32 字符、空→`SaveSync`；**原始（未清洗）名字**写进 Release notes 的 `requester`（公开仓可见）。若你的 `git config user.name` 含真实姓名/隐私信息，请改成中性名字（如 `SaveSync`）再归档。
+- Workflow run 显示名 `SaveSync Archive <tag>`；Release 标题 `SaveSync Archive <tag>`；公开仓 Release/tag 对所有人可见。
+
+### 未验证 / 残余风险（T20 归档）
+
+- **真实 Structure-1 正式归档、真实 GitHub Actions run、真实 Release/附件、真实 force push `main` 端到端**：仅 lead 批准后执行；本次自动化主要覆盖 mock GitHub API + 本地 bare 的 worker/queue/恢复/ADOPT/门禁/5s 逻辑；真实 Actions 的测试范围（`test-` 前缀 tag/release + `refs/savesync-archive/test-*`、失败清理、多片/校验和）见 [ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)；**以最新 ARCHIVE-TEST-REPORT / E2E-REPORT / 报告为准，不提前写通过**。
+- classic PAT 的 `repo`+`workflow` 组合未实测（本机仅 fine-grained）；`actions/checkout@v4` 未 pin SHA；GitHub 侧 Release 删除/对象保留/限流/并发/大资产（~2 GB）行为、Actions 排队与 120 分钟超时、公开仓 Release 缓存/传播未完全实测；ADOPT 真实失败回滚仅在测试覆盖；token 过期/撤销后的恢复流程未实机。
+- **没有独立 `outcome`/`unknown` 字段**（`ArchiveOp`）：成功=`COMPLETED`、明确失败=`FAILED`+`failureReason`、超时/被杀/可重试网络失败=保持 active 原 phase；`outcome` 相关表述以 `phase`/`failureReason` 为准。
+- 归档/ADOPT 的本地备份/临时目录占用磁盘（E 盘曾仅 ~0.8 GB 空余）；公开仓 Release 资产累积（约 2 GB/次）；旧 Release 一旦删除不可恢复旧历史。
+- 审计：最终 JAR/提交/日志审计由 builder-h/lead 执行（见 `build-release.log` 最新段与提交说明）；**归档新增代码（archive 包/worker/5 个 client 类/launcher/workflow）的独立静态审计与真实端到端以最终报告为准**。
+
+---
 ## 静态审计项与结果
 
-> 审计时间：2026-12-29 19:40–20:00（旧包 FE21ACD6 全量审计）＋ 2026-12-30 13:30–14:00（T10–T14 新代码/helper 日志抽查）＋ 18:15 后最终 clean build 审计（builder-h：提交清单/体积 356 files 6.59MB 量级、合成 canary 仅测试源码、临时 classes/旧 jar 不入库；以提交说明/`build-release.log` 为准；docs-h 未独立重扫最终 JAR）。对象为当前工作树（含未提交文件）与 `test-logs/`。**T14 冻结后的最终新 JAR 与最终全量测试需由 builder-h/lead 按其清单复核并记录 SHA**；本节记录**当次**结果，不替代最终审计。**未定稿前不声称新 JAR 已审计**。
+> 审计时间：2026-12-29 19:40–20:00（旧包 FE21ACD6 全量审计）＋ 2026-12-30 13:30–14:00（T10–T14 新代码/helper 日志抽查）＋ 18:15 后最终 clean build 审计（builder-h：提交清单/体积 356 files 6.59MB 量级、合成 canary 仅测试源码、临时 classes/旧 jar 不入库；以提交说明/`build-release.log` 为准；docs-h 未独立重扫最终 JAR）。**T20 归档重开（21:05）**：实现/自动化进行中，**归档新增代码（archive 包/worker/5 client 类/launcher/workflow）与最终 JAR 的独立静态审计/真实端到端以 builder/lead 与最终报告为准**；Structure-1 main 已预置 workflow（`b3e7d01`；workflow 42,348 B / sha256 `e28eb4d9…`）与 seq=0；真实 dispatch/e2e 尚未执行。对象为当前工作树（含未提交文件）与 `test-logs/`。**T14 冻结后的最终新 JAR 与最终全量测试需由 builder-h/lead 按其清单复核并记录 SHA**；本节记录**当次**结果，不替代最终审计。**未定稿前不声称新 JAR 已审计**。
 
 ### A. 工作树与日志的密钥模式扫描
 
@@ -278,6 +321,8 @@
 | helper 独立 harness（core-h，CLI/托盘/超时/journal） | `run-20261230-180710` **8/8 PASS**（最新，18:07）：父进程退出后推送、WAITING/PUSHING 取消、ALREADY_DONE、失败重试、**timeout_and_resume（TIMED_OUT→resume→COMPLETED）**、tray+合成 canary（canary 不在 log/state/ack）、usage/--help；`traySupported=true` 是 helper 自报可用的日志值（**不等于 Windows 气泡已有人眼确认**） | `test-logs/helper/run-20261230-180710/summary.txt` |
 | E2E（旧最终 jar FE21ACD6，2026-12-30 解锁复测） | A PASS、B PASS×2、C PASS、D 基本 PASS（Config 翻译小瑕疵，新 jar 已补 `.translation`，待复测）；本地 bare、无 token | `E2E-REPORT.md §12`、`test-logs/e2e/final/` |
 | E2E（T10–T14 新 jar；[E2E-REPORT §14–§15](E2E-REPORT.md)） | **旧候选已实测 PASS**：fresh-install 默认配置、默认扫描、Config 翻译、门禁 20s 倒计时/取消/超时、helper 独占推送（`trayShown=true` 仅日志）、冲突 UI/取消回执/再进入；**旧候选 `EC4F24BC` 曾 FAIL（发布阻断）**：取消回执 CANCELLED 后实际 `git push` 未终止，hook 结束后远端/本地 origin/main 仍更新 → **已修复**（杀进程树+只读对账+`outcomeUnknown`；G-03/G-04 PASS）；**最终 jar `C88F1EC6…` 实机已完成**：fresh-config PASS（18:09:04 生成 8327B）、A 自动拉取+helper 启动 PASS（`d336b3d0→7d786a56` FAST_FORWARDED；helper WAITING、`traySupported=true`）；**180s 慢推取消实机复测 = BLOCKED by lock screen（18:13 起持续锁屏、未执行；18:36 安全收尾，SyncE2E clean=`7d786a56`、无残留进程）；T14 journal/续推/续取消/ACK 超时实机未执行；最终 jar 上 helper 完整独占推送未跑完（5CC9/EC4F PASS）；outcomeUnknown 无真实网络故障 E2E；托盘气泡视觉未验证** | `test-logs/e2e/runs/e2e-new-*`/`e2e-fix-*`、`test-logs/e2e/final/NEW-*`、E2E-REPORT §14–§15（§15 终稿 88,179 B / SHA-256 `281D34DD…`） |
+| 归档重开（T15–T21）自动化（截至 21:55，最终） | **已完成**：mod 单测 88/88（含 Archive 新 4 类 25 例；21:05）、T16 夹具 49/49、`compileJava` GREEN（20:49；TLS 修复 21:05:11）；core archive 单测 16/16（合并 42/42）、`ArchiveWorkerHarnessMain` 9/9 场景/140 checks（mock GitHub API + 本地 bare，`test-logs/archive/run-20261230-205731/`）；test-h 独立验收 **22/22 PASS**（`run-archive-final-211215.log` 1m58s；Contract 5 + Reopen 13 含 F-01/F-02 + Adopt 4）；jar 级 CLI 3/3（`run-jar-cli-211518.log`，jar=`ACD654C0…`）；**真实 run2 `52757949599` COMPLETED**（`archive-e2e` 非 main；C=`adf4db23…`、tag `0-adf4db23…-SaveSync-2026-12-30-21.15`、Release 503958906 published、assets `0-part-001.zip` 1.95MB + `0-SHA256SUMS.txt`、SHA256 一致、main `384914a` 未变、staging 清理、本地 HEAD=C/seq=1/clean、trayShown=true）；**真实 ADOPT（CLI worker 路径）= PASS**（旧 `ArchiveOldLocal` → 备份 `ArchiveOldLocal-seq0-20261230-212314`（78 files、旧 marker 哈希一致）→ 换入 C/seq1、trayShown=true；`run3-cli-adopt`）；workflow-h 另有 v3 `test-` 成功 run `52757490592`（多片 2 片/34 项核对 PASS、测后清理）及真实 run4 `part_mib=2000` 拒绝、run5 不存在 source_ref 拒绝、run6 拒绝覆盖已存在 tag（既有 release 字节级未变）——均无 main 改动；**未在真实 Actions 注入**上传中途失败/发布后核对失败/PATCH 失败（本地 mock 三类故障注入全 PASS）、cancel/超时 trap；**正式 main 全量归档（2.19GB、默认 part_mib=1800）未做**；最接近为 run7=`test-big1`（main 全量树 C + part_mib=64 → **24 分片（24×64MiB 场景，约 1.5 GB 资产）、release 503972127，success 后已清理**；以 ARCHIVE-WORKFLOW-NOTES §10.7 为准） 与 `test-small2` 两片 34/34 核对；**全部 UI 实机因桌面锁屏未执行（BLOCKED by lock screen）；**测后清理已完成（seeder-h `Clear-ArchiveE2E.ps1`，21:35:54；release 503958906/tag/`archive-e2e`/临时 ref 已删，AFTER 仅 main@384914aa、cleanup OK；唯一非 e2e 残留 workflow-h 的 `test-big1` release 503972127/tag 待其清理）**；test-h 全量 `run-full-211711.log` = 38 suites/222/222/0/0/0（8m38s）；**builder 最终 clean build 完成（21:27:10–21:35:42，8m31s，EXIT 0）：222/222、38 suites；最终 jar `ACD654C0…`（527,719 B / 21:27:18 / 167 entries / 150 classes；与 21:14:47 候选字节一致）**；ARCHIVE-TEST-REPORT 已定稿（§6.2 已回填）；**不预先写通过** | `test-logs/archive/`、`test-logs/t16-*`、`test-logs/archive-reopen/`、`test-logs/e2e/runs/archive-e2e/`、`docs/ARCHIVE-TEST-REPORT.md`、`docs/ARCHIVE-WORKFLOW-NOTES.md`、`docs/ARCHIVE-CORE-NOTES.md`、最新报告 |
+| 归档重开（T15–T21）真实 GitHub 端到端/审计 | **部分实测/受限**：真实 GitHub 测试仅用**非 main 测试分支 `archive-e2e`**（run1 `52755356828` 失败于 v2 draft-id bug→trap 清理；**run2 `52757949599` COMPLETED**：真实 Release/tag/资产/force push `archive-e2e`=C、main 未动；**真实 ADOPT CLI 路径 PASS**：旧 `ArchiveOldLocal` 备份到 `savesync-archive-backups/ArchiveOldLocal-seq0-20261230-212314` 后换入 C/seq1）；**正式 main 归档/强推未做（仅 lead 批准）**；**全部 UI 实机（命令/5s/Block/进入、Mismatch/ADOPT 屏等）因锁屏未执行（BLOCKED by lock screen）**；真实失败清理/权限/大资产/超时/并发、ADOPT 真实失败回滚、`actions/checkout@v4` 未 pin、classic PAT 组合未完全实测；**测后清理已完成（seeder-h `Clear-ArchiveE2E.ps1`，21:35:54）**：删除 release id 503958906、tag `0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15`、临时 ref `refs/savesync-archive/test-big1`、测试分支 `archive-e2e`；AFTER `heads=[refs/heads/main@384914aa02bd0093fc212f02fdcf97568ac7d24e]`、archiveRefs=0、release/tag 清空、cleanup OK；main 未动、E/D 未动（clean）；摘要证据 `test-logs/archive-reopen/platform/cleanup-*.json`；归档新增代码/最终 JAR 独立审计以 builder/lead 与最终报告为准 | `docs/ARCHIVE-REOPEN.md`、`docs/ARCHIVE-WORKFLOW-NOTES.md`、`test-logs/archive-reopen/`、`test-logs/e2e/runs/archive-e2e/`、E2E-REPORT §16（108,371 B / SHA `66A3C54C…`）、`build-release.log` 最新段 |
 | E2E（本地 bare，无 token） | 未读取/未使用真实 token；离线占位账号 | `test-logs/e2e/`、`scripts/e2e/Launch-TestInstance.ps1` |
 | 真实 HTTPS + token 写入 `Structure-1`（脚本侧） | seeder 6 批真实 push 成功；probe 分支推送/删除；verify 确认 token 不泄漏 | `test-logs/seed/{import.log,probe.log,verify.*}`、`SAVE-REPO-IMPORT.md` |
 | 模组运行时真实 HTTPS + token | **未验证**（E2E 用本地 bare） | — |

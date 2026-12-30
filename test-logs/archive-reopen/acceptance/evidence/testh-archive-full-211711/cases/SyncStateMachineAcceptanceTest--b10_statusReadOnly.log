@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b10_statusReadOnly
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:23:11.432853500Z
+# ----
+[13:23:07.078] === SyncStateMachineAcceptanceTest#b10_statusReadOnly ===
+[13:23:07.078] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:23:08.649] fixture b10 built: base=b8dc09639f675568cf4442299a27d26db0e5d68f bare=E:\save-sync-mod-test\work\testh-archive-full-211711\state\b10\remote.git
+[13:23:08.649] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-archive-full-211711\state\b10\remote.git]
+[13:23:09.201] status clean: state=UP_TO_DATE_CLEAN error=NONE dirty=false local=b8dc09639f675568cf4442299a27d26db0e5d68f remote=b8dc09639f675568cf4442299a27d26db0e5d68f managed=true worldActive=false
+[13:23:09.855] status dirty: state=UP_TO_DATE_DIRTY error=NONE dirty=true local=b8dc09639f675568cf4442299a27d26db0e5d68f worktreeTree=9c875154cab6324e357aa769a71f5344f8fdec7c headTree=233172d47949722de33ecd5a1fef3fd542a4645e msg=本地与远端同一提交，但工作区有未提交改动

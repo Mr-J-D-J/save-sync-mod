@@ -1,0 +1,71 @@
+{
+ "run_id": 52759052548,
+ "run_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52759052548",
+ "tag": "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+ "c": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+ "release_before": {
+  "id": 503958906,
+  "published_at": "2026-12-30T13:18:47Z",
+  "assets": [
+   [
+    "0-part-001.zip",
+    1951189,
+    "sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+   ],
+   [
+    "0-SHA256SUMS.txt",
+    81,
+    "sha256:9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821"
+   ]
+  ]
+ },
+ "run": {
+  "status": "completed",
+  "conclusion": "failure",
+  "display_title": "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+  "name": "SaveSync Archive 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+  "head_branch": "main",
+  "created_at": "2026-12-30T13:23:31Z",
+  "run_started_at": "2026-12-30T13:23:31Z",
+  "updated_at": "2026-12-30T13:25:03Z",
+  "html_url": "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52759052548"
+ },
+ "error_lines": [
+  "##[error]refusing to overwrite: tag already exists on remote: 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15 (adf4db23610d6ab88edd612851bb8c786b03eb20 )",
+  "##[error]Process completed with exit code 1.",
+  "##[error]refusing to overwrite: tag already exists on remote: 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15 (adf4db23610d6ab88edd612851bb8c786b03eb20 )",
+  "##[error]Process completed with exit code 1."
+ ],
+ "checks": [
+  {
+   "check": "run conclusion == failure",
+   "ok": true,
+   "detail": "failure"
+  },
+  {
+   "check": "error says tag already exists (refused before any write)",
+   "ok": true,
+   "detail": "['##[error]refusing to overwrite: tag already exists on remote: 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15 (adf4db23610d6ab88edd612851bb8c786b03eb20 )', '##[error]Process completed with exit code 1.']"
+  },
+  {
+   "check": "existing release untouched (id/published_at/assets/body/draft identical)",
+   "ok": true,
+   "detail": "{\"id\": 503958906, \"published_at\": \"2026-12-30T13:18:47Z\", \"assets\": [[\"0-part-001.zip\", 1951189, \"sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2\"], [\"0-SHA256SUMS.txt\", 81, \"sha256:9145647ff6a0c3"
+  },
+  {
+   "check": "existing tag still -> C",
+   "ok": true,
+   "detail": "adf4db23610d6ab88edd612851bb8c786b03eb20"
+  },
+  {
+   "check": "main unchanged",
+   "ok": true,
+   "detail": "384914aa02bd0093fc212f02fdcf97568ac7d24e"
+  },
+  {
+   "check": "no staging ref left by the refused attempt",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

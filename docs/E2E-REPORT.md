@@ -1,6 +1,10 @@
 # SaveSync 实机客户端 E2E 报告（NeoForge 1.21.1 / 真实 Minecraft 客户端）
 
-> **最终状态（2026-12-30 18:23 +08:00；最终发布 jar = `C88F1EC6…` / 392,151B / 18:08:43 / clean build 159/159 GREEN / main `992b5549`）**
+> **最新状态（2026-12-30 21:37 +08:00）— T19/T20 归档重开（§16）**
+>
+> - **最终 jar `ACD654C0…`**（527,719B，最终 clean build **21:27:18**，SHA-256 `acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d`，与测试候选 21:14:47 字节一致；222/222 tests / 38 suites / 8m31s；**最终 jar 实测（CLI worker 路径）**）：**真实 GitHub 归档 CLI PASS**（run 52757949599 success；C `adf4db23…`；tag `0-adf4db…-SaveSync-2026-12-30-21.15`；release 503958906；assets 校验/zip/排除=0；archive-e2e=C；main `384914aa…` 未动；本地=C/seq1/clean/root 单提交；workflow-h 独立 48/48）；**真实 ADOPT CLI PASS**（旧 `ArchiveOldLocal` 备份至 saves 外，新=C/seq1/clean）；run1（workflow v2 draft-id bug）worker 失败清理 PASS；**UI 交互（/savesync archive、5s 确认、Block、Mismatch/ADOPT 屏、进入）因桌面持续锁屏 = BLOCKED 未执行**；测试 release/tag/分支与 -test 测试数据已清理（§16.7）。
+>
+> **历史记录：2026-12-30 18:23 最终发布 C88F1EC6（T9–T14，§14–§15；此后 T19 见 §16）**
 >
 > - **旧最终 jar `FE21ACD6` 基线 A/B/C/D：PASS（§12，保留）**。
 > - **新需求（§14 + §15）**：① fresh-install 无 config 首次启动 NPE（旧 FE21ACD6/5CC9F63F 复现）已修复；**最终 jar C88F1EC6 实机 fresh-config PASS**（18:09:04 生成 8327B 默认配置：includePclVersionSaves=false、startupTimeoutSeconds=20、helper enabled=true/pollSeconds=15/timeoutSeconds=3600、sameCommit/behind=confirm）；② 门禁 20s 倒计时/进度条/取消确认/继续等待/取消返回/“无法连接 GitHub”超时警告 **PASS（5E9E1F12 实机；T10 代码后续未改）**；③ helper 独占（回标题不进程内推、退出游戏后独立 commit+push）**PASS（5CC9F63F `e6259d9`；EC4F24BC `ca4cbe5e`）**；托盘 `traySupported=true`/`trayShown=true` 日志证实、气泡视觉未验证；④ 慢推冲突界面/等待/再次点击冲突/取消 ack UI/返回/取消后再进入 **PASS（EC4F24BC）**，但该候选暴露发布阻断 bug：**取消回执 CANCELLED 后 git push 进程树未死，14:00:51 远端与 origin/main 仍被更新为 2097c330**；core-h 已修（杀整棵进程树 + ls-remote 实际远端对账）；**自动化 G-03/G-04 PASS（`test-logs/run-g5-180549.log`，G 4/4）+ 159/159 绿**；**该修复的最终实机慢推取消复测（120s pre-receive→冲突取消→等过 hook 时长验证远端/origin 不变 + state/journal 对账）因 18:13 桌面再次锁屏未完成 → BLOCKED / 待解锁复测**；⑤ T14 TIMED_OUT/journal“分片推送未完成”/CANCEL_PENDING“继续取消”/ACK ALREADY_DONE/续推 实机场景 **未完成（待测）**；⑥ 最终 jar 的 A 实机 **PASS**（`e2e-fix-c01`：18:11:35 fetch→18:11:36 `BEHIND_CLEAN d336b3d0→7d786a56`→FAST_FORWARDED→进入世界；helper pid 11204 启动、`traySupported=true`、WAITING_FOR_GAME_EXIT）；**锁屏瞬间现场：游戏 pid 21968 仍在世界内（18:11:49 加载完成）、helper 11204 WAITING、慢 pre-receive 120s hook 已装（18:11:00）但未触发（无 push 开始）、remote main 仍 7d786a56**；按约定锁屏后未再发 UI 输入、未强杀。解锁后按 §15.4 续跑/或安全收尾。
@@ -501,3 +505,88 @@ Run `e2e-final-01`：`Launch-TestInstance.ps1 -RunId e2e-final-01 -World SyncE2E
 3. **配置/假 token**：`-test\config\savesync-common.toml` 的 `managedRemotes=["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]`（其余保持 C88 默认：includePclVersionSaves=false、startupTimeoutSeconds=20、helper enabled=true、pollSeconds=15、timeoutSeconds=3600）；`config\savesync-token.txt` 不存在（假 token 仅用于 5E9E 门禁测试，早已删除）。
 4. **SyncE2E 归位**：强杀时世界在界内（15 项 dirty/未跟踪测试写入）；`git reset --hard HEAD` + `git clean -fd` 清理；移除 `.git/savesync`（无 journal 生成）；最终 `HEAD=origin/main=bare=7d786a563f79240c37938ef4c7a1b63c53b2c39d`、`git status --porcelain` 空、clean。`config\savesync\helpers` 中 c01 的 WAITING state 已归档后删除（`runs/e2e-fix-c01/evidence/`、`final/NEW-C88F1EC6-c01-helper-state-paused.json`）；`logs\savesync-helper.log` 保留（1349B，c01 helper 启动/WAITING 证据）。
 5. **结论不变**：**最终 jar C88F1EC6 的 G-03 慢推取消实机复测 = BLOCKED by lock screen / 未执行（已安全清理现场）**；T14 journal/续推/续取消/超时实机 = 未执行。该修复的自动化证据：G-03/G-04 4/4 PASS（`final/FINAL-automation-run-g5-180549-G-group.log`）、最终 clean build 159/159 GREEN；实机复测可在解锁后按 §15.4 用 `Setup-E2E` 重新准备环境再跑（旧现场已收尾，不再保留运行中游戏/helper）。E 盘收尾后约 846MB 空闲。
+
+
+---
+
+
+---
+
+## 16. 2026-12-30 晚：归档重开（Archive & Reopen，T19/T20）E2E（CLI 真实 GitHub 流程 PASS；UI 锁屏未执行）
+
+> **状态（21:35 更新）**：**真实 GitHub 流程（worker → Actions → Release → force push → COMPLETED；以及 ADOPT）已用真实 `archive-e2e` 测试分支验证 PASS**（候选 jar `ACD654C0…`，CLI 路径；run2/release 经 workflow-h 独立 48 项核对 PASS）；**桌面自 ~20:13/20:39 起持续锁屏（`LockApp`）→ 所有 UI 实机交互（`/savesync archive` 命令、5s 确认屏、Block 屏、Mismatch/ADOPT 屏、进入重开存档）未执行，标 BLOCKED by lock screen**。本节与 §15（C88F1EC6）为不同功能/不同 jar；§15 不变。
+>
+> 契约：`docs/ARCHIVE-REOPEN.md` v1（T15–T21）。授权（lead）：真实 Structure-1 **非 main 测试分支 `archive-e2e`**（小型独立 root 树：workflow + seq0 + 紧凑世界快照 25 files/4.33MB）；测试 release/tag `0-<C>-SaveSync-<time>`；**严禁改 main / 碰 E/D 正式存档**；测后清理 test release/tag/分支/临时 refs。真实测试用 `-test` 实例 + 合成存档 `ArchiveE2E` / `ArchiveOldLocal`；真实 token 临时静默放 `-test\config\savesync-token.txt`（不打印/不入日志；测后删）。
+
+### 16.1 被测对象与环境时间线
+
+| 项 | 值 |
+|---|---|
+| **最终 jar（本轮实测对象）** | **`ACD654C073A15F393CC862864ACB8A48DE4B392B327237C9CD0BD852DE52461D`**（527,719B；最终 clean build 完成 **21:27:18**，与测试候选 21:14:47 **字节一致**；builder-h：**222/222 tests GREEN，38 suites，8m31s**；含 20:54–21:05 archive 核心/worker/screens/命令/门禁 + `ArchiveLauncher` 仅 Windows `-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT`）。→ **最终 jar 实测（CLI worker 路径）**。此前 `617444C5`（20:56:56）用于 run1 失败复现；`671F8746` 作废。 |
+| Structure-1 main（全程未变/未被测试改） | 先 `1908cc8`（v1 workflow）→ `b3e7d01`（v2 校验修复）→ **`384914aa02bd0093fc212f02fdcf97568ac7d24e`**（v3 REST draft/publish 修复；workflow 49,120B / blob `b8b924dc…` / sha256 `a8e74d6d…`）。 |
+| 测试分支 `archive-e2e` | v1 `62b78b6`（4.32MB，未用）→ v2 `510c9b7e…`（run1 前）→ v3 **`8a7348317f24946d68eb46915acf3019c1603724`**（run2/ADOPT 前；root 单提交；25 files/4,328,328B；workflow blob `b8b924dc…`；`savesync-archive-seq.txt`=`0\n`；tree `dff1fd3c…`）。run2 成功后 worker force-push 为 C=`adf4db23…`。 |
+| 测试存档（仅 `-test\saves`） | `ArchiveE2E`：clone 自 archive-e2e v3（HEAD 8a73483、seq=0、clean）；`ArchiveOldLocal`：独立旧历史（HEAD `bc9f08af…`、seq=0、同 origin/`archive-e2e`、25 tracked、含 `old-local-marker.txt` hash `88266BA6…`）。**E 副本/D 正式未动**（保持 main）。 |
+| 配置 | `-test\config\savesync-common.toml` 临时：`managedRemotes=["https://github.com/Mr-J-D-J/Structure-1.git"]`、`branch="archive-e2e"`；原始备份 `test-logs/e2e/backup/savesync-common.toml.before-archive.toml`（测后恢复本地 bare）；假/真 token 仅放在 `-test\config\savesync-token.txt`（测后删）。 |
+
+### 16.2 真实归档 — run1 失败（workflow v2 bug）与 worker 失败路径
+
+- **run1**（CLI worker，jar `617444C5`+env truststore；`ArchiveStore.enqueueArchive` → `ArchiveWorkerMain`；workflow v2 `b3e7d01`；`archive-e2e`=`510c9b7`）：C=`c26db27eee351aa438702b860a55c9e1969a835e`（root；tree e56b08bd；seq0→C 内 `1\n`）；attempted tag `0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58`；staging ref `refs/savesync-archive/b2445f2a-3861-4935-9cc6-c3d6d8dbd07e` 上传 1 片成功；dispatch 成功 → **run 52755356828**（ref=main，display_title 正确）。
+- **失败点**：workflow 步骤 Checkout/Validate/Fetch/Package 全 success（zip 1,951,189B、`0-part-001.zip`、`0-SHA256SUMS.txt` 均产出）；**Publish 失败**——v2 用 `gh release create --draft` 产生 untagged draft（URL `…/releases/tag/untagged-8e4ec…`），随后按 `tag_name` 在 releases 列表查不到 draft id：`##[error] could not resolve draft release id for 0-c26db27…-20.58`。workflow fallback cleanup 删除半成品 release id=503939235，日志 `cleanup verified: no release and no tag remain`。
+- **worker 失败行为 — PASS**：op `FAILED`、failureReason=`workflow 运行失败（conclusion=failure，run id=52755356828）`；`[STAGE=CLEANUP] 删除 staging ref … exit=0`、删除 tag ref → false（tag 未建）；`[STAGE=FAILED] …（已清理 staging ref/半成品 release；远端目标分支未改动（main 未变））`；`[NOTIFY] SaveSync 归档重开失败 … trayShown=true`；本地 `ArchiveE2E` 仍 HEAD=`510c9b7`、seq=0、clean；远端 main `b3e7d01`、archive-e2e `510c9b7` 未动；无新 commit、无强推。→ 失败/清理行为真实实证。
+- **修复**：workflow-h v3（先 `POST /git/refs` 建 tag→C，`POST /releases` 建 draft 直接取响应 id，按 id 上传并校验，`PATCH draft=false`，复核 tag/release/tag→C）；seeder 更新 main→`384914a` 并重建 archive-e2e→`8a73483`；e2e-h 重新 clone 测试存档、清旧 op/worker.lock/log 后重跑 run2。证据：`runs/archive-e2e/run1-failed-state/`、`run-52755356828-logs/`。
+
+### 16.3 真实归档 — run2 **PASS（worker CLI 路径，最终 jar ACD654C0）**
+
+时间线（2026-12-30 本地时间；worker 用 `JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT` 于 CLI 启动，见 §16.5）：enqueue 21:15 → `ARCHIVE_PREPARE`（C=`adf4db23…`；tree `e56b…` 前的新 tree；tag `0-adf4db23…-SaveSync-2026-12-30-21.15`）→ `PRECHECK` 受管/分支/workflow 通过 → `UPLOAD_PLAN` 1 分片（chunkBytes 256MiB；25 tree leaves）→ `UPLOAD_CHUNK` 1/1 → `UPLOAD_FINAL` 推 C 到 staging ref `refs/savesync-archive/beffc790-e42b-4a74-bc27-85c628417c26`（21:16:53）→ `DISPATCH` 21:16:57 → **run 52757949599**（`SaveSync Archive 0-adf4db23…-21.15`，ref=main）→ `WAIT_RELEASE` → **21:18:54 `RELEASE_READY` release id=503958906** → `FORCE_PUSH` 成功 21:19:03（`refs/heads/archive-e2e` → C）→ `FINALIZE` 21:19:06 删除 staging ref exit=0 → **`COMPLETED`（seq 0→1）** → `NOTIFY title=SaveSync 归档重开完成 | body=ArchiveE2E：归档 seq=0 已发布，存档已重开为单提交。 trayShown=true` → `DONE` exit 0（elapsed 165,403ms）。
+- **GitHub 端**（e2e-h API 核对 + workflow-h 独立 48 项核对 PASS）：
+  - run `52757949599`：conclusion=**success**、head_branch=main、display_title 正确；workflow 日志 SAVESYNC_ARCHIVE_SUMMARY ok=true、tag_sha=target_sha=C、part_count=1、asset_count=2。
+  - tag `0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15` → **C=`adf4db23610d6ab88edd612851bb8c786b03eb20`**（`git ls-remote` refs/tags/…==C；仅此 test tag）。
+  - release **id=503958906**：draft=false、prerelease=false、tag_name 精确、target_commitish=C、published 2026-12-30T13:18:47Z；assets：`0-part-001.zip` **1,951,189B** / digest `sha256:2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2`；`0-SHA256SUMS.txt` **81B** / digest `sha256:9145647f…`；内容 `2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2  0-part-001.zip`。下载后实测 SHA256 与 API digest、SUMS 均一致。
+  - **zip**：解压 23 文件 / 4,279,206B（未压缩）== C 树 25 文件减 `.github/workflows/savesync-archive.yml`(49,120B)+`savesync-archive-seq.txt`(2B) 精确相等；**排除违规=0**（无 .git/.github/seq/voxy/session.lock/logs/crash-reports/*.log/*.tmp/*.bak/level.dat_old）；含 `.gitignore`、世界快照（data/region/level.dat 等）。release notes 含 tag/C/requester/archive_seq/恢复说明。
+  - **分支**：`archive-e2e` = `adf4db23…`（worker force push）；**main 仍 `384914aa…` 未变**；本 run staging ref 已删（matching-refs 无本 run；workflow-h 的 test-small2 已由 workflow-h 清理）。
+- **本地 `ArchiveE2E`**：HEAD=C、branch=`archive-e2e`、`seq=1`、status clean、tracked=25、**仅 1 个 root commit（无父）**、worktree 含 workflow blob `b8b924dc…`、旧历史不在 main、`origin/archive-e2e`=C；op `COMPLETED`，targetSha=C、tagName/releaseId/releaseUrl 正确。
+- **证据**：`test-logs/e2e/runs/archive-e2e/run2-cli-archive/`（op.COMPLETED.json、savesync-archive.log、release.json、branches-after.json、run-52757949599.json、run-52757949599-logs/、0-part-001.zip、0-SHA256SUMS.txt、zip-listing.txt）；final 精选 `T19-archive-*`；workflow-h 独立证据 `D:\savesync-work\real\evidence\e2e-run2\`（48/48 PASS）。
+
+### 16.4 真实 ADOPT — CLI worker 路径 **PASS（最终 jar ACD654C0）**
+
+- 以 `ArchiveOldLocal`（旧本地 `bc9f08af`、seq=0、clean、25 tracked、`old-local-marker.txt` hash `88266BA6…`；备份目录当时为空）为旧端；远端 `archive-e2e` 已是 C=`adf4db23…`、seq=1。通过 `ArchiveStore.enqueueAdopt(gameDir, saveDir, "ArchiveOldLocal", remoteSeq=1, remoteMainSha=C, branch="archive-e2e")` 入队（等价 Mismatch 屏“强行覆盖”动作；不触 UI）。
+- worker 时间线：21:23:24 `[STAGE=ADOPT]`（remoteSeq=1 remoteMain=C）→ `ADOPT_PRECHECK` 校验 helper/journal/session.lock → `ADOPT_CLONE` `git clone --depth 1 --single-branch --branch archive-e2e` 到 `savesync-archive-tmp/b30b84274f0b8ca1-d9f0ba2d-…` → 21:23:43 克隆校验 HEAD=C seq=1 单 root → `ADOPT_BACKUP` 旧目录整体移动到 `-test\savesync-archive-backups\ArchiveOldLocal-seq0-20261230-212314` → `ADOPT_SWAP` 新克隆换入 `-test\saves\ArchiveOldLocal` → `[STAGE=COMPLETED] ADOPT 完成: save=ArchiveOldLocal seq=1 HEAD=adf4db23 backup=…` → `[NOTIFY] title=SaveSync 归档已采纳 | body=ArchiveOldLocal：已替换为远端归档 seq=1，旧存档已备份。 trayShown=true` → `DONE` exit 0（elapsed 18,882ms）；op `COMPLETED` sub=`SWAPPED`、remoteSeq=1、remoteMainSha/targetSha=C、backupPath/tmpPath 记录、tmp 目录空。
+- **核对**：新 `ArchiveOldLocal`：HEAD=C、branch archive-e2e、seq=1、status clean、25 tracked、workflow blob `b8b924dc…`、旧 marker 不在、单 root commit；**备份目录 `ArchiveOldLocal-seq0-20261230-212314`**：78 files、含 `.git`、HEAD=`bc9f08af…`、branch archive-e2e、seq=0、status clean、`old-local-marker.txt` 与 hash 与 ADOPT 前快照**完全一致**；`preHeadMatch=True`、`backupOldMarkerHash == pre.markerHash`。旧历史完整保留在 saves 外。
+- 证据：`runs/archive-e2e/run3-cli-adopt/`（pre-adopt-snapshot.json、op.ADOPT.COMPLETED.json、adopt-verification.json、savesync-archive.log）；final `T19-archive-adopt-*`、`T19-archive-pre-adopt-snapshot.json`。
+
+### 16.5 环境/兼容发现（TLS）
+
+- 本机 worker JVM 直连 `api.github.com` 最初报 `PKIX path building failed / unable to find valid certification path`（系统代理/MITM 根证书只在 Windows 证书库，JDK 默认 cacerts 不含）。CLI 测试以 `JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT` 解决（同次 run1/run2 均成功访问 API）。
+- mod-h 已在 `ArchiveLauncher` 为 **Windows worker JVM 自动追加** `-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT`（仅 Windows；Linux/macOS 不加；候选 ACD654C0 起含，探针 `test-logs/mod-h-tls-probe.log` 无参数 PKIX→加参数 200）。**模组经 PCL 启动 worker 时无需额外 env（该路径的 UI 实机未执行，依赖 mod-h 探针与候选字节核对）**；CLI 直启 worker 仍需 env 或手动 `-D`。
+- 建议 DEPLOYMENT/FAQ 注明：企业代理/Windows 证书库环境下如出现 PKIX，可设 `JAVA_TOOL_OPTIONS` 或导入 CA；新版 ArchiveLauncher 已自动处理 Windows 根信任库。
+- 其他：workflow v3 的 draft 先建 tag→C 再建 release（失败清理只在 tag 仍指向 target 时删）；run2 真实成功已验证此顺序。run 期间曾出现「Publish 步骤日志 JSONDecodeError」但最终 publish OK（workflow-h 已核；仅一次 warning，不影响结果，建议 workflow-h 有空再看该日志噪声）。
+
+### 16.6 未执行 / BLOCKED（如实记录）
+
+> 桌面自 ~20:13 起在多个检查点均为 `LockApp | Windows 默认锁屏界面`（20:36/20:39/20:42/21:24/21:25…；`cua` 窗口截图为白屏，非游戏画面）；按规则锁屏期间不发 UI 输入。以下**均未在本次执行**（不声称 PASS）：
+> - `/savesync archive ArchiveE2E` 世界内命令：非目标世界可输入、目标=当前世界聊天栏红字报错、目标受管校验等命令校验/提示。
+> - `ArchiveConfirmScreen`：目标名/seq/tag 预览、**「继续」5000ms 倒计时**（<5s 不可点、≥5s 可点）、`取消`/Esc 无副作用。
+> - 确认后聊天提示、`ArchiveBlockScreen`（活跃 op 时挡目标/不可打断/唯一“返回存档列表”）、等待 COMPLETED 后进入 `ArchiveE2E`（重开成功世界加载）。
+> - `ArchiveMismatchScreen`：进入旧本地 `ArchiveOldLocal` 显示“远程已归档重开（remote seq 1 > local 0）”、取消不改本地、确认“强行覆盖本地并继续”的 UI 触发（ADOPT 语义已由 CLI 等价动作真实验证）、UI 后进入。
+> - `archive.enabled=false`、`autoPull=false` 对归档/门禁的影响；`ArchiveCheckingScreen` 归档序号预检屏、失败/断网 UI、托盘气泡视觉（仅日志 `trayShown=true`）；重启续跑/worker 超时中断续跑实机（worker/harness 级由 core-h 9/9 场景覆盖；真实多片由 workflow-h 独立 test-small2 两片验证）。
+> - `archive-e2e` 第二次真实归档/第二个 release（若解锁做 UI 才会产生；本次无）。
+
+### 16.7 清理（已执行；21:36 完成）
+
+- **测试 release/tag/分支（远端）**：21:35 仍锁屏（`LockApp`）→ 发 seeder-h “go 清理 run2”；seeder 执行 `Clear-ArchiveE2E.ps1 -ReleaseTags '0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15' -Execute`：删除 release **503958906** → tag `0-adf4db…-21.15` → 分支 `archive-e2e`（保留摘要/核对证据；**main 保持 `384914aa…` 未动**）。21:36 e2e-h API 复核：**branches 仅 `main@384914aa…`**；无 `archive-e2e`；无 `0-adf4db*` tag；无 `refs/savesync-archive/*`；我们的 release 已不存在（仓库另有 workflow-h 的 `test-big1` 负向/多片测试 release `503972127`/tag `test-big1-…-21.26`，已提醒 workflow-h 自行清理，**不属于 T19 e2e 归档**）。E/D 始终 main `384914aa…`，未动。
+- **seeder 清理 AFTER（21:35:54）**：`Clear-ArchiveE2E.ps1 -Execute` exit 0、Verified=True；删除 release 503958906 → tag `0-adf4db…-21.15` → `refs/heads/archive-e2e` 成功；同时清掉当时唯一残留 archive ref `refs/savesync-archive/test-big1`（workflow-h 的）。seeder `git ls-remote`/API 复核：**仅 HEAD+refs/heads/main=`384914aa…`**；无 `0-adf4db…` release/tag、无 archive-e2e、无 `refs/savesync-archive/*`；main 前后未变。证据：`test-logs/archive-reopen/platform/{cleanup-evidence.json,cleanup.log,cleanup-targets.json}`（含删除前 release/assets/heads 摘要）。
+- ⚠️ 仓库仍留有 **workflow-h 的 `test-big1` 大分片测试 release `503972127` / tag `test-big1-0-2faf4798…-SaveSync-2026-12-30-21.26`**（24×64MiB 分片，共 1,555,494,238B；run 52759531930 success；target `2faf4798…`；**非 T19 e2e 归档**）→ 21:37 lead GO 后 **seeder 已代清**（13:37:31–46Z，exit 0，Verified=True：存 25 assets 摘要 1,555,494,238B → 删 release 503972127 → 删 tag `test-big1-…-21.26`）；**e2e-h 21:40 API 复核最终远端：branches 仅 `main@384914aa…`；releases=0、tags=0、`refs/savesync-archive/*`=0、无 archive-e2e；main 全程未动**；清理摘要证据 `test-logs/archive-reopen/platform/{cleanup-evidence-run2.json,cleanup-evidence-test-big1.json,test-big1-leftover-evidence.json}`。
+- **`-test` 侧（21:35:20–21:35:21 完成）**：先归档最终 log/op 到 `test-logs/e2e/runs/archive-e2e/`（`savesync-archive.final.log`、`final-ops/`）；删除 `saves\ArchiveE2E`、`saves\ArchiveOldLocal`、`savesync-archive-backups\ArchiveOldLocal-seq0-20261230-212314`、空的 `savesync-archive-backups` 目录、空的 `savesync-archive-tmp`、`config\savesync\archive\`、`config\savesync-token.txt`；`logs\savesync-archive.log` 移入 run 目录；**config 从 `test-logs/e2e/backup/savesync-common.toml.before-archive.toml` 恢复**：`branch="main"`、`managedRemotes=["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]`、`includePclVersionSaves=false`、`startupTimeoutSeconds=20`（归档前原状）；`-test\saves` 回到 7 个世界（Arnis World 1/2/3、OtherRemoteWorld、PlainWorld、SyncE2E、测试）；SyncE2E HEAD=`7d786a56…` clean；无 game/helper/worker java；E 约 793MB 空闲。`-test\mods\savesync-0.1.0.jar` 保持 **ACD654C0**（测试候选；最终 clean build 若同字节则同 SHA，由 builder-h 确认）。
+- 未清理/保留：`scripts/e2e/{Archive-GitHub,Prepare-ArchiveE2E}.ps1`、`scripts/e2e/archive-cli/*.java`、世界种子 `E:\save-sync-mod-test\e2e\archive\seed-ArchiveE2E`、release 资产下载 `E:\save-sync-mod-test\e2e\archive\release\`、run 日志/Actions 日志、`final/T19-*`（证据）；seeder 的 `test-logs/archive-reopen/platform/*` 与 workflow-h `D:\savesync-work\real\evidence\e2e-run2\` 为交叉证据。
+
+### 16.8 证据清单（T19，`test-logs/e2e/final/`）
+
+- `T19-archive-verification-summary.json`（全部核对汇总）、`T19-archive-release.json`、`T19-archive-SHA256SUMS.txt`、`T19-archive-zip-listing.txt`、`T19-archive-op-COMPLETED.json`、`T19-archive-worker-run2.log` / `T19-archive-worker-run2-and-adopt.log`。
+- run1 失败：`T19-archive-run1-failed-worker.log`、`T19-archive-run1-FAILED-op.json`、`T19-archive-run52755356828-publish-log-tail.txt`。
+- ADOPT：`T19-archive-adopt-op-COMPLETED.json`、`T19-archive-adopt-verification.json`、`T19-archive-pre-adopt-snapshot.json`。
+- 原始运行目录：`test-logs/e2e/runs/archive-e2e/{run1-failed-state,run-52755356828-logs,run2-cli-archive,run3-cli-adopt}`；脚本：`scripts/e2e/{Archive-GitHub,Prepare-ArchiveE2E}.ps1`、`scripts/e2e/archive-cli/{ArchiveEnqueue,ArchiveEnqueueAdopt}.java`。
+- 交叉证据（不替代实机 UI）：workflow-h 独立核对 48/48 PASS（`D:\savesync-work\real\evidence\e2e-run2\`）、workflow-h 真实多片 `test-small2`（2 parts + SHA256SUMS，34/34 API 核对 PASS）、core-h JUnit 42/42 + worker harness 9/9（140 checks，mock API+本地 bare，含 archive-e2e 非 main 分支/失败续跑/超时/ADOPT 回滚）、test-h Archive 独立验收 22/22 / mod 单测 88/88 / T16 夹具 49/49（以 test-h 最终报告为准）。
+
+### 16.9 一句话总结（T19）
+
+**真实 GitHub 归档重开主链路已实测通过**：最终 jar（ACD654C0，clean build 字节一致，222/222）的 Archive worker 对非 main 测试分支 `archive-e2e` 完成 C 构造、staging 分片上传、真实 Actions（workflow v3）、Release（tag/assets/SHA256SUMS）、force push 到 `archive-e2e`=C、FINALIZE/COMPLETED，main 未动；真实 ADOPT 将旧本地存档备份到 saves 外并替换为远端 C/seq1；失败路径（run1 workflow v2 bug）worker 正确 FAILED+清理+不误改本地/远端。**因桌面持续锁屏，所有 UI 交互（`/savesync archive`、5s 确认、Block 屏、Mismatch/ADOPT 屏、UI 触发归档/采纳与进入重开存档）未执行（BLOCKED）**，不能据此声称 UI 实机通过。

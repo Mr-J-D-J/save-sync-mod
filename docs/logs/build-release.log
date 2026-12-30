@@ -1,3 +1,626 @@
+# SaveSync 0.1.0 - 2026-12-30 archive-reopen (T15-T21) release build log (sanitized: no tokens, credentials or environment dumps)
+#
+# Date            : 2026-12-30 (Asia/Shanghai), clean build ran 21:27:10-21:35:42
+# Repository      : E:\JavaProjects\save-sync-mod
+# Git base        : 791a629 (docs: record completed D-save adaptation and formal-instance installation (jar C88F1EC6))
+# Release commits : see git log 791a629..main; this log is committed with the T15-T21 archive release
+#                   (archive core / mod+client+resources / tests+scripts / docs+evidence commits).
+#                   Earlier release chain (2026-12-29/30): e015662..20001ec, 3acb762, 703514c..18158fc, 940d13c, 674cab2,
+#                   791a629 (all pushed; CI green runs #6-#15 as recorded in the sections below).
+# Command         : .\gradlew.bat clean build -I .\tools\init-mirrors.gradle --no-build-cache --console=plain
+# Gradle          : 9.8.2 (wrapper); build cache disabled so compilation and all tests really executed
+# JDK             : openjdk version "21.0.11" 2026-04-21 LTS (Temurin 21.0.11+10), D:\JDK\jdk-21.0.11.10-hotspot
+# Git             : git version 2.54.0.windows.1 (PATH)
+# Result          : BUILD SUCCESSFUL in 8m 31s, exit code 0 (wall clock 511.3 s)
+# Artifact        : build/libs/savesync-0.1.0.jar  (527719 bytes)
+# SHA-256         : acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d
+# JAR entries     : 167 (150 .class files)
+# JAR contents    : previous T9-T14 content plus the Archive & Reopen feature:
+#                   dev/savesync/archive/** - ArchiveApi, ArchiveEngine, ArchiveGit, ArchiveNaming, ArchiveOp,
+#                     ArchiveRemote, ArchiveStore, ArchiveWorkerMain, ArchiveWorkerOptions, ArchiveException,
+#                     ArchiveTimeoutException, ArchiveTransientException (+ inner records/classes);
+#                   client - ArchiveBlockScreen, ArchiveCheckingScreen, ArchiveClientBridge, ArchiveConfirmScreen,
+#                     ArchiveMismatchScreen;
+#                   mod - ArchiveCommandPolicy, ArchiveConfirmTiming, ArchiveGatePolicy, ArchiveLauncher;
+#                   (helper 11 files, core, mixin, SaveSyncMod unchanged from the T9-T14 release).
+# JAR resources   : META-INF/neoforge.mods.toml (modId=savesync, displayName=SaveSync, version=0.1.0,
+#                   modLoader="javafml", loaderVersion="[1,)", [[mixins]] config="savesync.mixins.json",
+#                   dependencies neoforge [21.1.268,) / minecraft [1.21.1]), savesync.mixins.json,
+#                   assets/savesync/lang/{en_us,zh_cn}.json (105 keys each, aligned; +7 archive keys).
+#                   No token/secret/credential files, journals, op state or non-mod resources are packaged.
+# Config keys     : 32 (30 + [archive].enabled=true, [archive].chunkTimeoutSeconds=1800 (60-7200));
+#                   new command /savesync archive <save> (alias archive-reopen), only from a world of a
+#                   different save; 5 s confirmation countdown; ArchiveBlock/Mismatch/Confirm/Checking screens.
+# Tests           : 38 suites / 222 tests / 222 passed / 0 failed / 0 errors / 0 skipped
+#                   acceptance 73 = old 51 (A 7, B 16, C 3, D 2, E helper CLI 5, F defaults/gate 7, G cancel 4,
+#                     H helper IPC 4, J/K/L journal 3) + archive 22
+#                     (ArchiveReopen 13 incl. F-01 queue serialisation + F-02 crash-resume only remaining op,
+#                      ArchiveAdopt 4, ArchiveContract 5)
+#                   core 39 = old 23 (BatchingAndToken 4, CancelRunning 4, CancelTreeKillAndRace 2,
+#                     ExcludesAndChunking 3, StateMachine 10) + archive 16
+#                     (ArchiveNaming 3, ArchiveRemote 4, ArchiveStore 9)
+#                   helper 20 (HelperIpc 5, HelperJournal 5, HelperOptions 5, TokenSource 5)
+#                   mod 88 = old 63 + archive 24 (ArchiveCommandPolicy 6, ArchiveConfirmTiming 6,
+#                     ArchiveGatePolicy 6, ArchiveLauncher 6) + SyncSettings 8 (one new default assertion)
+#                   SmokeTest 2
+#                   JUnit 5 / junit-bom 5.10.1. Durable evidence: test-logs/archive-reopen/acceptance/
+#                   run-full-211711.log (test-h full run: 222/222, 8m 38s), run-archive-final-211215.log
+#                   (archive group 22/22, 1m 58s), run-jar-cli-211518.log (jar-level CLI), test-logs/archive/
+#                   run-20261230-205731/ (core worker harness 9/9 scenarios, 140 checks), test-logs/archive-workflow/
+#                   (workflow mock 54 assertions + real Actions evidence), docs/ARCHIVE-TEST-REPORT.md,
+#                   docs/ARCHIVE-WORKFLOW-NOTES.md, docs/ARCHIVE-CORE-NOTES.md, docs/TEST-REPORT.md.
+# Source freeze   : archive core 20:56:46 (core-h); mod/client main 21:05:08 (mod-h; ArchiveLauncher Windows
+#                   TLS truststore fix); tests 21:14 (test-h); 142 source/build files hashed before and after
+#                   this build - identical. Candidate jar at 21:14:47 (527719 bytes, SHA acd654c0...) and this
+#                   clean-build jar at 21:27:18 are byte-identical (SHA-256 re-checked; copy in
+#                   E:\save-sync-mod-test\dist\savesync-0.1.0-candidate-acd654c0.jar).
+# Candidate history: 20:51:24 671f8746 (526544 bytes) was stale after core fixes at 20:54:06/20:56:46;
+#                   20:56:56 617444c5 (527319 bytes) was stale after mod-h's 21:05:08 ArchiveLauncher TLS fix;
+#                   21:14:47 acd654c0 (527719 bytes) = final candidate = clean-build artifact.
+# Real findings   : (1) e2e-h found the archive worker JVM on Windows failed to reach api.github.com with
+#                   "PKIX path building failed"; fix: ArchiveLauncher.jvmArgs() adds
+#                   -Djavax.net.ssl.trustStoreType=WINDOWS-ROOT only on Windows (7 base JVM args unchanged,
+#                   nothing added on Linux/macOS); TLS probe: test-logs/mod-h-tls-probe.log. The real CLI
+#                   archive run also needed JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT
+#                   for the same JDK trust-store reason (documented in E2E-REPORT section 16.5).
+#                   (2) workflow v1/v2 issues were fixed in v3 (tag/draft-release via REST, upload by id,
+#                   publish, verify tag->C); v3 template 49,120 bytes, SHA a8e74d6d... is installed on
+#                   Structure-1 main 384914aa02bd0093fc212f02fdcf97568ac7d24e (test branch archive-e2e
+#                   8a734831...; main itself was never changed by the archive tests).
+#                   (3) test-side: ArchiveAdopt/ArchiveReopen fixture/type issues fixed by test-h; two
+#                   concurrency incidents (builder jar rebuild during test-h's archive run at 20:56; mod-h
+#                   official test during test-h's edit at 21:10) were identified as non-product and resolved
+#                   by serialising gradle usage.
+# Real GitHub E2E : docs/E2E-REPORT.md section 16 (candidate ACD654C0, CLI worker path):
+#                   * real ARCHIVE run2 PASS: worker -> Actions run 52757949599 -> Release with part assets +
+#                     SHA256SUMS -> verified -> force push archive-e2e -> local reset/COMPLETED; main untouched.
+#                   * real ADOPT CLI run3 PASS (old local backed up, replaced by remote single-root commit).
+#                   * real workflow-h runs: multi-part release, 3 failure/rejection classes, cleanup (see
+#                     docs/ARCHIVE-WORKFLOW-NOTES.md and test-logs/archive-workflow/).
+#                   * In-game UI flow (/savesync archive command, 5 s confirm, Block/Mismatch screens, tray
+#                     bubble visuals) was NOT executed on the final jar because the desktop was locked; it is
+#                     covered by pure-logic tests (G-05, ArchiveGatePolicy/CommandPolicy/ConfirmTiming/Launcher)
+#                     and the mock-API worker acceptance; UI remains to be verified in-game after unlock.
+#                   * Real GitHub API auth with the user's token in the mod worker: the worker used the token
+#                     file/token env (no token printed); permission scope verified by seeder/workflow-h
+#                     (Contents RW + Actions RW + Workflows RW + Metadata R; no Administration/Secrets).
+# CI              : GitHub Actions run for the release commits - see the follow-up docs commit / Actions list
+#                   (earlier runs #6-#15 green; #10 failed only on a Windows-only HelperIpcTest assertion and
+#                   #11 only on the JAR guard's TokenSource false positive, both fixed - see below).
+# Hygiene         : synthetic canary tokens (obviously fake ghp_* strings) exist only in archive test SOURCE
+#                   files (ArchiveRemoteTest, ArchiveStoreTest, ArchiveWorkerHarnessMain,
+#                   acceptance/ArchiveReopenSupport, HelperIpcTest, PushJournalResumeAcceptanceTest) for leak
+#                   detection; they are not real credentials. No token files / old jars / compiled scratch
+#                   classes are committed (test-logs/**/token/, test-logs/**/*.class, test-logs/**/*-classes/,
+#                   test-logs/e2e/backup/*.jar* are git-ignored). The archive workflow template lives only in
+#                   scripts/archive-workflow/savesync-archive.yml; the mod repository's .github/workflows/
+#                   contains only build.yml. No credentials/tokens were passed to or printed by the build.
+#
+# ---------------------------- raw build output ----------------------------
+> Task :clean
+
+> Task :createMinecraftArtifacts
+Loaded 145 artifacts from E:\JavaProjects\save-sync-mod\build\tmp\createMinecraftArtifacts\nfrt_artifact_manifest.properties
+*** Started working on downloadJson
+ DONE  Completed downloadJson in 0.02s
+*** Started working on downloadClientMappings
+*** Started working on downloadClient
+*** Started working on downloadServer
+ DONE  Completed downloadServer in 0.03s
+ DONE  Completed downloadClient in 0.03s
+ DONE  Completed downloadClientMappings in 0.03s
+*** Started working on mergeMappings
+ REUSE Used cache of mergeMappings in 0.00s
+*** Started working on stripClient
+ REUSE Used cache of stripClient in 0.00s
+*** Started working on extractServer
+ REUSE Used cache of extractServer in 0.00s
+*** Started working on stripServer
+ REUSE Used cache of stripServer in 0.00s
+*** Started working on merge
+ REUSE Used cache of merge in 0.00s
+*** Started working on rename
+ REUSE Used cache of rename in 0.01s
+*** Started working on decompile
+ REUSE Used cache of decompile in 0.00s
+*** Started working on inject
+ REUSE Used cache of inject in 0.00s
+*** Started working on patch
+ REUSE Used cache of patch in 0.00s
+*** Started working on applyNeoforgePatches
+ REUSE Used cache of applyNeoforgePatches in 0.00s
+*** Started working on transformSources
+ REUSE Used cache of transformSources in 0.00s
+*** Started working on recompile
+ REUSE Used cache of recompile in 0.00s
+*** Started working on sourcesWithNeoForge
+ REUSE Used cache of sourcesWithNeoForge in 0.00s
+*** Started working on compiledWithNeoForge
+ REUSE Used cache of compiledWithNeoForge in 0.00s
+*** Started working on sourcesAndCompiledWithNeoForge
+ REUSE Used cache of sourcesAndCompiledWithNeoForge in 0.00s
+Performing periodic cache maintenance on C:\Users\MEO\.gradle\caches\neoformruntime
+Cleaning intermediate results cache in C:\Users\MEO\.gradle\caches\neoformruntime\intermediate_results
+ Maximum age: 744h
+ Maximum cache size: 10 GiB
+ 46 files found
+ 307 MiB overall size
+ 0 expired keys found
+ Deleted 19 outdated lock files
+Total runtime: 1.07s
+
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+SmokeTest > neoforge.mods.toml declares javafml, loaderVersion and modId=savesync PASSED
+
+SmokeTest > JUnit 5 runs on the Java 21 test toolchain PASSED
+
+E. 归档重开 ADOPT：备份/替换/校验失败保护/中断续跑/从持久化子阶段恢复 > E-01 ADOPT 全流程：remote seq=5 > local seq=1；enqueueAdopt→worker：clone 校验(root/HEAD/seq)→备份旧目录(2 提交+旧文件)→换入新 main→COMPLETED；HEAD=C/seq=5/clean；备份保留旧历史与旧内容；tmp 清理；target active 挡住进入；不 push/不调 API PASSED
+
+E. 归档重开 ADOPT：备份/替换/校验失败保护/中断续跑/从持久化子阶段恢复 > E-02 ADOPT 校验失败保护：remoteMainSha 不符 / remoteSeq 不符 → FAILED（中文校验原因）、旧存档 HEAD/seq/文件/旧历史完好、无备份遗留、tmp 清理；随后正确 enqueueAdopt 成功且旧内容进入备份 PASSED
+
+E. 归档重开 ADOPT：备份/替换/校验失败保护/中断续跑/从持久化子阶段恢复 > E-03 真实中断续跑：worker 在 ADOPT clone 阶段被强杀 → 旧存档仍完好或已在备份（可恢复）；重启 worker 自动续跑→COMPLETED；HEAD=C/seq=5/clean；旧历史与旧内容在备份中完好；tmp 清理 PASSED
+
+E. 归档重开 ADOPT：备份/替换/校验失败保护/中断续跑/从持久化子阶段恢复 > E-04 确定性续跑：state 持久化在 CLONED（tmp 已 clone 校验）→ worker 备份+换入+COMPLETED；持久化在 BACKED_UP（旧存档已移至备份、新未就位）→ worker 换入 tmp+COMPLETED，旧存档从备份完整保留 PASSED
+
+G. 归档重开纯逻辑/契约：命名、remote seq、seq 预留空号、Op 语义、门禁/命令/5s 确认/启动器参数 > G-01 ArchiveNaming：tagUser sanitize（非法字符/空白/../@{/截断/空→SaveSync）、tag 格式 <seq>-<C>-<user>-<yyyy-MM-dd-HH.mm> 且 <100、part/sums/runName/tagFromRunName PASSED
+
+G. 归档重开纯逻辑/契约：命名、remote seq、seq 预留空号、Op 语义、门禁/命令/5s 确认/启动器参数 > G-02 ArchiveRemote：readLocalSeq（缺失/0/正常/非法/负数）不抛→0；本地 bare 远端 RemoteInfo{seq,mainSha,seqPresent}；远端无 seq 文件→(0,sha,false)；分支不存在/无 origin → ArchiveException PASSED
+
+G. 归档重开纯逻辑/契约：命名、remote seq、seq 预留空号、Op 语义、门禁/命令/5s 确认/启动器参数 > G-03 ArchiveStore：state/op/lock/log/backups/tmp 路径=契约；opFile=<repoKey>.op.json；peekNextSeq=max(根 seq, 旧 op reserved/seq)（失败留空号）；peekTagTemplate；损坏/缺失 op→null；listActive 仅非终态且按 createdAtMs 升序 PASSED
+
+G. 归档重开纯逻辑/契约：命名、remote seq、seq 预留空号、Op 语义、门禁/命令/5s 确认/启动器参数 > G-04 ArchiveOp phase 语义：8 个非终态 active=true/terminal=false；COMPLETED/FAILED/CANCELLED 终态且 completed/failed/cancelled 各自互斥；TERMINAL_PHASES 恰 3 个 PASSED
+
+G. 归档重开纯逻辑/契约：命名、remote seq、seq 预留空号、Op 语义、门禁/命令/5s 确认/启动器参数 > G-05 mod 纯逻辑：ArchiveGatePolicy（活跃 op 任何开关都挡、precheck=DISABLED/MISMATCH/LEGACY_OR_EQUAL、isMismatch=remote>local、isLegacy 均 0）；ArchiveCommandPolicy 9 项错误顺序与中文文案；ArchiveConfirmTiming HOLD=5000/倒计时/按钮；ArchiveLauncher 启动参数含全部 flag、无 token 值、测试 env 钩子 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > A0 ArchiveWorkerMain --help 列出全部关键参数并 exit 0；未知参数/缺必填 → exit 2 + 用法摘要 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > A-01 ARCHIVE 全流程成功：QUEUED→…→COMPLETED；C 为无父 root、tree 含 workflow+seq=1 且无 .git；staging 逐片推送（块 SHA 链）+ force main old→C + 删 temp ref；dispatch inputs/run 轮询/release 附件校验；本地 HEAD=C/seq=1/clean/旧历史不在 main；token 不泄漏 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > B-01 Release 失败（run conclusion=failure）：FAILED、通知回退、staging 清理、main/本地 HEAD/seq 不变、不进 FORCE_PUSHING、不泄漏 token；重试新请求成功（seq 仍 0，main 恰 1 次 force） PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > B-02 run 成功但 release 不存在 → 宽限重试后 FAILED、清理 staging、main 不动；release 缺分片附件 → FAILED；release 缺 SHA256SUMS → FAILED；均不 force push PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > C-01 worker 在分片上传中（第 2 片慢 hook）被强杀 → state 保留 active 与已推片；重启后 ls-remote 跳过远端已有片、只补缺片、最终 COMPLETED；每片 commit 仅一次 push、dispatch/run/release 各 1 次、main 一次 force PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > C-02 WAITING_RELEASE 步骤超时（mock run 永不完成 + --timeout-seconds 2）：worker 软失败 exit 0、state 保持 active（WAITING_RELEASE、dispatchSent、githubRunId）、无 FAILED/无清理；恢复后重启：复用同名 run 不重复 dispatch（dispatch 仍 1 次）→ COMPLETED PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > C-03 FORCE_PUSHING 阶段恢复且远端 main 已是 C：跳过 force push（无新增 main push/无重复 dispatch），仅 reset/校验/清理 → COMPLETED PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > D-01 安全前置：本地落后（remote 前进）与本地分叉（local/remote 各有新提交）→ FAILED“落后/分叉，请先同步”，无 dispatch/staging/main 改动、本地 HEAD/seq 不变 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > D-02 安全前置：工作区 dirty（已跟踪修改+未跟踪文件）→ FAILED“工作区不干净”，不自动 stash/提交，本地改动原样保留；无 dispatch/staging/push/main 改动 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > D-03 入队本地拒绝：活跃 helper、未完成 push journal、已有未完成 archive op → enqueueArchive 抛 ArchiveException（中文原因），不产生新 op/不写 state PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > D-04 安全前置：origin 不在 allowlist（worker --allowed-remote 指向其他仓库）→ FAILED“非受管/白名单”，零 dispatch/staging/push，本地不变 PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > F-01 队列串行：同 gameDir 两个不同存档入队（各自 bare）→ 单 worker 按 createdAt 升序串行完成（dispatch 顺序=op 顺序、各 1 次）；并行启动的第二 worker 抢不到锁不处理任何 op（exit 0、日志“已有活跃 worker”或“处理 0 个”）；两存档均 HEAD=C/seq=1/clean、各 main 恰 1 次 force PASSED
+
+A0. 归档重开：ARCHIVE 全流程/失败/分片续跑/安全前置/队列/超时续跑（独立 mock API） > F-02 队列崩溃重启：op1 完成、op2 进行中时强杀 worker → op1 保持 COMPLETED 且不重复 dispatch；重启后仅续跑 op2 → COMPLETED；两存档最终各自 main=C/seq=1/clean、dispatch 共 2 次、各 main 恰 1 次 force PASSED
+
+G. 取消当前同步操作（cancelRunning）：中断慢 fetch/慢 push、保留本地提交、之后可重试 > G-01 startSync 慢 fetch 中 cancelRunning=true → 迅速中断返回 CANCELLED、零副作用；空闲 false；同一 service 随后重试 FAST_FORWARDED PASSED
+
+G. 取消当前同步操作（cancelRunning）：中断慢 fetch/慢 push、保留本地提交、之后可重试 > G-02 autoPush 慢 push 中 cancelRunning=true → 返回 CANCELLED、本地提交保留、远端不变；解除慢包装后同一 service 重试补推成功 PASSED
+
+G. 取消当前同步操作（cancelRunning）：中断慢 fetch/慢 push、保留本地提交、之后可重试 > G-03 慢 pre-receive（sleep 6）期间取消 → 杀进程树+远端对账：等过 hook sleep 后 remote main 与 origin/main 均未被迟到更新、update hook 无记录、无残留 receive-pack/hook/sleep 进程；本地提交保留；移除 hook 后重试成功 PASSED
+
+G. 取消当前同步操作（cancelRunning）：中断慢 fetch/慢 push、保留本地提交、之后可重试 > G-04 远端 main 已更新后取消（post-receive sleep 3 窗口）→ 远端对账为已推送：remote main==本地 HEAD、origin/main 已更新、不得返回 CANCELLED+仍有待推；重试 autoPush 为 noChanges 且不重复 push PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-01 voxy 内真实 64.62MiB sst：不进 HEAD、不进 .sync-chunks、不重建分片、不被跟踪 PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-02~04/07 非排除路径 64.62MiB sst → 4 片(20+20+20+4.62MiB)、最大 blob≤20MiB、exclude、删除后还原 SHA 一致、损坏检测 PASSED
+
+C. 大文件分片：voxy 排除 / 4 片 / ≤20MiB / 还原 / 更新 / 损坏 > C-05/06 大文件更新重新分片+旧分片清理；落后干净 ff 后覆盖还原；本地大文件脏默认不覆盖、显式覆盖 PASSED
+
+D. 排除 / 保留 / 误跟踪清理 > D-01~04 真实样本保留与排除矩阵；排除文件变化不触发提交；核心文件变化正常提交 PASSED
+
+D. 排除 / 保留 / 误跟踪清理 > D-05 历史误跟踪（logs/voxy/session.lock/level.dat_old）：init 安全 untrack 保留工作区；autoPush 从远端树移除 PASSED
+
+E. 独立 helper 进程：父进程退出后提交推送 + 托盘通知回退 > E-01 父进程存活期间不提交不推送；父进程退出后自动提交+ff 推送；本地=远端；token 不进 argv/日志/仓库；--tray false 日志降级 PASSED
+
+E. 独立 helper 进程：父进程退出后提交推送 + 托盘通知回退 > E-02 父进程已死 → 立即提交推送（--interval-seconds 120 也不等待整周期）；无 token 文件/环境变量时本地 bare 仍可成功，退出码 0 PASSED
+
+E. 独立 helper 进程：父进程退出后提交推送 + 托盘通知回退 > E-03 --help 打印用法与全部关键参数并 exit 0（不需要仓库/父进程） PASSED
+
+E. 独立 helper 进程：父进程退出后提交推送 + 托盘通知回退 > E-04 失败分支：allowlist 不匹配 → 非 0 退出、不 push、保留改动；远端不可达 → 非 0 退出、保留改动；均记录失败阶段 PASSED
+
+E. 独立 helper 进程：父进程退出后提交推送 + 托盘通知回退 > E-05 --tray true：成功推送并 exit 0；日志记录 traySupported 实测值（无桌面会话时回退 false 不影响同步） PASSED
+
+H. helper 后台推送 IPC：状态/control/ack 契约、WAITING/PUSHING 取消、ALREADY_DONE 回执 > I-01 HelperIpc 契约：repoKey 规范化/Windows 大小写/相对段归一等价；state/control/ack 文件名；原子写无 tmp 残留；roundtrip；缺失/损坏容忍；FINAL_PHASES/isFinal PASSED
+
+H. helper 后台推送 IPC：状态/control/ack 契约、WAITING/PUSHING 取消、ALREADY_DONE 回执 > I-02 WAITING 阶段经 control.json 取消：心跳持续→ack CANCELLED/state CANCELLED final/cancelRequested；不执行 autoPush（零提交零推送）；exit 0；本地改动保留 PASSED
+
+H. helper 后台推送 IPC：状态/control/ack 契约、WAITING/PUSHING 取消、ALREADY_DONE 回执 > I-03 PUSHING 阶段取消（慢 receive-pack，多批）：首批已推后取消第二批→ack CANCELLED/state CANCELLED/errorCode CANCELLED；本地提交保留；已推首批不回滚且为最终 HEAD 祖先；重试补推剩余批次 ff 成功 PASSED
+
+H. helper 后台推送 IPC：状态/control/ack 契约、WAITING/PUSHING 取消、ALREADY_DONE 回执 > I-04 同步已完成且 helper 在 dwell 窗口内：control cancel → ack ALREADY_DONE 且终态不变；非 cancel action → ack NOT_RUNNING；exit 0；helper 退出后 control 无人处理（无新 ack） PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-01 新默认：includePclVersionSaves=false、startupTimeoutSeconds=20、helper.enabled=true、helper.pollSeconds=15（SyncSettings + SaveSyncConfig） PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-02 默认配置下 ScanRoots 仅当前实例根（不扫 PCL 其他版本）；显式 includePclVersionSaves=true 才纳入 versions/*/saves PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-03 GateTiming：20s 截止时间、剩余秒/毫秒（向上取整、不为负）、进度 0..1、三阶段阈值、进度条宽度、超时/轮询边界钳制 PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-04 OpenPolicy.isConnectionFailure：仅 ERROR+FETCH_FAILED / ERROR+GIT_TIMEOUT 为“无法连接 GitHub”；其他错误/非 ERROR 不算 PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-05 HelperLauncher.buildCommand：纯 Java 启动命令含全部 helper 参数/绝对 token 文件/字节阈值换算/额外 exclude，且 argv 无 token 值、helper 日志路径正确 PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-06 HelperConflict：仅“外部 + 存活 + 非终态”helper 挡门禁（own helper/终态/已死/PID 复用/无 state 放行）；心跳旧仍冲突；ack 匹配/成功/失败分类；phase 文案/摘要/心跳年龄 PASSED
+
+F. 新默认值 / 门禁计时 / helper 启动参数 / 连接失败分类 > F-08 fresh-config NPE 回归：SaveSyncConfig 不再用 defineInList（旧 List.of(...)::contains 对缺省 null 抛 NPE）；sameCommit/behind 为 null-safe 显式 validator（null/非字符串/非法→false，合法值/默认 confirm→true） PASSED
+
+J/K/L. 分片推送 journal：超时自动关闭、续推不重复、取消与续取消 > J-01 PushJournal 字段/原子写/roundtrip/损坏容忍/phase 语义/markCancelled/markResuming + PendingPush 门禁判定/摘要/格式化 + HelperTimeouts 公式与边界 PASSED
+
+J/K/L. 分片推送 journal：超时自动关闭、续推不重复、取消与续取消 > K-01 helper --timeout-seconds 10 + 慢 receive-pack 多批（首批快、第二批起 sleep 15）：到点自动取消→journal TIMED_OUT/state FAILED/exit 1/自动退出/首批已推保留；--resume 只续推未推批次与剩余改动（不重复推 PUSHED）→journal COMPLETED/本地=远端/exit 0 PASSED
+
+J/K/L. 分片推送 journal：超时自动关闭、续推不重复、取消与续取消 > L-01 PUSHING 取消：journal=CANCELLED（首批 PUSHED 保留、未推批保持 COMMITTED 且保留 sha、pending/remaining 计数保留）→ --resume 续推完成 COMPLETED 不重复推首批；CANCEL_PENDING 续取消：helper 死→markCancelled 确认 CANCELLED（归零+未推批 CANCELLED），旧 ack/CANCEL_FAILED 不解除 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-01 URL 规范化：HTTPS/SSH/git/大小写/userinfo/.git 变体归一 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-02 默认策略：默认白名单=公开存档仓 Structure-1(SSH/大小写变体→MANAGED)；公开源码仓 save-sync-mod 默认 PUSH_BLOCKED；显式开关才放行 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-03 自定义白名单：SSH/HTTPS 变体命中；伪装/越界拒绝 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-06 扫描分类矩阵（受管/无.git/不匹配/公开仓/密码URL/pushurl 越界）+ 只读 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-07 PCL 多版本扫描根解析 + 中文目录 + 只读 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-08 真实只读目录：save-copy(现为受管 Structure-1 仓) 与 large-test(remote→demo) 只读扫描 + 快照不变 PASSED
+
+A. 扫描 / 白名单 / 只读不变性 > A-10 公开仓扫描分类：默认 PUSH_BLOCKED；显式 allowPublicRemoteSync=true → MANAGED（不触网） PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-01 up-to-date clean（prompt CASE 1）→ NO_OP，零改动 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-02 up-to-date dirty（CASE 2）默认 NEEDS_CONFIRM 零覆盖；KEEP_LOCAL；结束 autoPush；显式 force 才覆盖 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-03 behind clean（CASE 3）→ FAST_FORWARDED，无 merge commit、无 stash、无额外 push PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-04 behind dirty 默认 NEEDS_CONFIRM 不覆盖；KEEP_LOCAL；显式 OVERWRITE_LOCAL 才丢弃 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-05 behind dirty + 显式 force（非冲突）→ FORCE_MERGED，marker/本地修改保留，autoPush 后 ff 推送 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-06 behind dirty + force + stash pop 冲突 → ERROR/STASH_CONFLICT，stash 与本地原文保留，远端不变 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-07 ahead → 启动补推 AHEAD_PUSHED：远端==本地、提交 SHA 不变、无 merge、一次 ff push PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-07b ahead + push 被拒 → AHEAD_PENDING 保留本地提交；解除拒绝后 pushPending 成功且不重做 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-08 diverged → DIVERGED_REFUSED/error=DIVERGED；本地 HEAD/文件不变、remote 不变、不 push；force 亦然 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-09 matches_history（工作区=旧提交 tree 且落后）→ HISTORY_MATCH/KEPT_LOCAL 不覆盖；force 不强制 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-10 status() 只读：本地 dirty 可识别；不联网/不改文件/不提交；worldActive 可观测 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-11 fetch 失败（远端暂时不可达）→ ERROR/FETCH_FAILED，零改动；恢复后正常 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-12 worldActive=true → startSync/autoPush/pushPending/init 全部拒绝且零改动；status 可用 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-13 session.lock 被占用 → startSync BLOCKED_WORLD_OPEN/SESSION_LOCK_HELD；autoPush 等待后拒绝；释放后恢复 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-14 非受管（无.git/其他远程/公开仓）拒绝 startSync/autoPush/pushPending/init，且仓库零写入 PASSED
+
+B. 状态机 / 安全策略 / 锁与拒绝 > B-15 config.remote 与实际 origin 不一致 → REFUSED_NOT_MANAGED/NOT_MANAGED，零改动 PASSED
+
+ArchiveNamingTest > tagName_formatAndLengthUnder100() PASSED
+
+ArchiveNamingTest > sanitizeUser_replacesIllegalTagCharsAndTruncates() PASSED
+
+ArchiveNamingTest > releaseAssetAndRunNameRules() PASSED
+
+ArchiveRemoteTest > githubApi_readsRefAndSeq_andTokenHeader_usingMock() PASSED
+
+ArchiveRemoteTest > parseGitHub_variants() PASSED
+
+ArchiveRemoteTest > readLocalSeq_missingInvalidAndValid() PASSED
+
+ArchiveRemoteTest > localBare_readMainShaAndSeq_withoutFetch(Path) PASSED
+
+ArchiveStoreTest > enqueueRejectsMissingRepoAndInvalidSaveDir(Path) PASSED
+
+ArchiveStoreTest > readTolerant_missingAndCorruptReturnNull_listSkipsCorrupt(Path) PASSED
+
+ArchiveStoreTest > opActivePhaseSemantics() PASSED
+
+ArchiveStoreTest > workerLock_helpers(Path) PASSED
+
+ArchiveStoreTest > enqueueAdopt_validatesAndStores(Path) PASSED
+
+ArchiveStoreTest > seqReservation_usesRootFileAndPreviousReserved(Path) PASSED
+
+ArchiveStoreTest > writeSanitizesFailureReasonAndNeverInjectsSecrets(Path) PASSED
+
+ArchiveStoreTest > enqueueArchive_queuesReservesSeq_andBlocksWhenActive(Path) PASSED
+
+ArchiveStoreTest > listSortedByCreatedAt_andIncludesTerminal(Path) PASSED
+
+BatchingAndTokenCoreTest > planBatches_greedyByBytesAndFiles_oversizedFileAloneWithWarning() PASSED
+
+BatchingAndTokenCoreTest > tokenInjectedOnlyViaEnv_notArgvConfigOrLogs_andMissingTokenFailsBeforeNetwork() PASSED
+
+BatchingAndTokenCoreTest > syncConfigDefaultsAndExtraExcludeRuleSanitization() PASSED
+
+BatchingAndTokenCoreTest > autoPush_multiBatchFailure_keepsCommits_thenPushPending_andContinuesRemainingBatches() PASSED
+
+CancelRunningCoreTest > cancelDuringAutoPush_keepsLocalCommit_thenRetryPushesPendingAndSucceeds() PASSED
+
+CancelRunningCoreTest > cancelDuringStartSyncAhead_returnsAheadPendingCancelled_thenSameServiceAndThreadRetrySucceeds() PASSED
+
+CancelRunningCoreTest > cancelDuringPushPending_throwsSyncExceptionCancelled_thenRetrySucceeds() PASSED
+
+CancelRunningCoreTest > cancelRunning_whenIdle_returnsFalse_andCloseStillPermanentlyShutsDown() PASSED
+
+CancelTreeKillAndRaceCoreTest > cancelDuringPostReceive_afterRemoteUpdated_reconcilesAsSuccess_thenRetryNoChangesNoExtraPush() PASSED
+
+CancelTreeKillAndRaceCoreTest > cancelDuringSlowAcceptPreReceive_killsWholeProcessTree_remoteStaysBase_thenRetryPushes() PASSED
+
+ExcludesAndChunkingCoreTest > realBigSst_nonExcludedPath_chunkedFourPieces_originalUntracked_restoredByteIdentical() PASSED
+
+ExcludesAndChunkingCoreTest > pretrackedExcludedFiles_areUntrackedSafely_removedFromRemoteTree_worktreeKept_thenNoChanges() PASSED
+
+ExcludesAndChunkingCoreTest > voxyLargeSst_neverChunkedManifestExcludedOrTracked_worktreeIntact() PASSED
+
+StateMachineCoreTest > nonManaged_publicBlocked_configRemoteMismatch_refusedWithoutWrites() PASSED
+
+StateMachineCoreTest > upToDateDirty_defaultAskZeroChange_keepLocal_thenAutoPush_andForceOverwrite() PASSED
+
+StateMachineCoreTest > worldActiveAndSessionLock_blockAllMutations_statusStillWorks() PASSED
+
+StateMachineCoreTest > behindDirty_forceMergeConflict_keepsStashAndLocalContent_noPush() PASSED
+
+StateMachineCoreTest > ahead_pushedOnStartup_andRejectedPushPendingThenRetry() PASSED
+
+StateMachineCoreTest > behindClean_fastForward_noMergeCommit_noStash() PASSED
+
+StateMachineCoreTest > diverged_refusedForAllDecisions_zeroChange() PASSED
+
+StateMachineCoreTest > behindDirty_defaultSafe_keepLocal_forceMerge_preservesEdits_thenAutoPush() PASSED
+
+StateMachineCoreTest > upToDateClean_noOp_andStatusDoesNotRewriteIndex() PASSED
+
+StateMachineCoreTest > historyMatch_keptLocal_evenWithForce() PASSED
+
+HelperIpcTest > stateRoundTrip_fieldsAndFinalKey_andAtomicNoTempLeftovers() PASSED
+
+HelperIpcTest > requestIdHelper_generatesUniqueNonBlankIds() PASSED
+
+HelperIpcTest > controlAndAckRoundTrip_andCorruptOrMissingReturnsNull() PASSED
+
+HelperIpcTest > stateAndAckMessages_sanitizeTokensAndSecrets() PASSED
+
+HelperIpcTest > repoKey_isStable16Hex_andNormalizesDotsSlashesAndCase() PASSED
+
+HelperJournalTest > defaultFileAndRoundTrip_preservesAllFieldsAndBatches() PASSED
+
+HelperJournalTest > markCancelled_confirmCancelWithoutActiveHelper_preservesPushedAndZeroesPending() PASSED
+
+HelperJournalTest > phasePredicates_andUnfinishedSet() PASSED
+
+HelperJournalTest > markResuming_setsActiveKeepingRunIdAndBatches() PASSED
+
+HelperJournalTest > timeouts_formulasAndBounds() PASSED
+
+HelperOptionsTest > fullArgs_kebabAndEqualsForms_repeatedAndOverrides() PASSED
+
+HelperOptionsTest > minimalArgs_useDocumentedDefaults() PASSED
+
+HelperOptionsTest > invalidArgs_throwUsageExceptionWithMessage() PASSED
+
+HelperOptionsTest > usageListsAllDocumentedOptions_exitCodes_andIpc() PASSED
+
+HelperOptionsTest > stateDirIsOptional_butWhenGivenMustBeAbsolute() PASSED
+
+TokenSourceTest > describe_reportsSourceNeverTokenValue() PASSED
+
+TokenSourceTest > blankOrMissingEnv_fallsBackToFile() PASSED
+
+TokenSourceTest > fileFirstNonEmptyNonCommentLine_bomAndCrlfAndSpaces() PASSED
+
+TokenSourceTest > missingEmptyOnlyCommentsOversized_fallBackToNullWithoutThrowing() PASSED
+
+TokenSourceTest > envNonBlankWinsOverFile() PASSED
+
+ArchiveCommandPolicyTest > busyArchiveHelperOrJournalReject() PASSED
+
+ArchiveCommandPolicyTest > messagesAreChineseActionableAndMentionTarget() PASSED
+
+ArchiveCommandPolicyTest > precedenceIsDeterministic() PASSED
+
+ArchiveCommandPolicyTest > disabledAndWorldRequirementsComeFirst() PASSED
+
+ArchiveCommandPolicyTest > targetMustExistBeManagedAndNotCurrentWorld() PASSED
+
+ArchiveCommandPolicyTest > passingTargetReturnsNull() PASSED
+
+ArchiveConfirmTimingTest > holdIsFiveSecondsAndDeadlineAddsHold() PASSED
+
+ArchiveConfirmTimingTest > waitStartsAtWindowCreationNotAtMouseOrRebuild() PASSED
+
+ArchiveConfirmTimingTest > disabledDuringHoldAndEnabledExactlyAtDeadline() PASSED
+
+ArchiveConfirmTimingTest > remainingSecondsCeilForCountdown() PASSED
+
+ArchiveConfirmTimingTest > buttonAndCountdownLabels() PASSED
+
+ArchiveConfirmTimingTest > remainingMillisCeilAndNeverNegative() PASSED
+
+ArchiveGatePolicyTest > blockIsIndependentOfArchiveEnabledAndAutoPull() PASSED
+
+ArchiveGatePolicyTest > precheckOutcomeMatrix() PASSED
+
+ArchiveGatePolicyTest > tagPreviewTextUsesTemplateOrFallback() PASSED
+
+ArchiveGatePolicyTest > mismatchOnlyWhenRemoteSeqGreaterThanLocal() PASSED
+
+ArchiveGatePolicyTest > activePhasesAreExactlyTheNonTerminalOnes() PASSED
+
+ArchiveGatePolicyTest > phaseAndModeLabels() PASSED
+
+ArchiveLauncherTest > nullTokenFileOmitsTokenFileButKeepsEnv() PASSED
+
+ArchiveLauncherTest > testEnvHooksAppendOptionalFlagsAndOverrideDispatchRef() PASSED
+
+ArchiveLauncherTest > logFileAndConstants() PASSED
+
+ArchiveLauncherTest > timeoutUsesArchiveChunkTimeoutAndClamps() PASSED
+
+ArchiveLauncherTest > windowsTrustStoreTypeArgIsPlatformGatedAndOrderedBeforeCp() PASSED
+
+ArchiveLauncherTest > contractArgvContainsAllRequiredFlagsAndNoTokenValue() PASSED
+
+GateTimingTest > barWidthClampsAndRounds() PASSED
+
+GateTimingTest > countdownAndNoteTexts() PASSED
+
+GateTimingTest > defaultsAndClampRanges() PASSED
+
+GateTimingTest > progressFractionIsElapsedOverBudgetAndClamped() PASSED
+
+GateTimingTest > stageBoundariesAndLabels() PASSED
+
+GateTimingTest > deadlineAndCountdownCeil() PASSED
+
+HelperConflictTest > timeoutAndPollConstantsWithinSpec() PASSED
+
+HelperConflictTest > staleHeartbeatOnlyWarnsButAliveHelperStillBlocks() PASSED
+
+HelperConflictTest > finalPhasesNeverBlockEvenIfProcessAlive() PASSED
+
+HelperConflictTest > pidReuseIsDetectedByStartInstant() PASSED
+
+HelperConflictTest > foreignAliveNonFinalHelperBlocksForAllActivePhases() PASSED
+
+HelperConflictTest > heartbeatAgeAndSummaryTexts() PASSED
+
+HelperConflictTest > nullStateAndPhaseLabels() PASSED
+
+HelperConflictTest > t14OwnResumeHelperInActiveWriterPhasesBlocksEntry() PASSED
+
+HelperConflictTest > ackStatusSemantics() PASSED
+
+HelperConflictTest > ownHelperOfCurrentGameProcessDoesNotBlockReentry() PASSED
+
+HelperConflictTest > deadHelperDoesNotBlock() PASSED
+
+HelperLauncherTest > resumeCommandAddsResumeFlagAndEstimatedTimeout() PASSED
+
+HelperLauncherTest > resolveTokenFileMakesRelativeAbsoluteAndBlankNull() PASSED
+
+HelperLauncherTest > javaExecutableAndClasspathResolve() PASSED
+
+HelperLauncherTest > blankTokenFileIsOmittedAndFlagsFollowConfig() PASSED
+
+HelperLauncherTest > nullAndBlankUrlInputsAreSafe() PASSED
+
+HelperLauncherTest > buildCommandMapsAllConfigAndNeverCarriesTokenValue() PASSED
+
+HelperLauncherTest > windowsPathFormsNormalizeToLocalPath() PASSED
+
+HelperLauncherTest > logFileLivesUnderGameDirLogs() PASSED
+
+OpenPolicyTest > warningsOnlyForNonSilentProceedOutcomes() PASSED
+
+OpenPolicyTest > connectionFailureOnlyForFetchFailedOrGitTimeout() PASSED
+
+OpenPolicyTest > decideMapsOutcomeAndEnterFlag() PASSED
+
+OpenPolicyTest > offlineProceedRefusedForEveryNonFetchErrorCodeAndNonErrorOutcome() PASSED
+
+OpenPolicyTest > offlineProceedAllowedOnlyForDivergedRefusedOrFetchPhaseErrors() PASSED
+
+OpenPolicyTest > confirmButtonsDependOnState() PASSED
+
+PendingPushTest > formatBytesAndDuration() PASSED
+
+PendingPushTest > phaseLabels() PASSED
+
+PendingPushTest > journalFileIsInsideDotGitAndNotWorktree() PASSED
+
+PendingPushTest > cancelPendingStaysPendingUntilConfirmed() PASSED
+
+PendingPushTest > screenClassificationForEveryPhase() PASSED
+
+PendingPushTest > summaryEstimatesFromRemainingBytes() PASSED
+
+PendingPushTest > timeoutFormulaBoundsAndScale() PASSED
+
+PendingPushTest > markCancelledConfirmsCancelWithoutHelper() PASSED
+
+SaveSelectorTest > oneBasedIndex() PASSED
+
+SaveSelectorTest > absoluteAndRelativePaths() PASSED
+
+SaveSelectorTest > unknownBlankAndEmptySnapshotErrors() PASSED
+
+SaveSelectorTest > nameIsCaseInsensitiveAndTrimmed() PASSED
+
+SaveSelectorTest > duplicateNamesAreRejectedWithCandidates() PASSED
+
+ScanRootsTest > disablingEverythingYieldsNoRoots() PASSED
+
+ScanRootsTest > extraRootsRelativeAbsoluteMissingAndDedup() PASSED
+
+ScanRootsTest > pclSiblingVersionsScannedAndGameDirIsCurrentFirst() PASSED
+
+ScanRootsTest > vanillaLayoutVersionsBelowGameDir() PASSED
+
+ScanRootsTest > currentInstanceOnly() PASSED
+
+SyncSettingsTest > mibToBytesUsesLongAndThresholdsMatchFields() PASSED
+
+SyncSettingsTest > archiveDefaultsAndTimeoutRange() PASSED
+
+SyncSettingsTest > destructivePolicyDetection() PASSED
+
+SyncSettingsTest > defaultsMatchSafeContract() PASSED
+
+SyncSettingsTest > constructorNormalizesNullBlankAndUnknownValues() PASSED
+
+SyncSettingsTest > newTimeoutAndHelperFieldsRespectRangesWithSafeFallback() PASSED
+
+SyncSettingsTest > decisionForOnlyMapsDirtyStates() PASSED
+
+SyncSettingsTest > dirtyDecisionMapping() PASSED
+
+TokenProviderTest > resolvedToStringAndDescribeSourceNeverContainToken() PASSED
+
+TokenProviderTest > nothingConfiguredYieldsEmptyWithoutLeaking() PASSED
+
+TokenProviderTest > oversizedMissingEmptyAndMalformedFilesAreRejected() PASSED
+
+TokenProviderTest > propertyIsSecondThenFile() PASSED
+
+TokenProviderTest > envHasPriorityOverPropertyAndFile() PASSED
+
+TokenProviderTest > fileAllowsBomCommentsBlankLinesAndCrlf() PASSED
+
+TokenProviderTest > tokenFileInsideProtectedRootIsRefused() PASSED
+
+> Task :check
+> Task :build
+
+[Incubating] Problems report is available at: file:///E:/JavaProjects/save-sync-mod/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 8m 31s
+7 actionable tasks: 7 executed
+
+
 # SaveSync 0.1.0 - 2026-12-30 update (T9-T14) release build log (sanitized: no tokens, credentials or environment dumps)
 #
 # Date            : 2026-12-30 (Asia/Shanghai), clean build ran 18:08:37-18:15:55

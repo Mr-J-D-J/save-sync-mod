@@ -1,0 +1,17 @@
+now=2026-12-30T12:38:06Z tokenBytes=93 prefixClass=github_pat
+repo: private=False visibility=public default_branch=main size_kb=1756773 pushed_at=2026-12-29T11:40:39Z permissions: admin=True maintain=True push=True triage=True pull=True
+GET /repos/Mr-J-D-J/Structure-1/actions/permissions -> status=200 body={"enabled":true,"allowed_actions":"all","sha_pinning_required":false}
+GET /repos/Mr-J-D-J/Structure-1/actions/permissions/workflow -> status=200 body={"default_workflow_permissions":"write","can_approve_pull_request_reviews":false}
+GET /repos/Mr-J-D-J/Structure-1/actions/workflows -> status=200 body={"total_count":0,"workflows":[]}
+GET /repos/Mr-J-D-J/Structure-1/actions/permissions/access -> status=422 body=远程服务器返回错误: (422) Unprocessable Entity。
+GET releases -> status=200 body=[]
+GET tags -> status=200 body=[]
+push1 exit=0
+  | To https://github.com/Mr-J-D-J/Structure-1.git
+  | *	4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a:refs/savesync-archive/permcheck-20261230-123811	[new reference]
+  | Done
+ls-remote temp ref: 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a	refs/savesync-archive/permcheck-20261230-123811
+delete plain temp ref exit=0
+  | To https://github.com/Mr-J-D-J/Structure-1.git
+  | -	:refs/savesync-archive/permcheck-20261230-123811	[deleted]
+  | Done

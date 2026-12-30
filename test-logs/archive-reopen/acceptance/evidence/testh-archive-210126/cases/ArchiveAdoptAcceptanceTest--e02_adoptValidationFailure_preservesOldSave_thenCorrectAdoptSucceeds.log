@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=ArchiveAdoptAcceptanceTest#e02_adoptValidationFailure_preservesOldSave_thenCorrectAdoptSucceeds
+# runId=testh-archive-210126
+# utc=2026-12-30T13:01:38.691015600Z
+# ----
+[13:01:34.323] === ArchiveAdoptAcceptanceTest#e02_adoptValidationFailure_preservesOldSave_thenCorrectAdoptSucceeds ===
+[13:01:34.323] runId=testh-archive-210126 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-210126\cases
+[13:01:36.516] [sha-mismatch] exit=0 op=ArchiveOp{mode=ADOPT, phase=FAILED, save=联机, seq=5, target=ffffffff, runId=b48569b4-df51-40ff-b3d0-ef8b21e2f625} reason=克隆校验失败：HEAD=799f34cf ≠ 远端 main ffffffff（远端可能已变化，请重新检测）
+[13:01:37.320] [seq-mismatch] exit=0 op=ArchiveOp{mode=ADOPT, phase=FAILED, save=联机, seq=9, target=799f34cf, runId=c49d24dd-bed4-4b06-a253-e364e4170ae7} reason=克隆校验失败：seq 文件=5 ≠ 远端 seq 9
+[13:01:38.311] [correct adopt] exit=0 op=ArchiveOp{mode=ADOPT, phase=COMPLETED, save=联机, seq=5, target=799f34cf, runId=1324f499-5d20-4981-b369-b69349c1259d}
+[13:01:38.648] E-02 PASS: wrong-SHA / wrong-seq ADOPT -> FAILED with old save intact & no backup/tmp; correct retry -> COMPLETED with old save in backup

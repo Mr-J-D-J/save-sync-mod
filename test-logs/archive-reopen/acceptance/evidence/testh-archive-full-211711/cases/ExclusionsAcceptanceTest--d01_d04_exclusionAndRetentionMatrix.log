@@ -1,0 +1,32 @@
+# SaveSync acceptance evidence
+# test=ExclusionsAcceptanceTest#d01_d04_exclusionAndRetentionMatrix
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:20:23.359908400Z
+# ----
+[13:20:15.040] === ExclusionsAcceptanceTest#d01_d04_exclusionAndRetentionMatrix ===
+[13:20:15.040] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:20:18.512] autoPush: success=true commits=1 batches=1 pending=0 error=NONE msg=提交并推送完成：新建 1 个提交、推送 1 个新批次 warnings=[]
+[13:20:18.682] trackedSamples=22 excluded=11
+[13:20:18.682] tracked missing=[]
+[13:20:19.350] excluded leaked into git=[] notIgnored=[]
+[13:20:19.350] .gitignore:
+# >>> SaveSync managed >>>
+voxy/
+session.lock
+logs/
+crash-reports/
+*.tmp
+*.log
+*.bak
+level.dat_old
+.DS_Store
+Thumbs.db
+!.sync-chunks/
+!.sync-chunks/**
+# <<< SaveSync managed <<<
+
+[13:20:19.697] remote blob stats: blobs=26 max=139264 path=region/r.-1.20.mca
+[13:20:20.800] autoPush after excluded changes: success=true noChanges=true commits=0 pending=0 msg=工作区与 HEAD 一致，无新提交/无待补推
+[13:20:22.801] autoPush after core changes: success=true commits=1 pending=0 error=NONE
+[13:20:22.978] D-04 core update push[2]: 00d92439 -> 98c4bfd5
+[13:20:23.301] D-01~04 PASS: remote1=00d92439e8bf7ae7c3f6c543fa2462f5cf821940 remote2=98c4bfd5d69e710d02af838079654f73e2871d39

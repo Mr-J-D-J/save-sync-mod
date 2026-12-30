@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b01_upToDateClean_noOp
+# runId=20261230-132721
+# utc=2026-12-30T13:32:22.883577500Z
+# ----
+[13:32:19.827] === SyncStateMachineAcceptanceTest#b01_upToDateClean_noOp ===
+[13:32:19.827] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:32:21.436] fixture b01 built: base=0fafd341257be342fd879da04537403a2a5ae854 bare=E:\save-sync-mod-test\work\pid-9428\state\b01\remote.git
+[13:32:21.436] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\pid-9428\state\b01\remote.git]
+[13:32:22.489] result state=UP_TO_DATE_CLEAN outcome=NO_OP error=NONE enter=true dirty=false behind=false ahead=false message=已是最新且工作区干净，无需更新

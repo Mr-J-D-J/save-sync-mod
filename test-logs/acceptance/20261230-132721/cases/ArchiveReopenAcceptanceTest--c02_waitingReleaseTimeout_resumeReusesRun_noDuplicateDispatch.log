@@ -1,0 +1,60 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#c02_waitingReleaseTimeout_resumeReusesRun_noDuplicateDispatch
+# runId=20261230-132721
+# utc=2026-12-30T13:28:40.490818400Z
+# ----
+[13:28:32.519] === ArchiveReopenAcceptanceTest#c02_waitingReleaseTimeout_resumeReusesRun_noDuplicateDispatch ===
+[13:28:32.519] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:28:38.699] timeout run: exit=0 elapsedMs=5237 op=ArchiveOp{mode=ARCHIVE, phase=WAITING_RELEASE, save=联机, seq=0, target=ce8f6e70, runId=a1619760-0d80-4148-98fa-81f65977ebd9} phase=WAITING_RELEASE dispatchSent=true githubRunId=1001 runPolls=20
+[13:28:40.024] resume run: exit=0 op=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=ce8f6e70, runId=a1619760-0d80-4148-98fa-81f65977ebd9}
+[13:28:40.024] resume log tail:
+INFO] [STAGE=UPLOAD_CHUNK] 分片 1/3 完成（已持久化 chunksPushed=1）
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 2/3: commit=78efb768 → refs/savesync-archive/a1619760-0d80-4148-98fa-81f65977ebd9
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 2/3 完成（已持久化 chunksPushed=2）
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 3/3: commit=d859665e → refs/savesync-archive/a1619760-0d80-4148-98fa-81f65977ebd9
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 3/3 完成（已持久化 chunksPushed=3）
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: ce8f6e70 → refs/savesync-archive/a1619760-0d80-4148-98fa-81f65977ebd9
+[2026-12-30T13:28:35Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 3 片）
+[2026-12-30T13:28:36Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=ce8f6e70 source_ref=refs/savesync-archive/a1619760-0d80-4148-98fa-81f65977ebd9 archive_seq=0 tag=0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28 part_mib=2
+[2026-12-30T13:28:36Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28）
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=queued conclusion=null title=SaveSync Archive 0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:36Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:37Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:38Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:38Z] [INFO] [STAGE=WAIT_RELEASE] run id=1001 仍在进行: status=in_progress conclusion=null
+[2026-12-30T13:28:38Z] [WARN] [STAGE=TIMEOUT] 步骤超时，保存 state 退出可续: op=联机 phase=QUEUED → 等待 workflow/release 超时（2s）；state 已保存可续跑
+[2026-12-30T13:28:38Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=4599
+[2026-12-30T13:28:38Z] [WARN] [STAGE=QUEUE] op=联机 软失败/超时：保持 active 退出，等待下次续跑
+[2026-12-30T13:28:38Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+[2026-12-30T13:28:38Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=26996 gameDir=E:\save-sync-mod-test\work\pid-9428\archive\c02-timeout-resume\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:57685 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:28:38Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:28:38Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:28:39Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=26996）
+[2026-12-30T13:28:39Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=WAITING_RELEASE seq=0 createdAtMs=1798637313443
+[2026-12-30T13:28:39Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=completed conclusion=success title=SaveSync Archive 0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28
+[2026-12-30T13:28:39Z] [INFO] [STAGE=RELEASE_READY] release 就绪 id=5004 tag=0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28 url=http://127.0.0.1:57685/Owner/Repo/releases/tag/0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28 assets=[0-part-001.zip, 0-part-002.zip, 0-SHA256SUMS.txt]
+[2026-12-30T13:28:39Z] [INFO] [STAGE=FORCE_PUSH] 开始强制推送 C=ce8f6e70 → refs/heads/main
+[2026-12-30T13:28:39Z] [INFO] [STAGE=FORCE_PUSH] force push 成功：远端 main → C=ce8f6e70
+[2026-12-30T13:28:39Z] [INFO] [STAGE=FINALIZE] 删除 staging ref refs/savesync-archive/a1619760-0d80-4148-98fa-81f65977ebd9 → exit=0
+[2026-12-30T13:28:39Z] [INFO] [STAGE=COMPLETED] ARCHIVE 完成: save=联机 seq=0→1 C=ce8f6e70 tag=0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28 release=http://127.0.0.1:57685/Owner/Repo/releases/tag/0-ce8f6e70301744fcb1ffb41593fd9c533f00396a-SaveSync-2026-12-30-21.28
+[2026-12-30T13:28:39Z] [INFO] [NOTIFY] title=SaveSync 归档重开完成 | body=联机：归档 seq=0 已发布，存档已重开为单提交。 | trayShown=false
+[2026-12-30T13:28:39Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=968
+[2026-12-30T13:28:39Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:28:40.459] C-02 PASS: soft timeout at phase WAITING_RELEASE (exit 0, state kept, run id=1001); resume reused run (dispatch count=1), completed C=ce8f6e70

@@ -1,0 +1,20 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:21:53.067337300Z
+# ----
+[13:21:36.951] === PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches ===
+[13:21:36.951] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:21:49.837] timeout helper exit=1 elapsedMs=11161
+[13:21:49.841] TIMED_OUT journal: phase=TIMED_OUT planned=5 pushed=1 pending=4 plannedBytes=264 pushedBytes=192 remaining=72 batches=[1:PUSHED:2ae16a88:192, 2:COMMITTED:c04d493b:16]
+[13:21:50.003] TIMED_OUT state: phase=FAILED final=true errorCode=CANCELLED commits=2 batchesPushed=1 pendingRemaining=1 localHead=c04d493bc18a359ca8dcdf8a15288e82d9b7655b remoteHead=2ae16a88a263f2c9dee6526d6934c413182288f5
+[13:21:50.083] after timeout: local=c04d493bc18a359ca8dcdf8a15288e82d9b7655b remote=2ae16a88a263f2c9dee6526d6934c413182288f5 pushes=1
+[13:21:50.083] 超时前已推批次（连续 ff） push[1]: 921d7293 -> 2ae16a88 refs/heads/main
+[13:21:52.488] resume helper exit=0 elapsedMs=2308
+[13:21:52.491] COMPLETED journal: phase=COMPLETED planned=3 pushed=3 pending=0 plannedBytes=264 pushedBytes=264 remaining=0 batches=[1:PUSHED:2ae16a88, 2:PUSHED:c04d493b, 3:PUSHED:4e48704b]
+[13:21:52.567] all pushes after resume=3 journal.pushedBatches=3
+[13:21:52.567] 超时→续推全部 push（连续 ff，不重写已推历史） push[1]: 921d7293 -> 2ae16a88 refs/heads/main
+[13:21:52.567] 超时→续推全部 push（连续 ff，不重写已推历史） push[2]: 2ae16a88 -> c04d493b refs/heads/main
+[13:21:52.567] 超时→续推全部 push（连续 ff，不重写已推历史） push[3]: c04d493b -> 4e48704b refs/heads/main
+[13:21:52.994] resume state: phase=DONE final=true error=NONE commits=1 pendingPushed=1 pendingRemaining=0 localHead=4e48704bf085c8c647e22e8e4a680ec2a2925663 remoteHead=4e48704bf085c8c647e22e8e4a680ec2a2925663
+[13:21:52.994] K-01 PASS: timeout(7s) auto-closed helper with journal TIMED_OUT + state FAILED + exit 1; resume completed 3 batches, runId preserved, first pushed batch not re-pushed, remote==local 4e48704b

@@ -1,0 +1,17 @@
+[2026-12-30T13:35:33Z] [EXECUTE] [INFO] Clear-ArchiveE2E start repo=Mr-J-D-J/Structure-1 branch=archive-e2e
+[2026-12-30T13:35:34Z] [EXECUTE] [INFO] token loaded from file into process memory/env only (len=93); never printed
+[2026-12-30T13:35:35Z] [EXECUTE] [INFO] repo: default_branch=main private=False visibility=public
+[2026-12-30T13:35:36Z] [EXECUTE] [INFO] remote main before = 384914aa02bd0093fc212f02fdcf97568ac7d24e (expected 384914aa02bd0093fc212f02fdcf97568ac7d24e)
+[2026-12-30T13:35:38Z] [EXECUTE] [INFO] heads before: refs/heads/archive-e2e@adf4db23610d6ab88edd612851bb8c786b03eb20, refs/heads/main@384914aa02bd0093fc212f02fdcf97568ac7d24e
+[2026-12-30T13:35:38Z] [EXECUTE] [INFO] leftover refs/savesync-archive/* before: 1 [refs/savesync-archive/test-big1]
+[2026-12-30T13:35:38Z] [EXECUTE] [INFO] releases before: 2 [test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26, 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15]
+[2026-12-30T13:35:38Z] [EXECUTE] [INFO] tags before: 2 [test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26, 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15]
+[2026-12-30T13:35:38Z] [EXECUTE] [INFO] test release tags selected for deletion: 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15
+[2026-12-30T13:35:39Z] [EXECUTE] [INFO] release 0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15: id=503958906 target=adf4db23610d6ab88edd612851bb8c786b03eb20 assets=[0-part-001.zip (1951189 B), 0-SHA256SUMS.txt (81 B)]
+[2026-12-30T13:35:39Z] [EXECUTE] [INFO] PLAN: releases/tags=0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15; archiveRefs=refs/savesync-archive/test-big1; testBranch=refs/heads/archive-e2e; removeBuildDir=False
+[2026-12-30T13:35:40Z] [EXECUTE] [INFO] DELETE release id=503958906 tag=0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15 -> requested
+[2026-12-30T13:35:44Z] [EXECUTE] [INFO] delete tag ref refs/tags/0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15 -> exit 0
+[2026-12-30T13:35:46Z] [EXECUTE] [INFO] delete temp ref refs/savesync-archive/test-big1 -> exit 0
+[2026-12-30T13:35:48Z] [EXECUTE] [INFO] delete test branch archive-e2e -> exit 0
+[2026-12-30T13:35:54Z] [EXECUTE] [INFO] AFTER: heads=[refs/heads/main@384914aa02bd0093fc212f02fdcf97568ac7d24e]; main=384914aa02bd0093fc212f02fdcf97568ac7d24e; archiveRefs=0; releases=[test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26]; tags=[test-big1-0-2faf479827c6efbca5509c3c88f855d1ec2f323f-SaveSync-2026-12-30-21.26]
+[2026-12-30T13:35:54Z] [EXECUTE] [OK] cleanup result: OK (mode=EXECUTE) evidence=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\platform\cleanup-evidence.json

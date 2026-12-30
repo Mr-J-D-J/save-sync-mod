@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g02_archiveRemoteLocalAndSeq
+# runId=testh-archive-all-210650
+# utc=2026-12-30T13:07:15.228614100Z
+# ----
+[13:07:11.392] === ArchiveContractAcceptanceTest#g02_archiveRemoteLocalAndSeq ===
+[13:07:11.392] runId=testh-archive-all-210650 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-all-210650\cases
+[13:07:12.469] read(local bare, seq=3): RemoteInfo{seq=3, mainSha=422857807c98a930bd2e4b1f16f02911dfdfc838, seqPresent=true}
+[13:07:12.742] missing branch -> 归档预检失败：远端不存在分支 no-such-branch
+[13:07:13.691] read(local bare, no seq): RemoteInfo{seq=0, mainSha=10587061d553c81ef364b83437fba9dade104053, seqPresent=false}
+[13:07:14.657] read(local bare, invalid seq): RemoteInfo{seq=0, mainSha=c2ce17cc5c4c78aa174693d096f3828c79fe41c8, seqPresent=true}
+[13:07:15.212] no origin -> 归档预检失败：存档没有 origin 远端
+[13:07:15.212] G-02 PASS: readLocalSeq variants; local bare RemoteInfo(seq/mainSha/seqPresent) incl. missing/invalid seq; missing branch/no-origin throw ArchiveException

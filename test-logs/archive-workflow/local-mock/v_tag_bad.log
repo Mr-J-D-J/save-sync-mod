@@ -1,0 +1,12 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=4a25213b3168703e0d5f96c249dd74e91820ddd1
+source_ref=refs/savesync-archive/test-v_tag_bad
+archive_seq=0 tag_name=not-a-valid-tag part_mib=1
+requester=SaveSync run_id=1a4ec20b-064c-4f41-ab0a-fc47597e9af0
+
+--- STDERR ---
+::error::invalid tag_name: expected [test-<id>-]<seq>-<sha40>-<user>-<yyyy-MM-dd-HH.mm>, got 'not-a-valid-tag'

@@ -1,0 +1,31 @@
+{
+    "DoneAtUtc":  "2026-12-30T12:54:38Z",
+    "OldMain":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "NewMain":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "DHeadAfter":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "DStatusAfter":  0,
+    "DMergeExit":  0,
+    "DMergeSeconds":  0.04,
+    "DIffOldToNew":  [
+                         "M\t.github/workflows/savesync-archive.yml"
+                     ],
+    "DTreeFiles":  4233,
+    "DWorkflowBlob":  "17855b55438a6b0df1bc1df465ca1b2064b3b167",
+    "DSeqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "DOriginalFiles":  4294,
+    "DOriginalDirs":  260,
+    "DOriginalManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "DWorktreeEqualsBackup":  true,
+    "DNonGitFilesTotal":  4297,
+    "DNonGitBytesTotal":  3079735333,
+    "DFsckExit":  0,
+    "DFsckOutput":  [
+
+                    ],
+    "DGitFiles":  1626,
+    "DGitBytes":  2184225563,
+    "BackupFiles":  4294,
+    "BackupBytes":  3079692805,
+    "EFreeMiB":  830.1,
+    "DFreeMiB":  25715
+}

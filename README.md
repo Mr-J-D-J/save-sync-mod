@@ -33,6 +33,7 @@ explicit choice: the world contents are visible to anyone who can access that re
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/CONTRACT.md](docs/CONTRACT.md) · [docs/EVENT-TIMING.md](docs/EVENT-TIMING.md) | Design, interfaces and the exact world-open/exit timing rules |
 | [docs/TEST-PLAN.md](docs/TEST-PLAN.md) · [docs/TEST-REPORT.md](docs/TEST-REPORT.md) · [docs/E2E-REPORT.md](docs/E2E-REPORT.md) | Acceptance matrix, test results and the in-game E2E report |
 | [docs/MOD-NOTES.md](docs/MOD-NOTES.md) · [docs/CORE-NOTES.md](docs/CORE-NOTES.md) · [docs/HELPER-NOTES.md](docs/HELPER-NOTES.md) | Implementation notes for the NeoForge integration, the pure-Java core and the standalone push helper (CLI, journal, IPC, timeouts, memory) |
+| [docs/ARCHIVE-REOPEN.md](docs/ARCHIVE-REOPEN.md) · [docs/ARCHIVE-WORKFLOW-NOTES.md](docs/ARCHIVE-WORKFLOW-NOTES.md) · [docs/ARCHIVE-TEST-REPORT.md](docs/ARCHIVE-TEST-REPORT.md) | Archive & Reopen contract, the Structure-1 `savesync-archive.yml` workflow (inputs, release layout, permissions, recovery) and the archive test report |
 | [docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md) | How the save repository `Mr-J-D-J/Structure-1` was initialised and imported in batches |
 | [docs/logs/build-release.log](docs/logs/build-release.log) | Sanitized release build/test log with the record JAR SHA-256 |
 
@@ -109,6 +110,35 @@ explicit choice: the world contents are visible to anyone who can access that re
   environment variable or a token file and injected only into the Git child process through
   `GIT_CONFIG_COUNT` / `http.extraHeader`; it never appears in argv, `.git/config`, logs or
   the mod JAR. `GIT_TERMINAL_PROMPT=0` prevents credential pop-ups.
+- **Archive & Reopen (T15–T21).** From a world that is **not** the target save,
+  `/savesync archive <save>` (alias `archive-reopen`) opens a confirmation screen: it states
+  the target save, the two-phase consequence and that the action cannot be cancelled after
+  confirmation; the **Continue** button becomes clickable only after a 5 s countdown. After
+  confirmation a local op is queued (`<gameDir>/config/savesync/archive/<repoKey>.op.json`)
+  and a standalone worker JVM (`dev.savesync.archive.ArchiveWorkerMain`, log
+  `<gameDir>/logs/savesync-archive.log`) runs the pipeline: it validates that the save is
+  managed, clean and not behind/diverged from the remote; builds a **single root commit C**
+  whose tree is the managed snapshot plus `.github/workflows/savesync-archive.yml` and
+  `savesync-archive-seq.txt` (= seq + 1); uploads the objects through a temporary staging ref
+  `refs/savesync-archive/<runId>`; dispatches the `SaveSync Archive` workflow in the save
+  repository; waits for the GitHub Release whose tag is
+  `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>` (assets `<seq>-part-001.zip`, … and
+  `<seq>-SHA256SUMS.txt`); verifies that the release and its assets exist; **only then**
+  force-pushes C to the branch and resets the local save to C (seq file = seq + 1, worktree
+  clean). Any failure before that point leaves the remote `main` untouched. The target save
+  is blocked for the whole operation (`ArchiveBlockScreen`) and cannot be opened.
+- **Archive adoption on other devices.** Before the normal world-open gate, SaveSync compares
+  the save's local `savesync-archive-seq.txt` with the remote sequence. If the remote sequence
+  is newer, `ArchiveMismatchScreen` offers **Cancel** (no change) or **Overwrite local and
+  continue**: adoption clones the remote branch (`--depth 1`), validates that it is the
+  expected single-root commit and sequence, moves the old local save directory to
+  `<gameDir>/savesync-archive-backups/<saveName>-seq<localSeq>-<yyyyMMdd-HHmmss>` (a backup is
+  mandatory), and moves the clone into place. Until it completes the target stays blocked; a
+  failure restores the old save where possible. Archive operations themselves are resumable
+  after a timeout or process exit: per-step/per-chunk state is stored,
+  `[archive].chunkTimeoutSeconds` (default 1800 s) applies to each step/chunk only after the
+  game process exits, and re-running the worker skips already-completed chunks/steps by
+  checking the remote.
 - **In-game controls.** `/savesync` commands, Title Screen and Pause Menu buttons, a save
   manager (including a "background syncing (stage …)" marker and an empty-scan hint), the
   pending-push and helper-conflict screens, and a fully translated NeoForge Mods → Config
@@ -128,6 +158,16 @@ explicit choice: the world contents are visible to anyone who can access that re
   inherits the token through the environment variable name or token-file path passed to it —
   the token value is never placed on its command line. Tray notifications need an interactive
   desktop session; on a headless or tray-less system the helper logs instead and still pushes.
+- Archive & Reopen needs more than fetch/push access to the save repository. The token is
+  used by Git and by the archive worker's GitHub API calls (dispatch workflow, read runs,
+  verify the release/assets). Grant the save-repository token: **Contents: Read and write**
+  (force-push the single commit), **Actions: Read and write** (dispatch and poll the
+  `savesync-archive.yml` workflow), **Workflows: Read and write** (push commits that carry
+  `.github/workflows/savesync-archive.yml`) and **Metadata: Read**; these are sufficient —
+  do **not** grant Administration or Secrets. The repository must have Actions enabled and
+  the workflow installed on its default branch (Structure-1 `main` already carries it; the
+  template copy is `scripts/archive-workflow/savesync-archive.yml`). The workflow itself runs
+  with the repository's `GITHUB_TOKEN`; the personal token is never passed to it.
 
 ## Build and test
 
@@ -212,12 +252,14 @@ Mods → SaveSync → Config). The file never contains a token value.
 | `[helper] enabled` | `true` | Start the standalone helper after entering a managed world through the online gate |
 | `[helper] pollSeconds` | `15` | Helper poll interval for game-process exit (5–120 s) |
 | `[helper] timeoutSeconds` | `3600` | Total budget of one helper push from push start (60–86400 s); on expiry the current push is cancelled, the journal is marked `TIMED_OUT` and the helper exits; the next entry offers resume/cancel |
+| `[archive] enabled` | `true` | Enable Archive & Reopen. `false` makes `/savesync archive` report that it is disabled; in-progress archive/adopt operations are still recognised and still block entry |
+| `[archive] chunkTimeoutSeconds` | `1800` | Timeout per chunk/step of the archive worker **after the game process has exited** (60–7200 s); timeout keeps state for resumption |
 | `[storage] largeFileThresholdMiB` / `chunkSizeMiB` | `40` / `20` | Chunking threshold and maximum chunk size |
 | `[storage] pushBatchMiB` / `pushBatchMaxFiles` | `512` / `1500` | Batch limits for commit+push |
 | `[exclude] extraPatterns` | `[]` | Additional exclude patterns on top of the built-in managed excludes |
 | `[ui] showTitleScreenButton` / `showPauseMenuButton` | `true` / `true` | Client entry buttons |
 
-There are **30 configuration keys** in total. The exact sections are those written by
+There are **32 configuration keys** in total. The exact sections are those written by
 `SaveSyncConfig`; read the generated `config/savesync-common.toml` for the authoritative
 comments and current key names.
 
@@ -232,6 +274,12 @@ the log. While an external live helper is active for a save, manual `pull`/`push
 `init` for that save are refused (and retry-all skips it); wait for the helper or cancel it
 from the conflict screen. Continuing or cancelling an unfinished chunked push is done from the
 pending-push screen shown when opening that save — there is no separate command for it.
+`/savesync archive` is deliberately available only from inside a world that is **not** the
+target save; preparing an archive from a world keeps the target closed and blocked while the
+worker runs. An active archive/adopt operation takes precedence over the other screens in the
+gate (`ArchiveBlockScreen` → cancel-pending → live helper → unfinished journal → archive
+sequence check → normal sync gate). Archive/adopt confirmations cannot be cancelled after
+they are accepted.
 
 | Command | Purpose |
 | --- | --- |
@@ -241,6 +289,7 @@ pending-push screen shown when opening that save — there is no separate comman
 | `/savesync pull [save]` | Manually pull a managed save (only while its world is closed) |
 | `/savesync push [save]` | Manually commit and push a managed save (only while its world is closed) |
 | `/savesync retry [save]` | Push pending local commits left by an earlier failed push |
+| `/savesync archive <save>` (alias `archive-reopen`) | Archive & Reopen the target save: after confirmation, upload the snapshot to a GitHub Release and then force-push the single root commit over the branch history. Only from a world of a **different** save; target must be managed and have no active helper/journal/archive op; disabled by `[archive] enabled=false` |
 | `/savesync init [save]` | Managed-repository cleanup only: write/sync the managed exclude block, safely untrack already-tracked excluded paths (keeping the files on disk), and prepare the first commit for an existing managed repository. It never runs `git init` on an unmanaged folder and never changes remotes. |
 | `/savesync config` | Show the effective configuration |
 | `/savesync help` | Command help |
@@ -265,6 +314,17 @@ pending-push screen shown when opening that save — there is no separate comman
   (no network port); the push journal lives in `<save>/.git/savesync/push-journal.json` (no
   save content, no token, not part of the worktree). Tray notifications can include the save
   name and commit counts.
+- The archive worker receives only `--token-file <abs>` / `--token-env <name>` (never the
+  token value); op state under `<gameDir>/config/savesync/archive/`, worker logs, release
+  notes and tray text contain no token. The workflow runs with the repository `GITHUB_TOKEN`
+  (`contents: write`) — the personal token is not forwarded. Only `refs/savesync-archive/*`
+  is used for staging; the force push happens only after the release and its part assets
+  have been verified, and it replaces the branch history with the single root commit C. The
+  Release is the backup (tag points at C); other devices keep the replaced save in
+  `<gameDir>/savesync-archive-backups/`. Because `Mr-J-D-J/Structure-1` is public, its
+  Releases and assets (the archive zips) are public as well — do not archive saves that
+  contain real-world secrets. The archive zip excludes `.git/`, `.github/`,
+  `savesync-archive-seq.txt`, `voxy/`, logs, `session.lock` etc. (managed excludes).
 
 ## Configuration example
 
@@ -306,6 +366,10 @@ that uses the defaults explicitly (no token value belongs in this file):
     pollSeconds = 15
     timeoutSeconds = 3600
 
+[archive]
+    enabled = true
+    chunkTimeoutSeconds = 1800
+
 [storage]
     largeFileThresholdMiB = 40
     chunkSizeMiB = 20
@@ -341,12 +405,14 @@ Never put the token in `savesync-common.toml`, in a remote URL, or in the reposi
 | `src/main/java/dev/savesync/SaveSyncMod.java` | `@Mod("savesync")` entry point: config, runtime, commands |
 | `src/main/java/dev/savesync/core/` | Pure-Java sync core: Git wrapper, state machine, chunking, batching, allowlist policy, scanner |
 | `src/main/java/dev/savesync/helper/` | Standalone post-exit push helper: `PushHelperMain`, CLI options, journal/tracker, timeouts, local IPC, parent watch, token source, tray notifier |
+| `src/main/java/dev/savesync/archive/` | Archive & Reopen core: `ArchiveEngine` (single root commit C, staging chunks, workflow dispatch, release verification, force push, ADOPT backup/replace), `ArchiveStore`/`ArchiveOp` (op state and queue), `ArchiveRemote` (seq/main lookup), `ArchiveApi` (GitHub API), `ArchiveGit`, `ArchiveNaming`, `ArchiveWorkerMain`/`ArchiveWorkerOptions` |
 | `src/main/java/dev/savesync/mod/` | NeoForge integration: config, runtime, commands, token provider, scan roots, gate timing, helper launcher/conflict logic, pending-push planning |
-| `src/main/java/dev/savesync/client/` | Client UI: save manager, world-open gate and countdown, helper-conflict screen, pending-push screen, auto-push hooks |
+| `src/main/java/dev/savesync/client/` | Client UI: save manager, world-open gate and countdown, helper-conflict screen, pending-push screen, archive confirm / block / checking / mismatch screens and bridge, auto-push hooks |
 | `src/main/java/dev/savesync/mixin/` | Client Mixin that gates opening a managed world behind the pull |
 | `src/main/resources/` | `neoforge.mods.toml`, `savesync.mixins.json`, `en_us` / `zh_cn` language files |
 | `src/test/java/dev/savesync/` | JUnit 5 smoke and independent acceptance tests |
 | `scripts/` | Acceptance and E2E helper scripts (not shipped in the JAR) |
+| `scripts/archive-workflow/savesync-archive.yml` | Template of the archive workflow that lives in the save repository's `.github/workflows/` (it is intentionally not placed under this repo's `.github/workflows/`) |
 | `tools/init-mirrors.gradle` | Local-only Maven mirror rewrite (not used in CI) |
 | `docs/` | Architecture, contract, event timing, test plan and sanitized evidence logs |
 | `docs/logs/` | Sanitized build/test logs |
@@ -399,16 +465,57 @@ FML 4.x on 1.21.1 requires, plus the `[[mixins]]` block pointing at `savesync.mi
 - The save repository is public: anyone who can access `Mr-J-D-J/Structure-1` can read the
   world contents, and GitHub applies its repository size and push limits. There is no
   encryption or access control provided by SaveSync itself.
-- The D-drive original instance/save has **not** been adapted; the recorded work uses the
-  `-test` instance and the E-drive save copy. The mod's real-GitHub HTTPS fetch/push has not
-  been verified end-to-end with the final JAR; local bare remotes and token-redaction tests
-  stand in for it (the external seeder pushed Structure-1 successfully — see
-  `docs/SAVE-REPO-IMPORT.md`).
+- **Archive & Reopen boundaries.** Archiving needs GitHub Actions and the installed
+  `savesync-archive.yml` workflow in the save repository, a token with the scopes listed
+  above and network access to GitHub's API. The pre-force-push failure paths are designed to
+  leave remote `main` untouched; once the force push has happened the old branch history is
+  replaced by the single root commit C (the Release is the backup). Already-pushed archive
+  Releases and tags are not rolled back. Multi-GB archives are split by the workflow into
+  parts below 2 GiB (default 1800 MiB) and take correspondingly long to create/upload;
+  GitHub Release asset limits and the save repository's size/retention limits apply. The
+  ADOPT path never merges: it replaces the local save with the remote single-root snapshot
+  after keeping a timestamped backup of the old local directory. A real (non-mock) GitHub
+  Actions/Release/force-push run is a live-repository operation and must be done in
+  coordination with the repository owner; see `docs/ARCHIVE-WORKFLOW-NOTES.md`,
+  `docs/ARCHIVE-TEST-REPORT.md` and `docs/E2E-REPORT.md` for exactly what was exercised.
+- The D-drive original instance/save was adapted on 2026-12-30 (independent backup, `.git`
+  and metadata files copied/merged; see `docs/DEPLOYMENT.md` and the D-adapt report in
+  `test-logs/d-adapt/`); the E-drive copy and `-test` instance remain the experiment
+  fixtures. The mod's real-GitHub HTTPS fetch/push has not been verified end-to-end with the
+  final JAR; local bare remotes and token-redaction tests stand in for it (external seeder
+  pushes to Structure-1 succeeded — see `docs/SAVE-REPO-IMPORT.md`).
 
 ## Verification status
 
 What the recorded evidence in `docs/logs/` and `test-logs/` covers, and what it does not:
 
+- **T15–T21 Archive & Reopen release (2026-12-30)** — the final clean build
+  (`clean build --no-build-cache`, 8m 31s) ran **222 tests in 38 suites: 222 passed, 0 failed,
+  0 errors, 0 skipped** (acceptance 73 = old 51 + archive 22; core 39 = old 23 + archive 16;
+  helper 20; mod 88 = old 63 + archive 24 + SyncSettings 8; Smoke 2) and produced
+  `savesync-0.1.0.jar` (527,719 bytes, SHA-256
+  `acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d`; the 21:14:47 candidate
+  and the 21:27:18 clean-build jar are byte-identical). Archive evidence:
+  `docs/ARCHIVE-TEST-REPORT.md` (independent acceptance 22/22 + jar-level CLI),
+  `docs/ARCHIVE-WORKFLOW-NOTES.md` (workflow mock 54 assertions + real Actions runs),
+  `docs/ARCHIVE-CORE-NOTES.md`, core worker harness 9/9 scenarios / 140 checks
+  (`test-logs/archive/run-20261230-205731/`), mod 88/88 and T16 harness 49/49; totals and
+  paths are in the newest section of `docs/logs/build-release.log`.
+- **Archive & Reopen real-GitHub E2E** — `docs/E2E-REPORT.md` §16: on candidate `ACD654C0` the
+  worker CLI path was exercised against real Structure-1 Actions/Releases: a real ARCHIVE run
+  completed (Actions run → multi-part Release + SHA256SUMS → verified → force push to the
+  **non-main test branch `archive-e2e`** → local reset → COMPLETED; Structure-1 `main` stayed at
+  `384914aa…`), and a real ADOPT CLI run passed (old local save backed up and replaced by the
+  remote single-root snapshot). The workflow v3 template is
+  `scripts/archive-workflow/savesync-archive.yml` (49,120 bytes, SHA-256 `a8e74d6d…`); the mod
+  repository's `.github/workflows/` contains only `build.yml`. **Not yet executed on the final
+  jar: the in-game UI path** (`/savesync archive` command input, 5 s Continue countdown,
+  ArchiveBlock/Checking/Mismatch screens, tray-bubble visuals) — the desktop was locked; those
+  behaviours are covered by pure-logic tests (G-05 / mod archive unit tests), the mock-API
+  worker acceptance and the real CLI path. Real archive runs inside the game client remain to
+  be verified after unlock. Worker TLS on Windows needed
+  `-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT`; the mod now adds it only on Windows for the
+  worker JVM.
 - **Automated JUnit suite** — run by `gradlew build`. The 2026-12-30 T9–T14 release clean build
   (`clean build --no-build-cache`, 7m 18s) ran **159 tests in 28 suites: 159 passed, 0 failed,
   0 errors, 0 skipped** (acceptance 51, core 23, helper 20, mod 63, Smoke 2) and produced
@@ -441,8 +548,9 @@ What the recorded evidence in `docs/logs/` and `test-logs/` covers, and what it 
   `docs/E2E-REPORT.md` and `docs/MOD-NOTES.md`; local bare-remote tests do not replace that
   end-to-end check.
 - **Not yet verified**: dedicated-server operation, full fixture suite on non-Windows
-  platforms, very large repositories near GitHub's size limits, the D-drive original save, and
-  concurrent writers (unsupported by design).
+  platforms, very large repositories near GitHub's size limits, the D-drive formal instance's
+  in-game archive flow (D was adapted and installed on 2026-12-30), multi-GB real archives,
+  and concurrent writers (unsupported by design).
 
 ## License
 

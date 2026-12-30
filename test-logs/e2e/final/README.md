@@ -54,3 +54,11 @@ updated: 2026-12-30 13:30 +08:00
 ## 六、安全收尾（18:36）
 锁屏持续未解锁，最终发布完成后按 lead 指示收尾：仅强杀测试 helper 11204→游戏 21968；移除 slow hook；假 token 无；managedRemotes=本地 bare；SyncE2E reset+clean 至 7d786a56 clean；helper state 归档后清理（helper log 保留）；仅剩 Gradle daemon（非游戏/helper）；E free ~846MB。**最终 jar C88F1EC6 的慢推取消实机复测=BLOCKED/未执行（现场已安全清理）**；见报告 §15.8、NEW-C88F1EC6-cleanup.txt、NEW-C88F1EC6-final-status.json。
 
+
+## 七、归档重开（T19，2026-12-30 晚；报告 §16）
+- **最终 jar ACD654C0**（527,719B；clean build 21:27:18 与候选字节一致；222/222 tests，38 suites；含 ArchiveLauncher Windows TLS arg）；真实 Structure-1 非 main 分支 archive-e2e（v3 workflow blob b8b924dc…；root seq0 tip 8a73483…）——**CLI worker 真实验证 PASS**：run 52757949599 success；C=adf4db23…；tag 0-adf4db23…-SaveSync-2026-12-30-21.15；release 503958906（0-part-001.zip 1,951,189B + 0-SHA256SUMS.txt 81B；SHA 校验/zip 23 文件/排除违规 0）；archive-e2e=C；main 384914a 未变；本地 HEAD=C/seq1/clean/root 单提交；worker RELEASE_READY→FORCE_PUSH→FINALIZE→COMPLETED→NOTIFY trayShown=true→DONE。workflow-h 独立 48/48 核对 PASS。
+- **真实 ADOPT CLI PASS**：ArchiveOldLocal 旧 bc9f08af/seq0 → 备份 ArchiveOldLocal-seq0-20261230-212314（78 files、.git、HEAD/旧 marker hash 与快照一致）→ 新 HEAD=C/seq1/clean；tmp 空；op COMPLETED/SWAPPED；NOTIFY trayShown=true。
+- **run1 失败（workflow v2 bug）**：run 52755356828；draft release id 无法解析；worker 正确 FAILED+清理 staging/半成品 release、本地/远端未改、trayShown=true。workflow-h v3 修复后 run2 成功。
+- **UI 实机未执行（BLOCKED by lock screen）**：/savesync archive、5s 确认、Block 屏、Mismatch/ADOPT 屏、进入重开存档均未做（桌面 LockApp 20:39–21:26+）。
+- 证据：T19-archive-* 文件；原始 runs/archive-e2e/{run1-failed-state,run-52755356828-logs,run2-cli-archive,run3-cli-adopt}；详见 §16.8。
+

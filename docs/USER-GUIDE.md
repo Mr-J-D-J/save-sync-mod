@@ -14,16 +14,17 @@
 6. [退出后：helper 与托盘通知](#退出后helper-与托盘通知)
 7. [后台推送期间再次进入同一存档：冲突保护](#后台推送期间再次进入同一存档冲突保护)
 8. [分片推送未完成与上次取消尚未完成（journal）](#分片推送未完成与上次取消尚未完成journal)
-9. [门禁确认界面的三种选择](#门禁确认界面的三种选择)
-10. [第一次同步：完整走一遍](#第一次同步完整走一遍)
-11. [首次在新设备上拿到存档](#首次在新设备上拿到存档)
-12. [两台设备轮流玩](#两台设备轮流玩)
-13. [遇到这些状态怎么办](#遇到这些状态怎么办)
-14. [命令速查与示例](#命令速查与示例)
-15. [常用配置调整](#常用配置调整)
-16. [日志：怎么确认成功/失败](#日志怎么确认成功失败)
-17. [断网、锁屏、强退与超时](#断网锁屏强退与超时)
-18. [FAQ](#faq)
+9. [归档重开（Archive & Reopen）](#归档重开archive--reopen)
+10. [门禁确认界面的三种选择](#门禁确认界面的三种选择)
+11. [第一次同步：完整走一遍](#第一次同步完整走一遍)
+12. [首次在新设备上拿到存档](#首次在新设备上拿到存档)
+13. [两台设备轮流玩](#两台设备轮流玩)
+14. [遇到这些状态怎么办](#遇到这些状态怎么办)
+15. [命令速查与示例](#命令速查与示例)
+16. [常用配置调整](#常用配置调整)
+17. [日志：怎么确认成功/失败](#日志怎么确认成功失败)
+18. [断网、锁屏、强退与超时](#断网锁屏强退与超时)
+19. [FAQ](#faq)
 
 ---
 
@@ -73,6 +74,7 @@
 - [ ] 启动后 `logs/savesync.log` 有 `启动扫描完成：共 N 个存档：受管 …`，其中目标存档计入受管；或世界内 `/savesync list` 显示「受管」。
 - [ ] 标题界面左下角出现「SaveSync 存档同步」按钮。
 - [ ] （用 helper 的话）当前 JVM 的 Java 目录（`java.home\bin`）下有 `javaw.exe` 或 `java.exe`；桌面是交互式会话（托盘通知需要）；`logs/savesync-helper.log` 在进入受管世界后出现 `STAGE=WAIT` 与 `traySupported=…`。
+- [ ] （想用**归档重开**的话）token 具备 `Contents: Read and write`、`Actions: Read and write`、`Workflows: Read and write`、`Metadata: Read`；仓库 Actions 已启用、Workflow permissions = Read and write、`main` 没有禁止 force-push 的保护；默认分支含 `.github/workflows/savesync-archive.yml`；配置有 `[archive] enabled = true`、`chunkTimeoutSeconds = 1800`（默认）。详见[归档重开](#归档重开archive--reopen)。
 
 如果标题界面没有按钮：先看 `logs/latest.log` 是否加载了模组，再看 `enabled` 与 `ui.showTitleScreenButton`；也可在游戏内用 `/savesync config` 查生效配置。
 
@@ -289,6 +291,160 @@ SaveSync 在打开受管世界前，**先检查该存档的 helper 状态**（�
 
 ---
 
+## 归档重开（Archive & Reopen）
+
+**一句话**：把一个受管存档的当前快照打包成 GitHub Release 的多个 zip 附件（单个 release 多个 ≤2 GiB 附件，可超过仓库/单文件限制），然后把存档仓历史重写成**一个没有父提交的单提交 C** 并强推；其他设备看到归档序号变大时，可选择「强行覆盖本地并继续」（自动备份旧存档）或「取消」。**这是重写历史的不可逆操作**，只在确实需要时用（例如仓库历史/体积过大、想“归档旧历史、从当前快照重新开始”）。
+
+> 设计契约见 [ARCHIVE-REOPEN.md](ARCHIVE-REOPEN.md)；Workflow 细节见 [ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)；权限与安全见 [SECURITY.md](SECURITY.md)；部署/仓库设置见 [DEPLOYMENT.md](DEPLOYMENT.md)。**真实运行/验证状态以最新 TEST-REPORT、ARCHIVE-TEST-REPORT、E2E-REPORT 与 `build-release.log` 为准**——本节的自动/实机验证范围见文末「验证状态」。
+
+### 先想清楚：它会改变什么
+
+- **远端 `main` 历史被重写**：旧历史不再在 `main` 上（不保留 backup 分支）；归档 zip 是恢复手段，Release tag 指向单提交 C。旧本地历史在重开后也不再是 `main`。
+- **其他设备**下次点这个存档时，SaveSync 会检测到 remote 归档序号更高 → 提示「强行覆盖本地并继续」或「取消」；强行覆盖会**自动备份**旧存档到 `<gameDir>/savesync-archive-backups/`，确认后不可取消。
+- **公开存档仓（Structure-1）的 Release、tag、附件 zip 与仓库内容一样公开可下载**（zip 就是存档快照）；归档前请确认可接受。
+- 需要 token 具备 Actions/Workflows 与 Contents 写权限、仓库 Actions 已启用、Workflow permissions=Read and write、`main` 没有禁止 force-push 的保护；详见下文「权限与仓库设置」与 SECURITY。
+- **确认后不能取消**；中途失败/超时/退出游戏后由后台 worker 续跑/重试；目标存档在整个归档完成前被挡住不能进入。
+
+### 前置条件（命令前）
+
+1. 目标必须是**受管**存档（origin 在 allowlist 且非 PUSH_BLOCKED），且**不是当前打开的世界**——命令只能在**别的世界内**输入；对当前世界执行会得到红字「不能在要归档重开的存档内执行…」。
+2. 目标当前**没有活跃 helper、没有未完成 push journal、没有进行中的 archive op**（否则聊天栏报错，不开窗）。
+3. 目标**工作区必须 clean**（无未提交改动；归档不会自动 stash/commit）；**本地不能落后/分叉**（远端 `main` 必须是本地 `HEAD` 的祖先；本地 ahead 允许——归档会包含本地新提交）。不满足时 worker 在 `PREPARING` 阶段 `FAILED` 并提示先同步/提交，**无远端副作用**。
+4. 远端默认分支已包含 `.github/workflows/savesync-archive.yml`（Structure-1 已预置；其他仓库/新设备见 DEPLOYMENT）；否则 workflow 无法派发 → `FAILED`（不改 main）。
+5. `[archive].enabled=true`（默认）。设为 `false` 时**命令提示禁用**；门禁仍识别活跃归档 op 并挡住；但不再发起远端 seq 预检/不提示 ADOPT（已有活跃 op 仍挡到终态）。
+
+### 命令与 5 秒确认窗
+
+- 命令：`/savesync archive <存档名>`（别名 `/savesync archive-reopen <存档名>`；存档选择器同其他命令：名称 / `list` 序号 / 完整路径）。只能在世界内输入，目标不能是当前世界。典型做法：进入**另一个世界**（或临时开一个无关的世界）后执行，对目标存档归档；执行后可退出游戏让 worker 在后台继续。
+- 命令校验顺序与**聊天栏红字原文**（任一不过：不开窗、不写文件、不做修改）：`[archive].enabled=false` →「归档重开已在配置中禁用（[archive].enabled=false）；如需使用请先在配置中开启。」；非世界内 →「归档重开只能在打开某个存档的世界内执行：请先进入一个【不是归档目标】的存档世界，再输入 /savesync archive <存档名>。」；缺目标 →「缺少目标存档名。用法：/savesync archive <存档名>…」；找不到 →「找不到存档「X」：请检查存档名（或先用 /savesync list 查看受管存档）…」；未受管 →「存档「X」未受管（origin 不在 managedRemotes、或被 pushBlockedRemotes 禁写、或无 .git），不能归档重开。」；目标是当前世界 →「不能在要归档重开的存档内执行：目标「X」正是当前打开的世界（当前世界名）。请先退出该存档，进入另一个存档的世界后再执行 /savesync archive X。」；已有活跃归档 op →「存档「X」已在归档重开中（存在未结束的归档/覆盖操作）；请等待其完成（或失败/取消终态）后再试。」；有活跃 helper →「存档「X」有后台同步 helper 正在处理；为避免读写冲突，请等待其结束或先在存档列表取消后台推送，再归档重开。」；有未完成 journal →「存档「X」有未完成的分片推送记录；请先进入该存档处理“继续推送/取消推送”，再归档重开。」
+- 命令通过检查后弹出**确认窗**（窗口标题 `SaveSync · 归档重开确认`，主标题 `归档重开确认（ARCHIVE）`），显示：`目标存档：X`；`当前本地归档序号：N　→　本次分配 seq=N（新单提交内的 savesync-archive-seq.txt 写入 N+1）`；`预计 tag：<seq>-<C_sha>-<git user.name>-<yyyy-MM-dd-HH.mm>`（附注：`<C_sha>` 由 worker 构造单提交 C 后确定；时间为发起时本机本地时间；实际 tag 以 worker 为准）；**两阶段流程**：① 归档——构造无父单提交 C（当前存档快照 + workflow + seq），分片上传到临时 ref，触发 GitHub Actions 生成 Release（多个 ≤2 GiB 附件 + SHA256SUMS）；只有 Release 成功产出后才进入下一步；本阶段失败/超时不会改动远端，也不会重置本地；② 重开——确认 Release 就绪后，用单提交 C 强制推送覆盖 `origin/<branch>`（`FORCE_PUSHING`，不可取消），随后把本地 `main` 重置到 C 并校验工作区一致；旧历史不再保留在 `main`（归档 Release 即备份）。
+- **重要提示**（确认窗原文要点）：确认后【不可取消】；归档/覆盖期间该存档被门禁锁定，**不能进入，也不会启动后台推送 helper**；worker 是独立进程——游戏退出/被杀后会继续，若 worker 中断/超时，重启游戏或再次操作会自动续跑（state 幂等恢复）；要求本地工作区 clean（有未提交改动会失败并提示先同步）、本地不能落后/分叉于远端、目标不能是当前打开的世界；其他设备下次进入会看到“远程已归档重开”，可选择取消或强行覆盖本地（旧存档自动备份到 saves 外）；点「取消」或 Esc 不会做任何修改。
+- 按钮：**「取消」**（或 Esc）——什么都不做，直接返回游戏；**「继续」**——**从确认窗打开起算需等待 5 秒**（防误触）：等待时按钮显示「继续（N 秒）」并禁用，提示「请先阅读以上说明：「继续」按钮还需等待 N 秒才可点击（防止误触）。」；5 秒后按钮变为「继续」，提示「已可点击「继续」；确认后将立即开始，且没有取消入口。」。倒计时不因重绘/失焦重置；重开窗口重新计 5 秒。
+- 点「继续」后：写 op（`QUEUED`，预留 seq）→ 启动后台 worker → 聊天栏 INFO `[X] 归档重开已开始（ARCHIVE，seq=<seq>）：…后台将先发布 Release，成功后才强推单提交；期间该存档不可进入、确认后不可取消；游戏退出后可续跑；日志：<gameDir>/logs/savesync-archive.log`；**确认后不可取消**。失败时：入队失败 → 界面红字标题「归档重开未能开始」+「重试」/「关闭」+ 聊天 ERROR；已入队但 worker 未启动 → 标题「归档任务已入队，但后台 worker 未启动」+「重试启动 worker」/「关闭」（不重复入队；目标仍被 Block）。
+### 后台 worker：怎么跑、在哪里看
+
+- 独立 JVM：`dev.savesync.archive.ArchiveWorkerMain`（由 `ArchiveLauncher.ensureWorker` 在确认归档/覆盖或游戏启动扫描到非终态 op 时启动；轻量 JVM `-Xms16m -Xmx96m -XX:MaxMetaspaceSize=96m -XX:CompressedClassSpaceSize=32m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8`；detach、不 waitFor；**不占游戏线程/不阻塞渲染**）。worker 日志：`<gameDir>/logs/savesync-archive.log`；操作状态目录：`<gameDir>/config/savesync/archive/`。
+- **存档列表（`SaveSyncScreen`）**：归档 op 活跃时行内显示 `· 归档重开中（<阶段>）` 或 `· 正在覆盖本地（<阶段>）`；选中提示“此存档归档重开中（…）：不可进入、不可打断；请等待归档/覆盖完成（或失败）后再点击该存档。”；手动拉取/推送/重试/初始化按钮禁用；`/savesync pull|push|retry|init` 红字拒绝「存档「X」正在归档重开（<mode>，阶段：<phase>）；归档/覆盖期间不可进入、不可打断，暂不能执行 <op>。请等待其完成（COMPLETED）或失败（FAILED）后再试。」；启动补推/退出自动推送/启动 helper 遇活跃 op 会跳过该存档。
+- 状态文件：每存档一个 `<repoKey>.op.json`（`repoKey` 复用 helper 规则：仓库绝对路径规范化后的 SHA-256 前 16 位 hex；终态 op 保留不删）；`worker.lock`（纯文本 `pid`/`startedAtMs` 两行）保证同一时间只有一个 worker——抢不到锁的 worker 短暂重试（约 6 秒）后退出；队列扫描 stateDir 下**非终态 op**，按 `createdAtMs` 升序**单进程串行**处理；无待办即退出。多个目标排队时逐个完成。
+- **游戏进程存活时**：worker 的每一步**不设超时**（上限约 24 小时；可慢慢跑）。**游戏进程退出后**（或测试用 `--no-parent-wait`）：从下一个分片/步骤/轮询开始，每步**单独**重置超时 = `--timeout-seconds`（= `[archive].chunkTimeoutSeconds`，默认 **1800 秒** = 30 分钟，范围 **60–7200**）。超时只是**保存 state（保持 active 原 phase）后退出**（**不发失败结论、不改 main**）；下次启动游戏/后续 worker 自动从 state 续跑。
+- **续跑时机**：确认归档/覆盖时立即启动；**游戏启动时 `SaveSyncRuntime.start()` 发现 `ArchiveStore.listActive(gameDir)` 非空会自动 `ensureWorker`**（先查 `workerAlive`/`worker.lock`：已有活 worker 直接复用不重复 spawn）；所有目标共用队列。强杀/崩溃/关机后，**重新启动游戏**即可续。启动补推/退出自动推送/启动 helper 遇到活跃 archive op 也会跳过该存档。
+- 说明：worker 依赖游戏进程拉起与 token 来源（`--token-file`/`--token-env`）；**游戏完全关闭后没有常驻守护进程**——下次启动游戏才续；用 token 文件最稳（环境变量在游戏退出后可能不再可用）。归档/覆盖进行中目标会被门禁挡住，不能进入。**core 侧只提供 worker/锁/队列，不负责在游戏启动时自动拉起**——由 mod 的 `ArchiveLauncher.ensureWorker` 负责（确认/覆盖时与启动扫描到非终态 op 时）。
+- **worker 参数（排障/高级；一般无需手改）**：正式由 `ArchiveLauncher` 传入 `--game-dir <abs> --parent-pid <pid> --timeout-seconds <N> --token-file <abs> --token-env <NAME> --tray true --workflow savesync-archive.yml --branch <目标分支> --dispatch-ref main --allowed-remote <managedRemote>…`（+ 可选 `--push-blocked-remote`/`--allow-public-remote-sync`）；测试/演练另有 `--api-base <url>`（默认 `https://api.github.com`）、`--owner`/`--repo`、`--part-mib`、`--chunk-bytes`、`--poll-ms`、`--tray false`、`--no-parent-wait`、`--log-file`、`--dwell-seconds`。`--branch` 可非 main（如测试分支 `archive-e2e`），`--dispatch-ref` 默认 `main`（workflow 文件所在默认分支）；token 仅经 `--token-file`/环境变量，不进 argv 输出/日志/state。
+- **阶段**（`op.phase`；`ArchiveBlockScreen` 显示中文标签）：`QUEUED` 排队等待 → `PREPARING` 准备归档快照 → `UPLOADING_CHUNKS` 上传归档分片 → `DISPATCHED` 已触发 Release 工作流 → `WAITING_RELEASE` 等待 Release 产出 → `RELEASE_READY` Release 已就绪 → `FORCE_PUSHING` 强制推送单提交 → `FINALIZING` 完成收尾 → **`COMPLETED`**；失败 **`FAILED`**；确认前取消/未开始 **`CANCELLED`**。除终态（`COMPLETED`/`FAILED`/`CANCELLED`）外都算 **active**：目标被挡、不可打断；只有终态后才可再进（`FAILED` 后可重新执行命令再归档）。
+
+### 两阶段到底做了什么
+
+**阶段 A：构造并发布归档（不改 main）**
+
+1. **构造单提交 C（`PREPARING`）**：worker 取目标存档当前快照，用 git plumbing（临时 index / `write-tree` / `commit-tree`）构造一个**无父提交（root/orphan）**的 commit **C**：tree = 当前受管工作树文件 + 保留的 `.github/workflows/savesync-archive.yml` + `savesync-archive-seq.txt`（内容 = `seq+1`），不含 `.git`。C 的 SHA 在发布前已知；tag、Release、最终 `main` 都指向同一个 C。不 checkout 旧历史到工作区。
+   - **归档 zip 内容 = C 的受管快照**，但**排除** `.git/`、`.github/`、`savesync-archive-seq.txt`（控制/工具元数据）；`voxy/`、`logs/`、`session.lock`、`crash-reports/` 等仍沿用受管排除规则**不进 zip**；zip 是**仓库快照**（含 `.gitignore`、`.sync-chunks` 等受管文件，**不是** git bundle、解压出来没有 `.git`）。
+   - **归档序号文件** `savesync-archive-seq.txt`（存档根目录、受管/随提交）：十进制非负整数，默认 **0**（缺失/非法按 0 读）。本次用**旧序号 `seq`** 作 tag 与 zip 前缀；成功后 C 内该文件写 `seq+1`，本地工作区也变为 `seq+1`。**失败/取消：不改变本地根目录 seq 文件、不改变远端 main、C 不发布**；失败可能留**空号**（下次分配 `max(根目录值, 上次失败预留值)`；成功即 +1）。
+2. **上传分片对象（`UPLOADING_CHUNKS`）**：在临时 ref `refs/savesync-archive/<runId>` 上分片推送 C 的快照对象——分片提交链（每片一个临时 commit，父=上一片；每片含前 i 片的累计树；**分片字节默认 256 MiB** `--chunk-bytes`；每片独立 push，成功即持久化该片 commit SHA/状态；最后把 C 推到该临时 ref）。超时/被杀后重跑：先 `git ls-remote origin <stagingRef>`——远端已是 C → 跳过；是某片 commit → 从下一片续；未知 → 从 0 重推（**仅临时 ref 用 force**，不动 main）。**不改 main**。
+3. **派发 Actions、等 Release（`DISPATCHED` / `WAITING_RELEASE`）**：调用 GitHub API `POST /repos/{owner}/{repo}/actions/workflows/savesync-archive.yml/dispatches`（`ref`=默认分支；inputs：`target_sha`=C、`source_ref`=临时 ref、`archive_seq`=seq、`tag_name`、`requester`=原始 `git config user.name`、`part_mib` 默认 1800（仅测试可调）、`run_id`）。先按 `display_title == "SaveSync Archive <tag>"` 查询是否已有同名 run → 有则复用、不重复派发；轮询 run 状态（约 5 秒一次）；成功后 `GET releases/tags/<tag>` 确认 Release 存在并至少含 1 个 `<seq>-part-` 附件，保存 `releaseId`/`releaseUrl`。
+   - **工作流（`.github/workflows/savesync-archive.yml`）**：`name: SaveSync Archive`、`run-name: SaveSync Archive <tag>`、仅 `workflow_dispatch`、`permissions: { contents: write }`、`runs-on: ubuntu-latest`、`timeout-minutes: 120`、同名 tag 串行（concurrency，不取消进行中的）。步骤：校验输入（`target_sha` 40 位小写 hex、`source_ref` 以 `refs/savesync-archive/` 开头且指向 target、`archive_seq` 十进制、`tag_name` 必须匹配 `[test-<id>-]<seq>-<sha40>-<user>-<yyyy-MM-dd-HH.mm>` 且 seq/sha 与输入一致、user 1–40 字符、总长 <100、git 合法；`requester` 可选；`part_mib` 默认 1800、范围 1–1999）→ `git fetch --no-tags origin "$SOURCE_REF"` + `git checkout --detach "$TARGET_SHA"`、验证 `HEAD==target`、clean、**target 必须是 root commit（无父）**、C 必须含 `.github/workflows/savesync-archive.yml` 与 `savesync-archive-seq.txt`（值 == archive_seq+1）→ `git archive --format=zip HEAD -- . ':(exclude).github' ':(exclude)savesync-archive-seq.txt'`（`.git` 不被收录；voxy/日志等不在 C）→ `unzip -tq` 完整性 + 逐文件数核对（zip 条目 == tree 文件数 − 被排除的 `.github/` 与 seq）→ `split -b <part_mib>MiB --numeric-suffixes=1 -a 3 --additional-suffix=.zip` → `<seq>-part-001.zip`… → `<seq>-SHA256SUMS.txt`（`sha256sum` 标准格式：`<64hex>␠␠<相对文件名>`，仅列分片）→ 校验每片 `0 < size < 2,147,483,648` 且 ≤ part_mib、片数 ≤999（+ SHA256SUMS = ≤1000 assets）、`cat` 重组 SHA-256 == 合并前 archive SHA-256 → 检查 tag 不存在且 releases 列表（含 draft）无同名（否则任何远端副作用之前失败）→ **发布流程（v3）**：`RELEASE_ARMED=1` 后先用 API `POST /repos/{owner}/{repo}/git/refs` 创建 **`refs/tags/<tag>` → C**（校验返回 ref/object.sha）→ `POST /repos/{owner}/{repo}/releases` 创建 **draft**（tag_name=tag、target_commitish=C、name=`SaveSync Archive <tag>`、body=notes、draft=true）并**直接从响应取 release id**（不再按 tag 查 draft——v2 的失败原因）→ 用 **python3** 流式上传（`uploads.github.com/repos/<owner>/<repo>/releases/<id>/assets?name=…`，先 parts 后 SHA256SUMS，失败重试 4 次）→ `GET /releases/<id>/assets` 逐个核对 name/size/state=uploaded/digest==`sha256:`+SHA256SUMS → `PATCH /releases/<id> {draft:false}` 发布 → `GET /releases/tags/<tag>` 核对 + `ls-remote refs/tags/<tag>`==C → 打印 `SAVESYNC_ARCHIVE_SUMMARY_BEGIN {json} … END` 摘要。**失败清理**：输入/校验阶段失败=无远端副作用；进入发布阶段前 arm，step 的 EXIT/INT/TERM trap + 末尾 `always()` fallback：删除同名 release（含 draft，按 id）、**仅当远端 tag 指向 target_sha 才删除 tag**（避免误删他人 tag）、复查并打印 `cleanup verified: no release and no tag remain for '<tag>'` 或 `::warning::cleanup incomplete`；不删临时 ref（worker 负责）。**同名陈旧 draft/tag 会让后续同名归档被拒**（需手动清理）。详见 [ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md)。
+   - 失败（run `failure`/`cancelled`/`timed_out`，或 Release 不存在/无附件）→ 清理临时 ref（及力所能及的半成品 release）→ **`FAILED`**，托盘/日志「归档重开失败：<原因>；未改动 main」——**绝不进入强推阶段**。
+
+**阶段 B：单提交强推（`RELEASE_READY` → `FORCE_PUSHING` → `FINALIZING` → `COMPLETED`）**
+
+4. Release 确认就绪后，`git push --force origin C:refs/heads/<branch>` 把 C 强推到 `main`（C 已在临时 ref 上、对象已齐）。成功后本地 `reset --hard C`（仅目标存档；此时目标被挡、无活跃 helper、未打开世界），然后 best-effort 删除临时 ref。
+   - 此阶段**不可取消、无用户可见取消入口**；父进程死后的超时/被杀按上述重试；重试前先 `ls-remote origin refs/heads/<branch>`：若已是 C → 视为成功跳过；否则重推。任何步骤失败且重试仍失败 → 保持 active/记录，**不宣称完成**；目标继续被挡，重启自动续。
+5. 收尾校验：本地 `HEAD == C`、`seq` 文件 = `seq+1`、工作区 clean → 写 `COMPLETED` → 托盘通知成功 → worker 继续队列/退出。之后目标可进入（remote seq == local seq → 正常门禁，应 `UP_TO_DATE_CLEAN`）。
+6. 重开成功后：本地 `main`=C、工作区=C（`savesync-archive-seq.txt`=`seq+1`）；旧本地历史不再在 `main`；不保留远端 backup 分支。**归档 tag 指向 C**（`git ls-remote --tags` 可查）。
+
+### 归档后怎么恢复（合并 zip → 存档）
+
+Release 附件（同一个 release）：`<seq>-part-001.zip`、`<seq>-part-002.zip`、…、`<seq>-SHA256SUMS.txt`。**这是仓库快照 zip，不是 git 仓库**：解压出来就是一个存档目录（含 `.gitignore`、`.sync-chunks` 等；**没有 `.git`、没有 `.github`、没有 seq 文件、没有 `voxy/`**）。Release 标题 `SaveSync Archive <tag>`，notes 标题 `# SaveSync 归档快照 · <tag>`，含归档信息表（tag、archive_seq（C 内 seq=seq+1）、target_sha、requester、UTC 创建时间、repo、part_mib、分片数、合并后 zip 大小/SHA-256、run URL）、附件表（每片文件名/字节/MiB/SHA-256）与恢复步骤。`<seq>-SHA256SUMS.txt` 是 `sha256sum` 标准格式（`<64hex>␠␠<相对文件名>`，仅列分片），可在包含这些分片的目录里 `sha256sum -c <seq>-SHA256SUMS.txt`。
+
+1. 在 Release 页下载**所有** `part-*.zip` 与 `<seq>-SHA256SUMS.txt` 到同一目录（保持原文件名/编号）。
+2. **合并**（按编号顺序全部列出）：
+   - Windows 命令提示符（cmd）：`copy /b 0-part-001.zip+0-part-002.zip+0-part-003.zip save.zip`（示例为 3 片；把实际所有分片都列上）。
+   - Git Bash / Linux / macOS：`cat 0-part-001.zip 0-part-002.zip 0-part-003.zip > save.zip`。
+3. **校验**（建议）：Git Bash/Linux `sha256sum -c 0-SHA256SUMS.txt`；Windows 可用 `certutil -hashfile 0-part-001.zip SHA256` 对照 `SHA256SUMS` 中每片的值。
+4. **解压**：`unzip save.zip -d <临时目录>`（或用 7-Zip；注意中文路径/UTF-8；合并后的 zip 是普通 zip）。
+5. **放入存档**：把解压出的内容放到 `<游戏目录>/saves/<存档名>/`（先备份现有目录；确保 `level.dat` 在存档根目录；若解压多了一层顶层文件夹，取里面那层）。这是离线恢复；正常多人轮玩/其他设备推荐用下面的 ADOPT，不必手工。
+6. **voxy**：`voxy/` 被永久排除、不在 zip；按原规则由游戏重建，或从你本地的副本拷回 `voxy/`（本地运行文件 `logs/`、`session.lock`、`crash-reports/` 等也不在 zip，游戏会重建）。
+7. **手工恢复出来的目录没有 `.git`**：它不是受管工作副本；要用 SaveSync 同步，请按 DEPLOYMENT 的导入步骤重新初始化/接入，或直接使用 SaveSync 的 ADOPT 流程让设备自动 clone 新单提交。
+
+### 其他设备：remote seq 更高 → 覆盖本地或取消（ADOPT）
+
+- 门禁预检（`ArchiveGatePolicy`）：在活跃 op / journal / helper 检查之后、正常同步门禁之前，若 `[archive].enabled=true` 且原门禁会运行（`enabled && autoPull`），后台只读预检 `ArchiveRemote.read(repo, branch, tokenFile)` 与 `ArchiveRemote.readLocalSeq(repo)`（**不 fetch 全仓**；本地/本地 bare 用 `git ls-remote` + `git -C <origin> show <sha>:savesync-archive-seq.txt`；GitHub 用 REST：`GET /git/ref/heads/<branch>` + `GET /contents/savesync-archive-seq.txt?ref=<branch>`（raw），404 的 seq 视为 0/缺失；认证/网络/分支不存在等 → `ArchiveException`）。`remoteSeq > localSeq` → 显示 **`ArchiveMismatchScreen`**（存档名、remote seq、local seq、警告）：按钮 **「取消（返回存档列表）」**（不做任何修改；下次点仍提示）与 **「强行覆盖本地并继续」**。ADOPT 的 worker 预检同样要求目标无活跃 helper/未完成 journal、`session.lock` 可锁。
+- 点「强行覆盖本地并继续」→ 入队 `ADOPT`（记录 remoteSeq、remoteMainSha、runId）→ 启动 worker → 返回世界列表；期间点该存档被 `ArchiveBlockScreen` 挡住。**确认后不可取消**（取消只在确认前返回列表）。
+- **ADOPT worker**：`git clone --depth 1 --single-branch --branch <branch> <originUrl> <gameDir>/savesync-archive-tmp/<repoKey>-<runId>`（带 token env；**不改写旧本地仓**）→ 校验 clone `HEAD==remoteMainSha`、seq==remoteSeq、是单提交 root、内容非空 → 把旧存档整目录 rename 到 **`<gameDir>/savesync-archive-backups/<saveName>-seq<localSeq>-<yyyyMMdd-HHmmss>`**（**必须备份**）→ 把 clone 目录 rename 到原存档路径 → 清理 state tempPath → `COMPLETED` → 托盘通知。
+- 中断/失败：state 记录子阶段/`backupPath`/`tmpPath`，重启续跑；若已移走旧存档但新未就位 → 继续完成或回滚 backup；失败尽量恢复旧存档并 `FAILED`（下次点仍提示，因为 seq 仍不匹配）。成功后本地 seq=remoteSeq、`HEAD=remoteMainSha`、clean；下次点存档预检相等 → 正常门禁（应 `UP_TO_DATE_CLEAN`）。
+- **备份目录不会自动删除**：确认不再需要后手动清理；需要回滚时把备份目录改回 `saves/<存档名>`（先移走新目录）。备份位置 `savesync-archive-backups` 在 `saves/` 之外（不会被动扫描为存档）。
+- 预检读取失败/无网络：**交回原门禁**（其 20 秒更新检查会显示「无法连接 GitHub」等连接错误/超时），不会误开。`remoteSeq <= localSeq` 或远端缺失 seq（legacy）→ 原正常门禁；本地 seq 更高不会触发 ADOPT。
+
+### 门禁顺序（点受管存档时，Archive 相关）
+
+点受管存档 → `OpenGateCoordinator.tryIntercept`（均在 `startSync`/`openWorld` 之前）：
+
+1. **⓪ 活跃 archive op（任何非终态：`QUEUED`/`PREPARING`/`UPLOADING_CHUNKS`/`DISPATCHED`/`WAITING_RELEASE`/`RELEASE_READY`/`FORCE_PUSHING`/`FINALIZING`）→ `ArchiveBlockScreen`（最高优先级；即使 `archive.enabled=false`、`autoPull=false`、`enabled=false` 也挡）**：窗口标题 `SaveSync · 归档重开进行中`，主标题「该存档正在归档重开，不能进入」，正文「存档 [X] 正在归档重开（<模式中文>，阶段：<中文阶段>）。\n不能进入，也不可打断。\n」+ 归档序号/tag/进度 message + 说明（归档模式先发 Release 再强推；ADOPT 先备份旧存档再换入；不可取消；不要强杀 worker/删 state；日志路径 `logs/savesync-archive.log`）；按钮只有「**返回存档列表**」（Esc/关闭同）。**不 startSync、不 openWorld**。
+2. **① `CANCEL_PENDING`**（上次取消尚未完成）→ `PendingPushScreen(cancelPending=true)`。
+3. **② 活跃写者 helper**（冲突界面 `HelperConflictScreen`）。
+4. **③ 未完成 journal**（分片推送未完成 `PendingPushScreen(cancelPending=false)`）。
+5. **④ 归档序号远端预检**（仅 `[archive].enabled=true` **且**原门禁会运行 `enabled && autoPull`）：先进 `ArchiveCheckingScreen`（窗口标题 `SaveSync · 归档重开 · 存档[X] · 世界尚未打开`；标题「正在检查归档序号…」；说明“正在向远端只读查询该存档的归档序号（不下载存档内容、不修改本地、不启动同步）…若查询失败/超时，将交回原有同步门禁处理（不会直接打开世界）”；按钮「取消（返回存档列表）」）；后台线程 `ArchiveRemote.read` 只读预检，结果回主线程：
+   - `remoteSeq > localSeq` → **`ArchiveMismatchScreen`**（窗口标题 `SaveSync · 远程已归档重开`，主标题「远程已归档重开（归档序号不一致）」；正文「存档 [X] 的远端已归档重开：远端归档序号：… 本地归档序号：…；远端 <branch> 单提交：<短sha>（40 位 SHA：<full>）」+ 警告「若继续使用本地旧历史：会与远端分叉/冲突；本地未同步的提交与未提交改动不会被保留到新历史，可能被远端归档覆盖」+ 两个选择说明；按钮 **「取消（返回存档列表）」**（不做任何修改；下次点仍提示；Esc=取消）与 **「强行覆盖本地并继续」**（→ ADOPT；旧存档自动整目录备份到 saves 外；期间锁定；**无 5 秒倒计时**；确认后不可取消；失败尽量回滚；已入队仅 worker 启动失败时主按钮变「重试启动 worker」，不重复入队））。
+   - 相等 / 均 0 / 远端缺失 seq（legacy）→ 继续原同步门禁。
+   - 读取失败/无网络/超时 → **交回原同步门禁**（其 20 秒更新检查会显示「无法连接 GitHub」等连接错误/超时），不会误开。
+   - 预检等待期间取消 → 回世界列表，不打开世界、不做修改。
+6. **⑤ 原同步门禁**（20 秒更新检查/确认/错误等，见前文）。
+- `archive.enabled=false`：命令禁用；仍识别活跃 op 并挡；**不做 seq 预检/不显示 Checking/Mismatch**（已有活跃 op 仍挡到终态）。`autoPull=false`/`enabled=false`：不做 seq 预检（不会提示覆盖本地），但活跃 archive op 仍挡。
+- 预检是只读网络调用（本地 `ls-remote`/`show` 或 GitHub REST；超时：本地约 ≤20 秒、GitHub API connect 5 秒/请求 15 秒）；它不会下载存档内容、不改本地、不启动同步；失败不会阻止重试正常门禁，也不会在未确认时覆盖本地。
+### Tag 名字与 `git config user.name`（重要）
+
+- Tag 格式：**`<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>`**，例：`0-<40 位 C 提交 SHA>-SaveSync-2026-12-30-21.30`。
+  - `seq` = 本次分配的归档序号（旧序号；首次 `0`）；`C_sha` = 新单提交 C 的 40 位 SHA；时间 = 发起请求时**本机本地时间**（分钟精度，`yyyy-MM-dd-HH.mm`）。
+  - **`tagUser` 用存档仓的 `git config user.name`（当前配置为 `SaveSync`），不是你的 GitHub 登录名/账号名。** 原因：① 需求明确要求用 git 配置用户名，仓内提交身份就是 `SaveSync`；② 不把 GitHub 账号名写进 tag（tag/仓库中不暴露账号）；用户已确认。若 `user.name` 含空白/`~^:?*[\\/`、`..`、`@{`、控制字符等 → 替换为 `-`、去首尾 `-.`、压缩连续 `-`、截断到 32 字符；空则 `SaveSync`。**原始（未清洗）名字**写进 Release notes 的 `requester`。tag 总长 <100。
+  - **不要用 GitHub 用户名去核对 tag**；请看 `git config user.name`，或 Release notes 的 `requester` 字段。
+  - 工作流校验 tag 时允许测试用的 `test-<id>-` 前缀（仅测试/演练；正常用户归档不带前缀，格式即 `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>`）。
+- Workflow run 的 `display_title` / run-name：**`SaveSync Archive <tag>`**（用于按 tag 唯一查找/复用 run，避免重复派发）。Workflow 显示名 `SaveSync Archive`。
+- 归档相关的 Release 名称/tag 与附件都以 `seq` 开头；首次归档 `seq=0` → tag `0-…`、zip 前缀 `0-part-…`、C 内 seq 文件为 `1`，成功后再归档会用 `1-…`。
+
+### 权限与仓库设置（必须）
+
+**token 需要的权限**（PAT；GitHub fine-grained / classic 的对应项）：
+
+| 权限 | 级别 | 用途 |
+| --- | --- | --- |
+| Contents | **Read and write** | 推送临时 ref/分片对象、force push `main`、读仓库/Release |
+| Actions | **Read and write** | 派发 workflow、查询 run 状态 |
+| Workflows | **Read and write** | 更新/触发 `.github/workflows` 相关操作（GitHub 对 workflow 文件的写权限要求） |
+| Metadata | **Read** | 基础只读（通常自动附带） |
+
+- **不需要**：Administration、Secrets、Variables、Pages、Packages、Pull requests、Issues、Environments、Deployments、Members、Webhooks 等。不要给超出上表的权限；classic PAT 若只用 `repo` 全权会过大，建议 fine-grained PAT 按上表最小授权（并限定仅 Structure-1 仓库）。
+- **`GITHUB_TOKEN` 只在 workflow 内使用**（workflow 仅声明 `permissions: { contents: write }`；用它先建 tag→C、创建 draft Release 并从响应取 id、流式上传附件、发布）；**你的 PAT 不会传入 workflow**（workflow 不引用 secrets/PAT；`actions: read` 也不需要——查询 run/release 的是 worker 用你的 PAT 做的）。worker 的 git/API 操作（推送临时 ref、派发 workflow、轮询 run、查 release、force push）用你的 token（经 `--token-file`/`--token-env` 注入，不写 argv/日志/state/release）。
+- Token 的读取顺序与同步一致：环境变量（默认 `SAVESYNC_GITHUB_TOKEN`）优先，其次 token 文件；token 文件建议放 `<gameDir>/config/savesync-token.txt`（或你配置的绝对路径）。**归档 worker 在游戏退出后仍需 token**——用环境变量来源时，请确认退出后环境仍可用（多数情况游戏退出后子进程保留启动时环境；但用 token 文件最稳）。
+
+**仓库设置**（Structure-1 或你的存档仓，Settings）：
+
+- **Actions → General**：Actions 已启用（Allow all actions and reusable workflows，或至少允许本仓 workflow）；**Workflow permissions = Read and write permissions**。
+- **分支保护**：`main` **不能开启 “Do not allow force pushes”**（否则 `FORCE_PUSHING` 会被拒绝、归档 `FAILED` 且不改 main）；可保留不阻止 force-push 的其它规则（如禁止删除）；建议允许管理员 bypass 或直接不对 main 设保护。
+- 默认分支为 `main`，且 `.github/workflows/savesync-archive.yml` 在默认分支上；归档提交 C **保留** `.github`（下次归档仍可派发），但 zip **不含** `.github`。
+- 公开仓说明：Structure-1 为公开存档仓 → Release/tag/zip 也公开；如不想公开，换用私有存档仓并更新 allowlist。
+
+### 失败、空号与恢复（`phase` / `failureReason`；没有单独的 `outcome` 字段）
+
+- **结果用 `op.phase` + `failureReason`/`message` 表达**（`ArchiveOp` **没有**独立的 `outcome`/`unknown` 字段）：
+  - **`COMPLETED`** = 成功（release 已发布并校验、强推完成、本地 reset 校验通过、seq+1）；
+  - **`FAILED`** = 明确失败，写 `failureReason`（+托盘/日志）；
+  - **超时/被杀/可重试的网络失败** = **保持 active 原 phase**（`QUEUED`…`FINALIZING` 之一）、**不写失败结论**；保存 state 退出/等待，下次 worker 自动按 state 续跑；
+  - `CANCELLED` = 确认前取消/未开始（实际流程只有确认前能取消）。
+- 失败阶段与常见原因：`PREPARING`（本地落后/分叉、工作区 dirty、目标不可归档、缺 workflow/seq 异常、无 `.git`/非受管、活跃 helper 或未完成 journal、`session.lock` 被占）→ **无远端副作用**；`UPLOADING_CHUNKS`（网络/token/超时可续；明确错误 → `FAILED`）；`DISPATCHED`/`WAITING_RELEASE`（dispatch 失败、run 失败/超时/取消、Release 不存在、**缺 part 或 `SHA256SUMS` 附件**）→ 清理临时 ref/半成品 release/tag → `FAILED`，**不改 main**；`FORCE_PUSHING`（分支保护拒绝/网络）→ 可重试/续跑，main 可能仍是旧值或已是 C（重试先 `ls-remote` 判断）；`FINALIZING` 校验失败 → 不宣称完成。
+- `FAILED` 是**终态**：不会自动续（只有强推前的失败才保证 main 未动；强推后失败可能 main=C 而本地未 `reset`——重启/再操作按 `ls-remote` 与 state 判断；以实际报告/日志为准）。`op.failureReason`/`message` 给原因；细分以 `logs/savesync-archive.log`、`savesync.log` 与 worker 托盘通知为准。重试方式：再次执行 `/savesync archive <名>`（新一次尝试；seq 取 `max(根目录值, 预留值)`，失败可能留空号）。
+- 终态 `COMPLETED`/`FAILED`/`CANCELLED` 的 op 保留在 stateDir（门禁按 `active` 忽略）；同一存档重新归档会覆盖 op（新 runId）。`outcome` 一词若出现在别处，指的就是上面的结果语义（phase/failureReason），**`ArchiveOp` 无该字段**。
+- 托盘通知（worker）：失败/超时/归档成功/覆盖成功，含存档名与原因；`traySupported=false` 时只写日志。模组侧聊天/门禁提示由 mod 实现。
+
+### 限制（必读）
+
+- **GitHub Actions 运行环境**：标准 `ubuntu-latest` runner 实测 `/dev/root` **145G total / 85G avail**（checkout 后；2.19 GB 快照峰值约 6–8 GB，余量充足；workflow 会打印 `df -h`；若未来托管规格变化以 step 日志为准）；**每次 run 都先 clone 默认分支（当前约 1.75 GB）再 fetch target**（小树也要数分钟）；当前规模（Structure-1 受管内容约 2,088.84 MiB / 4,231 文件级）默认 `part_mib=1800` 预计 **2 个分片**（`archive` 约 2 GB 级）；更大存档需评估磁盘、时长与 `part_mib`（默认 1800 MiB；范围 1–1999，仅测试可调）。
+- **Release / job 限制**：**单个附件 < 2 GiB**（GitHub 硬限；workflow 校验每片 `< 2,147,483,648` 字节且 ≤ part_mib）；**单个 release 最多 1000 个附件**（分片 ≤999 + SHA256SUMS）；本 workflow **`timeout-minutes: 120`**（自设；GitHub job 上限约 6 小时）——当前 2 GB 级应在时限内，过慢/过大需拆分或增大 `part_mib`；同名 tag 串行、不同 tag 可并行（独立 runner，受账户并发限制）；公开仓标准 runner 免费；Fine-grained PAT 有过期时间；**同名陈旧 draft/tag 会让后续同名归档被拒**（需手动清理）；`actions/checkout@v4` 用 tag 未 pin SHA（供应链注意）。
+- **归档容量/速度**：分片上传与 force push 都是大字节传输（当前约 2 GiB 级）；慢网/超时靠重试/续跑；`chunkTimeoutSeconds` 只约束父进程退出后的每步，游戏存活时无超时。
+- **不会做的事**：不自动 stash/commit 脏工作区；不改写非目标存档；失败分支不改 main；不删除旧历史备份以外的东西（旧历史在 main 上不再可达，归档 zip 是恢复依据）；不保留远端 backup 分支；不把归档 zip 当作可继续同步的 git 仓库（没有 `.git`）。
+- **需要联网/登录**：需要能访问 GitHub API + git（token）；Actions 运行也消耗 GitHub 侧资源；用户需保持 token 有效。无需保持游戏窗口打开（后台独立 JVM），但**游戏完全退出后没有常驻守护进程**——下次启动游戏才续跑；游戏退出后每步 `chunkTimeoutSeconds` 超时；关机/强杀后重启续。
+- **TLS/代理**：worker 访问 GitHub API 时，**Windows 上 `ArchiveLauncher` 自动给 worker JVM 加 `-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT`**（无需配置；Linux/macOS 不加；helper 不加）；企业自签根证书仍可能 `PKIX path building failed`——设 `JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=<truststore>`（或把 CA 导入系统信任库）后重启游戏。确认系统能访问 `https://api.github.com`；`dispatch` 401/403 时查 token 的 Actions/Workflows 权限。
+- **真实运行验证状态（截至 21:35）**：mock GitHub API + 本地 bare 的自动化验证 ≠ 真实 GitHub 端到端。**真实 GitHub 测试（lead 批准）仅在非 main 测试分支 `archive-e2e` 进行**：run1 `52755356828`（workflow v2）Package 成功、Publish 因 draft-id bug 失败→trap 清理、worker 失败路径/清理正确、main 未动；workflow-h 修复 v3（先建 tag→C、`POST /releases` 建 draft 从响应取 id、python3 流式上传并校验、发布）后 **run2 `52757949599` = COMPLETED**（C=`adf4db23…`、tag `0-adf4db23…-SaveSync-2026-12-30-21.15`、Release 503958906 published、assets `0-part-001.zip` 1.95MB + `0-SHA256SUMS.txt`、SHA256 一致、`archive-e2e`=C、**main `384914a` 未变**、本地 HEAD=C/seq=1/clean、trayShown=true）。**真实 ADOPT（CLI worker 路径）= PASS**：`ArchiveOldLocal`（旧 HEAD `bc9f08af…`/seq0）→ 备份 `savesync-archive-backups/ArchiveOldLocal-seq0-20261230-212314`（78 files、旧 marker 哈希一致）→ 换入 C/seq1（旧 marker 不在、单 root、clean）、trayShown=true。**正式 Structure-1 main 的归档/强推未做**；**真实客户端的 UI 操作（命令输入/5s 确认窗/取消/Block 屏/进入、Mismatch/ADOPT 屏、`archive.enabled=false`/`autoPull=false` 边角、托盘气泡视觉）因桌面锁屏尚未实机执行（BLOCKED by lock screen；已用 `ArchiveStore.enqueueArchive/enqueueAdopt`+`ArchiveWorkerMain` CLI 等价 op/worker 路径，不是 UI）**。**未验证项与实测范围以最新 `ARCHIVE-TEST-REPORT.md` / `ARCHIVE-WORKFLOW-NOTES.md` / `E2E-REPORT.md §16` / `build-release.log` 为准**；不要仅凭本节认为真实归档 UI/正式 main 归档已实机通过。
+
+---
 ## 门禁确认界面的三种选择
 
 出现「检测到本地存档有未提交改动」时，说明本地工作区有未提交改动（上次推送失败、手动改档、或另一台设备的本地修改），而远端**可能**有新内容。SaveSync **默认绝不覆盖**，由你明确选择：
@@ -403,6 +559,8 @@ git -C "saves\联机" status --short     # 应为空
 | 冲突界面「存档正在后台同步推送」 | 活跃写者 helper：旧游戏遗留的 `WAITING`（gamePid≠当前）；或任意 `GAME_EXITED`/`SYNC_BEGIN`/`PUSHING`（含本进程的 resume helper）；本进程自己的 `WAITING` 不算 | 「等待（返回存档列表）」等 helper 完成（不取消它），或「取消后台推送」（只中止当前/后续批次；已推批次和本地提交保留；ack 超时仍禁止进入，稍后重试；若 journal 变 `CANCEL_PENDING`，下次显示「上次取消尚未完成」）。见[冲突保护](#后台推送期间再次进入同一存档冲突保护) |
 | 界面「分片推送未完成」（已推 k/N 批，剩余 m 批…） | 上次 helper 分批推送超时 / 被中断 / 失败 / 异常退出（`TIMED_OUT`/`INTERRUPTED`/`FAILED`/`ACTIVE` 且 helper 已死），无活跃 helper | 「继续推送并返回」：后台 resume helper 续推（立即回列表；再点该存档会进冲突界面，可等待/取消）；「取消推送」：journal→`CANCELLED` 回列表、不打开世界（下次正常门禁）；Esc 返回不改 journal。已推批次不可撤回、本地提交保留。见[journal](#分片推送未完成与上次取消尚未完成journal) |
 | 界面「上次取消尚未完成」 | journal 为 `CANCEL_PENDING`（上次取消已发请求但未确认完成/超时；优先级高于冲突界面） | 「继续取消并返回」：helper 活跃→再发取消并最多等 `cancelSeconds`（20–180 秒）；helper 已退出→标 `CANCELLED`；无论结果都回列表、不打开世界；再次超时保持 `CANCEL_PENDING`（下次仍显示本界面） |
+| 界面「该存档正在归档重开（<阶段>），不能进入，不可打断」（`ArchiveBlockScreen`，最高优先级） | 该存档有活跃 archive op（`QUEUED`…`FINALIZING` 非终态；归档或 ADOPT 覆盖本地进行中，含游戏重启后续跑） | 只有「返回存档列表」；不能进入/不 startSync/不 openWorld；**不可打断**；等 worker 完成（看托盘/`logs/savesync-archive.log`）；若游戏退出/崩溃，重启游戏后自动续跑。即使 `archive.enabled=false`/`autoPull=false` 也会挡 |
+| 界面「其他设备已归档更新（remote seq 更高）…」（`ArchiveMismatchScreen`） | 门禁预检发现远端 `savesync-archive-seq.txt` 的 seq > 本地 seq（别的设备做了归档重开/覆盖） | 「取消（返回存档列表）」不做任何修改（下次点仍提示）；「强行覆盖本地并继续」→ 后台 ADOPT：**先把旧存档自动备份**到 `<gameDir>/savesync-archive-backups/<名>-seq<本地seq>-<时间>`，再替换为远端单提交快照；**确认后不可取消**；期间该存档被 Block 挡住；完成后可进入。备份不自动删除 |
 | 确认界面（CASE 2） | 本地=远端但有未提交改动 | 想保留 →「保留本地并进入」；不需要 →「覆盖本地（危险，二次确认）」；不确定 → 取消并先备份 |
 | 确认界面（CASE 4） | 远端有新内容，本地也有未提交改动 | 推荐先备份 →「强制合并（保留本地改动）」；冲突会保留 stash；或「保留本地并进入」之后再处理；确认丢弃才「覆盖本地」 |
 | `HISTORY_MATCH` warning | 工作区恰好等于某个旧提交，且本地落后 | 可进入；退出后 `pull --overwrite` 对齐远端，或手动处理 |
@@ -484,7 +642,11 @@ git -C "saves\联机" status --short     # 应为空
 /savesync push 联机                         提交并推送（世界关闭时）
 /savesync retry 联机                        只补推遗留提交；无遗留时提示用 push
 /savesync init 联机                         仅受管仓：排除清理/误跟踪 untrack/未出生首推；不 git init
+/savesync archive 联机                      归档重开：归档快照到 Release + 单提交强推（只能在别的世界内；5 秒确认；不可取消）
+/savesync archive-reopen 联机               archive 的别名
 ```
+
+**归档重开**：`archive` 只能在**非目标存档**的世界里输入（对当前世界报错）；确认窗「继续」需等待 5 秒；确认后不可取消、目标被 `ArchiveBlockScreen` 挡住直到完成；详见[归档重开](#归档重开archive--reopen)。`[archive].enabled=false` 时命令提示禁用。
 
 注意：
 
@@ -498,7 +660,7 @@ git -C "saves\联机" status --short     # 应为空
 
 ## 常用配置调整
 
-完整 30 个键（原 26 + 新增 4）与默认值见 [README.zh-CN.md#配置](../README.zh-CN.md#配置)。玩家最常见的调整：
+完整 32 个键（原 26 + 新增 4 + `[archive]` 2）与默认值见 [README.zh-CN.md#配置](../README.zh-CN.md#配置)。玩家最常见的调整：
 
 | 想做什么 | 改哪一项 | 建议值 |
 | --- | --- | --- |
@@ -517,6 +679,8 @@ git -C "saves\联机" status --short     # 应为空
 | token 想放别处 | `[git].tokenFile` | 绝对路径（必须在所有存档/扫描根之外）；或改 `[git].tokenEnv` 环境变量名 |
 | 调大/调小批次 | `[storage].pushBatchMiB` / `pushBatchMaxFiles` | 默认 512 / 1500；调大不能超过 GitHub 2 GB/次 |
 | 关闭左下角按钮 | `[ui].showTitleScreenButton` / `showPauseMenuButton` | `false` |
+| 完全禁用归档重开（命令不可用、不做 seq 预检/ADOPT 提示） | `[archive].enabled` | `false`（默认 `true`；进行中的归档 op 仍会被挡到终态） |
+| 游戏退出后归档每步超时调长/调短 | `[archive].chunkTimeoutSeconds` | 默认 `1800`（30 分钟）；范围 60–7200；仅在游戏进程退出后从下一个分片/步骤起计时；超时保存退出、下次续跑（不判失败、不改 main） |
 
 > 改完保存 TOML 即可（新操作生效）；若手改出错，NeoForge 会在下次启动规范化/回退默认值（看日志 `Configuration file ... is not correct. Correcting`）。不要手写半截配置覆盖生成文件。
 
@@ -526,6 +690,7 @@ git -C "saves\联机" status --short     # 应为空
 
 - **`<游戏目录>/logs/savesync.log`**：游戏内进程的 SaveSync 日志。行格式 `yyyy-MM-dd HH:mm:ss [TAG] 文本`；`[CORE]` 是同步过程（fetch/merge/commit/push/分片），`[INFO]/[WARN]/[ERROR]` 是摘要。**token 永不写入日志**（已脱敏）。
 - **`<游戏目录>/logs/savesync-helper.log`**：独立 helper 进程的日志（追加 UTF-8）。行格式 `[2026-12-30T05:xx:xxZ] [INFO] [STAGE=WAIT] …`；阶段标记 `STAGE=WAIT / GAME_EXITED / SYNC_BEGIN / SYNC_DONE / DONE`，并记录 `traySupported=true|false`；核心日志也汇入同一文件。**token 永不写入 helper 日志**。
+- **`<游戏目录>/logs/savesync-archive.log`**：**归档重开 worker** 的日志（独立 JVM，追加 UTF-8）；含 op 的 phase 迁移、seq/tag 预留、staging 分片/续传、dispatch run id、等待 Release、`FORCE_PUSHING`/强推结果、ADOPT clone/备份/替换、`outcome`/失败原因、`traySupported`。状态目录 `<gameDir>/config/savesync/archive/`（`<repoKey>.op.json` + `worker.lock`）。
 - **`<游戏目录>/logs/latest.log`**：游戏日志，`[SaveSync] …` 是聊天/摘要回显，`de.sa.SaveSyncMod` 是加载行。
 - 常用查看：
   ```powershell
@@ -540,6 +705,7 @@ git -C "saves\联机" status --short     # 应为空
   - `退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：<路径>` → 正常流程：退出世界时未做进程内推送，等游戏退出后由 helper 推。
   - `发现后台同步 helper 正在处理该存档（不 startSync、不 openWorld，先显示冲突界面）：[存档] …` → 冲突界面；`启动补推跳过：后台 helper 正在处理该存档（…）` → 启动时不与旧 helper 并发补推；`后台同步冲突：用户选择等待…` / `收到取消后台推送回执：requestId=…，status=…` / `后台同步冲突处理结果（…）` / `后台同步冲突处理未确认（…）` → 冲突界面各分支。
   - 分片推送 journal（T14）：`发现上次取消尚未完成的分片推送（journal phase=CANCEL_PENDING；…）：显示“上次取消尚未完成”界面…`；`发现未完成的分片推送（journal phase=…；已推 k/N 批…）：无活跃 helper，显示“分片推送未完成”界面…`；`已启动 resume helper（pid=…` / `resume 前已有活跃 helper，改为返回列表…`；`已取消未完成的分片推送计划（journal→CANCELLED）…`；`分片推送处理：resume 前 journal 已不是未完成状态…`；helper 日志/托盘有「后台推送超时，未完成批次已保留」。
+  - 归档重开（T20）：`savesync.log` 记录命令拒绝/确认/入队/启动 worker/门禁 `ArchiveBlockScreen`（活跃 op）与 `ArchiveMismatchScreen`（remote seq>local seq）判定等；**worker 的 phase 迁移/seq/tag/分片续传/dispatch/Release/强推/ADOPT/失败原因在 `logs/savesync-archive.log`**（如 `QUEUED→PREPARING→UPLOADING_CHUNKS→…→COMPLETED`、`FAILED`/`outcome`、`取消对账` 仅同步用）；以实际日志为准（见 [ARCHIVE-WORKFLOW-NOTES.md](ARCHIVE-WORKFLOW-NOTES.md) 与 MOD-NOTES §11）。
   - helper 日志 `STAGE=WAIT` → `STAGE=GAME_EXITED` → `SYNC_BEGIN` → `SYNC_DONE` → `DONE`；`traySupported=true|false`；`NO_CHANGES`/`CANCELLED`/`FAILED` 终态与提示。
   - `启动扫描完成：共 N 个存档：受管 …，未受管（远程不匹配）…，公开/禁写仓库 …，未接管（无 .git）…，探测失败 …` → 分类统计；**受管 0** 通常是白名单/origin 没对上。
   - `[CORE] [STARTUP] fetch origin main …` → 门禁开始拉取；`state=BEHIND_CLEAN …`、`[ACTION] BEHIND_CLEAN → FAST_FORWARDED` → 判定与动作。
@@ -628,6 +794,21 @@ A：**已于 2026-12-30 18:22–18:24 适配完成**：先全量只读备份到 
 
 **Q：仓库现在多大？会一直变大吗？**
 A：当前导入 4,231 个文件 / 2,088.84 MiB（不含 voxy），6 个提交。每次游玩都会产生新提交，Git 保留历史，因此仓库会随游玩增长；`voxy/`、日志、session.lock、临时文件被排除以减缓增长。达到 GitHub 建议/限制时要考虑归档旧历史或换仓（模组不做自动压缩）。
+
+**Q：归档重开（`/savesync archive`）是什么？会丢存档吗？**
+A：它把目标存档当前快照先打包成 GitHub Release 的多个 zip 附件（**Release 就是旧历史的备份**、tag 指向新单提交），然后把存档仓历史重写成**一个无父提交 C** 并强推 `main`（之后其他设备看到 remote seq 更高会要求覆盖本地/取消）。成功时存档内容不丢（C 的树 = 当前快照，另带 `.github/workflows/savesync-archive.yml` 与 `savesync-archive-seq.txt=seq+1`）；**旧 git 历史不再在 main 上**（只能从 Release zip/tag 找），所以先确认 Release 已发布。失败分支（强推前）不改 main；归档前要求工作区 clean、本地不落后/不分叉。详见[归档重开](#归档重开archive--reopen)。
+
+**Q：归档 tag 里的名字为什么是 `SaveSync`，不是我的 GitHub 用户名？**
+A：tag 格式 `<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>`，`tagUser` 用的是**存档仓的 `git config user.name`**（当前配置为 `SaveSync`——仓内提交身份），**不是 GitHub 登录名/账号名**：需求明确要求 git 配置用户名；且不把 GitHub 账号写进 tag（用户已确认）。原始（未清洗）名字写进 Release notes 的 `requester`。若你改了存档仓的 `git config user.name`，之后的归档 tag 就会用新名字（非法字符替换为 `-`、截断到 32 字符）。
+
+**Q：归档/覆盖做到一半退出游戏、关机、断网了怎么办？**
+A：归档 worker 是独立 JVM：游戏退出后仍会继续，但**从下一个分片/步骤起每步单独计时** `[archive].chunkTimeoutSeconds`（默认 1800 秒）；超时只保存 state 退出（不判失败、不改 main）。下次启动游戏时 `ArchiveLauncher` 会对非终态 op 自动续跑（强杀/关机/重启后同样续跑；`FAILED` 是终态，需要重新执行命令）。归档进行中目标会被「该存档正在归档重开…不可打断」挡住，直到完成/失败终态。**游戏完全关闭后没有常驻守护进程**；token 用文件最稳。
+
+**Q：别的设备点存档提示“remote seq 更高，要覆盖本地”，旧存档去哪了？**
+A：说明别的设备归档重开过。选「取消（返回存档列表）」什么都不改；选「强行覆盖本地并继续」会先 clone 远端新单提交，**自动把旧存档整目录备份**到 `<gameDir>/savesync-archive-backups/<存档名>-seq<旧seq>-<yyyyMMdd-HHmmss>`，再把新快照放到 `saves/<存档名>/`；**确认后不可取消**，中断可续、失败尽量回滚。备份不会自动删除；要手工回滚就把备份目录改回 `saves/<存档名>`（先移走新目录）。
+
+**Q：归档后的 Release zip 怎么恢复成存档？**
+A：下载同一个 Release 的**全部** `<seq>-part-00N.zip` 与 `<seq>-SHA256SUMS.txt` → 校验（`sha256sum -c <seq>-SHA256SUMS.txt`）→ 按编号合并（Windows cmd：`copy /b 0-part-001.zip+0-part-002.zip+0-part-003.zip save.zip`；Linux/macOS/Git Bash：`cat 0-part-001.zip 0-part-002.zip 0-part-003.zip > save.zip`）→ 校验合并后 zip → 解压 → 把内容放到 `saves/<存档名>/`（先备份现有目录）→ `voxy/` 按原规则重建（zip 不含 voxy/logs/session.lock/`.git`/`.github`/seq 文件）→ 这不是受管 git 仓库，要同步请用 ADOPT（其他设备自动）或按 DEPLOYMENT 重新接入。详见[归档后怎么恢复](#归档后怎么恢复合并-zip--存档)与 Release notes。
 
 ---
 

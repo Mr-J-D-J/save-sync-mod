@@ -1,0 +1,14 @@
+======================================================================
+STEP 0 rc=1
+======================================================================
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=54c475ff4a67721adfc7a71d16238ff11494384e
+source_ref=refs/savesync-archive/test-v_ref_mismatch
+archive_seq=0 tag_name=test-v_ref_mismatch-0-54c475ff4a67721adfc7a71d16238ff11494384e-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=f7a18024-6e9c-45d5-baaf-999e0e196c39
+tag_name OK: seq=0 sha=54c475ff4a67721adfc7a71d16238ff11494384e user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_ref_mismatch-'
+tag/release absence OK: test-v_ref_mismatch-0-54c475ff4a67721adfc7a71d16238ff11494384e-SaveSync-2026-12-30-21.05 is new
+
+--- STDERR ---
+::error::source_ref refs/savesync-archive/test-v_ref_mismatch points to 31372aa80e907ac6a82c4a71118432c2b63a88e0, not to target_sha 54c475ff4a67721adfc7a71d16238ff11494384e

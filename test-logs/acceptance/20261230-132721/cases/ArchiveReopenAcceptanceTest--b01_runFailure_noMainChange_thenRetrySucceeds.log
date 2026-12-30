@@ -1,0 +1,42 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#b01_runFailure_noMainChange_thenRetrySucceeds
+# runId=20261230-132721
+# utc=2026-12-30T13:28:00.738880500Z
+# ----
+[13:27:51.092] === ArchiveReopenAcceptanceTest#b01_runFailure_noMainChange_thenRetrySucceeds ===
+[13:27:51.092] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:27:55.558] worker exit=0 op=ArchiveOp{mode=ARCHIVE, phase=FAILED, save=联机, seq=0, target=40a72954, runId=98514c43-cfef-421a-8990-6b71eebb43a1} reason=workflow 运行失败（conclusion=failure，run id=1001）
+[13:27:55.558] worker log:
+[2026-12-30T13:27:52Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=13440 gameDir=E:\save-sync-mod-test\work\pid-9428\archive\b01-run-failure\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:57634 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:27:52Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:27:52Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:27:52Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=13440）
+[2026-12-30T13:27:52Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ARCHIVE phase=QUEUED seq=0 createdAtMs=1798637272058
+[2026-12-30T13:27:52Z] [INFO] [STAGE=ARCHIVE_PREPARE] 开始预检与构造单提交 C: save=联机 runId=98514c43-cfef-421a-8990-6b71eebb43a1
+[2026-12-30T13:27:52Z] [INFO] [STAGE=PRECHECK] 受管远端通过 kind=MANAGED branch=main workflow=.github/workflows/savesync-archive.yml
+[2026-12-30T13:27:53Z] [INFO] [STAGE=ARCHIVE_PREPARE] C 构造完成: seq=0 C=40a72954 tree=62d9a8a1 tag=0-40a7295415f39fdf9dc6346be6735b0fe89c2310-SaveSync-2026-12-30-21.27 branch=main local=2d24ccbd remote=2d24ccbd
+[2026-12-30T13:27:53Z] [INFO] [STAGE=UPLOAD_PLAN] 规划分片: C=40a72954 chunkBytes=120
+[2026-12-30T13:27:53Z] [INFO] [STAGE=UPLOAD_PLAN] tree 叶子 15 个，分片 3 片（chunkBytes=120）
+[2026-12-30T13:27:53Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 1/3: commit=7384be5e → refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1
+[2026-12-30T13:27:53Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 1/3 完成（已持久化 chunksPushed=1）
+[2026-12-30T13:27:53Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 2/3: commit=2a277484 → refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1
+[2026-12-30T13:27:54Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 2/3 完成（已持久化 chunksPushed=2）
+[2026-12-30T13:27:54Z] [INFO] [STAGE=UPLOAD_CHUNK] 推送分片 3/3: commit=009ca9ff → refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1
+[2026-12-30T13:27:54Z] [INFO] [STAGE=UPLOAD_CHUNK] 分片 3/3 完成（已持久化 chunksPushed=3）
+[2026-12-30T13:27:54Z] [INFO] [STAGE=UPLOAD_FINAL] 推送单提交 C 到 staging ref: 40a72954 → refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1
+[2026-12-30T13:27:54Z] [INFO] [STAGE=UPLOAD_FINAL] C 已推送 staging ref（共 3 片）
+[2026-12-30T13:27:54Z] [INFO] [STAGE=DISPATCH] POST workflow_dispatch ref=main workflow=savesync-archive.yml target_sha=40a72954 source_ref=refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1 archive_seq=0 tag=0-40a7295415f39fdf9dc6346be6735b0fe89c2310-SaveSync-2026-12-30-21.27 part_mib=2
+[2026-12-30T13:27:54Z] [INFO] [STAGE=DISPATCH] workflow_dispatch 已接受（HTTP 2xx）；等待 run 出现（run-name=SaveSync Archive 0-40a7295415f39fdf9dc6346be6735b0fe89c2310-SaveSync-2026-12-30-21.27）
+[2026-12-30T13:27:54Z] [INFO] [STAGE=WAIT_RELEASE] 找到 run id=1001 status=queued conclusion=null title=SaveSync Archive 0-40a7295415f39fdf9dc6346be6735b0fe89c2310-SaveSync-2026-12-30-21.27
+[2026-12-30T13:27:54Z] [ERROR] [STAGE=WAIT_RELEASE] workflow run 失败: id=1001 status=completed conclusion=failure
+[2026-12-30T13:27:55Z] [INFO] [STAGE=CLEANUP] 删除 staging ref refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1 → exit=0
+[2026-12-30T13:27:55Z] [INFO] [STAGE=CLEANUP] 删除 release tag ref 0-40a7295415f39fdf9dc6346be6735b0fe89c2310-SaveSync-2026-12-30-21.27 → true
+[2026-12-30T13:27:55Z] [ERROR] [STAGE=FAILED] op=联机 mode=ARCHIVE 失败: workflow 运行失败（conclusion=failure，run id=1001）（已清理 staging ref/半成品 release；远端目标分支未改动（main 未变））
+[2026-12-30T13:27:55Z] [WARN] [NOTIFY] title=SaveSync 归档重开失败 | body=联机：workflow 运行失败（conclusion=failure，run id=1001） | trayShown=false
+[2026-12-30T13:27:55Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ARCHIVE elapsedMs=2861
+[2026-12-30T13:27:55Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:27:55.800] push log entries=5 -> [000000->7384be@refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1, 7384be->2a2774@refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1, 2a2774->009ca9@refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1, 009ca9->40a729@refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1, 40a729->000000@refs/savesync-archive/98514c43-cfef-421a-8990-6b71eebb43a1]
+[13:27:56.203] retry queued: ArchiveOp{mode=ARCHIVE, phase=QUEUED, save=联机, seq=0, target=-, runId=40875638-bdfd-46ba-8026-957ed0ed9305} seq=0 runId=40875638-bdfd-46ba-8026-957ed0ed9305
+[13:28:00.237] retry worker exit=0 op=ArchiveOp{mode=ARCHIVE, phase=COMPLETED, save=联机, seq=0, target=e9b6eea5, runId=40875638-bdfd-46ba-8026-957ed0ed9305}
+[13:28:00.707] B-01 PASS: run failure -> FAILED, main/HEAD/seq unchanged, staging cleaned, tray fallback logged; retry -> COMPLETED C2=e9b6eea5 main push count=1

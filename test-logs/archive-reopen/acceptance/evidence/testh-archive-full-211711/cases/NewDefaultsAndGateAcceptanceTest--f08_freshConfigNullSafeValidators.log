@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f08_freshConfigNullSafeValidators
+# runId=testh-archive-full-211711
+# utc=2026-12-30T13:21:36.903986900Z
+# ----
+[13:21:36.903] === NewDefaultsAndGateAcceptanceTest#f08_freshConfigNullSafeValidators ===
+[13:21:36.903] runId=testh-archive-full-211711 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-full-211711\cases
+[13:21:36.903] F-08: SaveSyncConfig loadable on test runtime=false (NoClassDefFoundError)；源审计+语义验证已通过；fresh boot 实测见 e2e-h
+[13:21:36.903] F-08 PASS: no active defineInList; null-safe validators reject null/non-string/invalid and accept legal values and defaults (confirm)

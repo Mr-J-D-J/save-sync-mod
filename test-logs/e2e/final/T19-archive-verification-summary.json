@@ -1,0 +1,96 @@
+{
+  "updatedAt": "2026-12-30T21:41:00+08:00",
+  "authorization": "lead approved real Structure-1 non-main branch archive-e2e (small root tree: workflow + seq0 + compact world); main untouched; test release/tag cleaned after independent verification",
+  "run1_failure": {
+    "run": "52755356828",
+    "C": "c26db27eee351aa438702b860a55c9e1969a835e",
+    "tag_attempt": "0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58",
+    "cause": "workflow v2 bug: gh release create --draft produced untagged draft then could not resolve draft release id by tag",
+    "workflow_steps": "checkout/validate/fetch/package success; publish failed; fallback cleanup removed half-created release (id 503939235), cleanup verified no release and no tag remain",
+    "worker_behavior": "PASS: op FAILED failureReason=workflow run failed(run 52755356828); staging ref deleted exit=0; tag ref absent; NOTIFY trayShown=true; local ArchiveE2E still 510c9b7/seq0/clean; main b3e7d01 & archive-e2e 510c9b7 unchanged; no new commit / no force push",
+    "fixed": "workflow v3 (REST create tag->C, POST draft release -> id, upload by id, PATCH draft=false, verify); main 384914a; archive-e2e rebuilt 8a73483"
+  },
+  "run2_success": {
+    "jar": "ACD654C0",
+    "run": "52757949599",
+    "run_conclusion": "success (165s worker elapsed); ref=main",
+    "C": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+    "tag": "0-adf4db23610d6ab88edd612851bb8c786b03eb20-SaveSync-2026-12-30-21.15",
+    "releaseId": 503958906,
+    "release_published_at": "2026-12-30T13:18:47Z",
+    "assets": {
+      "0-part-001.zip": {
+        "size": 1951189,
+        "sha256": "2d4245848f3590e82a0e0171ab69356796365aa21b6c81c3b80601d5d45740b2"
+      },
+      "0-SHA256SUMS.txt": {
+        "size": 81,
+        "sha256": "9145647ff6a0c33bb9eadc2ba6dc41a1c627ad9e6f25af37a26b17533f2d7821"
+      }
+    },
+    "sha256sums_matches_download": true,
+    "zip_files": 23,
+    "zip_uncompressed_bytes": 4279206,
+    "zip_equals_C_minus_workflow_and_seq": true,
+    "excluded_violations": 0,
+    "branch_archive_e2e_after_force_push": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+    "main_after": "384914aa02bd0093fc212f02fdcf97568ac7d24e (unchanged)",
+    "staging_ref_beffc790_deleted": true,
+    "local_ArchiveE2E": {
+      "HEAD": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+      "branch": "archive-e2e",
+      "seq": "1",
+      "status": "clean",
+      "tracked": 25,
+      "root_single_commit": true,
+      "old_history_not_in_main": true
+    },
+    "worker_timeline": "enqueue 21:15:xx; staging final 21:16:53; dispatch 21:16:57; RELEASE_READY id 503958906 21:18:54; FORCE_PUSH success archive-e2e -> C 21:19:03; FINALIZE delete staging ref exit=0 21:19:06 -> COMPLETED -> NOTIFY trayShown=true -> DONE exit 0 (165403ms)",
+    "independent_verification": "workflow-h 48/48 checks PASS (D:\\savesync-work\\real\\evidence\\e2e-run2\\)"
+  },
+  "adopt_cli": {
+    "jar": "ACD654C0",
+    "op": "COMPLETED sub=SWAPPED remoteSeq=1 remoteMainSha=C targetSha=C backupPath set",
+    "old": {
+      "HEAD": "bc9f08afe0be9e0df9134c47af5bfc953a188e52",
+      "branch": "archive-e2e",
+      "seq": 0,
+      "status": "clean",
+      "tracked": 25,
+      "oldLocalMarkerSha256": "88266BA6556500DBC94E6E72D62315D2618427C782781F18805A5FE784B94DAA"
+    },
+    "result": "PASS",
+    "new": {
+      "HEAD": "adf4db23610d6ab88edd612851bb8c786b03eb20",
+      "branch": "archive-e2e",
+      "seq": 1,
+      "status": "clean",
+      "tracked": 25,
+      "oldMarkerAbsent": true,
+      "workflowPresent": true
+    },
+    "backup": {
+      "path": "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\savesync-archive-backups\\ArchiveOldLocal-seq0-20261230-212314",
+      "files": 78,
+      "containsGit": true,
+      "HEAD": "bc9f08afe0be9e0df9134c47af5bfc953a188e52",
+      "seq": 0,
+      "status": "clean",
+      "oldMarkerHashMatchesPreSnapshot": true
+    },
+    "worker_timeline": "21:23:24 BOOT/ADOPT/PRECHECK/CLONE; 21:23:43 clone verified HEAD=C seq=1 single root; BACKUP moved old dir; SWAP; COMPLETED; NOTIFY 归档已采纳 trayShown=true; DONE 18.9s",
+    "tmp_dir_empty": true
+  },
+  "ui_and_other": "BLOCKED / NOT EXECUTED in this CLI phase: desktop locked (LockApp) throughout 20:39-21:24+; UI command in world (non-target), target==current world red error, ArchiveConfirmScreen 5s countdown button gating/cancel, ArchiveBlockScreen, entering reopened save, ArchiveMismatchScreen cancel/override, UI-triggered ADOPT backup; archive.enabled=false/autoPull=false; restart resume; worker timeout/resume; real multi-part via UI. (workflow multi-part verified by workflow-h independent test-small2 2 parts; worker timeout/resume in core-h harness.)",
+  "cleanup": "DONE 21:35:33-21:35:54: seeder Clear-ArchiveE2E deleted release 503958906, tag 0-adf4db...-21.15, branch archive-e2e; also refs/savesync-archive/test-big1; AFTER branches only main=384914aa, no 0-adf4db release/tag, no archive-e2e, no refs/savesync-archive/*; main unchanged. -test: test saves/backup/tmp/archive state/token removed; config restored to local bare branch=main; log/ops archived; saves back to 7 worlds; SyncE2E clean 7d786a56; no game/helper/worker java; E free ~793MB; mods keeps candidate ACD654C0. Test-big1 (workflow-h) release 503972127/tag cleaned by seeder at 21:37:31-46Z after lead GO; e2e-h 21:40 API final verify: branches only main@384914aa, releases=0, tags=0, archive refs=0, no archive-e2e; main untouched throughout.",
+  "uiBlocked": true,
+  "finalJar": "ACD654C073A15F393CC862864ACB8A48DE4B392B327237C9CD0BD852DE52461D (527719B; final clean build 21:27:18 bytes identical to 21:14:47 candidate; builder-h: 222/222 tests GREEN, 38 suites, 8m31s) -> final jar tested (CLI worker path)",
+  "remoteFinalAt2140": {
+    "branches": [
+      "main@384914aa02bd0093fc212f02fdcf97568ac7d24e"
+    ],
+    "releases": 0,
+    "tags": 0,
+    "archiveTempRefs": 0
+  }
+}

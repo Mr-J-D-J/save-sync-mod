@@ -1,0 +1,99 @@
+# SaveSync acceptance evidence
+# test=HelperCliAcceptanceTest#e02_parentAlreadyDead_processesImmediately_withoutToken
+# runId=20261230-132721
+# utc=2026-12-30T13:30:54.649592600Z
+# ----
+[13:30:50.729] === HelperCliAcceptanceTest#e02_parentAlreadyDead_processesImmediately_withoutToken ===
+[13:30:50.729] runId=20261230-132721 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-132721\cases
+[13:30:54.232] pre-dead helper exit=0 elapsedMs=1882
+[2026-12-30T13:30:52Z] [INFO] helper started pid=4716 parentPid=14504 repo=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b branch=main intervalSeconds=120 tray=false dwellSeconds=1 timeoutSeconds=3600 resume=false journalFile=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b\.git\savesync\push-journal.json logFile=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\helper.log stateDir=null
+[2026-12-30T13:30:52Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:30:52Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=false
+[2026-12-30T13:30:52Z] [INFO] [STAGE=WAIT] parentPid=14504 already exited at startup; syncing immediately (parentStart=null)
+[2026-12-30T13:30:52Z] [INFO] [STAGE=GAME_EXITED] parentPid=14504 is no longer alive
+[2026-12-30T13:30:52Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=false
+[2026-12-30T13:30:52Z] [INFO] tokenSource=none tokenPresent=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T13:30:52Z] [INFO] [JOURNAL] new runId=32d1342d-ae57-4aa2-90e8-e349b1d91ddf file=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b\.git\savesync\push-journal.json
+[2026-12-30T13:30:52Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=33554432 pushBatchMaxFiles=50 allowedRemotes=1 pushBlocked=0 allowPublic=false timeoutSeconds=3600 resume=false
+[2026-12-30T13:30:52Z] [CORE] [EXCLUDES] updated managed exclude blocks (gitignore=true, info/exclude=true)
+[2026-12-30T13:30:53Z] [CORE] [END] working_tree=8d539b258d42bf416e3d1cc1759d22497b9e83af
+[2026-12-30T13:30:53Z] [CORE] [END] head_tree=233172d47949722de33ecd5a1fef3fd542a4645e
+[2026-12-30T13:30:53Z] [CORE] [END] 待提交文件数=3，单批上限=32.0 MiB / 50 files，共 1 批
+[2026-12-30T13:30:53Z] [CORE] [PUSH_BATCH] batch 1/1: files=3 bytes=236 (0.00 MiB) commit=755c5e94
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Enumerating objects: 7, done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  14% (1/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  28% (2/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  42% (3/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  57% (4/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  71% (5/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  85% (6/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects: 100% (7/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects: 100% (7/7), done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Delta compression using up to 16 threads
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects:  33% (1/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects:  66% (2/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects: 100% (3/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects: 100% (3/3), done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  20% (1/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  40% (2/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  60% (3/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  80% (4/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects: 100% (5/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects: 100% (5/5), 827 bytes | 827.00 KiB/s, done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] To E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\remote.git
+[2026-12-30T13:30:53Z] [CORE] [PUSH] 9a292b2..755c5e9  HEAD -> main
+[2026-12-30T13:30:53Z] [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=0.28s
+[2026-12-30T13:30:54Z] [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_DONE] success=true noChanges=false errorCode=NONE commitsCreated=1 batchesPlanned=1 batchesPushed=1 pendingPushed=0 pendingRemaining=0 elapsedMs=1554 localHead=755c5e94 remoteHead=755c5e94
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_DONE] message=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_OK] noChanges=false commitsCreated=1 pendingPushed=0 pushedCommits=1
+[2026-12-30T13:30:54Z] [INFO] [NOTIFY] title=SaveSync 同步完成 | body=已提交并推送 1 个提交。 | trayShown=false
+[2026-12-30T13:30:54Z] [INFO] [STAGE=DONE] exitCode=0 traySupported=false
+
+[2026-12-30T13:30:52Z] [INFO] helper started pid=4716 parentPid=14504 repo=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b branch=main intervalSeconds=120 tray=false dwellSeconds=1 timeoutSeconds=3600 resume=false journalFile=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b\.git\savesync\push-journal.json logFile=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\helper.log stateDir=null
+[2026-12-30T13:30:52Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:30:52Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=false
+[2026-12-30T13:30:52Z] [INFO] [STAGE=WAIT] parentPid=14504 already exited at startup; syncing immediately (parentStart=null)
+[2026-12-30T13:30:52Z] [INFO] [STAGE=GAME_EXITED] parentPid=14504 is no longer alive
+[2026-12-30T13:30:52Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=false
+[2026-12-30T13:30:52Z] [INFO] tokenSource=none tokenPresent=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T13:30:52Z] [INFO] [JOURNAL] new runId=32d1342d-ae57-4aa2-90e8-e349b1d91ddf file=E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\device-b\.git\savesync\push-journal.json
+[2026-12-30T13:30:52Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=33554432 pushBatchMaxFiles=50 allowedRemotes=1 pushBlocked=0 allowPublic=false timeoutSeconds=3600 resume=false
+[2026-12-30T13:30:52Z] [CORE] [EXCLUDES] updated managed exclude blocks (gitignore=true, info/exclude=true)
+[2026-12-30T13:30:53Z] [CORE] [END] working_tree=8d539b258d42bf416e3d1cc1759d22497b9e83af
+[2026-12-30T13:30:53Z] [CORE] [END] head_tree=233172d47949722de33ecd5a1fef3fd542a4645e
+[2026-12-30T13:30:53Z] [CORE] [END] 待提交文件数=3，单批上限=32.0 MiB / 50 files，共 1 批
+[2026-12-30T13:30:53Z] [CORE] [PUSH_BATCH] batch 1/1: files=3 bytes=236 (0.00 MiB) commit=755c5e94
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Enumerating objects: 7, done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  14% (1/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  28% (2/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  42% (3/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  57% (4/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  71% (5/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects:  85% (6/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects: 100% (7/7)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Counting objects: 100% (7/7), done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Delta compression using up to 16 threads
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects:  33% (1/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects:  66% (2/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects: 100% (3/3)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Compressing objects: 100% (3/3), done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  20% (1/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  40% (2/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  60% (3/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects:  80% (4/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects: 100% (5/5)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Writing objects: 100% (5/5), 827 bytes | 827.00 KiB/s, done.
+[2026-12-30T13:30:53Z] [CORE] [PUSH] Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-30T13:30:53Z] [CORE] [PUSH] To E:\save-sync-mod-test\work\pid-9428\helper\e02-predead\remote.git
+[2026-12-30T13:30:53Z] [CORE] [PUSH] 9a292b2..755c5e9  HEAD -> main
+[2026-12-30T13:30:53Z] [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=0.28s
+[2026-12-30T13:30:54Z] [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_DONE] success=true noChanges=false errorCode=NONE commitsCreated=1 batchesPlanned=1 batchesPushed=1 pendingPushed=0 pendingRemaining=0 elapsedMs=1554 localHead=755c5e94 remoteHead=755c5e94
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_DONE] message=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T13:30:54Z] [INFO] [STAGE=SYNC_OK] noChanges=false commitsCreated=1 pendingPushed=0 pushedCommits=1
+[2026-12-30T13:30:54Z] [INFO] [NOTIFY] title=SaveSync 同步完成 | body=已提交并推送 1 个提交。 | trayShown=false
+[2026-12-30T13:30:54Z] [INFO] [STAGE=DONE] exitCode=0 traySupported=false
+
+[13:30:54.612] E-02 PASS: pre-dead parent processed in 1882ms (interval=120s), pushed 755c5e94

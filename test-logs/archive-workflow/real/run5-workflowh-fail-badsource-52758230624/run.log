@@ -1,0 +1,1166 @@
+===== 0_Archive snapshot and publish release.txt =====
+﻿2026-12-30T13:19:05.2028602Z Current runner version: '2.338.2'
+2026-12-30T13:19:05.2046024Z ##[group]Runner Image Provisioner
+2026-12-30T13:19:05.2046810Z Hosted Compute Agent
+2026-12-30T13:19:05.2047228Z Version: 20261207.648
+2026-12-30T13:19:05.2047674Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-30T13:19:05.2048461Z Build Date: 2026-12-07T12:11:09Z
+2026-12-30T13:19:05.2048960Z Worker ID: {a6a51d3a-2417-41c9-88b1-d1776fd6aeeb}
+2026-12-30T13:19:05.2049573Z Region: us-west-2
+2026-12-30T13:19:05.2049957Z Cloud: AWS
+2026-12-30T13:19:05.2050483Z ##[endgroup]
+2026-12-30T13:19:05.2051481Z ##[group]Operating System
+2026-12-30T13:19:05.2051930Z Ubuntu
+2026-12-30T13:19:05.2052309Z 26.04.1
+2026-12-30T13:19:05.2052666Z LTS
+2026-12-30T13:19:05.2053016Z ##[endgroup]
+2026-12-30T13:19:05.2053426Z ##[group]Runner Image
+2026-12-30T13:19:05.2053896Z Image: ubuntu-26.04
+2026-12-30T13:19:05.2054296Z Version: 20261214.36.1
+2026-12-30T13:19:05.2055168Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-30T13:19:05.2056246Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-30T13:19:05.2056969Z ##[endgroup]
+2026-12-30T13:19:05.2057747Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T13:19:05.2059689Z Contents: write
+2026-12-30T13:19:05.2060116Z Metadata: read
+2026-12-30T13:19:05.2060520Z ##[endgroup]
+2026-12-30T13:19:05.2061931Z Secret source: Actions
+2026-12-30T13:19:05.2062606Z Cache mode: write
+2026-12-30T13:19:05.2063139Z Prepare workflow directory
+2026-12-30T13:19:05.2398623Z Prepare all required actions
+2026-12-30T13:19:05.2450080Z Getting action download info
+2026-12-30T13:19:05.7062035Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-30T13:19:07.0103369Z Complete job name: Archive snapshot and publish release
+2026-12-30T13:19:07.0674564Z ##[group]Run actions/checkout@v4
+2026-12-30T13:19:07.0675259Z with:
+2026-12-30T13:19:07.0675871Z   fetch-depth: 1
+2026-12-30T13:19:07.0676351Z   persist-credentials: true
+2026-12-30T13:19:07.0676835Z   repository: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.0680553Z   token: ***
+2026-12-30T13:19:07.0681012Z   ssh-strict: true
+2026-12-30T13:19:07.0681451Z   ssh-user: git
+2026-12-30T13:19:07.0681861Z   clean: true
+2026-12-30T13:19:07.0682282Z   sparse-checkout-cone-mode: true
+2026-12-30T13:19:07.0682816Z   fetch-tags: false
+2026-12-30T13:19:07.0683243Z   show-progress: true
+2026-12-30T13:19:07.0683670Z   lfs: false
+2026-12-30T13:19:07.0684096Z   submodules: false
+2026-12-30T13:19:07.0684544Z   set-safe-directory: true
+2026-12-30T13:19:07.0685080Z   allow-unsafe-pr-checkout: false
+2026-12-30T13:19:07.0685737Z env:
+2026-12-30T13:19:07.0686266Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:19:07.0686969Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:19:07.0687623Z   ARCHIVE_SEQ: 0
+2026-12-30T13:19:07.0688575Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:19:07.0689459Z   REQUESTER: SaveSync
+2026-12-30T13:19:07.0689925Z   PART_MIB: 1800
+2026-12-30T13:19:07.0690380Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:19:07.0690914Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.0694308Z   GH_TOKEN: ***
+2026-12-30T13:19:07.0694719Z ##[endgroup]
+2026-12-30T13:19:07.1435093Z Syncing repository: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.1437254Z ##[group]Getting Git version info
+2026-12-30T13:19:07.1438492Z Working directory is '/home/runner/work/Structure-1/Structure-1'
+2026-12-30T13:19:07.1439841Z [command]/usr/bin/git version
+2026-12-30T13:19:07.1451876Z git version 2.56.1
+2026-12-30T13:19:07.1468438Z ##[endgroup]
+2026-12-30T13:19:07.1489877Z Temporarily overriding HOME='/home/runner/work/_temp/2385a4ae-f774-44ca-9664-16990dc7fcba' before making global git config changes
+2026-12-30T13:19:07.1491396Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T13:19:07.1492501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:19:07.1947792Z Deleting the contents of '/home/runner/work/Structure-1/Structure-1'
+2026-12-30T13:19:07.1954049Z ##[group]Initializing the repository
+2026-12-30T13:19:07.1954807Z [command]/usr/bin/git init /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:19:07.2811228Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T13:19:07.2812418Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-30T13:19:07.2813273Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-30T13:19:07.2814268Z hint: call:
+2026-12-30T13:19:07.2814693Z hint:
+2026-12-30T13:19:07.2815172Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T13:19:07.2815752Z hint:
+2026-12-30T13:19:07.2816328Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T13:19:07.2817150Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T13:19:07.2818271Z hint:
+2026-12-30T13:19:07.2818701Z hint: 	git branch -m <name>
+2026-12-30T13:19:07.2819184Z hint:
+2026-12-30T13:19:07.2819761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-30T13:19:07.2840540Z Initialized empty Git repository in /home/runner/work/Structure-1/Structure-1/.git/
+2026-12-30T13:19:07.2849487Z [command]/usr/bin/git remote add origin https://github.com/Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.2941493Z ##[endgroup]
+2026-12-30T13:19:07.2944073Z ##[group]Disabling automatic garbage collection
+2026-12-30T13:19:07.2945647Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T13:19:07.2967480Z ##[endgroup]
+2026-12-30T13:19:07.2969013Z ##[group]Setting up auth
+2026-12-30T13:19:07.2973344Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T13:19:07.3001275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T13:19:07.6994571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T13:19:07.7016844Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T13:19:07.7193161Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T13:19:07.7215224Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T13:19:07.7387255Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T13:19:07.7411166Z ##[endgroup]
+2026-12-30T13:19:07.7411965Z ##[group]Fetching the repository
+2026-12-30T13:19:07.7416691Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +384914aa02bd0093fc212f02fdcf97568ac7d24e:refs/remotes/origin/main
+2026-12-30T13:20:19.9749901Z From https://github.com/Mr-J-D-J/Structure-1
+2026-12-30T13:20:19.9750689Z  * [new ref]         384914aa02bd0093fc212f02fdcf97568ac7d24e -> origin/main
+2026-12-30T13:20:19.9753130Z ##[endgroup]
+2026-12-30T13:20:19.9753826Z ##[group]Determining the checkout info
+2026-12-30T13:20:19.9755283Z ##[endgroup]
+2026-12-30T13:20:19.9760786Z [command]/usr/bin/git sparse-checkout disable
+2026-12-30T13:20:19.9814089Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-30T13:20:19.9838113Z ##[group]Checking out the ref
+2026-12-30T13:20:19.9841389Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-30T13:20:21.0341251Z Updating files:  19% (829/4233)
+2026-12-30T13:20:21.0414362Z Updating files:  20% (847/4233)
+2026-12-30T13:20:21.0420868Z Updating files:  21% (889/4233)
+2026-12-30T13:20:21.0425328Z Updating files:  22% (932/4233)
+2026-12-30T13:20:21.0435689Z Updating files:  23% (974/4233)
+2026-12-30T13:20:21.0601428Z Updating files:  24% (1016/4233)
+2026-12-30T13:20:21.1039276Z Updating files:  25% (1059/4233)
+2026-12-30T13:20:21.1627391Z Updating files:  26% (1101/4233)
+2026-12-30T13:20:21.1961412Z Updating files:  27% (1143/4233)
+2026-12-30T13:20:21.2029363Z Updating files:  28% (1186/4233)
+2026-12-30T13:20:21.2548362Z Updating files:  29% (1228/4233)
+2026-12-30T13:20:21.3770697Z Updating files:  30% (1270/4233)
+2026-12-30T13:20:21.3780399Z Updating files:  31% (1313/4233)
+2026-12-30T13:20:21.3781094Z Updating files:  32% (1355/4233)
+2026-12-30T13:20:21.3786128Z Updating files:  33% (1397/4233)
+2026-12-30T13:20:21.3792508Z Updating files:  34% (1440/4233)
+2026-12-30T13:20:21.3797813Z Updating files:  35% (1482/4233)
+2026-12-30T13:20:21.3803827Z Updating files:  36% (1524/4233)
+2026-12-30T13:20:21.3809832Z Updating files:  37% (1567/4233)
+2026-12-30T13:20:21.3816192Z Updating files:  38% (1609/4233)
+2026-12-30T13:20:21.3822938Z Updating files:  39% (1651/4233)
+2026-12-30T13:20:21.3881340Z Updating files:  40% (1694/4233)
+2026-12-30T13:20:21.4054468Z Updating files:  41% (1736/4233)
+2026-12-30T13:20:21.4057804Z Updating files:  42% (1778/4233)
+2026-12-30T13:20:21.4066134Z Updating files:  43% (1821/4233)
+2026-12-30T13:20:21.4377748Z Updating files:  44% (1863/4233)
+2026-12-30T13:20:21.4470308Z Updating files:  45% (1905/4233)
+2026-12-30T13:20:21.4501351Z Updating files:  46% (1948/4233)
+2026-12-30T13:20:21.4507185Z Updating files:  47% (1990/4233)
+2026-12-30T13:20:21.4516720Z Updating files:  48% (2032/4233)
+2026-12-30T13:20:21.4586328Z Updating files:  49% (2075/4233)
+2026-12-30T13:20:21.5364826Z Updating files:  50% (2117/4233)
+2026-12-30T13:20:21.6688886Z Updating files:  51% (2159/4233)
+2026-12-30T13:20:21.6948153Z Updating files:  52% (2202/4233)
+2026-12-30T13:20:21.6996360Z Updating files:  53% (2244/4233)
+2026-12-30T13:20:21.7172090Z Updating files:  54% (2286/4233)
+2026-12-30T13:20:21.8245755Z Updating files:  55% (2329/4233)
+2026-12-30T13:20:21.9378881Z Updating files:  56% (2371/4233)
+2026-12-30T13:20:21.9620793Z Updating files:  57% (2413/4233)
+2026-12-30T13:20:21.9626371Z Updating files:  58% (2456/4233)
+2026-12-30T13:20:21.9630682Z Updating files:  59% (2498/4233)
+2026-12-30T13:20:21.9634966Z Updating files:  60% (2540/4233)
+2026-12-30T13:20:21.9640125Z Updating files:  61% (2583/4233)
+2026-12-30T13:20:21.9645334Z Updating files:  62% (2625/4233)
+2026-12-30T13:20:21.9650761Z Updating files:  63% (2667/4233)
+2026-12-30T13:20:21.9655739Z Updating files:  64% (2710/4233)
+2026-12-30T13:20:21.9661284Z Updating files:  65% (2752/4233)
+2026-12-30T13:20:21.9667134Z Updating files:  66% (2794/4233)
+2026-12-30T13:20:21.9675468Z Updating files:  67% (2837/4233)
+2026-12-30T13:20:21.9678009Z Updating files:  68% (2879/4233)
+2026-12-30T13:20:21.9683529Z Updating files:  69% (2921/4233)
+2026-12-30T13:20:21.9688932Z Updating files:  70% (2964/4233)
+2026-12-30T13:20:21.9694033Z Updating files:  71% (3006/4233)
+2026-12-30T13:20:21.9699901Z Updating files:  72% (3048/4233)
+2026-12-30T13:20:21.9705001Z Updating files:  73% (3091/4233)
+2026-12-30T13:20:21.9710851Z Updating files:  74% (3133/4233)
+2026-12-30T13:20:21.9716862Z Updating files:  75% (3175/4233)
+2026-12-30T13:20:21.9722178Z Updating files:  76% (3218/4233)
+2026-12-30T13:20:21.9727133Z Updating files:  77% (3260/4233)
+2026-12-30T13:20:21.9732825Z Updating files:  78% (3302/4233)
+2026-12-30T13:20:21.9737452Z Updating files:  79% (3345/4233)
+2026-12-30T13:20:21.9742737Z Updating files:  80% (3387/4233)
+2026-12-30T13:20:21.9748180Z Updating files:  81% (3429/4233)
+2026-12-30T13:20:21.9753579Z Updating files:  82% (3472/4233)
+2026-12-30T13:20:21.9759157Z Updating files:  83% (3514/4233)
+2026-12-30T13:20:21.9765569Z Updating files:  84% (3556/4233)
+2026-12-30T13:20:21.9770705Z Updating files:  85% (3599/4233)
+2026-12-30T13:20:21.9776405Z Updating files:  86% (3641/4233)
+2026-12-30T13:20:21.9782149Z Updating files:  87% (3683/4233)
+2026-12-30T13:20:21.9788480Z Updating files:  88% (3726/4233)
+2026-12-30T13:20:21.9793858Z Updating files:  89% (3768/4233)
+2026-12-30T13:20:21.9799703Z Updating files:  90% (3810/4233)
+2026-12-30T13:20:21.9804948Z Updating files:  91% (3853/4233)
+2026-12-30T13:20:21.9812347Z Updating files:  92% (3895/4233)
+2026-12-30T13:20:21.9816885Z Updating files:  93% (3937/4233)
+2026-12-30T13:20:21.9821994Z Updating files:  94% (3980/4233)
+2026-12-30T13:20:21.9827024Z Updating files:  95% (4022/4233)
+2026-12-30T13:20:21.9832406Z Updating files:  96% (4064/4233)
+2026-12-30T13:20:21.9837550Z Updating files:  97% (4107/4233)
+2026-12-30T13:20:21.9842831Z Updating files:  98% (4149/4233)
+2026-12-30T13:20:21.9848044Z Updating files:  99% (4191/4233)
+2026-12-30T13:20:21.9848376Z Updating files: 100% (4233/4233)
+2026-12-30T13:20:21.9848693Z Updating files: 100% (4233/4233), done.
+2026-12-30T13:20:22.0330778Z Switched to a new branch 'main'
+2026-12-30T13:20:22.0331263Z branch 'main' set up to track 'origin/main'.
+2026-12-30T13:20:22.0529938Z ##[endgroup]
+2026-12-30T13:20:22.0554254Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T13:20:22.0573319Z 384914aa02bd0093fc212f02fdcf97568ac7d24e
+2026-12-30T13:20:22.0849596Z ##[group]Run set -euo pipefail
+2026-12-30T13:20:22.0850838Z [36;1mset -euo pipefail[0m
+2026-12-30T13:20:22.0851150Z [36;1mshopt -s inherit_errexit 2>/dev/null || true[0m
+2026-12-30T13:20:22.0851437Z [36;1m[0m
+2026-12-30T13:20:22.0851705Z [36;1mfail() { echo "::error::$*" >&2; exit 1; }[0m
+2026-12-30T13:20:22.0852003Z [36;1mecho "== SaveSync Archive workflow =="[0m
+2026-12-30T13:20:22.0852389Z [36;1mecho "repo=$REPO workflow_ref=$GITHUB_REF run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"[0m
+2026-12-30T13:20:22.0852807Z [36;1mecho "target_sha=$TARGET_SHA"[0m
+2026-12-30T13:20:22.0853097Z [36;1mecho "source_ref=$SOURCE_REF"[0m
+2026-12-30T13:20:22.0853455Z [36;1mecho "archive_seq=$ARCHIVE_SEQ tag_name=$TAG_NAME part_mib=$PART_MIB"[0m
+2026-12-30T13:20:22.0853820Z [36;1mecho "requester=$REQUESTER run_id=$RUN_ID"[0m
+2026-12-30T13:20:22.0854096Z [36;1m[0m
+2026-12-30T13:20:22.0854363Z [36;1m# ---- target_sha: exactly 40 lowercase hex ----[0m
+2026-12-30T13:20:22.0854857Z [36;1m[[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || fail "invalid target_sha: expected 40 lowercase hex characters"[0m
+2026-12-30T13:20:22.0855291Z [36;1m[0m
+2026-12-30T13:20:22.0855614Z [36;1m# ---- source_ref: refs/savesync-archive/<simple id> ----[0m
+2026-12-30T13:20:22.0856173Z [36;1m[[ "$SOURCE_REF" =~ ^refs/savesync-archive/[A-Za-z0-9][A-Za-z0-9._-]{0,80}$ ]] || fail "invalid source_ref: must match refs/savesync-archive/<id>"[0m
+2026-12-30T13:20:22.0856729Z [36;1m[[ "$SOURCE_REF" != *.lock ]] || fail "invalid source_ref: must not end in .lock"[0m
+2026-12-30T13:20:22.0857058Z [36;1m[0m
+2026-12-30T13:20:22.0857311Z [36;1m# ---- run_id: UUID ----[0m
+2026-12-30T13:20:22.0857730Z [36;1m[[ "$RUN_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] || fail "invalid run_id: expected UUID"[0m
+2026-12-30T13:20:22.0858388Z [36;1m[0m
+2026-12-30T13:20:22.0858685Z [36;1m# ---- archive_seq: non-negative decimal integer, canonical form ----[0m
+2026-12-30T13:20:22.0859205Z [36;1m[[ "$ARCHIVE_SEQ" =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail "invalid archive_seq: expected non-negative decimal integer (max 9 digits)"[0m
+2026-12-30T13:20:22.0859649Z [36;1m[0m
+2026-12-30T13:20:22.0859976Z [36;1m# ---- part_mib: 1..1999 (2000 MiB is rejected by contract; every asset must stay < 2 GiB) ----[0m
+2026-12-30T13:20:22.0860448Z [36;1m[[ "$PART_MIB" =~ ^[1-9][0-9]{0,3}$ ]] || fail "invalid part_mib: expected integer 1..1999"[0m
+2026-12-30T13:20:22.0861098Z [36;1m(( PART_MIB <= 1999 )) || fail "part_mib=$PART_MIB rejected: must be 1..1999 MiB (2000 MiB and above are rejected so that every asset stays below 2 GiB; default 1800)"[0m
+2026-12-30T13:20:22.0861613Z [36;1m[0m
+2026-12-30T13:20:22.0861961Z [36;1m# ---- requester: optional free text for the notes; no control characters ----[0m
+2026-12-30T13:20:22.0862390Z [36;1m(( ${#REQUESTER} <= 64 )) || fail "requester too long (max 64 characters)"[0m
+2026-12-30T13:20:22.0862942Z [36;1m[[ "$REQUESTER" != *[[:cntrl:]]* ]] || fail "requester contains control characters"[0m
+2026-12-30T13:20:22.0863319Z [36;1mREQUESTER_NOTE="$REQUESTER"[0m
+2026-12-30T13:20:22.0863652Z [36;1m[ -n "$REQUESTER_NOTE" ] || REQUESTER_NOTE="(not provided)"[0m
+2026-12-30T13:20:22.0863987Z [36;1m[0m
+2026-12-30T13:20:22.0864353Z [36;1m# ---- tag_name: safe git tag, canonical <seq>-<sha>-<user>-<yyyy-MM-dd-HH.mm>, optional test-<id>- prefix ----[0m
+2026-12-30T13:20:22.0864876Z [36;1m(( ${#TAG_NAME} >= 1 && ${#TAG_NAME} <= 99 )) || fail "invalid tag_name: length must be 1..99 (< 100)"[0m
+2026-12-30T13:20:22.0865321Z [36;1m[[ "$TAG_NAME" != *[[:cntrl:]]* ]] || fail "tag_name contains control characters"[0m
+2026-12-30T13:20:22.0865790Z [36;1m[[ "$TAG_NAME" != *[[:space:]]* ]] || fail "tag_name must not contain whitespace"[0m
+2026-12-30T13:20:22.0866404Z [36;1mgit check-ref-format "refs/tags/$TAG_NAME" || fail "invalid tag_name: not a valid git tag name"[0m
+2026-12-30T13:20:22.0867168Z [36;1mTAG_RE='^(test-[A-Za-z0-9][A-Za-z0-9._-]{0,40}-)?([0-9]{1,9})-([0-9a-f]{40})-([^[:space:]]+)-((19|20)[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])-([01][0-9]|2[0-3])\.[0-5][0-9])$'[0m
+2026-12-30T13:20:22.0867673Z [36;1mif [[ "$TAG_NAME" =~ $TAG_RE ]]; then[0m
+2026-12-30T13:20:22.0868167Z [36;1m  TAG_TEST_PREFIX="${BASH_REMATCH[1]:-}"[0m
+2026-12-30T13:20:22.0868466Z [36;1m  TAG_SEQ="${BASH_REMATCH[2]}"[0m
+2026-12-30T13:20:22.0868762Z [36;1m  TAG_SHA="${BASH_REMATCH[3]}"[0m
+2026-12-30T13:20:22.0869028Z [36;1m  TAG_USER="${BASH_REMATCH[4]}"[0m
+2026-12-30T13:20:22.0869327Z [36;1m  TAG_DATE="${BASH_REMATCH[5]}"[0m
+2026-12-30T13:20:22.0869607Z [36;1melse[0m
+2026-12-30T13:20:22.0870031Z [36;1m  fail "invalid tag_name: expected [test-<id>-]<seq>-<sha40>-<user>-<yyyy-MM-dd-HH.mm>, got '$TAG_NAME'"[0m
+2026-12-30T13:20:22.0870454Z [36;1mfi[0m
+2026-12-30T13:20:22.0870813Z [36;1m[[ "$TAG_SEQ" == "$ARCHIVE_SEQ" ]] || fail "tag_name seq '$TAG_SEQ' does not match archive_seq '$ARCHIVE_SEQ'"[0m
+2026-12-30T13:20:22.0871338Z [36;1m[[ "$TAG_SHA" == "$TARGET_SHA" ]] || fail "tag_name sha '$TAG_SHA' does not match target_sha '$TARGET_SHA'"[0m
+2026-12-30T13:20:22.0871834Z [36;1m[[ "$TAG_USER" != */* ]] || fail "tag_name user part must not contain '/'"[0m
+2026-12-30T13:20:22.0872279Z [36;1m(( ${#TAG_USER} >= 1 && ${#TAG_USER} <= 40 )) || fail "tag_name user part length must be 1..40"[0m
+2026-12-30T13:20:22.0872806Z [36;1mecho "tag_name OK: seq=$TAG_SEQ sha=$TAG_SHA user='$TAG_USER' date=$TAG_DATE test_prefix='${TAG_TEST_PREFIX}'"[0m
+2026-12-30T13:20:22.0873209Z [36;1m[0m
+2026-12-30T13:20:22.0873547Z [36;1m# ---- tag / release must not exist (releases list includes drafts; push access sees them) ----[0m
+2026-12-30T13:20:22.0874171Z [36;1mexisting_tag="$(git ls-remote --tags origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" | awk '{print $1}' | tr '\n' ' ')"[0m
+2026-12-30T13:20:22.0874915Z [36;1m[ -z "$existing_tag" ] || fail "refusing to overwrite: tag already exists on remote: $TAG_NAME ($existing_tag)"[0m
+2026-12-30T13:20:22.0875531Z [36;1mreleases_list="$(gh api --paginate --slurp "repos/$REPO/releases?per_page=100" | python3 -c '[0m
+2026-12-30T13:20:22.0875941Z [36;1mimport json, sys[0m
+2026-12-30T13:20:22.0876188Z [36;1mpages = json.load(sys.stdin)[0m
+2026-12-30T13:20:22.0876492Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0876734Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0877017Z [36;1m        if "tag_name" in x and "id" in x:[0m
+2026-12-30T13:20:22.0877304Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0877566Z [36;1m        else:[0m
+2026-12-30T13:20:22.0877975Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0878284Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0878568Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0878845Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0879091Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0879544Z [36;1mprint("\n".join(str(r.get("tag_name", "")) for r in walk(pages)))[0m
+2026-12-30T13:20:22.0880006Z [36;1m')" || fail "unable to list existing releases via GitHub API (gh auth/permission problem?)"[0m
+2026-12-30T13:20:22.0880692Z [36;1mif printf '%s\n' "$releases_list" | grep -Fxq -- "$TAG_NAME"; then fail "refusing to overwrite: a release (possibly draft) already exists for tag: $TAG_NAME"; fi[0m
+2026-12-30T13:20:22.0881269Z [36;1mecho "tag/release absence OK: $TAG_NAME is new"[0m
+2026-12-30T13:20:22.0881578Z [36;1m[0m
+2026-12-30T13:20:22.0881904Z [36;1m# ---- staging ref must exist on the remote and point exactly at target_sha ----[0m
+2026-12-30T13:20:22.0882492Z [36;1mstaging_sha="$(git ls-remote origin "$SOURCE_REF" | awk '{print $1}' | head -1)"[0m
+2026-12-30T13:20:22.0882917Z [36;1m[ -n "$staging_sha" ] || fail "source_ref does not exist on remote: $SOURCE_REF"[0m
+2026-12-30T13:20:22.0883480Z [36;1m[ "$staging_sha" = "$TARGET_SHA" ] || fail "source_ref $SOURCE_REF points to $staging_sha, not to target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0883921Z [36;1m[0m
+2026-12-30T13:20:22.0884527Z [36;1m# ---- fetch staging ref, verify, then check out target_sha and verify HEAD ----[0m
+2026-12-30T13:20:22.0884919Z [36;1mecho "Fetching $SOURCE_REF from origin ..."[0m
+2026-12-30T13:20:22.0885224Z [36;1mgit fetch --no-tags origin "$SOURCE_REF"[0m
+2026-12-30T13:20:22.0885567Z [36;1mfetched_sha="$(git rev-parse FETCH_HEAD)"[0m
+2026-12-30T13:20:22.0886022Z [36;1m[ "$fetched_sha" = "$TARGET_SHA" ] || fail "FETCH_HEAD=$fetched_sha does not equal target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0886603Z [36;1mgit cat-file -e "$TARGET_SHA^{commit}" || fail "target_sha is not a commit object: $TARGET_SHA"[0m
+2026-12-30T13:20:22.0887016Z [36;1m[0m
+2026-12-30T13:20:22.0887280Z [36;1m# C must be a single root commit (no parents) per contract §2.[0m
+2026-12-30T13:20:22.0887706Z [36;1mread -r -a commit_line <<< "$(git rev-list --parents -n 1 "$TARGET_SHA")"[0m
+2026-12-30T13:20:22.0888420Z [36;1m(( ${#commit_line[@]} == 1 )) || fail "target_sha must be a root commit with no parents (archive commit C); found parents: ${commit_line[*]:1}"[0m
+2026-12-30T13:20:22.0888892Z [36;1m[0m
+2026-12-30T13:20:22.0889151Z [36;1mgit checkout --detach "$TARGET_SHA"[0m
+2026-12-30T13:20:22.0889419Z [36;1mhead_sha="$(git rev-parse HEAD)"[0m
+2026-12-30T13:20:22.0889865Z [36;1m[ "$head_sha" = "$TARGET_SHA" ] || fail "checkout verification failed: HEAD=$head_sha != target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0890314Z [36;1mdirty="$(git status --porcelain)"[0m
+2026-12-30T13:20:22.0890706Z [36;1m[ -z "$dirty" ] || { printf '%s\n' "$dirty" | head -20; fail "worktree is not clean after checkout"; }[0m
+2026-12-30T13:20:22.0891130Z [36;1mecho "checkout OK: HEAD=$head_sha worktree clean"[0m
+2026-12-30T13:20:22.0891422Z [36;1m[0m
+2026-12-30T13:20:22.0891746Z [36;1m# ---- snapshot metadata invariants (contract §2.1 / §2.3) ----[0m
+2026-12-30T13:20:22.0892420Z [36;1mgit cat-file -e "$TARGET_SHA:.github/workflows/savesync-archive.yml" 2>/dev/null || fail "target snapshot is missing .github/workflows/savesync-archive.yml (C must retain the workflow)"[0m
+2026-12-30T13:20:22.0893240Z [36;1mgit cat-file -e "$TARGET_SHA:savesync-archive-seq.txt" 2>/dev/null || fail "target snapshot is missing savesync-archive-seq.txt"[0m
+2026-12-30T13:20:22.0893832Z [36;1mseq_in_snapshot="$(git show "$TARGET_SHA:savesync-archive-seq.txt" | tr -d '\r\n')"[0m
+2026-12-30T13:20:22.0894377Z [36;1m[[ "$seq_in_snapshot" =~ ^(0|[1-9][0-9]*)$ ]] || fail "savesync-archive-seq.txt in C is not a non-negative decimal integer"[0m
+2026-12-30T13:20:22.0894872Z [36;1mexpected_next=$(( 10#$ARCHIVE_SEQ + 1 ))[0m
+2026-12-30T13:20:22.0895423Z [36;1m[ "$((10#$seq_in_snapshot))" -eq "$expected_next" ] || fail "savesync-archive-seq.txt in C is $seq_in_snapshot, expected $expected_next (archive_seq $ARCHIVE_SEQ + 1)"[0m
+2026-12-30T13:20:22.0896117Z [36;1mecho "snapshot metadata OK: workflow present, savesync-archive-seq.txt=$seq_in_snapshot (= $ARCHIVE_SEQ + 1)"[0m
+2026-12-30T13:20:22.0896606Z [36;1m[0m
+2026-12-30T13:20:22.0897064Z [36;1m# Informational only: managed-excluded paths should not be in C; if they are, they stay in the zip (C is the snapshot).[0m
+2026-12-30T13:20:22.0897826Z [36;1mleaked="$(git ls-tree -r --name-only "$TARGET_SHA" | grep -E '^(voxy/|logs/|crash-reports/|session\.lock$|level\.dat_old$)|\.(tmp|log|bak)$' || true)"[0m
+2026-12-30T13:20:22.0898498Z [36;1mif [ -n "$leaked" ]; then[0m
+2026-12-30T13:20:22.0898999Z [36;1m  echo "::warning::target snapshot C contains paths normally excluded from managed snapshots (they will be archived as part of C):"[0m
+2026-12-30T13:20:22.0899522Z [36;1m  printf '%s\n' "$leaked" | head -20[0m
+2026-12-30T13:20:22.0899805Z [36;1mfi[0m
+2026-12-30T13:20:22.0900264Z [36;1mecho "snapshot tree: $(git ls-tree -r --name-only "$TARGET_SHA" | wc -l) files, $(git cat-file -s "$TARGET_SHA^{tree}") bytes root tree"[0m
+2026-12-30T13:20:22.0900725Z [36;1m[0m
+2026-12-30T13:20:22.0901291Z [36;1m# ---- helper scripts used by later steps (written outside the workspace) ----[0m
+2026-12-30T13:20:22.0901799Z [36;1mcat > "$RUNNER_TEMP/savesync-cleanup.sh" <<'CLEANUP_EOF'[0m
+2026-12-30T13:20:22.0902153Z [36;1m#!/usr/bin/env bash[0m
+2026-12-30T13:20:22.0902512Z [36;1m# SaveSync Archive: best-effort cleanup of a half-created release/tag.[0m
+2026-12-30T13:20:22.0902969Z [36;1m# Called from the publish step's EXIT trap and from the always() fallback step.[0m
+2026-12-30T13:20:22.0903329Z [36;1mset -uo pipefail[0m
+2026-12-30T13:20:22.0903643Z [36;1mif [ "${RELEASE_COMMITTED:-0}" = "1" ]; then[0m
+2026-12-30T13:20:22.0904070Z [36;1m  echo "cleanup: release was published and verified; nothing to clean"[0m
+2026-12-30T13:20:22.0904424Z [36;1m  exit 0[0m
+2026-12-30T13:20:22.0904651Z [36;1mfi[0m
+2026-12-30T13:20:22.0904886Z [36;1mif [ "${RELEASE_ARMED:-0}" != "1" ]; then[0m
+2026-12-30T13:20:22.0905273Z [36;1m  echo "cleanup: release creation was never attempted; nothing to clean"[0m
+2026-12-30T13:20:22.0905640Z [36;1m  exit 0[0m
+2026-12-30T13:20:22.0905864Z [36;1mfi[0m
+2026-12-30T13:20:22.0906236Z [36;1m: "${REPO:?}"; : "${TAG_NAME:?}"; : "${TARGET_SHA:?}"[0m
+2026-12-30T13:20:22.0906679Z [36;1mecho "cleanup: removing half-created release/tag for '$TAG_NAME' (best-effort)"[0m
+2026-12-30T13:20:22.0907086Z [36;1m[0m
+2026-12-30T13:20:22.0907360Z [36;1mlist_release_ids() {[0m
+2026-12-30T13:20:22.0907744Z [36;1m  gh api --paginate --slurp "repos/$REPO/releases?per_page=100" 2>/dev/null | python3 -c '[0m
+2026-12-30T13:20:22.0908268Z [36;1mimport json, sys[0m
+2026-12-30T13:20:22.0908514Z [36;1mtag = sys.argv[1][0m
+2026-12-30T13:20:22.0908766Z [36;1mtry:[0m
+2026-12-30T13:20:22.0909010Z [36;1m    pages = json.load(sys.stdin)[0m
+2026-12-30T13:20:22.0909306Z [36;1mexcept Exception:[0m
+2026-12-30T13:20:22.0909548Z [36;1m    sys.exit(0)[0m
+2026-12-30T13:20:22.0909795Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0910038Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0910357Z [36;1m        if "tag_name" in x and "id" in x:[0m
+2026-12-30T13:20:22.0910634Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0910875Z [36;1m        else:[0m
+2026-12-30T13:20:22.0911112Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0911389Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0911674Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0911913Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0912171Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0912543Z [36;1mprint(" ".join(str(r["id"]) for r in walk(pages) if r.get("tag_name") == tag))[0m
+2026-12-30T13:20:22.0912907Z [36;1m' "$TAG_NAME" 2>/dev/null || true[0m
+2026-12-30T13:20:22.0913168Z [36;1m}[0m
+2026-12-30T13:20:22.0913352Z [36;1m[0m
+2026-12-30T13:20:22.0913737Z [36;1m# 1) Delete every release (draft or published) carrying this tag, plus the release id we created (if known).[0m
+2026-12-30T13:20:22.0914179Z [36;1mrids="$(list_release_ids) ${RELEASE_ID:-}"[0m
+2026-12-30T13:20:22.0914603Z [36;1mfor rid in $(printf '%s\n' $rids | grep -E '^[0-9]+$' | sort -u); do[0m
+2026-12-30T13:20:22.0914984Z [36;1m  echo "cleanup: deleting release id=$rid"[0m
+2026-12-30T13:20:22.0915458Z [36;1m  gh api --method DELETE "repos/$REPO/releases/$rid" >/dev/null 2>&1 || echo "::warning::failed to delete release id=$rid"[0m
+2026-12-30T13:20:22.0915894Z [36;1mdone[0m
+2026-12-30T13:20:22.0916094Z [36;1m[0m
+2026-12-30T13:20:22.0916414Z [36;1m# 2) Delete a dangling tag, but only if it points at our verified snapshot commit.[0m
+2026-12-30T13:20:22.0916986Z [36;1mtag_sha="$(git ls-remote origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" 2>/dev/null | tail -1 | awk '{print $1}' || true)"[0m
+2026-12-30T13:20:22.0917443Z [36;1mif [ -n "$tag_sha" ]; then[0m
+2026-12-30T13:20:22.0917748Z [36;1m  if [ "$tag_sha" = "$TARGET_SHA" ]; then[0m
+2026-12-30T13:20:22.0918243Z [36;1m    echo "cleanup: deleting tag $TAG_NAME -> $tag_sha"[0m
+2026-12-30T13:20:22.0918833Z [36;1m    gh api --method DELETE "repos/$REPO/git/refs/tags/$TAG_NAME" >/dev/null 2>&1 || echo "::warning::failed to delete tag $TAG_NAME"[0m
+2026-12-30T13:20:22.0919286Z [36;1m  else[0m
+2026-12-30T13:20:22.0919630Z [36;1m    echo "::warning::tag $TAG_NAME points to $tag_sha (expected $TARGET_SHA); leaving it untouched"[0m
+2026-12-30T13:20:22.0920023Z [36;1m  fi[0m
+2026-12-30T13:20:22.0920226Z [36;1mfi[0m
+2026-12-30T13:20:22.0920431Z [36;1m[0m
+2026-12-30T13:20:22.0920802Z [36;1m# 3) Report what is left; never fail the job from here (the original step already failed).[0m
+2026-12-30T13:20:22.0921177Z [36;1mleft_ids="$(list_release_ids)"[0m
+2026-12-30T13:20:22.0921630Z [36;1mleft_tag="$(git ls-remote origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" 2>/dev/null | tail -1 | awk '{print $1}' || true)"[0m
+2026-12-30T13:20:22.0922110Z [36;1mif [ -z "$left_ids" ] && [ -z "$left_tag" ]; then[0m
+2026-12-30T13:20:22.0922484Z [36;1m  echo "cleanup verified: no release and no tag remain for '$TAG_NAME'"[0m
+2026-12-30T13:20:22.0922843Z [36;1melse[0m
+2026-12-30T13:20:22.0923278Z [36;1m  echo "::warning::cleanup incomplete: remaining release ids='${left_ids}' tag='${left_tag}' (manual cleanup may be required)"[0m
+2026-12-30T13:20:22.0923731Z [36;1mfi[0m
+2026-12-30T13:20:22.0923931Z [36;1mexit 0[0m
+2026-12-30T13:20:22.0924150Z [36;1mCLEANUP_EOF[0m
+2026-12-30T13:20:22.0924429Z [36;1mchmod +x "$RUNNER_TEMP/savesync-cleanup.sh"[0m
+2026-12-30T13:20:22.0924704Z [36;1m[0m
+2026-12-30T13:20:22.0924978Z [36;1mcat > "$RUNNER_TEMP/savesync-verify-assets.py" <<'VERIFY_EOF'[0m
+2026-12-30T13:20:22.0925317Z [36;1m#!/usr/bin/env python3[0m
+2026-12-30T13:20:22.0925701Z [36;1m"""Verify GitHub release assets against <seq>-SHA256SUMS.txt (SaveSync Archive)."""[0m
+2026-12-30T13:20:22.0926102Z [36;1mimport json, os, sys[0m
+2026-12-30T13:20:22.0926333Z [36;1m[0m
+2026-12-30T13:20:22.0926585Z [36;1mout_dir, seq, release_id, assets_json = sys.argv[1:5][0m
+2026-12-30T13:20:22.0926893Z [36;1m[0m
+2026-12-30T13:20:22.0927111Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0927354Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0927627Z [36;1m        if "name" in x and "size" in x:[0m
+2026-12-30T13:20:22.0928022Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0928620Z [36;1m        else:[0m
+2026-12-30T13:20:22.0928871Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0929152Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0929419Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0929666Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0929928Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0930186Z [36;1m[0m
+2026-12-30T13:20:22.0930432Z [36;1mwith open(assets_json, encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0930803Z [36;1m    assets = {a["name"]: a for a in walk(json.load(fh))}[0m
+2026-12-30T13:20:22.0931081Z [36;1m[0m
+2026-12-30T13:20:22.0931301Z [36;1mexpected = {}[0m
+2026-12-30T13:20:22.0931726Z [36;1mwith open(os.path.join(out_dir, f"{seq}-SHA256SUMS.txt"), encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0932086Z [36;1m    for line in fh:[0m
+2026-12-30T13:20:22.0932344Z [36;1m        line = line.rstrip("\n")[0m
+2026-12-30T13:20:22.0932616Z [36;1m        if not line.strip():[0m
+2026-12-30T13:20:22.0932881Z [36;1m            continue[0m
+2026-12-30T13:20:22.0933159Z [36;1m        digest, name = line.split(None, 1)[0m
+2026-12-30T13:20:22.0933468Z [36;1m        name = name.strip()[0m
+2026-12-30T13:20:22.0933872Z [36;1m        if name.startswith("*"):  # sha256sum binary-mode marker (not emitted on Ubuntu; harmless here)[0m
+2026-12-30T13:20:22.0934272Z [36;1m            name = name[1:][0m
+2026-12-30T13:20:22.0934636Z [36;1m        expected[name] = (digest, os.path.getsize(os.path.join(out_dir, name)))[0m
+2026-12-30T13:20:22.0934978Z [36;1m[0m
+2026-12-30T13:20:22.0935286Z [36;1m# The checksum manifest itself is uploaded as an asset too; verify it by its own hash.[0m
+2026-12-30T13:20:22.0935681Z [36;1mimport hashlib[0m
+2026-12-30T13:20:22.0935954Z [36;1msums_name = f"{seq}-SHA256SUMS.txt"[0m
+2026-12-30T13:20:22.0936335Z [36;1msums_path = os.path.join(out_dir, sums_name)[0m
+2026-12-30T13:20:22.0936624Z [36;1mh = hashlib.sha256()[0m
+2026-12-30T13:20:22.0936867Z [36;1mwith open(sums_path, "rb") as fh:[0m
+2026-12-30T13:20:22.0937191Z [36;1m    for chunk in iter(lambda: fh.read(1 << 20), b""):[0m
+2026-12-30T13:20:22.0937495Z [36;1m        h.update(chunk)[0m
+2026-12-30T13:20:22.0937964Z [36;1mexpected[sums_name] = (h.hexdigest(), os.path.getsize(sums_path))[0m
+2026-12-30T13:20:22.0938307Z [36;1m[0m
+2026-12-30T13:20:22.0938522Z [36;1merrors = [][0m
+2026-12-30T13:20:22.0938789Z [36;1mif set(assets) != set(expected):[0m
+2026-12-30T13:20:22.0939129Z [36;1m    errors.append("asset names differ: missing=%s unexpected=%s" % ([0m
+2026-12-30T13:20:22.0939569Z [36;1m        sorted(set(expected) - set(assets)), sorted(set(assets) - set(expected))))[0m
+2026-12-30T13:20:22.0939926Z [36;1mlisted = [][0m
+2026-12-30T13:20:22.0940166Z [36;1mfor name in sorted(expected):[0m
+2026-12-30T13:20:22.0940454Z [36;1m    exp_sha, exp_size = expected[name][0m
+2026-12-30T13:20:22.0940750Z [36;1m    a = assets.get(name)[0m
+2026-12-30T13:20:22.0941015Z [36;1m    if a is None:[0m
+2026-12-30T13:20:22.0941258Z [36;1m        continue[0m
+2026-12-30T13:20:22.0941497Z [36;1m    size = a.get("size")[0m
+2026-12-30T13:20:22.0941759Z [36;1m    state = a.get("state")[0m
+2026-12-30T13:20:22.0942023Z [36;1m    digest = a.get("digest") or ""[0m
+2026-12-30T13:20:22.0942291Z [36;1m    if size != exp_size:[0m
+2026-12-30T13:20:22.0942635Z [36;1m        errors.append(f"{name}: remote size {size} != local size {exp_size}")[0m
+2026-12-30T13:20:22.0942977Z [36;1m    if state != "uploaded":[0m
+2026-12-30T13:20:22.0943375Z [36;1m        errors.append(f"{name}: state {state!r} != 'uploaded'")[0m
+2026-12-30T13:20:22.0943726Z [36;1m    if digest and digest != "sha256:" + exp_sha:[0m
+2026-12-30T13:20:22.0944095Z [36;1m        errors.append(f"{name}: remote digest {digest} != sha256:{exp_sha}")[0m
+2026-12-30T13:20:22.0944522Z [36;1m    listed.append({"name": name, "size": size, "sha256": exp_sha,[0m
+2026-12-30T13:20:22.0944902Z [36;1m                   "remote_digest": digest or None, "state": state})[0m
+2026-12-30T13:20:22.0945203Z [36;1mif errors:[0m
+2026-12-30T13:20:22.0945475Z [36;1m    print("ASSET VERIFY FAILED:", file=sys.stderr)[0m
+2026-12-30T13:20:22.0945802Z [36;1m    for e in errors:[0m
+2026-12-30T13:20:22.0946197Z [36;1m        print(" - " + e, file=sys.stderr)[0m
+2026-12-30T13:20:22.0946478Z [36;1m    sys.exit(1)[0m
+2026-12-30T13:20:22.0946823Z [36;1mout = {"release_id": int(release_id) if str(release_id).isdigit() else release_id,[0m
+2026-12-30T13:20:22.0947208Z [36;1m       "asset_count": len(listed),[0m
+2026-12-30T13:20:22.0947542Z [36;1m       "total_bytes": sum(x["size"] or 0 for x in listed),[0m
+2026-12-30T13:20:22.0948073Z [36;1m       "digest_present_on_all": all(x["remote_digest"] for x in listed),[0m
+2026-12-30T13:20:22.0948516Z [36;1m       "assets": listed}[0m
+2026-12-30T13:20:22.0948905Z [36;1mwith open(os.path.join(out_dir, "verified-assets.json"), "w", encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0949370Z [36;1m    json.dump(out, fh, ensure_ascii=False, indent=1)[0m
+2026-12-30T13:20:22.0949794Z [36;1mprint("asset verification OK: %d assets, %d bytes, remote digest present on all: %s" % ([0m
+2026-12-30T13:20:22.0950272Z [36;1m    out["asset_count"], out["total_bytes"], out["digest_present_on_all"]))[0m
+2026-12-30T13:20:22.0950619Z [36;1mVERIFY_EOF[0m
+2026-12-30T13:20:22.0950888Z [36;1mchmod +x "$RUNNER_TEMP/savesync-verify-assets.py"[0m
+2026-12-30T13:20:22.0951254Z [36;1m[0m
+2026-12-30T13:20:22.0951531Z [36;1mcat > "$RUNNER_TEMP/savesync-upload-asset.py" <<'UPLOAD_EOF'[0m
+2026-12-30T13:20:22.0951877Z [36;1m#!/usr/bin/env python3[0m
+2026-12-30T13:20:22.0952256Z [36;1m"""Stream one release asset to the GitHub uploads API (by release id; token stays in env)."""[0m
+2026-12-30T13:20:22.0952728Z [36;1mimport json, os, sys, time, urllib.error, urllib.parse, urllib.request[0m
+2026-12-30T13:20:22.0953145Z [36;1m[0m
+2026-12-30T13:20:22.0953393Z [36;1mfile_path, assets_url = sys.argv[1], sys.argv[2][0m
+2026-12-30T13:20:22.0953753Z [36;1mtoken = os.environ.get("GH_TOKEN", "")[0m
+2026-12-30T13:20:22.0954052Z [36;1mname = os.path.basename(file_path)[0m
+2026-12-30T13:20:22.0954325Z [36;1msize = os.path.getsize(file_path)[0m
+2026-12-30T13:20:22.0954685Z [36;1murl = assets_url + "?name=" + urllib.parse.quote(name)[0m
+2026-12-30T13:20:22.0954988Z [36;1mlast = None[0m
+2026-12-30T13:20:22.0955227Z [36;1mfor attempt in range(1, 5):[0m
+2026-12-30T13:20:22.0955489Z [36;1m    try:[0m
+2026-12-30T13:20:22.0955730Z [36;1m        with open(file_path, "rb") as fh:[0m
+2026-12-30T13:20:22.0956151Z [36;1m            req = urllib.request.Request(url, data=fh, method="POST", headers={[0m
+2026-12-30T13:20:22.0956562Z [36;1m                "Authorization": "Bearer " + token,[0m
+2026-12-30T13:20:22.0956902Z [36;1m                "Content-Type": "application/octet-stream",[0m
+2026-12-30T13:20:22.0957238Z [36;1m                "Content-Length": str(size),[0m
+2026-12-30T13:20:22.0957560Z [36;1m                "Accept": "application/vnd.github+json",[0m
+2026-12-30T13:20:22.0958046Z [36;1m                "User-Agent": "savesync-archive-workflow",[0m
+2026-12-30T13:20:22.0958352Z [36;1m            })[0m
+2026-12-30T13:20:22.0958690Z [36;1m            with urllib.request.urlopen(req, timeout=3600) as resp:[0m
+2026-12-30T13:20:22.0959064Z [36;1m                a = json.loads(resp.read().decode("utf-8"))[0m
+2026-12-30T13:20:22.0959404Z [36;1m        if a.get("name") != name or a.get("size") != size:[0m
+2026-12-30T13:20:22.0959869Z [36;1m            raise RuntimeError("uploaded asset mismatch: name=%r size=%r (want %r, %d bytes)" % ([0m
+2026-12-30T13:20:22.0960292Z [36;1m                a.get("name"), a.get("size"), name, size))[0m
+2026-12-30T13:20:22.0960596Z [36;1m        if a.get("state") != "uploaded":[0m
+2026-12-30T13:20:22.0960974Z [36;1m            raise RuntimeError("uploaded asset state=%r" % (a.get("state"),))[0m
+2026-12-30T13:20:22.0961422Z [36;1m        print("uploaded %s: id=%s size=%s state=%s digest=%s" % ([0m
+2026-12-30T13:20:22.0961816Z [36;1m            name, a.get("id"), a.get("size"), a.get("state"), a.get("digest")))[0m
+2026-12-30T13:20:22.0962155Z [36;1m        sys.exit(0)[0m
+2026-12-30T13:20:22.0962396Z [36;1m    except Exception as e:[0m
+2026-12-30T13:20:22.0962669Z [36;1m        last = e[0m
+2026-12-30T13:20:22.0963022Z [36;1m        print("upload attempt %d/4 for %s failed: %s" % (attempt, name, e), file=sys.stderr)[0m
+2026-12-30T13:20:22.0963424Z [36;1m        time.sleep(3 * attempt)[0m
+2026-12-30T13:20:22.0963800Z [36;1mprint("upload FAILED for %s: %s" % (name, last), file=sys.stderr)[0m
+2026-12-30T13:20:22.0964115Z [36;1msys.exit(1)[0m
+2026-12-30T13:20:22.0964362Z [36;1mUPLOAD_EOF[0m
+2026-12-30T13:20:22.0964737Z [36;1mchmod +x "$RUNNER_TEMP/savesync-upload-asset.py"[0m
+2026-12-30T13:20:22.0965042Z [36;1m[0m
+2026-12-30T13:20:22.0965312Z [36;1m# ---- export validated values to later steps ----[0m
+2026-12-30T13:20:22.0965607Z [36;1m{[0m
+2026-12-30T13:20:22.0965861Z [36;1m  echo "REQUESTER_NOTE=$REQUESTER_NOTE"[0m
+2026-12-30T13:20:22.0966215Z [36;1m  echo "PART_BYTES=$(( PART_MIB * 1024 * 1024 ))"[0m
+2026-12-30T13:20:22.0966511Z [36;1m  echo "TAG_USER=$TAG_USER"[0m
+2026-12-30T13:20:22.0966787Z [36;1m  echo "ARCHIVE_T0=$(date +%s)"[0m
+2026-12-30T13:20:22.0967056Z [36;1m  echo "RELEASE_ARMED=0"[0m
+2026-12-30T13:20:22.0967330Z [36;1m  echo "RELEASE_COMMITTED=0"[0m
+2026-12-30T13:20:22.0967606Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-30T13:20:22.0967963Z [36;1mecho "validation OK"[0m
+2026-12-30T13:20:22.4176764Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T13:20:22.4177267Z env:
+2026-12-30T13:20:22.4177550Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:22.4178071Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:22.4178398Z   ARCHIVE_SEQ: 0
+2026-12-30T13:20:22.4179025Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:20:22.4179490Z   REQUESTER: SaveSync
+2026-12-30T13:20:22.4179754Z   PART_MIB: 1800
+2026-12-30T13:20:22.4180001Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:22.4180352Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:20:22.4182690Z   GH_TOKEN: ***
+2026-12-30T13:20:22.4182915Z ##[endgroup]
+2026-12-30T13:20:22.4258350Z == SaveSync Archive workflow ==
+2026-12-30T13:20:22.4258871Z repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=52758230624 attempt=1
+2026-12-30T13:20:22.4259282Z target_sha=dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:22.4259618Z source_ref=refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:22.4260168Z archive_seq=0 tag_name=test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18 part_mib=1800
+2026-12-30T13:20:22.4260768Z requester=SaveSync run_id=f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:22.4282061Z tag_name OK: seq=0 sha=dddddddddddddddddddddddddddddddddddddddd user='SaveSync' date=2026-12-30-21.18 test_prefix='test-fail-badsource-'
+2026-12-30T13:20:25.8292216Z tag/release absence OK: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18 is new
+2026-12-30T13:20:26.0495851Z ##[error]source_ref does not exist on remote: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:26.0505131Z ##[error]Process completed with exit code 1.
+2026-12-30T13:20:26.0551164Z ##[group]Run if [ -f "$RUNNER_TEMP/savesync-cleanup.sh" ]; then
+2026-12-30T13:20:26.0551591Z [36;1mif [ -f "$RUNNER_TEMP/savesync-cleanup.sh" ]; then[0m
+2026-12-30T13:20:26.0551959Z [36;1m  bash "$RUNNER_TEMP/savesync-cleanup.sh" || true[0m
+2026-12-30T13:20:26.0552257Z [36;1melse[0m
+2026-12-30T13:20:26.0552613Z [36;1m  echo "cleanup: helper script was not created (validation/checkout did not run); nothing to clean"[0m
+2026-12-30T13:20:26.0553040Z [36;1mfi[0m
+2026-12-30T13:20:26.0583403Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T13:20:26.0583731Z env:
+2026-12-30T13:20:26.0584048Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:26.0584392Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:26.0584684Z   ARCHIVE_SEQ: 0
+2026-12-30T13:20:26.0585134Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:20:26.0585582Z   REQUESTER: SaveSync
+2026-12-30T13:20:26.0586004Z   PART_MIB: 1800
+2026-12-30T13:20:26.0586287Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:26.0586602Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:20:26.0589023Z   GH_TOKEN: ***
+2026-12-30T13:20:26.0589236Z ##[endgroup]
+2026-12-30T13:20:26.0634068Z cleanup: helper script was not created (validation/checkout did not run); nothing to clean
+2026-12-30T13:20:26.0720819Z Post job cleanup.
+2026-12-30T13:20:26.1366678Z [command]/usr/bin/git version
+2026-12-30T13:20:26.1396503Z git version 2.56.1
+2026-12-30T13:20:26.1420696Z Temporarily overriding HOME='/home/runner/work/_temp/8dea09cb-7b24-40fe-a783-e34efd910d85' before making global git config changes
+2026-12-30T13:20:26.1421683Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T13:20:26.1423443Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:20:26.1452004Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T13:20:26.1474313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T13:20:26.1656217Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T13:20:26.1680002Z http.https://github.com/.extraheader
+2026-12-30T13:20:26.1704418Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-30T13:20:26.1706379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T13:20:26.1907096Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T13:20:26.1925382Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T13:20:26.2218247Z Cleaning up orphan processes
+2026-12-30T13:20:26.2473137Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+===== Archive snapshot and publish release/system.txt =====
+2026-12-30T13:18:42.8790000Z Requested labels: ubuntu-latest
+2026-12-30T13:18:42.8790000Z Job defined at: Mr-J-D-J/Structure-1/.github/workflows/savesync-archive.yml@refs/heads/main
+2026-12-30T13:18:42.8790000Z Waiting for a runner to pick up this job...
+2026-12-30T13:18:42.8780000Z Evaluating archive.if
+2026-12-30T13:18:42.8780000Z Evaluating: success()
+2026-12-30T13:18:42.8780000Z Result: true
+2026-12-30T13:18:43.1130000Z Job is about to start running on the hosted runner: GitHub Actions 1000000272
+2026-12-30T13:18:43.1110000Z Job is waiting for a hosted runner to come online.
+===== Archive snapshot and publish release/1_Set up job.txt =====
+﻿2026-12-30T13:19:05.2028189Z Current runner version: '2.338.2'
+2026-12-30T13:19:05.2045988Z ##[group]Runner Image Provisioner
+2026-12-30T13:19:05.2046806Z Hosted Compute Agent
+2026-12-30T13:19:05.2047226Z Version: 20261207.648
+2026-12-30T13:19:05.2047672Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-30T13:19:05.2048453Z Build Date: 2026-12-07T12:11:09Z
+2026-12-30T13:19:05.2048957Z Worker ID: {a6a51d3a-2417-41c9-88b1-d1776fd6aeeb}
+2026-12-30T13:19:05.2049570Z Region: us-west-2
+2026-12-30T13:19:05.2049954Z Cloud: AWS
+2026-12-30T13:19:05.2050480Z ##[endgroup]
+2026-12-30T13:19:05.2051477Z ##[group]Operating System
+2026-12-30T13:19:05.2051927Z Ubuntu
+2026-12-30T13:19:05.2052307Z 26.04.1
+2026-12-30T13:19:05.2052663Z LTS
+2026-12-30T13:19:05.2053015Z ##[endgroup]
+2026-12-30T13:19:05.2053424Z ##[group]Runner Image
+2026-12-30T13:19:05.2053866Z Image: ubuntu-26.04
+2026-12-30T13:19:05.2054294Z Version: 20261214.36.1
+2026-12-30T13:19:05.2055032Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-30T13:19:05.2056243Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-30T13:19:05.2056966Z ##[endgroup]
+2026-12-30T13:19:05.2057744Z ##[group]GITHUB_TOKEN Permissions
+2026-12-30T13:19:05.2059679Z Contents: write
+2026-12-30T13:19:05.2060113Z Metadata: read
+2026-12-30T13:19:05.2060518Z ##[endgroup]
+2026-12-30T13:19:05.2061927Z Secret source: Actions
+2026-12-30T13:19:05.2062604Z Cache mode: write
+2026-12-30T13:19:05.2063136Z Prepare workflow directory
+2026-12-30T13:19:05.2398598Z Prepare all required actions
+2026-12-30T13:19:05.2450043Z Getting action download info
+2026-12-30T13:19:05.7061999Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-30T13:19:07.0103336Z Complete job name: Archive snapshot and publish release
+
+===== Archive snapshot and publish release/2_Checkout workflow repository (default branch, depth 1).txt =====
+﻿2026-12-30T13:19:07.0674529Z ##[group]Run actions/checkout@v4
+2026-12-30T13:19:07.0675254Z with:
+2026-12-30T13:19:07.0675867Z   fetch-depth: 1
+2026-12-30T13:19:07.0676347Z   persist-credentials: true
+2026-12-30T13:19:07.0676832Z   repository: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.0680543Z   token: ***
+2026-12-30T13:19:07.0681009Z   ssh-strict: true
+2026-12-30T13:19:07.0681449Z   ssh-user: git
+2026-12-30T13:19:07.0681858Z   clean: true
+2026-12-30T13:19:07.0682279Z   sparse-checkout-cone-mode: true
+2026-12-30T13:19:07.0682814Z   fetch-tags: false
+2026-12-30T13:19:07.0683240Z   show-progress: true
+2026-12-30T13:19:07.0683667Z   lfs: false
+2026-12-30T13:19:07.0684080Z   submodules: false
+2026-12-30T13:19:07.0684541Z   set-safe-directory: true
+2026-12-30T13:19:07.0685078Z   allow-unsafe-pr-checkout: false
+2026-12-30T13:19:07.0685733Z env:
+2026-12-30T13:19:07.0686262Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:19:07.0686966Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:19:07.0687530Z   ARCHIVE_SEQ: 0
+2026-12-30T13:19:07.0688566Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:19:07.0689457Z   REQUESTER: SaveSync
+2026-12-30T13:19:07.0689922Z   PART_MIB: 1800
+2026-12-30T13:19:07.0690377Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:19:07.0690911Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.0694305Z   GH_TOKEN: ***
+2026-12-30T13:19:07.0694717Z ##[endgroup]
+2026-12-30T13:19:07.1435026Z Syncing repository: Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.1437243Z ##[group]Getting Git version info
+2026-12-30T13:19:07.1438479Z Working directory is '/home/runner/work/Structure-1/Structure-1'
+2026-12-30T13:19:07.1439835Z [command]/usr/bin/git version
+2026-12-30T13:19:07.1451826Z git version 2.56.1
+2026-12-30T13:19:07.1468402Z ##[endgroup]
+2026-12-30T13:19:07.1489821Z Temporarily overriding HOME='/home/runner/work/_temp/2385a4ae-f774-44ca-9664-16990dc7fcba' before making global git config changes
+2026-12-30T13:19:07.1491354Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T13:19:07.1492497Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:19:07.1947743Z Deleting the contents of '/home/runner/work/Structure-1/Structure-1'
+2026-12-30T13:19:07.1954015Z ##[group]Initializing the repository
+2026-12-30T13:19:07.1954804Z [command]/usr/bin/git init /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:19:07.2811133Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-30T13:19:07.2812416Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-30T13:19:07.2813271Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-30T13:19:07.2814265Z hint: call:
+2026-12-30T13:19:07.2814691Z hint:
+2026-12-30T13:19:07.2815169Z hint: 	git config --global init.defaultBranch <name>
+2026-12-30T13:19:07.2815749Z hint:
+2026-12-30T13:19:07.2816280Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-30T13:19:07.2817147Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-30T13:19:07.2818258Z hint:
+2026-12-30T13:19:07.2818698Z hint: 	git branch -m <name>
+2026-12-30T13:19:07.2819182Z hint:
+2026-12-30T13:19:07.2819759Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-30T13:19:07.2840486Z Initialized empty Git repository in /home/runner/work/Structure-1/Structure-1/.git/
+2026-12-30T13:19:07.2849413Z [command]/usr/bin/git remote add origin https://github.com/Mr-J-D-J/Structure-1
+2026-12-30T13:19:07.2941416Z ##[endgroup]
+2026-12-30T13:19:07.2944028Z ##[group]Disabling automatic garbage collection
+2026-12-30T13:19:07.2945633Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-30T13:19:07.2967445Z ##[endgroup]
+2026-12-30T13:19:07.2968995Z ##[group]Setting up auth
+2026-12-30T13:19:07.2973091Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T13:19:07.3001234Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T13:19:07.6994479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T13:19:07.7016780Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T13:19:07.7193098Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T13:19:07.7215176Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T13:19:07.7387151Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-30T13:19:07.7411127Z ##[endgroup]
+2026-12-30T13:19:07.7411962Z ##[group]Fetching the repository
+2026-12-30T13:19:07.7416685Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +384914aa02bd0093fc212f02fdcf97568ac7d24e:refs/remotes/origin/main
+2026-12-30T13:20:19.9749793Z From https://github.com/Mr-J-D-J/Structure-1
+2026-12-30T13:20:19.9750681Z  * [new ref]         384914aa02bd0093fc212f02fdcf97568ac7d24e -> origin/main
+2026-12-30T13:20:19.9753120Z ##[endgroup]
+2026-12-30T13:20:19.9753813Z ##[group]Determining the checkout info
+2026-12-30T13:20:19.9755268Z ##[endgroup]
+2026-12-30T13:20:19.9760752Z [command]/usr/bin/git sparse-checkout disable
+2026-12-30T13:20:19.9814051Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-30T13:20:19.9838086Z ##[group]Checking out the ref
+2026-12-30T13:20:19.9841362Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-30T13:20:21.0341132Z Updating files:  19% (829/4233)
+2026-12-30T13:20:21.0414314Z Updating files:  20% (847/4233)
+2026-12-30T13:20:21.0420842Z Updating files:  21% (889/4233)
+2026-12-30T13:20:21.0425265Z Updating files:  22% (932/4233)
+2026-12-30T13:20:21.0435666Z Updating files:  23% (974/4233)
+2026-12-30T13:20:21.0601359Z Updating files:  24% (1016/4233)
+2026-12-30T13:20:21.1039222Z Updating files:  25% (1059/4233)
+2026-12-30T13:20:21.1627354Z Updating files:  26% (1101/4233)
+2026-12-30T13:20:21.1961376Z Updating files:  27% (1143/4233)
+2026-12-30T13:20:21.2029319Z Updating files:  28% (1186/4233)
+2026-12-30T13:20:21.2548309Z Updating files:  29% (1228/4233)
+2026-12-30T13:20:21.3770635Z Updating files:  30% (1270/4233)
+2026-12-30T13:20:21.3780366Z Updating files:  31% (1313/4233)
+2026-12-30T13:20:21.3781091Z Updating files:  32% (1355/4233)
+2026-12-30T13:20:21.3786101Z Updating files:  33% (1397/4233)
+2026-12-30T13:20:21.3792477Z Updating files:  34% (1440/4233)
+2026-12-30T13:20:21.3797749Z Updating files:  35% (1482/4233)
+2026-12-30T13:20:21.3803804Z Updating files:  36% (1524/4233)
+2026-12-30T13:20:21.3809792Z Updating files:  37% (1567/4233)
+2026-12-30T13:20:21.3816175Z Updating files:  38% (1609/4233)
+2026-12-30T13:20:21.3822922Z Updating files:  39% (1651/4233)
+2026-12-30T13:20:21.3881322Z Updating files:  40% (1694/4233)
+2026-12-30T13:20:21.4054448Z Updating files:  41% (1736/4233)
+2026-12-30T13:20:21.4057791Z Updating files:  42% (1778/4233)
+2026-12-30T13:20:21.4066115Z Updating files:  43% (1821/4233)
+2026-12-30T13:20:21.4377716Z Updating files:  44% (1863/4233)
+2026-12-30T13:20:21.4470249Z Updating files:  45% (1905/4233)
+2026-12-30T13:20:21.4501332Z Updating files:  46% (1948/4233)
+2026-12-30T13:20:21.4507180Z Updating files:  47% (1990/4233)
+2026-12-30T13:20:21.4516715Z Updating files:  48% (2032/4233)
+2026-12-30T13:20:21.4586307Z Updating files:  49% (2075/4233)
+2026-12-30T13:20:21.5364773Z Updating files:  50% (2117/4233)
+2026-12-30T13:20:21.6688827Z Updating files:  51% (2159/4233)
+2026-12-30T13:20:21.6947749Z Updating files:  52% (2202/4233)
+2026-12-30T13:20:21.6996335Z Updating files:  53% (2244/4233)
+2026-12-30T13:20:21.7172056Z Updating files:  54% (2286/4233)
+2026-12-30T13:20:21.8245702Z Updating files:  55% (2329/4233)
+2026-12-30T13:20:21.9378824Z Updating files:  56% (2371/4233)
+2026-12-30T13:20:21.9620732Z Updating files:  57% (2413/4233)
+2026-12-30T13:20:21.9626352Z Updating files:  58% (2456/4233)
+2026-12-30T13:20:21.9630651Z Updating files:  59% (2498/4233)
+2026-12-30T13:20:21.9634960Z Updating files:  60% (2540/4233)
+2026-12-30T13:20:21.9640119Z Updating files:  61% (2583/4233)
+2026-12-30T13:20:21.9645329Z Updating files:  62% (2625/4233)
+2026-12-30T13:20:21.9650672Z Updating files:  63% (2667/4233)
+2026-12-30T13:20:21.9655734Z Updating files:  64% (2710/4233)
+2026-12-30T13:20:21.9661275Z Updating files:  65% (2752/4233)
+2026-12-30T13:20:21.9667127Z Updating files:  66% (2794/4233)
+2026-12-30T13:20:21.9675455Z Updating files:  67% (2837/4233)
+2026-12-30T13:20:21.9678003Z Updating files:  68% (2879/4233)
+2026-12-30T13:20:21.9683482Z Updating files:  69% (2921/4233)
+2026-12-30T13:20:21.9688893Z Updating files:  70% (2964/4233)
+2026-12-30T13:20:21.9694028Z Updating files:  71% (3006/4233)
+2026-12-30T13:20:21.9699896Z Updating files:  72% (3048/4233)
+2026-12-30T13:20:21.9704996Z Updating files:  73% (3091/4233)
+2026-12-30T13:20:21.9710845Z Updating files:  74% (3133/4233)
+2026-12-30T13:20:21.9716846Z Updating files:  75% (3175/4233)
+2026-12-30T13:20:21.9722168Z Updating files:  76% (3218/4233)
+2026-12-30T13:20:21.9727128Z Updating files:  77% (3260/4233)
+2026-12-30T13:20:21.9732819Z Updating files:  78% (3302/4233)
+2026-12-30T13:20:21.9737447Z Updating files:  79% (3345/4233)
+2026-12-30T13:20:21.9742732Z Updating files:  80% (3387/4233)
+2026-12-30T13:20:21.9748173Z Updating files:  81% (3429/4233)
+2026-12-30T13:20:21.9753574Z Updating files:  82% (3472/4233)
+2026-12-30T13:20:21.9759152Z Updating files:  83% (3514/4233)
+2026-12-30T13:20:21.9765559Z Updating files:  84% (3556/4233)
+2026-12-30T13:20:21.9770664Z Updating files:  85% (3599/4233)
+2026-12-30T13:20:21.9776400Z Updating files:  86% (3641/4233)
+2026-12-30T13:20:21.9782144Z Updating files:  87% (3683/4233)
+2026-12-30T13:20:21.9788475Z Updating files:  88% (3726/4233)
+2026-12-30T13:20:21.9793853Z Updating files:  89% (3768/4233)
+2026-12-30T13:20:21.9799698Z Updating files:  90% (3810/4233)
+2026-12-30T13:20:21.9804944Z Updating files:  91% (3853/4233)
+2026-12-30T13:20:21.9812305Z Updating files:  92% (3895/4233)
+2026-12-30T13:20:21.9816880Z Updating files:  93% (3937/4233)
+2026-12-30T13:20:21.9821989Z Updating files:  94% (3980/4233)
+2026-12-30T13:20:21.9827019Z Updating files:  95% (4022/4233)
+2026-12-30T13:20:21.9832389Z Updating files:  96% (4064/4233)
+2026-12-30T13:20:21.9837548Z Updating files:  97% (4107/4233)
+2026-12-30T13:20:21.9842826Z Updating files:  98% (4149/4233)
+2026-12-30T13:20:21.9848007Z Updating files:  99% (4191/4233)
+2026-12-30T13:20:21.9848374Z Updating files: 100% (4233/4233)
+2026-12-30T13:20:21.9848667Z Updating files: 100% (4233/4233), done.
+2026-12-30T13:20:22.0330735Z Switched to a new branch 'main'
+2026-12-30T13:20:22.0331261Z branch 'main' set up to track 'origin/main'.
+2026-12-30T13:20:22.0529915Z ##[endgroup]
+2026-12-30T13:20:22.0554229Z [command]/usr/bin/git log -1 --format=%H
+2026-12-30T13:20:22.0573298Z 384914aa02bd0093fc212f02fdcf97568ac7d24e
+
+===== Archive snapshot and publish release/3_Validate inputs, fetch and verify target snapshot.txt =====
+﻿2026-12-30T13:20:22.0849578Z ##[group]Run set -euo pipefail
+2026-12-30T13:20:22.0850835Z [36;1mset -euo pipefail[0m
+2026-12-30T13:20:22.0851147Z [36;1mshopt -s inherit_errexit 2>/dev/null || true[0m
+2026-12-30T13:20:22.0851436Z [36;1m[0m
+2026-12-30T13:20:22.0851703Z [36;1mfail() { echo "::error::$*" >&2; exit 1; }[0m
+2026-12-30T13:20:22.0852001Z [36;1mecho "== SaveSync Archive workflow =="[0m
+2026-12-30T13:20:22.0852387Z [36;1mecho "repo=$REPO workflow_ref=$GITHUB_REF run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT"[0m
+2026-12-30T13:20:22.0852805Z [36;1mecho "target_sha=$TARGET_SHA"[0m
+2026-12-30T13:20:22.0853096Z [36;1mecho "source_ref=$SOURCE_REF"[0m
+2026-12-30T13:20:22.0853453Z [36;1mecho "archive_seq=$ARCHIVE_SEQ tag_name=$TAG_NAME part_mib=$PART_MIB"[0m
+2026-12-30T13:20:22.0853818Z [36;1mecho "requester=$REQUESTER run_id=$RUN_ID"[0m
+2026-12-30T13:20:22.0854093Z [36;1m[0m
+2026-12-30T13:20:22.0854361Z [36;1m# ---- target_sha: exactly 40 lowercase hex ----[0m
+2026-12-30T13:20:22.0854786Z [36;1m[[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || fail "invalid target_sha: expected 40 lowercase hex characters"[0m
+2026-12-30T13:20:22.0855289Z [36;1m[0m
+2026-12-30T13:20:22.0855611Z [36;1m# ---- source_ref: refs/savesync-archive/<simple id> ----[0m
+2026-12-30T13:20:22.0856170Z [36;1m[[ "$SOURCE_REF" =~ ^refs/savesync-archive/[A-Za-z0-9][A-Za-z0-9._-]{0,80}$ ]] || fail "invalid source_ref: must match refs/savesync-archive/<id>"[0m
+2026-12-30T13:20:22.0856727Z [36;1m[[ "$SOURCE_REF" != *.lock ]] || fail "invalid source_ref: must not end in .lock"[0m
+2026-12-30T13:20:22.0857056Z [36;1m[0m
+2026-12-30T13:20:22.0857309Z [36;1m# ---- run_id: UUID ----[0m
+2026-12-30T13:20:22.0857728Z [36;1m[[ "$RUN_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]] || fail "invalid run_id: expected UUID"[0m
+2026-12-30T13:20:22.0858384Z [36;1m[0m
+2026-12-30T13:20:22.0858683Z [36;1m# ---- archive_seq: non-negative decimal integer, canonical form ----[0m
+2026-12-30T13:20:22.0859199Z [36;1m[[ "$ARCHIVE_SEQ" =~ ^(0|[1-9][0-9]{0,8})$ ]] || fail "invalid archive_seq: expected non-negative decimal integer (max 9 digits)"[0m
+2026-12-30T13:20:22.0859648Z [36;1m[0m
+2026-12-30T13:20:22.0859974Z [36;1m# ---- part_mib: 1..1999 (2000 MiB is rejected by contract; every asset must stay < 2 GiB) ----[0m
+2026-12-30T13:20:22.0860446Z [36;1m[[ "$PART_MIB" =~ ^[1-9][0-9]{0,3}$ ]] || fail "invalid part_mib: expected integer 1..1999"[0m
+2026-12-30T13:20:22.0861068Z [36;1m(( PART_MIB <= 1999 )) || fail "part_mib=$PART_MIB rejected: must be 1..1999 MiB (2000 MiB and above are rejected so that every asset stays below 2 GiB; default 1800)"[0m
+2026-12-30T13:20:22.0861611Z [36;1m[0m
+2026-12-30T13:20:22.0861959Z [36;1m# ---- requester: optional free text for the notes; no control characters ----[0m
+2026-12-30T13:20:22.0862388Z [36;1m(( ${#REQUESTER} <= 64 )) || fail "requester too long (max 64 characters)"[0m
+2026-12-30T13:20:22.0862937Z [36;1m[[ "$REQUESTER" != *[[:cntrl:]]* ]] || fail "requester contains control characters"[0m
+2026-12-30T13:20:22.0863317Z [36;1mREQUESTER_NOTE="$REQUESTER"[0m
+2026-12-30T13:20:22.0863650Z [36;1m[ -n "$REQUESTER_NOTE" ] || REQUESTER_NOTE="(not provided)"[0m
+2026-12-30T13:20:22.0863986Z [36;1m[0m
+2026-12-30T13:20:22.0864350Z [36;1m# ---- tag_name: safe git tag, canonical <seq>-<sha>-<user>-<yyyy-MM-dd-HH.mm>, optional test-<id>- prefix ----[0m
+2026-12-30T13:20:22.0864874Z [36;1m(( ${#TAG_NAME} >= 1 && ${#TAG_NAME} <= 99 )) || fail "invalid tag_name: length must be 1..99 (< 100)"[0m
+2026-12-30T13:20:22.0865319Z [36;1m[[ "$TAG_NAME" != *[[:cntrl:]]* ]] || fail "tag_name contains control characters"[0m
+2026-12-30T13:20:22.0865788Z [36;1m[[ "$TAG_NAME" != *[[:space:]]* ]] || fail "tag_name must not contain whitespace"[0m
+2026-12-30T13:20:22.0866400Z [36;1mgit check-ref-format "refs/tags/$TAG_NAME" || fail "invalid tag_name: not a valid git tag name"[0m
+2026-12-30T13:20:22.0867077Z [36;1mTAG_RE='^(test-[A-Za-z0-9][A-Za-z0-9._-]{0,40}-)?([0-9]{1,9})-([0-9a-f]{40})-([^[:space:]]+)-((19|20)[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])-([01][0-9]|2[0-3])\.[0-5][0-9])$'[0m
+2026-12-30T13:20:22.0867670Z [36;1mif [[ "$TAG_NAME" =~ $TAG_RE ]]; then[0m
+2026-12-30T13:20:22.0868163Z [36;1m  TAG_TEST_PREFIX="${BASH_REMATCH[1]:-}"[0m
+2026-12-30T13:20:22.0868464Z [36;1m  TAG_SEQ="${BASH_REMATCH[2]}"[0m
+2026-12-30T13:20:22.0868760Z [36;1m  TAG_SHA="${BASH_REMATCH[3]}"[0m
+2026-12-30T13:20:22.0869027Z [36;1m  TAG_USER="${BASH_REMATCH[4]}"[0m
+2026-12-30T13:20:22.0869285Z [36;1m  TAG_DATE="${BASH_REMATCH[5]}"[0m
+2026-12-30T13:20:22.0869604Z [36;1melse[0m
+2026-12-30T13:20:22.0870029Z [36;1m  fail "invalid tag_name: expected [test-<id>-]<seq>-<sha40>-<user>-<yyyy-MM-dd-HH.mm>, got '$TAG_NAME'"[0m
+2026-12-30T13:20:22.0870453Z [36;1mfi[0m
+2026-12-30T13:20:22.0870811Z [36;1m[[ "$TAG_SEQ" == "$ARCHIVE_SEQ" ]] || fail "tag_name seq '$TAG_SEQ' does not match archive_seq '$ARCHIVE_SEQ'"[0m
+2026-12-30T13:20:22.0871334Z [36;1m[[ "$TAG_SHA" == "$TARGET_SHA" ]] || fail "tag_name sha '$TAG_SHA' does not match target_sha '$TARGET_SHA'"[0m
+2026-12-30T13:20:22.0871832Z [36;1m[[ "$TAG_USER" != */* ]] || fail "tag_name user part must not contain '/'"[0m
+2026-12-30T13:20:22.0872278Z [36;1m(( ${#TAG_USER} >= 1 && ${#TAG_USER} <= 40 )) || fail "tag_name user part length must be 1..40"[0m
+2026-12-30T13:20:22.0872804Z [36;1mecho "tag_name OK: seq=$TAG_SEQ sha=$TAG_SHA user='$TAG_USER' date=$TAG_DATE test_prefix='${TAG_TEST_PREFIX}'"[0m
+2026-12-30T13:20:22.0873208Z [36;1m[0m
+2026-12-30T13:20:22.0873545Z [36;1m# ---- tag / release must not exist (releases list includes drafts; push access sees them) ----[0m
+2026-12-30T13:20:22.0874169Z [36;1mexisting_tag="$(git ls-remote --tags origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" | awk '{print $1}' | tr '\n' ' ')"[0m
+2026-12-30T13:20:22.0874914Z [36;1m[ -z "$existing_tag" ] || fail "refusing to overwrite: tag already exists on remote: $TAG_NAME ($existing_tag)"[0m
+2026-12-30T13:20:22.0875527Z [36;1mreleases_list="$(gh api --paginate --slurp "repos/$REPO/releases?per_page=100" | python3 -c '[0m
+2026-12-30T13:20:22.0875939Z [36;1mimport json, sys[0m
+2026-12-30T13:20:22.0876186Z [36;1mpages = json.load(sys.stdin)[0m
+2026-12-30T13:20:22.0876491Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0876732Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0877015Z [36;1m        if "tag_name" in x and "id" in x:[0m
+2026-12-30T13:20:22.0877302Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0877549Z [36;1m        else:[0m
+2026-12-30T13:20:22.0877970Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0878282Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0878566Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0878843Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0879089Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0879542Z [36;1mprint("\n".join(str(r.get("tag_name", "")) for r in walk(pages)))[0m
+2026-12-30T13:20:22.0880001Z [36;1m')" || fail "unable to list existing releases via GitHub API (gh auth/permission problem?)"[0m
+2026-12-30T13:20:22.0880688Z [36;1mif printf '%s\n' "$releases_list" | grep -Fxq -- "$TAG_NAME"; then fail "refusing to overwrite: a release (possibly draft) already exists for tag: $TAG_NAME"; fi[0m
+2026-12-30T13:20:22.0881266Z [36;1mecho "tag/release absence OK: $TAG_NAME is new"[0m
+2026-12-30T13:20:22.0881576Z [36;1m[0m
+2026-12-30T13:20:22.0881902Z [36;1m# ---- staging ref must exist on the remote and point exactly at target_sha ----[0m
+2026-12-30T13:20:22.0882490Z [36;1mstaging_sha="$(git ls-remote origin "$SOURCE_REF" | awk '{print $1}' | head -1)"[0m
+2026-12-30T13:20:22.0882915Z [36;1m[ -n "$staging_sha" ] || fail "source_ref does not exist on remote: $SOURCE_REF"[0m
+2026-12-30T13:20:22.0883478Z [36;1m[ "$staging_sha" = "$TARGET_SHA" ] || fail "source_ref $SOURCE_REF points to $staging_sha, not to target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0883920Z [36;1m[0m
+2026-12-30T13:20:22.0884461Z [36;1m# ---- fetch staging ref, verify, then check out target_sha and verify HEAD ----[0m
+2026-12-30T13:20:22.0884917Z [36;1mecho "Fetching $SOURCE_REF from origin ..."[0m
+2026-12-30T13:20:22.0885222Z [36;1mgit fetch --no-tags origin "$SOURCE_REF"[0m
+2026-12-30T13:20:22.0885565Z [36;1mfetched_sha="$(git rev-parse FETCH_HEAD)"[0m
+2026-12-30T13:20:22.0886020Z [36;1m[ "$fetched_sha" = "$TARGET_SHA" ] || fail "FETCH_HEAD=$fetched_sha does not equal target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0886601Z [36;1mgit cat-file -e "$TARGET_SHA^{commit}" || fail "target_sha is not a commit object: $TARGET_SHA"[0m
+2026-12-30T13:20:22.0887014Z [36;1m[0m
+2026-12-30T13:20:22.0887277Z [36;1m# C must be a single root commit (no parents) per contract §2.[0m
+2026-12-30T13:20:22.0887704Z [36;1mread -r -a commit_line <<< "$(git rev-list --parents -n 1 "$TARGET_SHA")"[0m
+2026-12-30T13:20:22.0888411Z [36;1m(( ${#commit_line[@]} == 1 )) || fail "target_sha must be a root commit with no parents (archive commit C); found parents: ${commit_line[*]:1}"[0m
+2026-12-30T13:20:22.0888890Z [36;1m[0m
+2026-12-30T13:20:22.0889150Z [36;1mgit checkout --detach "$TARGET_SHA"[0m
+2026-12-30T13:20:22.0889417Z [36;1mhead_sha="$(git rev-parse HEAD)"[0m
+2026-12-30T13:20:22.0889864Z [36;1m[ "$head_sha" = "$TARGET_SHA" ] || fail "checkout verification failed: HEAD=$head_sha != target_sha $TARGET_SHA"[0m
+2026-12-30T13:20:22.0890312Z [36;1mdirty="$(git status --porcelain)"[0m
+2026-12-30T13:20:22.0890704Z [36;1m[ -z "$dirty" ] || { printf '%s\n' "$dirty" | head -20; fail "worktree is not clean after checkout"; }[0m
+2026-12-30T13:20:22.0891128Z [36;1mecho "checkout OK: HEAD=$head_sha worktree clean"[0m
+2026-12-30T13:20:22.0891420Z [36;1m[0m
+2026-12-30T13:20:22.0891744Z [36;1m# ---- snapshot metadata invariants (contract §2.1 / §2.3) ----[0m
+2026-12-30T13:20:22.0892412Z [36;1mgit cat-file -e "$TARGET_SHA:.github/workflows/savesync-archive.yml" 2>/dev/null || fail "target snapshot is missing .github/workflows/savesync-archive.yml (C must retain the workflow)"[0m
+2026-12-30T13:20:22.0893238Z [36;1mgit cat-file -e "$TARGET_SHA:savesync-archive-seq.txt" 2>/dev/null || fail "target snapshot is missing savesync-archive-seq.txt"[0m
+2026-12-30T13:20:22.0893830Z [36;1mseq_in_snapshot="$(git show "$TARGET_SHA:savesync-archive-seq.txt" | tr -d '\r\n')"[0m
+2026-12-30T13:20:22.0894374Z [36;1m[[ "$seq_in_snapshot" =~ ^(0|[1-9][0-9]*)$ ]] || fail "savesync-archive-seq.txt in C is not a non-negative decimal integer"[0m
+2026-12-30T13:20:22.0894870Z [36;1mexpected_next=$(( 10#$ARCHIVE_SEQ + 1 ))[0m
+2026-12-30T13:20:22.0895421Z [36;1m[ "$((10#$seq_in_snapshot))" -eq "$expected_next" ] || fail "savesync-archive-seq.txt in C is $seq_in_snapshot, expected $expected_next (archive_seq $ARCHIVE_SEQ + 1)"[0m
+2026-12-30T13:20:22.0896114Z [36;1mecho "snapshot metadata OK: workflow present, savesync-archive-seq.txt=$seq_in_snapshot (= $ARCHIVE_SEQ + 1)"[0m
+2026-12-30T13:20:22.0896605Z [36;1m[0m
+2026-12-30T13:20:22.0897060Z [36;1m# Informational only: managed-excluded paths should not be in C; if they are, they stay in the zip (C is the snapshot).[0m
+2026-12-30T13:20:22.0897792Z [36;1mleaked="$(git ls-tree -r --name-only "$TARGET_SHA" | grep -E '^(voxy/|logs/|crash-reports/|session\.lock$|level\.dat_old$)|\.(tmp|log|bak)$' || true)"[0m
+2026-12-30T13:20:22.0898493Z [36;1mif [ -n "$leaked" ]; then[0m
+2026-12-30T13:20:22.0898997Z [36;1m  echo "::warning::target snapshot C contains paths normally excluded from managed snapshots (they will be archived as part of C):"[0m
+2026-12-30T13:20:22.0899520Z [36;1m  printf '%s\n' "$leaked" | head -20[0m
+2026-12-30T13:20:22.0899803Z [36;1mfi[0m
+2026-12-30T13:20:22.0900262Z [36;1mecho "snapshot tree: $(git ls-tree -r --name-only "$TARGET_SHA" | wc -l) files, $(git cat-file -s "$TARGET_SHA^{tree}") bytes root tree"[0m
+2026-12-30T13:20:22.0900723Z [36;1m[0m
+2026-12-30T13:20:22.0901289Z [36;1m# ---- helper scripts used by later steps (written outside the workspace) ----[0m
+2026-12-30T13:20:22.0901736Z [36;1mcat > "$RUNNER_TEMP/savesync-cleanup.sh" <<'CLEANUP_EOF'[0m
+2026-12-30T13:20:22.0902151Z [36;1m#!/usr/bin/env bash[0m
+2026-12-30T13:20:22.0902509Z [36;1m# SaveSync Archive: best-effort cleanup of a half-created release/tag.[0m
+2026-12-30T13:20:22.0902967Z [36;1m# Called from the publish step's EXIT trap and from the always() fallback step.[0m
+2026-12-30T13:20:22.0903327Z [36;1mset -uo pipefail[0m
+2026-12-30T13:20:22.0903641Z [36;1mif [ "${RELEASE_COMMITTED:-0}" = "1" ]; then[0m
+2026-12-30T13:20:22.0904067Z [36;1m  echo "cleanup: release was published and verified; nothing to clean"[0m
+2026-12-30T13:20:22.0904422Z [36;1m  exit 0[0m
+2026-12-30T13:20:22.0904649Z [36;1mfi[0m
+2026-12-30T13:20:22.0904884Z [36;1mif [ "${RELEASE_ARMED:-0}" != "1" ]; then[0m
+2026-12-30T13:20:22.0905271Z [36;1m  echo "cleanup: release creation was never attempted; nothing to clean"[0m
+2026-12-30T13:20:22.0905638Z [36;1m  exit 0[0m
+2026-12-30T13:20:22.0905862Z [36;1mfi[0m
+2026-12-30T13:20:22.0906227Z [36;1m: "${REPO:?}"; : "${TAG_NAME:?}"; : "${TARGET_SHA:?}"[0m
+2026-12-30T13:20:22.0906677Z [36;1mecho "cleanup: removing half-created release/tag for '$TAG_NAME' (best-effort)"[0m
+2026-12-30T13:20:22.0907085Z [36;1m[0m
+2026-12-30T13:20:22.0907358Z [36;1mlist_release_ids() {[0m
+2026-12-30T13:20:22.0907741Z [36;1m  gh api --paginate --slurp "repos/$REPO/releases?per_page=100" 2>/dev/null | python3 -c '[0m
+2026-12-30T13:20:22.0908265Z [36;1mimport json, sys[0m
+2026-12-30T13:20:22.0908512Z [36;1mtag = sys.argv[1][0m
+2026-12-30T13:20:22.0908765Z [36;1mtry:[0m
+2026-12-30T13:20:22.0909008Z [36;1m    pages = json.load(sys.stdin)[0m
+2026-12-30T13:20:22.0909304Z [36;1mexcept Exception:[0m
+2026-12-30T13:20:22.0909546Z [36;1m    sys.exit(0)[0m
+2026-12-30T13:20:22.0909793Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0910036Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0910355Z [36;1m        if "tag_name" in x and "id" in x:[0m
+2026-12-30T13:20:22.0910633Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0910870Z [36;1m        else:[0m
+2026-12-30T13:20:22.0911110Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0911388Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0911672Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0911912Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0912169Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0912512Z [36;1mprint(" ".join(str(r["id"]) for r in walk(pages) if r.get("tag_name") == tag))[0m
+2026-12-30T13:20:22.0912905Z [36;1m' "$TAG_NAME" 2>/dev/null || true[0m
+2026-12-30T13:20:22.0913166Z [36;1m}[0m
+2026-12-30T13:20:22.0913350Z [36;1m[0m
+2026-12-30T13:20:22.0913736Z [36;1m# 1) Delete every release (draft or published) carrying this tag, plus the release id we created (if known).[0m
+2026-12-30T13:20:22.0914177Z [36;1mrids="$(list_release_ids) ${RELEASE_ID:-}"[0m
+2026-12-30T13:20:22.0914601Z [36;1mfor rid in $(printf '%s\n' $rids | grep -E '^[0-9]+$' | sort -u); do[0m
+2026-12-30T13:20:22.0914979Z [36;1m  echo "cleanup: deleting release id=$rid"[0m
+2026-12-30T13:20:22.0915456Z [36;1m  gh api --method DELETE "repos/$REPO/releases/$rid" >/dev/null 2>&1 || echo "::warning::failed to delete release id=$rid"[0m
+2026-12-30T13:20:22.0915892Z [36;1mdone[0m
+2026-12-30T13:20:22.0916093Z [36;1m[0m
+2026-12-30T13:20:22.0916412Z [36;1m# 2) Delete a dangling tag, but only if it points at our verified snapshot commit.[0m
+2026-12-30T13:20:22.0916984Z [36;1mtag_sha="$(git ls-remote origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" 2>/dev/null | tail -1 | awk '{print $1}' || true)"[0m
+2026-12-30T13:20:22.0917441Z [36;1mif [ -n "$tag_sha" ]; then[0m
+2026-12-30T13:20:22.0917721Z [36;1m  if [ "$tag_sha" = "$TARGET_SHA" ]; then[0m
+2026-12-30T13:20:22.0918239Z [36;1m    echo "cleanup: deleting tag $TAG_NAME -> $tag_sha"[0m
+2026-12-30T13:20:22.0918760Z [36;1m    gh api --method DELETE "repos/$REPO/git/refs/tags/$TAG_NAME" >/dev/null 2>&1 || echo "::warning::failed to delete tag $TAG_NAME"[0m
+2026-12-30T13:20:22.0919284Z [36;1m  else[0m
+2026-12-30T13:20:22.0919627Z [36;1m    echo "::warning::tag $TAG_NAME points to $tag_sha (expected $TARGET_SHA); leaving it untouched"[0m
+2026-12-30T13:20:22.0920022Z [36;1m  fi[0m
+2026-12-30T13:20:22.0920225Z [36;1mfi[0m
+2026-12-30T13:20:22.0920429Z [36;1m[0m
+2026-12-30T13:20:22.0920800Z [36;1m# 3) Report what is left; never fail the job from here (the original step already failed).[0m
+2026-12-30T13:20:22.0921175Z [36;1mleft_ids="$(list_release_ids)"[0m
+2026-12-30T13:20:22.0921628Z [36;1mleft_tag="$(git ls-remote origin "refs/tags/$TAG_NAME" "refs/tags/$TAG_NAME^{}" 2>/dev/null | tail -1 | awk '{print $1}' || true)"[0m
+2026-12-30T13:20:22.0922108Z [36;1mif [ -z "$left_ids" ] && [ -z "$left_tag" ]; then[0m
+2026-12-30T13:20:22.0922482Z [36;1m  echo "cleanup verified: no release and no tag remain for '$TAG_NAME'"[0m
+2026-12-30T13:20:22.0922841Z [36;1melse[0m
+2026-12-30T13:20:22.0923248Z [36;1m  echo "::warning::cleanup incomplete: remaining release ids='${left_ids}' tag='${left_tag}' (manual cleanup may be required)"[0m
+2026-12-30T13:20:22.0923730Z [36;1mfi[0m
+2026-12-30T13:20:22.0923929Z [36;1mexit 0[0m
+2026-12-30T13:20:22.0924148Z [36;1mCLEANUP_EOF[0m
+2026-12-30T13:20:22.0924427Z [36;1mchmod +x "$RUNNER_TEMP/savesync-cleanup.sh"[0m
+2026-12-30T13:20:22.0924702Z [36;1m[0m
+2026-12-30T13:20:22.0924976Z [36;1mcat > "$RUNNER_TEMP/savesync-verify-assets.py" <<'VERIFY_EOF'[0m
+2026-12-30T13:20:22.0925315Z [36;1m#!/usr/bin/env python3[0m
+2026-12-30T13:20:22.0925685Z [36;1m"""Verify GitHub release assets against <seq>-SHA256SUMS.txt (SaveSync Archive)."""[0m
+2026-12-30T13:20:22.0926100Z [36;1mimport json, os, sys[0m
+2026-12-30T13:20:22.0926332Z [36;1m[0m
+2026-12-30T13:20:22.0926583Z [36;1mout_dir, seq, release_id, assets_json = sys.argv[1:5][0m
+2026-12-30T13:20:22.0926892Z [36;1m[0m
+2026-12-30T13:20:22.0927109Z [36;1mdef walk(x):[0m
+2026-12-30T13:20:22.0927352Z [36;1m    if isinstance(x, dict):[0m
+2026-12-30T13:20:22.0927623Z [36;1m        if "name" in x and "size" in x:[0m
+2026-12-30T13:20:22.0928018Z [36;1m            yield x[0m
+2026-12-30T13:20:22.0928618Z [36;1m        else:[0m
+2026-12-30T13:20:22.0928869Z [36;1m            for v in x.values():[0m
+2026-12-30T13:20:22.0929150Z [36;1m                yield from walk(v)[0m
+2026-12-30T13:20:22.0929417Z [36;1m    elif isinstance(x, list):[0m
+2026-12-30T13:20:22.0929664Z [36;1m        for v in x:[0m
+2026-12-30T13:20:22.0929927Z [36;1m            yield from walk(v)[0m
+2026-12-30T13:20:22.0930184Z [36;1m[0m
+2026-12-30T13:20:22.0930431Z [36;1mwith open(assets_json, encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0930775Z [36;1m    assets = {a["name"]: a for a in walk(json.load(fh))}[0m
+2026-12-30T13:20:22.0931080Z [36;1m[0m
+2026-12-30T13:20:22.0931300Z [36;1mexpected = {}[0m
+2026-12-30T13:20:22.0931724Z [36;1mwith open(os.path.join(out_dir, f"{seq}-SHA256SUMS.txt"), encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0932085Z [36;1m    for line in fh:[0m
+2026-12-30T13:20:22.0932340Z [36;1m        line = line.rstrip("\n")[0m
+2026-12-30T13:20:22.0932614Z [36;1m        if not line.strip():[0m
+2026-12-30T13:20:22.0932879Z [36;1m            continue[0m
+2026-12-30T13:20:22.0933157Z [36;1m        digest, name = line.split(None, 1)[0m
+2026-12-30T13:20:22.0933466Z [36;1m        name = name.strip()[0m
+2026-12-30T13:20:22.0933870Z [36;1m        if name.startswith("*"):  # sha256sum binary-mode marker (not emitted on Ubuntu; harmless here)[0m
+2026-12-30T13:20:22.0934269Z [36;1m            name = name[1:][0m
+2026-12-30T13:20:22.0934635Z [36;1m        expected[name] = (digest, os.path.getsize(os.path.join(out_dir, name)))[0m
+2026-12-30T13:20:22.0934976Z [36;1m[0m
+2026-12-30T13:20:22.0935284Z [36;1m# The checksum manifest itself is uploaded as an asset too; verify it by its own hash.[0m
+2026-12-30T13:20:22.0935679Z [36;1mimport hashlib[0m
+2026-12-30T13:20:22.0935952Z [36;1msums_name = f"{seq}-SHA256SUMS.txt"[0m
+2026-12-30T13:20:22.0936283Z [36;1msums_path = os.path.join(out_dir, sums_name)[0m
+2026-12-30T13:20:22.0936622Z [36;1mh = hashlib.sha256()[0m
+2026-12-30T13:20:22.0936865Z [36;1mwith open(sums_path, "rb") as fh:[0m
+2026-12-30T13:20:22.0937189Z [36;1m    for chunk in iter(lambda: fh.read(1 << 20), b""):[0m
+2026-12-30T13:20:22.0937492Z [36;1m        h.update(chunk)[0m
+2026-12-30T13:20:22.0937959Z [36;1mexpected[sums_name] = (h.hexdigest(), os.path.getsize(sums_path))[0m
+2026-12-30T13:20:22.0938306Z [36;1m[0m
+2026-12-30T13:20:22.0938520Z [36;1merrors = [][0m
+2026-12-30T13:20:22.0938787Z [36;1mif set(assets) != set(expected):[0m
+2026-12-30T13:20:22.0939127Z [36;1m    errors.append("asset names differ: missing=%s unexpected=%s" % ([0m
+2026-12-30T13:20:22.0939567Z [36;1m        sorted(set(expected) - set(assets)), sorted(set(assets) - set(expected))))[0m
+2026-12-30T13:20:22.0939925Z [36;1mlisted = [][0m
+2026-12-30T13:20:22.0940164Z [36;1mfor name in sorted(expected):[0m
+2026-12-30T13:20:22.0940450Z [36;1m    exp_sha, exp_size = expected[name][0m
+2026-12-30T13:20:22.0940722Z [36;1m    a = assets.get(name)[0m
+2026-12-30T13:20:22.0941013Z [36;1m    if a is None:[0m
+2026-12-30T13:20:22.0941256Z [36;1m        continue[0m
+2026-12-30T13:20:22.0941495Z [36;1m    size = a.get("size")[0m
+2026-12-30T13:20:22.0941757Z [36;1m    state = a.get("state")[0m
+2026-12-30T13:20:22.0942021Z [36;1m    digest = a.get("digest") or ""[0m
+2026-12-30T13:20:22.0942289Z [36;1m    if size != exp_size:[0m
+2026-12-30T13:20:22.0942633Z [36;1m        errors.append(f"{name}: remote size {size} != local size {exp_size}")[0m
+2026-12-30T13:20:22.0942975Z [36;1m    if state != "uploaded":[0m
+2026-12-30T13:20:22.0943372Z [36;1m        errors.append(f"{name}: state {state!r} != 'uploaded'")[0m
+2026-12-30T13:20:22.0943724Z [36;1m    if digest and digest != "sha256:" + exp_sha:[0m
+2026-12-30T13:20:22.0944093Z [36;1m        errors.append(f"{name}: remote digest {digest} != sha256:{exp_sha}")[0m
+2026-12-30T13:20:22.0944518Z [36;1m    listed.append({"name": name, "size": size, "sha256": exp_sha,[0m
+2026-12-30T13:20:22.0944900Z [36;1m                   "remote_digest": digest or None, "state": state})[0m
+2026-12-30T13:20:22.0945201Z [36;1mif errors:[0m
+2026-12-30T13:20:22.0945473Z [36;1m    print("ASSET VERIFY FAILED:", file=sys.stderr)[0m
+2026-12-30T13:20:22.0945801Z [36;1m    for e in errors:[0m
+2026-12-30T13:20:22.0946193Z [36;1m        print(" - " + e, file=sys.stderr)[0m
+2026-12-30T13:20:22.0946476Z [36;1m    sys.exit(1)[0m
+2026-12-30T13:20:22.0946822Z [36;1mout = {"release_id": int(release_id) if str(release_id).isdigit() else release_id,[0m
+2026-12-30T13:20:22.0947206Z [36;1m       "asset_count": len(listed),[0m
+2026-12-30T13:20:22.0947540Z [36;1m       "total_bytes": sum(x["size"] or 0 for x in listed),[0m
+2026-12-30T13:20:22.0948069Z [36;1m       "digest_present_on_all": all(x["remote_digest"] for x in listed),[0m
+2026-12-30T13:20:22.0948515Z [36;1m       "assets": listed}[0m
+2026-12-30T13:20:22.0948900Z [36;1mwith open(os.path.join(out_dir, "verified-assets.json"), "w", encoding="utf-8") as fh:[0m
+2026-12-30T13:20:22.0949368Z [36;1m    json.dump(out, fh, ensure_ascii=False, indent=1)[0m
+2026-12-30T13:20:22.0949792Z [36;1mprint("asset verification OK: %d assets, %d bytes, remote digest present on all: %s" % ([0m
+2026-12-30T13:20:22.0950270Z [36;1m    out["asset_count"], out["total_bytes"], out["digest_present_on_all"]))[0m
+2026-12-30T13:20:22.0950617Z [36;1mVERIFY_EOF[0m
+2026-12-30T13:20:22.0950887Z [36;1mchmod +x "$RUNNER_TEMP/savesync-verify-assets.py"[0m
+2026-12-30T13:20:22.0951252Z [36;1m[0m
+2026-12-30T13:20:22.0951529Z [36;1mcat > "$RUNNER_TEMP/savesync-upload-asset.py" <<'UPLOAD_EOF'[0m
+2026-12-30T13:20:22.0951875Z [36;1m#!/usr/bin/env python3[0m
+2026-12-30T13:20:22.0952254Z [36;1m"""Stream one release asset to the GitHub uploads API (by release id; token stays in env)."""[0m
+2026-12-30T13:20:22.0952726Z [36;1mimport json, os, sys, time, urllib.error, urllib.parse, urllib.request[0m
+2026-12-30T13:20:22.0953100Z [36;1m[0m
+2026-12-30T13:20:22.0953391Z [36;1mfile_path, assets_url = sys.argv[1], sys.argv[2][0m
+2026-12-30T13:20:22.0953751Z [36;1mtoken = os.environ.get("GH_TOKEN", "")[0m
+2026-12-30T13:20:22.0954051Z [36;1mname = os.path.basename(file_path)[0m
+2026-12-30T13:20:22.0954323Z [36;1msize = os.path.getsize(file_path)[0m
+2026-12-30T13:20:22.0954683Z [36;1murl = assets_url + "?name=" + urllib.parse.quote(name)[0m
+2026-12-30T13:20:22.0954986Z [36;1mlast = None[0m
+2026-12-30T13:20:22.0955225Z [36;1mfor attempt in range(1, 5):[0m
+2026-12-30T13:20:22.0955487Z [36;1m    try:[0m
+2026-12-30T13:20:22.0955729Z [36;1m        with open(file_path, "rb") as fh:[0m
+2026-12-30T13:20:22.0956150Z [36;1m            req = urllib.request.Request(url, data=fh, method="POST", headers={[0m
+2026-12-30T13:20:22.0956560Z [36;1m                "Authorization": "Bearer " + token,[0m
+2026-12-30T13:20:22.0956900Z [36;1m                "Content-Type": "application/octet-stream",[0m
+2026-12-30T13:20:22.0957234Z [36;1m                "Content-Length": str(size),[0m
+2026-12-30T13:20:22.0957558Z [36;1m                "Accept": "application/vnd.github+json",[0m
+2026-12-30T13:20:22.0958042Z [36;1m                "User-Agent": "savesync-archive-workflow",[0m
+2026-12-30T13:20:22.0958350Z [36;1m            })[0m
+2026-12-30T13:20:22.0958688Z [36;1m            with urllib.request.urlopen(req, timeout=3600) as resp:[0m
+2026-12-30T13:20:22.0959062Z [36;1m                a = json.loads(resp.read().decode("utf-8"))[0m
+2026-12-30T13:20:22.0959403Z [36;1m        if a.get("name") != name or a.get("size") != size:[0m
+2026-12-30T13:20:22.0959866Z [36;1m            raise RuntimeError("uploaded asset mismatch: name=%r size=%r (want %r, %d bytes)" % ([0m
+2026-12-30T13:20:22.0960290Z [36;1m                a.get("name"), a.get("size"), name, size))[0m
+2026-12-30T13:20:22.0960594Z [36;1m        if a.get("state") != "uploaded":[0m
+2026-12-30T13:20:22.0960970Z [36;1m            raise RuntimeError("uploaded asset state=%r" % (a.get("state"),))[0m
+2026-12-30T13:20:22.0961420Z [36;1m        print("uploaded %s: id=%s size=%s state=%s digest=%s" % ([0m
+2026-12-30T13:20:22.0961814Z [36;1m            name, a.get("id"), a.get("size"), a.get("state"), a.get("digest")))[0m
+2026-12-30T13:20:22.0962152Z [36;1m        sys.exit(0)[0m
+2026-12-30T13:20:22.0962394Z [36;1m    except Exception as e:[0m
+2026-12-30T13:20:22.0962668Z [36;1m        last = e[0m
+2026-12-30T13:20:22.0963019Z [36;1m        print("upload attempt %d/4 for %s failed: %s" % (attempt, name, e), file=sys.stderr)[0m
+2026-12-30T13:20:22.0963421Z [36;1m        time.sleep(3 * attempt)[0m
+2026-12-30T13:20:22.0963799Z [36;1mprint("upload FAILED for %s: %s" % (name, last), file=sys.stderr)[0m
+2026-12-30T13:20:22.0964113Z [36;1msys.exit(1)[0m
+2026-12-30T13:20:22.0964360Z [36;1mUPLOAD_EOF[0m
+2026-12-30T13:20:22.0964735Z [36;1mchmod +x "$RUNNER_TEMP/savesync-upload-asset.py"[0m
+2026-12-30T13:20:22.0965040Z [36;1m[0m
+2026-12-30T13:20:22.0965307Z [36;1m# ---- export validated values to later steps ----[0m
+2026-12-30T13:20:22.0965604Z [36;1m{[0m
+2026-12-30T13:20:22.0965859Z [36;1m  echo "REQUESTER_NOTE=$REQUESTER_NOTE"[0m
+2026-12-30T13:20:22.0966213Z [36;1m  echo "PART_BYTES=$(( PART_MIB * 1024 * 1024 ))"[0m
+2026-12-30T13:20:22.0966509Z [36;1m  echo "TAG_USER=$TAG_USER"[0m
+2026-12-30T13:20:22.0966785Z [36;1m  echo "ARCHIVE_T0=$(date +%s)"[0m
+2026-12-30T13:20:22.0967054Z [36;1m  echo "RELEASE_ARMED=0"[0m
+2026-12-30T13:20:22.0967328Z [36;1m  echo "RELEASE_COMMITTED=0"[0m
+2026-12-30T13:20:22.0967604Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-30T13:20:22.0967959Z [36;1mecho "validation OK"[0m
+2026-12-30T13:20:22.4176737Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T13:20:22.4177265Z env:
+2026-12-30T13:20:22.4177547Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:22.4178066Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:22.4178396Z   ARCHIVE_SEQ: 0
+2026-12-30T13:20:22.4178851Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:20:22.4179488Z   REQUESTER: SaveSync
+2026-12-30T13:20:22.4179751Z   PART_MIB: 1800
+2026-12-30T13:20:22.4179999Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:22.4180306Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:20:22.4182688Z   GH_TOKEN: ***
+2026-12-30T13:20:22.4182913Z ##[endgroup]
+2026-12-30T13:20:22.4258333Z == SaveSync Archive workflow ==
+2026-12-30T13:20:22.4258868Z repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=52758230624 attempt=1
+2026-12-30T13:20:22.4259280Z target_sha=dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:22.4259616Z source_ref=refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:22.4260165Z archive_seq=0 tag_name=test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18 part_mib=1800
+2026-12-30T13:20:22.4260765Z requester=SaveSync run_id=f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:22.4282024Z tag_name OK: seq=0 sha=dddddddddddddddddddddddddddddddddddddddd user='SaveSync' date=2026-12-30-21.18 test_prefix='test-fail-badsource-'
+2026-12-30T13:20:25.8292163Z tag/release absence OK: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18 is new
+2026-12-30T13:20:26.0495802Z ##[error]source_ref does not exist on remote: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:26.0505116Z ##[error]Process completed with exit code 1.
+
+===== Archive snapshot and publish release/6_Fallback cleanup on failure_cancel (best-effort).txt =====
+﻿2026-12-30T13:20:26.0551154Z ##[group]Run if [ -f "$RUNNER_TEMP/savesync-cleanup.sh" ]; then
+2026-12-30T13:20:26.0551589Z [36;1mif [ -f "$RUNNER_TEMP/savesync-cleanup.sh" ]; then[0m
+2026-12-30T13:20:26.0551957Z [36;1m  bash "$RUNNER_TEMP/savesync-cleanup.sh" || true[0m
+2026-12-30T13:20:26.0552255Z [36;1melse[0m
+2026-12-30T13:20:26.0552610Z [36;1m  echo "cleanup: helper script was not created (validation/checkout did not run); nothing to clean"[0m
+2026-12-30T13:20:26.0553037Z [36;1mfi[0m
+2026-12-30T13:20:26.0583389Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-30T13:20:26.0583728Z env:
+2026-12-30T13:20:26.0584046Z   TARGET_SHA: dddddddddddddddddddddddddddddddddddddddd
+2026-12-30T13:20:26.0584390Z   SOURCE_REF: refs/savesync-archive/test-nonexistent
+2026-12-30T13:20:26.0584682Z   ARCHIVE_SEQ: 0
+2026-12-30T13:20:26.0585131Z   TAG_NAME: test-fail-badsource-0-dddddddddddddddddddddddddddddddddddddddd-SaveSync-2026-12-30-21.18
+2026-12-30T13:20:26.0585580Z   REQUESTER: SaveSync
+2026-12-30T13:20:26.0585808Z   PART_MIB: 1800
+2026-12-30T13:20:26.0586284Z   RUN_ID: f62ccbd1-b214-42cf-98d7-b2b556c5a9ed
+2026-12-30T13:20:26.0586599Z   REPO: Mr-J-D-J/Structure-1
+2026-12-30T13:20:26.0589019Z   GH_TOKEN: ***
+2026-12-30T13:20:26.0589234Z ##[endgroup]
+2026-12-30T13:20:26.0634055Z cleanup: helper script was not created (validation/checkout did not run); nothing to clean
+
+===== Archive snapshot and publish release/12_Post Checkout workflow repository (default branch, depth 1).txt =====
+﻿2026-12-30T13:20:26.0720806Z Post job cleanup.
+2026-12-30T13:20:26.1366649Z [command]/usr/bin/git version
+2026-12-30T13:20:26.1396474Z git version 2.56.1
+2026-12-30T13:20:26.1420672Z Temporarily overriding HOME='/home/runner/work/_temp/8dea09cb-7b24-40fe-a783-e34efd910d85' before making global git config changes
+2026-12-30T13:20:26.1421679Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T13:20:26.1423438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Structure-1/Structure-1
+2026-12-30T13:20:26.1451982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T13:20:26.1474295Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T13:20:26.1656196Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T13:20:26.1679858Z http.https://github.com/.extraheader
+2026-12-30T13:20:26.1704399Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-30T13:20:26.1706341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T13:20:26.1907065Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T13:20:26.1925364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+
+===== Archive snapshot and publish release/13_Complete job.txt =====
+﻿2026-12-30T13:20:26.2218233Z Cleaning up orphan processes
+2026-12-30T13:20:26.2473120Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

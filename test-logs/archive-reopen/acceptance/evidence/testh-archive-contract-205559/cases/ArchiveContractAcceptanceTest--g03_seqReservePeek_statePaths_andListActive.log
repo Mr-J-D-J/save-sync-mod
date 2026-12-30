@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=ArchiveContractAcceptanceTest#g03_seqReservePeek_statePaths_andListActive
+# runId=testh-archive-contract-205559
+# utc=2026-12-30T12:56:07.204033200Z
+# ----
+[12:56:05.610] === ArchiveContractAcceptanceTest#g03_seqReservePeek_statePaths_andListActive ===
+[12:56:05.610] runId=testh-archive-contract-205559 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-contract-205559\cases
+[12:56:06.635] peekTagTemplate(seq=5) = 5-<C_sha>-SaveSync-2026-12-30-20.56
+[12:56:07.178] G-03 PASS: paths verified; seq reserve (empty-number kept: 5/7/9), peekTagTemplate, corrupt/missing tolerance, listActive order & terminal filtering

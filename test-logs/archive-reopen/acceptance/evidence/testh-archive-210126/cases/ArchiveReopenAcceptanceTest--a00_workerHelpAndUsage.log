@@ -1,0 +1,35 @@
+# SaveSync acceptance evidence
+# test=ArchiveReopenAcceptanceTest#a00_workerHelpAndUsage
+# runId=testh-archive-210126
+# utc=2026-12-30T13:01:48.544549300Z
+# ----
+[13:01:48.278] === ArchiveReopenAcceptanceTest#a00_workerHelpAndUsage ===
+[13:01:48.278] runId=testh-archive-210126 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-210126\cases
+[13:01:48.354] --help exit=0
+SaveSync Archive Worker (dev.savesync.archive.ArchiveWorkerMain)
+用法:
+  --game-dir <abs>              游戏实例目录（必填；state=config/savesync/archive，日志=logs/savesync-archive.log）
+  --parent-pid <pid>            游戏/父进程 pid（存活时本步骤不设超时；退出后每步/每片 --timeout-seconds）
+  --timeout-seconds <N>         每步/每片超时秒数（默认 1800；1..86400）
+  --token-file <abs>            token 文件（可选；只读入内存，绝不入 argv 输出/日志/state）
+  --token-env <NAME>            token 环境变量名（默认 SAVESYNC_GITHUB_TOKEN；空串禁用 env）
+  --tray <true|false>           托盘通知（默认 true；不可用回退日志）
+  --workflow <name>             workflow 文件名（默认 savesync-archive.yml）
+  --branch <name>               目标分支（默认取 op.branch / 存档当前分支；如 archive-e2e）
+  --dispatch-ref <name>         workflow_dispatch 的 ref（默认 main；workflow 文件所在默认分支）
+  --allowed-remote <url|path>   受管远端 allowlist（可重复；不传=默认 Structure-1）
+  --push-blocked-remote <url>   禁止推送的远端（可重复）
+  --allow-public-remote-sync <true|false>  是否允许公开远端（默认 false）
+  --api-base <url>              GitHub API base（默认 https://api.github.com；测试 mock）
+  --owner <owner> --repo <name> GitHub 仓库坐标（默认从 origin URL 解析；本地 bare 测试需传）
+  --part-mib <N>                Release 附件目标 MiB（默认 1800；测试可小；须 < 2048）
+  --chunk-bytes <N>             staging 分片字节上限（默认 268435456=256MiB；测试可小；须 >= 1）
+  --poll-ms <N>                 轮询间隔毫秒（默认 1000）
+  --log-file <abs>              日志文件（默认 <game-dir>/logs/savesync-archive.log）
+  --no-parent-wait              忽略父进程，立即启用每步超时（测试）
+  --dwell-seconds <N>           结束/通知后停留秒数（默认 0）
+  --help                        打印本帮助
+退出码: 0=队列已处理/无待办/软超时（state 保留 active 可续）；2=参数错误；1=未预期异常
+
+[13:01:48.455] unknown arg exit=2
+[13:01:48.544] A0 PASS: --help exit 0 lists all flags; unknown/missing args exit 2

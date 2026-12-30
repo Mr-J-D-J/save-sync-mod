@@ -1,0 +1,36 @@
+{
+    "doneAtUtc":  "2026-12-30T13:38:42Z",
+    "jarSource":  "E:\\JavaProjects\\save-sync-mod\\build\\libs\\savesync-0.1.0.jar",
+    "jarDest":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268\\mods\\savesync-0.1.0.jar",
+    "oldJarSha256":  "c88f1ec68a75c40c91effd8ea46330f104f92e1bcd9c2168e73cc17101531094",
+    "oldJarBytes":  392151,
+    "oldJarBackup":  "D:\\save-sync-backup-20261230\\instance-pre-adapt\\mods\\savesync-0.1.0.jar.old-c88f1ec6.bak",
+    "newJarSha256":  "acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d",
+    "newJarBytes":  527719,
+    "expectedSha":  "acd654c073a15f393cc862864acb8a48de4b392b327237c9cd0bd852de52461d",
+    "expectedBytes":  527719,
+    "shaMatches":  true,
+    "copySeconds":  0.002,
+    "modsBefore":  246,
+    "modsAfter":  246,
+    "savesyncJars":  [
+                         "savesync-0.1.0.jar"
+                     ],
+    "dHead":  "384914aa02bd0093fc212f02fdcf97568ac7d24e",
+    "dStatus":  0,
+    "dOriginalsFiles":  4294,
+    "dOriginalsDirs":  260,
+    "dOriginalsDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "dOriginalsEqualBackup":  true,
+    "dWorkflowBytes":  49120,
+    "dWorkflowSha256":  "a8e74d6d334106b79c1ff2a9057fa14687bf0dbed852d1b8603d584b9c4b09ee",
+    "dSeqHex":  "30-0A",
+    "tokenBytes":  93,
+    "configSavesyncEntries":  [
+                                  "savesync-token.txt"
+                              ],
+    "preseededToml":  0,
+    "formalInstanceJavaProcesses":  0,
+    "eFreeMiB":  791.1,
+    "dFreeMiB":  25650.2
+}

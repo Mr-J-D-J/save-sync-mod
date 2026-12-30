@@ -1,4 +1,4 @@
-import dev.savesync.helper.HelperIpc;
+﻿import dev.savesync.helper.HelperIpc;
 import dev.savesync.helper.HelperTimeouts;
 import dev.savesync.helper.PushJournal;
 import dev.savesync.mod.HelperConflict;
@@ -75,7 +75,7 @@ public final class T14Harness {
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 120, 120, 40, 20, 512, 2, List.of(), // pushBatchMaxFiles=2 → 多批
                 false, false, false,
-                20, true, 5, 3600);
+                20, true, 5, 3600, true, 1800);
         SaveSyncRuntime rt = new SaveSyncRuntime(instance, () -> s);
         List<String> chat = Collections.synchronizedList(new ArrayList<>());
         rt.setFeedbackSink((kind, message) -> chat.add(kind + ": " + message));

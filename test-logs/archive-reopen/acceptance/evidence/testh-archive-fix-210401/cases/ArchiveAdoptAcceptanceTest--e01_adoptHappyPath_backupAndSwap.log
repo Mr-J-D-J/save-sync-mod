@@ -1,0 +1,29 @@
+# SaveSync acceptance evidence
+# test=ArchiveAdoptAcceptanceTest#e01_adoptHappyPath_backupAndSwap
+# runId=testh-archive-fix-210401
+# utc=2026-12-30T13:04:06.945823600Z
+# ----
+[13:04:03.466] === ArchiveAdoptAcceptanceTest#e01_adoptHappyPath_backupAndSwap ===
+[13:04:03.469] runId=testh-archive-fix-210401 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\archive-reopen\acceptance\evidence\testh-archive-fix-210401\cases
+[13:04:05.486] ArchiveRemote.read: RemoteInfo{seq=5, mainSha=5025f18ddd9900f740ffc270f62ae6c0c4436127, seqPresent=true}
+[13:04:05.508] queued adopt: ArchiveOp{mode=ADOPT, phase=QUEUED, save=联机, seq=5, target=5025f18d, runId=d8eded74-5de5-413a-9ce3-cdf0f1d17dd1} seq=5 localSeqBefore=1
+[13:04:06.269] worker exit=0 op=ArchiveOp{mode=ADOPT, phase=COMPLETED, save=联机, seq=5, target=5025f18d, runId=d8eded74-5de5-413a-9ce3-cdf0f1d17dd1} subStage=SWAPPED
+[13:04:06.269] worker log:
+[2026-12-30T13:04:05Z] [INFO] [STAGE=BOOT] ArchiveWorkerMain pid=18552 gameDir=E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game parentPid=0 timeoutSeconds=180 parentAlive=false tray=false workflow=savesync-archive.yml branch=main dispatchRef=main apiBase=http://127.0.0.1:62203 allowedRemotes=1 pollMs=40 partMib=2 chunkBytes=120
+[2026-12-30T13:04:05Z] [INFO] [STAGE=TOKEN] token 已加载（来源=file+env:SAVESYNC_ARCHIVE_TEST_UNUSED_ENV；不打印内容）
+[2026-12-30T13:04:05Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T13:04:05Z] [INFO] [STAGE=LOCK] 已获得 worker.lock（pid=18552）
+[2026-12-30T13:04:05Z] [INFO] [STAGE=QUEUE] 处理 active op(1 个排队中): save=联机 mode=ADOPT phase=QUEUED seq=5 createdAtMs=1798635845489
+[2026-12-30T13:04:05Z] [INFO] [STAGE=ADOPT] 开始采纳: save=联机 subStage=CLONING remoteSeq=5 remoteMain=5025f18d branch=main
+[2026-12-30T13:04:05Z] [INFO] [STAGE=ADOPT_PRECHECK] 校验 helper/journal/session.lock: save=联机
+[2026-12-30T13:04:05Z] [INFO] [STAGE=ADOPT_CLONE] git clone --depth 1 --single-branch --branch main → E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\savesync-archive-tmp\c1fb8b164ad692a0-d8eded74-5de5-413a-9ce3-cdf0f1d17dd1
+[2026-12-30T13:04:06Z] [INFO] [STAGE=ADOPT_CLONE] 克隆校验通过: HEAD=5025f18d seq=5 单 root
+[2026-12-30T13:04:06Z] [INFO] [STAGE=ADOPT_BACKUP] 旧存档整目录移动: E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\saves\联机 → E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\savesync-archive-backups\联机-seq1-20261230-210405
+[2026-12-30T13:04:06Z] [INFO] [STAGE=ADOPT_SWAP] 克隆目录换入原存档路径: E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\savesync-archive-tmp\c1fb8b164ad692a0-d8eded74-5de5-413a-9ce3-cdf0f1d17dd1 → E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\saves\联机
+[2026-12-30T13:04:06Z] [INFO] [STAGE=COMPLETED] ADOPT 完成: save=联机 seq=5 HEAD=5025f18d backup=E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\savesync-archive-backups\联机-seq1-20261230-210405
+[2026-12-30T13:04:06Z] [INFO] [NOTIFY] title=SaveSync 归档已采纳 | body=联机：已替换为远端归档 seq=5，旧存档已备份。 | trayShown=false
+[2026-12-30T13:04:06Z] [INFO] [STAGE=DONE] 处理结束 op=联机 mode=ADOPT elapsedMs=549
+[2026-12-30T13:04:06Z] [INFO] [STAGE=DONE] worker 队列处理结束：本次处理 1 个 op；无待办/软失败退出 0
+
+[13:04:06.659] backupPath=E:\save-sync-mod-test\work\testh-archive-fix-210401\archive\e01-adopt-happy\game\savesync-archive-backups\联机-seq1-20261230-210405
+[13:04:06.890] E-01 PASS: ADOPT C=5025f18d seq=5 clean; backup=联机-seq1-20261230-210405 (oldHead=d789e42a, 2 commits, old content intact); tmp cleaned; no push/API

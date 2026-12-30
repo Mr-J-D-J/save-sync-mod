@@ -1,0 +1,119 @@
+﻿PASS success: all steps rc=0
+PASS success: summary OK
+PASS success: one published release :: n=1 draft=False
+PASS success: >=2 parts + SHA256SUMS :: assets=['0-part-001.zip', '0-part-002.zip', '0-part-003.zip', '0-part-004.zip', '0-SHA256SUMS.txt']
+PASS success: tag -> C :: tag=1eb08110823426ed2af45746c94d3df793ccef30 c=1eb08110823426ed2af45746c94d3df793ccef30
+PASS success: part names ordered 001.. :: ['0-part-001.zip', '0-part-002.zip', '0-part-003.zip', '0-part-004.zip']
+PASS success: every part < 2GiB and <= part_mib :: [1048576, 1048576, 1048576, 5047]
+PASS success: SHA256SUMS matches remote asset digests :: []
+PASS success: merged parts hash == summary archive_sha256 :: b6655f62d83d61a810df5deca48c5d8c20ddc44fad7b423bbe248249885f11eb
+PASS success: zip excludes control files :: ['.gitignore', 'level.dat', 'region/', 'region/r.1.0.mca', 'sub dir/', 'sub dir/涓\ue15f枃 鏂囦欢.txt']
+PASS success: zip has expected files :: ['.gitignore', 'level.dat', 'region/', 'region/r.1.0.mca', 'sub dir/', 'sub dir/涓\ue15f枃 鏂囦欢.txt']
+PASS success: zip integrity (testzip)
+PASS success: notes contains 'test-success-0-1eb08110823426ed2af45746c94d3df793ccef30-SaveSync-2026-12-30-21.05'
+PASS success: notes contains '1eb08110823426ed2af45746c94d3df793ccef30'
+PASS success: notes contains 'archive_seq'
+PASS success: notes contains 'SaveSync 娴嬭瘯=1'
+PASS success: notes contains 'copy /b'
+PASS success: notes contains 'cat 0-part-*.zip > merged.zip'
+PASS success: notes contains 'voxy'
+PASS success: notes contains 'SHA-256'
+PASS success: notes contains 'savesync-archive-seq.txt'
+PASS success: notes has part rows
+PASS success: summary assets match :: {"asset_count": 5, "tag_sha": "1eb08110823426ed2af45746c94d3df793ccef30", "release_draft": false, "elapsed_seconds": 4, "package_seconds": 2, "upload_seconds": 1}
+PASS success: fallback cleanup printed committed no-op
+PASS success: rerun same tag refused before side effects :: --- rc=1 ---
+STDOUT:
+== SaveSync Archive workflow ==
+repo=Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=1eb08110823426ed2af45746c94d3df793ccef30
+source_ref=refs/savesync-archive/test-success
+archive_seq=0 tag_name=test-success-0-1eb08110823426ed2af45746c94d3df793ccef30-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync 娴嬭瘯=1 run_id=7c1dde25-761b-402e-b888-27f386d799d2
+tag_name OK: seq=0 sha=1eb08110823426ed2af45746c94d3df793ccef30 user='SaveSync' date=
+PASS success: rerun left single release
+PASS fail_upload: job failed
+PASS fail_upload: no release remains :: []
+PASS fail_upload: no tag remains :: None
+PASS fail_upload: cleanup verified message
+PASS fail_upload: fallback always() ran
+PASS fail_after_publish: job failed
+PASS fail_after_publish: published release deleted :: []
+PASS fail_after_publish: tag deleted :: None
+PASS fail_after_publish: cleanup verified message :: != local size 5047
+
+cleanup: removing half-created release/tag for 'test-fail_after_publish-0-b229ad547174d91f28ba50257c69b6e1bbc74ae4-SaveSync-2026-12-30-21.05' (best-effort)
+cleanup: deleting release id=1001
+::warning::failed to delete release id=1001
+cleanup verified: no release and no tag remain for 'test-fail_after_publish-0-b229ad547174d91f28ba50257c69b6e1bbc74ae4-SaveSync-2026-12-30-21.05'
+
+PASS fail_patch: job failed
+PASS fail_patch: draft release deleted :: []
+PASS fail_patch: no tag
+PASS fail_patch: cleanup verified message
+PASS validate v_sha: rejected (invalid target_sha)
+PASS validate part_mib=2000 rejected :: =Mr-J-D-J/Structure-1 workflow_ref=refs/heads/main run=987654321 attempt=1
+target_sha=3773c811536adcd4fa1feb1a5e0b5ef464563de7
+source_ref=refs/savesync-archive/test-v_part2000
+archive_seq=0 tag_name=test-v_part2000-0-3773c811536adcd4fa1feb1a5e0b5ef464563de7-SaveSync-2026-12-30-21.05 part_mib=2000
+requester=SaveSync run_id=1dcfbaa0-acc8-454d-a375-0fd982065c1f
+::error::part_mib=2000 rejected: must be 1..1999 MiB (2000 MiB and above are rejected so that every asset stays below 2 GiB; default 1800)
+
+PASS validate part_mib=0 rejected
+PASS validate tag seq mismatch rejected
+PASS validate malformed tag rejected
+PASS validate existing tag rejected :: name=test-v_tag_existing-0-b6b2919cf95673513bf034f452c852acd0bb99b0-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=f249bd6b-e909-4dca-a077-b4b2435a4fbb
+tag_name OK: seq=0 sha=b6b2919cf95673513bf034f452c852acd0bb99b0 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_tag_existing-'
+::error::refusing to overwrite: tag already exists on remote: test-v_tag_existing-0-b6b2919cf95673513bf034f452c852acd0bb99b0-SaveSync-2026-12-30-21.05 (b6b2919cf95673513bf034f452c852acd0bb99b0 )
+
+PASS validate source_ref != target rejected :: _mib=1
+requester=SaveSync run_id=f7a18024-6e9c-45d5-baaf-999e0e196c39
+tag_name OK: seq=0 sha=54c475ff4a67721adfc7a71d16238ff11494384e user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_ref_mismatch-'
+tag/release absence OK: test-v_ref_mismatch-0-54c475ff4a67721adfc7a71d16238ff11494384e-SaveSync-2026-12-30-21.05 is new
+::error::source_ref refs/savesync-archive/test-v_ref_mismatch points to 31372aa80e907ac6a82c4a71118432c2b63a88e0, not to target_sha 54c475ff4a67721adfc7a71d16238ff11494384e
+
+PASS validate missing source_ref rejected :: -v_ref_missing-0-4f0ac15d4fea20d74b99acf85dd1322204af0fe8-SaveSync-2026-12-30-21.05 part_mib=1
+requester=SaveSync run_id=55738faa-d1ab-41a9-8417-dc2aef48f7dd
+tag_name OK: seq=0 sha=4f0ac15d4fea20d74b99acf85dd1322204af0fe8 user='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_ref_missing-'
+tag/release absence OK: test-v_ref_missing-0-4f0ac15d4fea20d74b99acf85dd1322204af0fe8-SaveSync-2026-12-30-21.05 is new
+::error::source_ref does not exist on remote: refs/savesync-archive/test-v_ref_missing
+
+PASS validate non-root target rejected :: ser='SaveSync' date=2026-12-30-21.05 test_prefix='test-v_nonroot-'
+tag/release absence OK: test-v_nonroot-0-8607608ab88628017688de7a961371e53b667009-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_nonroot from origin ...
+From D:/savesync-work/mock/cases/v_nonroot/remote
+ * branch            refs/savesync-archive/test-v_nonroot -> FETCH_HEAD
+::error::target_sha must be a root commit with no parents (archive commit C); found parents: 7c17651311b25b0a615f3c387e1e7892732cbcc5
+
+PASS validate C missing workflow rejected :: e OK: test-v_no_wf-0-48a91808b62153a92bfc0d430bf68a15b61a51c0-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_no_wf from origin ...
+checkout OK: HEAD=48a91808b62153a92bfc0d430bf68a15b61a51c0 worktree clean
+From D:/savesync-work/mock/cases/v_no_wf/remote
+ * branch            refs/savesync-archive/test-v_no_wf -> FETCH_HEAD
+HEAD is now at 48a9180 SaveSync archive snapshot
+::error::target snapshot is missing .github/workflows/savesync-archive.yml (C must retain the workflow)
+
+PASS validate C seq value mismatch rejected :: '
+tag/release absence OK: test-v_seq_bad-0-79fa73ca48e594e6e3b20993652e66f25512022b-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_seq_bad from origin ...
+checkout OK: HEAD=79fa73ca48e594e6e3b20993652e66f25512022b worktree clean
+From D:/savesync-work/mock/cases/v_seq_bad/remote
+ * branch            refs/savesync-archive/test-v_seq_bad -> FETCH_HEAD
+HEAD is now at 79fa73c SaveSync archive snapshot
+::error::savesync-archive-seq.txt in C is 5, expected 1 (archive_seq 0 + 1)
+
+PASS validate C missing seq file rejected :: 
+tag/release absence OK: test-v_seq_missing-0-175e2d95510e7ac9c49e2f7750665a92a83a0d66-SaveSync-2026-12-30-21.05 is new
+Fetching refs/savesync-archive/test-v_seq_missing from origin ...
+checkout OK: HEAD=175e2d95510e7ac9c49e2f7750665a92a83a0d66 worktree clean
+From D:/savesync-work/mock/cases/v_seq_missing/remote
+ * branch            refs/savesync-archive/test-v_seq_missing -> FETCH_HEAD
+HEAD is now at 175e2d9 SaveSync archive snapshot
+::error::target snapshot is missing savesync-archive-seq.txt
+
+PASS unicode: canonical tag with unicode user + requester special chars succeeds
+PASS unicode: tag -> C and published
+PASS unicode: >=2 parts 0-part-00N :: ['0-SHA256SUMS.txt', '0-part-001.zip', '0-part-002.zip', '0-part-003.zip']
+
+FAILURES: 0

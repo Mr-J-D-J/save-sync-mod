@@ -1,0 +1,115 @@
+{
+    "capturedAtUtc":  "2026-12-30T13:06:29Z",
+    "note":  "Real run 1 failed in publish (draft release URL untagged -\u003e script could not resolve draft id by tag). Fallback cleanup removed the half-created release. Platform side confirms no residual release/tag/staging ref and main unchanged.",
+    "runId":  52755356828,
+    "run":  {
+                "id":  52755356828,
+                "display_title":  "SaveSync Archive 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58",
+                "event":  "workflow_dispatch",
+                "status":  "completed",
+                "conclusion":  "failure",
+                "head_sha":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+                "run_started_at":  "2026-12-30T13:01:33Z",
+                "updated_at":  "2026-12-30T13:03:19Z",
+                "html_url":  "https://github.com/Mr-J-D-J/Structure-1/actions/runs/52755356828"
+            },
+    "jobs":  [
+                 {
+                     "id":  163282404574,
+                     "name":  "Archive snapshot and publish release",
+                     "status":  "completed",
+                     "conclusion":  "failure",
+                     "started_at":  "2026-12-30T13:01:45Z",
+                     "completed_at":  "2026-12-30T13:03:18Z",
+                     "steps":  [
+                                   {
+                                       "name":  "Set up job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  1
+                                   },
+                                   {
+                                       "name":  "Checkout workflow repository (default branch, depth 1)",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  2
+                                   },
+                                   {
+                                       "name":  "Validate inputs, fetch and verify target snapshot",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  3
+                                   },
+                                   {
+                                       "name":  "Package snapshot into split zip parts and SHA256SUMS",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  4
+                                   },
+                                   {
+                                       "name":  "Publish release (draft -\u003e upload -\u003e verify -\u003e publish)",
+                                       "status":  "completed",
+                                       "conclusion":  "failure",
+                                       "number":  5
+                                   },
+                                   {
+                                       "name":  "Fallback cleanup on failure/cancel (best-effort)",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  6
+                                   },
+                                   {
+                                       "name":  "Post Checkout workflow repository (default branch, depth 1)",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  12
+                                   },
+                                   {
+                                       "name":  "Complete job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  13
+                                   }
+                               ]
+                 }
+             ],
+    "releasesAfter":  [
+
+                      ],
+    "tagsAfter":  [
+
+                  ],
+    "remoteRefs":  [
+                       "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17\tHEAD",
+                       "510c9b7e13446879d81506ef8c7e24b3eaa6bee2\trefs/heads/archive-e2e",
+                       "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17\trefs/heads/main",
+                       "488b92248f4f3d2aa8d92ac277a4db22f26f47bc\trefs/savesync-archive/test-small1"
+                   ],
+    "stagingRefs":  [
+                        "488b92248f4f3d2aa8d92ac277a4db22f26f47bc\trefs/savesync-archive/test-small1"
+                    ],
+    "archiveE2eBranch":  [
+                             "510c9b7e13446879d81506ef8c7e24b3eaa6bee2\trefs/heads/archive-e2e"
+                         ],
+    "main":  [
+                 "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17\trefs/heads/main"
+             ],
+    "testInstanceOps":  [
+                            {
+                                "file":  "1b464ce78e7bcefc.op.json",
+                                "repoPath":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\ArchiveE2E",
+                                "saveName":  "ArchiveE2E",
+                                "mode":  "ARCHIVE",
+                                "phase":  "FAILED",
+                                "seq":  0,
+                                "tagName":  "0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58",
+                                "targetSha":  "c26db27eee351aa438702b860a55c9e1969a835e",
+                                "runId":  "b2445f2a-3861-4935-9cc6-c3d6d8dbd07e",
+                                "failureReason":  "workflow 运行失败（conclusion=failure，run id=52755356828）",
+                                "updatedAtMs":  1798635804032
+                            }
+                        ],
+    "testWorkerLock":  [
+                           "bytes=20 mtime=21:01:28"
+                       ]
+}

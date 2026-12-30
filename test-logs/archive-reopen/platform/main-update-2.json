@@ -1,0 +1,33 @@
+{
+    "DoneAtUtc":  "2026-12-30T12:53:56Z",
+    "OldMain":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "NewMain":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "Parent":  "1908cc865771644be97674d765dad9b592f73a1a",
+    "Tree":  "ac69dd2e7dc3e81d14191c45d926c7b929df8cf3",
+    "CommitMessage":  "fix(archive): verify SHA256SUMS.txt asset and binary-mode checksums in archive workflow",
+    "TemplateBytes":  42348,
+    "TemplateSha256":  "e28eb4d9493d6d6a75d8ddffd9c4db0d71ceb0ee50550aa27c86424ea848a2a3",
+    "WorkflowBlob":  "17855b55438a6b0df1bc1df465ca1b2064b3b167",
+    "SeqBlob":  "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+    "TreeFiles":  4233,
+    "TreeBytes":  2190354974,
+    "ChangedFiles":  [
+                         ".github/workflows/savesync-archive.yml"
+                     ],
+    "AddedFiles":  [
+
+                   ],
+    "DiffNameStatus":  [
+                           "M\t.github/workflows/savesync-archive.yml"
+                       ],
+    "DiffShortStat":  " 1 file changed, 14 insertions(+)",
+    "DiffNumStat":  [
+                        "14\t0\t.github/workflows/savesync-archive.yml"
+                    ],
+    "RemoteMain":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "PushExit":  0,
+    "EHeadAfter":  "b3e7d01b8f29c00fd6ad129a16983d9afdbbdd17",
+    "EStatusAfter":  0,
+    "EFreeMiB":  830.4,
+    "DFreeMiB":  25715.2
+}

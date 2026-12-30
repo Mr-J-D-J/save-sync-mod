@@ -1,0 +1,9 @@
+[[ "$release_id" =~ ^[0-9]+$ ]] || { echo "::error::could not resolve draft release id for $TAG_NAME"; exit 1; }
+[ "${#assets[@]}" -eq $(( PART_COUNT + 1 )) ] || { echo "::error::local asset count ${#assets[@]} != PART_COUNT+1 ($(( PART_COUNT + 1 )))"; exit 1; }
+[ "$tag_sha" = "$TARGET_SHA" ] || { echo "::error::tag $TAG_NAME points to '$tag_sha', expected target_sha $TARGET_SHA"; exit 1; }
+Generating release notes ...
+Creating DRAFT release '0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58' -> target c26db27eee351aa438702b860a55c9e1969a835e ...
+https://github.com/Mr-J-D-J/Structure-1/releases/tag/untagged-8e4ec845dda2d4946746
+##[error]could not resolve draft release id for 0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58
+##[warning]publish step failed or was interrupted (rc=1); running best-effort cleanup
+cleanup: removing half-created release/tag for '0-c26db27eee351aa438702b860a55c9e1969a835e-SaveSync-2026-12-30-20.58' (best-effort)
