@@ -1,0 +1,13 @@
+[3012月2026 13:11:45.653] [modloading-worker-0/INFO] [dev.savesync.SaveSyncMod/]: SaveSync loading (modId=savesync, dist=CLIENT)
+[3012月2026 13:11:55.549] [savesync-worker/INFO] [SaveSync/]: [SaveSync] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+[3012月2026 13:12:06.122] [Render thread/INFO] [SaveSync/]: [SaveSync] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+[3012月2026 13:12:23.541] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 13.148641 seconds
+[3012月2026 13:12:23.541] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 56.28864 seconds
+[3012月2026 13:15:54.219] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[3012月2026 13:15:56.543] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[3012月2026 13:15:57.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (SyncE2E): All chunks are saved
+[3012月2026 13:15:57.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[3012月2026 13:15:57.248] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[3012月2026 13:15:57.248] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[3012月2026 13:15:57.278] [Server thread/INFO] [SaveSync/]: [SaveSync] [SyncE2E] 世界已关闭，开始后台自动提交与推送…
+[3012月2026 13:16:01.567] [savesync-worker/INFO] [SaveSync/]: [SaveSync] [SyncE2E] 推送：成功（新提交 1 个，推送批次 1/1，补推遗留 0 个；耗时 4134 ms）

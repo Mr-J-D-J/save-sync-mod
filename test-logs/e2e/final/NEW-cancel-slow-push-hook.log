@@ -1,0 +1,4 @@
+﻿HOOK-INSTALLED 2026-12-30 13:20:13 delay=3s bare=E:\save-sync-mod-test\e2e\state\hooktest\remote.git
+HOOK-INSTALLED 2026-12-30 13:55:23 delay=180s bare=E:\save-sync-mod-test\e2e\remote\savesync-e2e.git
+START 2026-12-30 13:57:51 1798610271 pre-receive begin delay=180s
+END   2026-12-30 14:00:51 1798610451 pre-receive pass

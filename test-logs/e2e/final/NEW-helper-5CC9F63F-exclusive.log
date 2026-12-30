@@ -1,0 +1,136 @@
+[2026-12-30T05:42:12Z] [INFO] helper started pid=22828 parentPid=22112 repo=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E branch=main intervalSeconds=15 tray=true dwellSeconds=6 logFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers
+[2026-12-30T05:42:12Z] [INFO] traySupported=true
+[2026-12-30T05:42:13Z] [INFO] ipc enabled key=294f7ea84b010583 stateFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.state.json controlFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.control.json ackFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.ack.json
+[2026-12-30T05:42:13Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=true
+[2026-12-30T05:42:13Z] [INFO] [STAGE=WAIT] parentPid=22112 alive; waiting for exit (intervalSeconds=15, parentStart=2026-12-30T05:41:22.436Z)
+[2026-12-30T05:43:58Z] [INFO] [STAGE=GAME_EXITED] parentPid=22112 is no longer alive
+[2026-12-30T05:43:58Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=true
+[2026-12-30T05:43:58Z] [INFO] tokenSource=none tokenPresent=false tokenFileExists=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T05:43:58Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=536870912 pushBatchMaxFiles=1500 allowedRemotes=1 pushBlocked=0 allowPublic=false
+[2026-12-30T05:43:58Z] [INFO] [STAGE=PUSHING] autoPush 执行中（取消请求将调用 SyncService.cancelRunning）；commits/batches 结果在终态写入
+[2026-12-30T05:43:59Z] [CORE] [END] working_tree=f6a8d9f8b73fc82446955650ef16caeef3d2154e
+[2026-12-30T05:43:59Z] [CORE] [END] head_tree=57ebf35723718cea14d303649d97e4333effac86
+[2026-12-30T05:43:59Z] [CORE] [END] 待提交文件数=17，单批上限=512.0 MiB / 1500 files，共 1 批
+[2026-12-30T05:43:59Z] [CORE] [PUSH_BATCH] batch 1/1: files=17 bytes=14978816 (14.28 MiB) commit=e6259d97
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Enumerating objects: 51, done.
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:   1% (1/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:   3% (2/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:   5% (3/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:   7% (4/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:   9% (5/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  11% (6/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  13% (7/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  15% (8/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  17% (9/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  19% (10/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  21% (11/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  23% (12/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  25% (13/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  27% (14/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  29% (15/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  31% (16/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  33% (17/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  35% (18/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  37% (19/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  39% (20/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  41% (21/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  43% (22/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  45% (23/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  47% (24/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  49% (25/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  50% (26/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  52% (27/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  54% (28/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  56% (29/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  58% (30/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  60% (31/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  62% (32/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  64% (33/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  66% (34/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  68% (35/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  70% (36/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  72% (37/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  74% (38/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  76% (39/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  78% (40/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  80% (41/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  82% (42/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  84% (43/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  86% (44/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  88% (45/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  90% (46/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  92% (47/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  94% (48/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  96% (49/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects:  98% (50/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects: 100% (51/51)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Counting objects: 100% (51/51), done.
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Delta compression using up to 16 threads
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:   4% (1/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:   8% (2/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  12% (3/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  16% (4/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  20% (5/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  24% (6/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  28% (7/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  32% (8/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  36% (9/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  40% (10/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  44% (11/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  48% (12/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  52% (13/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  56% (14/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  60% (15/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  64% (16/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  68% (17/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  72% (18/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  76% (19/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  80% (20/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  84% (21/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  88% (22/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  92% (23/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects:  96% (24/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects: 100% (25/25)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Compressing objects: 100% (25/25), done.
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:   3% (1/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:   6% (2/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  10% (3/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  13% (4/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  16% (5/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  20% (6/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  23% (7/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  26% (8/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  30% (9/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  33% (10/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  36% (11/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  40% (12/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  43% (13/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  46% (14/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  50% (15/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  53% (16/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  56% (17/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  60% (18/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  63% (19/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  66% (20/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  70% (21/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  73% (22/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  76% (23/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  80% (24/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  83% (25/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  86% (26/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  90% (27/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  93% (28/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects:  96% (29/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects: 100% (30/30)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Writing objects: 100% (30/30), 1.40 MiB | 4.08 MiB/s, done.
+[2026-12-30T05:44:00Z] [CORE] [PUSH] Total 30 (delta 13), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-30T05:44:00Z] [CORE] [PUSH] To E:/save-sync-mod-test/e2e/remote/savesync-e2e.git
+[2026-12-30T05:44:00Z] [CORE] [PUSH] 160de42..e6259d9  HEAD -> main
+[2026-12-30T05:44:00Z] [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=0.84s
+[2026-12-30T05:44:00Z] [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T05:44:00Z] [INFO] [STAGE=SYNC_DONE] success=true noChanges=false errorCode=NONE commitsCreated=1 batchesPlanned=1 batchesPushed=1 pendingPushed=0 pendingRemaining=0 elapsedMs=2466 localHead=e6259d97 remoteHead=e6259d97
+[2026-12-30T05:44:00Z] [INFO] [STAGE=SYNC_DONE] message=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T05:44:00Z] [INFO] [STAGE=SYNC_OK] noChanges=false commitsCreated=1 pendingPushed=0 pushedCommits=1
+[2026-12-30T05:44:00Z] [INFO] [NOTIFY] title=SaveSync 同步完成 | body=已提交并推送 1 个提交。 | trayShown=true
+[2026-12-30T05:44:00Z] [INFO] [STAGE=DWELL] waiting 6s (traySupported=true, dwellSeconds=6)
+[2026-12-30T05:44:06Z] [INFO] [STAGE=DONE] exitCode=0 traySupported=true

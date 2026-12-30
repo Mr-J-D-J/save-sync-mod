@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f05_helperLauncherBuildCommand
+# runId=testh-full2-133016
+# utc=2026-12-30T05:33:04.813983100Z
+# ----
+[05:33:04.810] === NewDefaultsAndGateAcceptanceTest#f05_helperLauncherBuildCommand ===
+[05:33:04.810] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:33:04.810] HelperLauncher.buildCommand -> C:/jdk-21/bin/java.exe -cp C:/proj/build/classes/java/main dev.savesync.helper.PushHelperMain --repo E:\save-sync-mod-test\work\testh-full2-133016\newdefaults\launcher-game\saves\联机 存档 --parent-pid 42424 --interval-seconds 15 --branch main --allowed-remote https://github.com/ExampleOrg/ManagedSave.git --push-blocked-remote https://github.com/Mr-J-D-J/save-sync-mod.git --allow-public-remote-sync false --token-env SAVESYNC_GITHUB_TOKEN --token-file E:\save-sync-mod-test\work\testh-full2-133016\newdefaults\launcher-game\config\savesync-token.txt --author-name SaveSync --author-email savesync@localhost --chunk-threshold-bytes 41943040 --chunk-size-bytes 20971520 --push-batch-bytes 536870912 --push-batch-max-files 1500 --exclude custom-cache/ --exclude *.bak2 --log-file E:\save-sync-mod-test\work\testh-full2-133016\newdefaults\launcher-game\logs\savesync-helper.log --state-dir E:\save-sync-mod-test\work\testh-full2-133016\newdefaults\launcher-game\config\savesync\helpers --tray true
+[05:33:04.813] F-05 PASS: HelperLauncher.buildCommand verified (flags, abs token-file, byte thresholds, excludes, no token value in argv)

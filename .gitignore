@@ -75,3 +75,10 @@ auth*.json
 # --- Local logs / captures (the sanitized baseline build log is intentionally tracked) ---
 *.log.tmp
 test-logs/**/*.tmp
+
+# --- Test-evidence hygiene (T9-T14) ---
+# Compiled harness scratch classes and old candidate JAR backups stay local only.
+test-logs/**/classes/
+test-logs/e2e/backup/*.jar*
+# Synthetic canary token fixtures written by the helper harness must never be committed.
+test-logs/helper/**/token/

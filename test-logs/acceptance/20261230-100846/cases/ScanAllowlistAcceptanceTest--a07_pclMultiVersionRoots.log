@@ -1,0 +1,18 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots
+# runId=20261230-100846
+# utc=2026-12-30T10:12:03.219550600Z
+# ----
+[10:12:00.509] === ScanAllowlistAcceptanceTest#a07_pclMultiVersionRoots ===
+[10:12:00.509] runId=20261230-100846 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-100846\cases
+[10:12:03.087] resolved roots=[E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves, E:\save-sync-mod-test\work\pid-14132\scan\pcl\额外 存档根\中文目录] warnings=[]
+[10:12:03.093]   pcl entry 本地未纳管 kind=NO_GIT path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\本地未纳管
+[10:12:03.093]   pcl entry 联机 kind=MANAGED path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机
+[10:12:03.093]   pcl entry 公开仓存档 kind=PUSH_BLOCKED_PUBLIC_REPO path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\公开仓存档
+[10:12:03.093]   pcl entry 联机-其他版本 kind=MANAGED path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves\联机-其他版本
+[10:12:03.093]   pcl entry 额外-无.git kind=NO_GIT path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\额外 存档根\中文目录\额外-无.git
+[10:12:03.093]   pcl entry 额外-联机-受管 kind=MANAGED path=E:\save-sync-mod-test\work\pid-14132\scan\pcl\额外 存档根\中文目录\额外-联机-受管
+[10:12:03.093] only-current roots=[E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves]
+[10:12:03.133] PCL 多版本扫描只读快照一致(前两段): entries=216
+[10:12:03.178] from .minecraft roots=[E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\saves, E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\pid-14132\scan\pcl\PCL\.minecraft\versions\1.21.1-Other\saves]
+[10:12:03.219] PCL .minecraft 根解析只读快照一致: entries=217

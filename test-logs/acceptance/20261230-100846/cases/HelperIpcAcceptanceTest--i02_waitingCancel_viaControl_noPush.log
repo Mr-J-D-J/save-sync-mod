@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=HelperIpcAcceptanceTest#i02_waitingCancel_viaControl_noPush
+# runId=20261230-100846
+# utc=2026-12-30T10:10:51.935227300Z
+# ----
+[10:10:44.643] === HelperIpcAcceptanceTest#i02_waitingCancel_viaControl_noPush ===
+[10:10:44.643] runId=20261230-100846 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-100846\cases
+[10:10:46.474] WAITING state: helperPid=22188 gamePid=9192 repoPath=E:/save-sync-mod-test/work/pid-14132/ipc/i02-wait-cancel/device-b repoName=device-b phase=WAITING_FOR_GAME_EXIT final=false cancelRequested=false updatedAtMs=1798625446441 helperStartInstantMs=1798625446288
+[10:10:49.086] heartbeat ok: updatedAtMs 1798625446441 -> 1798625448452
+[10:10:49.086] wrote control cancel requestId=f37054dc-89dc-43d1-b7a4-d63bef6ec2e5
+[10:10:49.276] ack: requestId=f37054dc-89dc-43d1-b7a4-d63bef6ec2e5 status=CANCELLED message=已取消：游戏退出前收到取消请求，未执行同步
+[10:10:49.276] final state: phase=CANCELLED final=true cancelRequested=true helperPid=22188
+[10:10:51.879] I-02 PASS: WAITING cancel -> ack CANCELLED, state CANCELLED(final), no commit/push, exit 0; local edits intact; heartbeat stopped at final

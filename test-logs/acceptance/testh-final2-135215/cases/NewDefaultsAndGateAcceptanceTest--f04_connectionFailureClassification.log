@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f04_connectionFailureClassification
+# runId=testh-final2-135215
+# utc=2026-12-30T05:55:36.026659600Z
+# ----
+[05:55:36.022] === NewDefaultsAndGateAcceptanceTest#f04_connectionFailureClassification ===
+[05:55:36.022] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:55:36.026] F-04 PASS: isConnectionFailure true only for (ERROR,FETCH_FAILED) and (ERROR,GIT_TIMEOUT)

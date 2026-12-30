@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g02_cancelAutoPush_duringSlowPush_keepsLocalCommit_thenRetry
+# runId=testh-full2-133016
+# utc=2026-12-30T05:30:54.443178600Z
+# ----
+[05:30:35.958] === CancelRunningAcceptanceTest#g02_cancelAutoPush_duringSlowPush_keepsLocalCommit_thenRetry ===
+[05:30:35.959] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:30:39.384] cancel autoPush: cancelRunning=true workerAlive=false elapsedMs=1658 error=null
+[05:30:39.385] cancelled autoPush: success=false error=CANCELLED commits=1 batchesPushed=0 pendingRemaining=1 msg=操作已取消/服务正在关闭；已完成的本地提交保留。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。
+原因：等待 git 进程被中断: push --progress origin HEAD:refs/heads/main
+[05:30:41.185] retry autoPush after cancel: success=true error=NONE commits=0 pendingPushed=1 pendingRemaining=0 msg=已完成遗留补推，工作区无新变化
+[05:30:41.568] G-02 PASS: cancelRunning interrupted slow push in 1658ms; local commit 73fc124c kept; remote unchanged; retry pushed pending without re-committing

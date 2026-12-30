@@ -1,0 +1,52 @@
+{
+    "generatedAt":  "2026-12-30T12:58:13.2532826+08:00",
+    "instanceDir":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
+    "savesDir":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves",
+    "baseWorld":  "Arnis World 1",
+    "remoteBare":  "E:\\save-sync-mod-test\\e2e\\remote\\savesync-e2e.git",
+    "otherBare":  "E:\\save-sync-mod-test\\e2e\\remote\\other-not-managed.git",
+    "deviceBClone":  "E:\\save-sync-mod-test\\e2e\\device-b\\SyncE2E",
+    "branch":  "main",
+    "localHeadBefore":  "58d471e179b645527c9559ac643d881c8ed86d79",
+    "remoteAheadSha":  "60f91af5967da560d4770cc1738ee460625166e3",
+    "markerFile":  "e2e-remote-marker.txt",
+    "markerContent":  "remote-ahead marker written by device-b at 2026-12-30T12:58:09.5097358+08:00\n",
+    "markerPathInWorld":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\saves\\SyncE2E\\e2e-remote-marker.txt",
+    "otherRemoteWorldHead":  "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+    "plainWorldFiles":  83,
+    "otherRemoteWorldFilesExcludingGit":  84,
+    "manifests":  {
+                      "plainWorldBefore":  "E:\\save-sync-mod-test\\e2e\\state\\manifests\\PlainWorld-before.json",
+                      "otherRemoteWorldBefore":  "E:\\save-sync-mod-test\\e2e\\state\\manifests\\OtherRemoteWorld-before.json"
+                  },
+    "otherRemoteWorldGitBefore":  {
+                                      "head":  "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+                                      "branch":  "main",
+                                      "status":  "",
+                                      "origin":  "E:/save-sync-mod-test/e2e/remote/other-not-managed.git",
+                                      "trackedCount":  82,
+                                      "configSha256":  "d5e703bc016fc714cf6c32151f287d59da0623a5e7157959164463e07b10dc62",
+                                      "indexSha256":  "38619b2bf79e15b8c992e65323b401957f2ac42136956d1487c6e1343ee828a4",
+                                      "excludeSha256":  "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+                                      "infoExcludeExists":  true,
+                                      "gitignoreExists":  true,
+                                      "gitignoreSha256":  "fd26a9fdba98ee7408da2a6d4d75f02dd28e765dedb2cace8e1b9915d7350b53",
+                                      "refs":  [
+                                                   {
+                                                       "rel":  "refs/heads/main",
+                                                       "sha":  "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8"
+                                                   },
+                                                   {
+                                                       "rel":  "refs/remotes/origin/main",
+                                                       "sha":  "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8"
+                                                   }
+                                               ]
+                                  },
+    "configFile":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\config\\savesync-common.toml",
+    "installedModJar":  {
+                            "source":  "E:\\JavaProjects\\save-sync-mod\\build\\libs\\savesync-0.1.0.jar",
+                            "dest":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test\\mods\\savesync-0.1.0.jar",
+                            "sha256":  "fe21acd6f56ef89b36e1961d2d5e923e3df3ca17ea524c46729b71b7b98e5af3",
+                            "size":  253149
+                        }
+}

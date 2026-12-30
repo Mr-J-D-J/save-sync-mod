@@ -1,0 +1,54 @@
+2026-12-30 13:40:58 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:40:58 [INFO] SaveSync 已退出。
+2026-12-30 13:41:56 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:42:06 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:42:07 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=54c3e861 remote=160de424 dirty=false behind=true ahead=false matchesHistory=true largeDirty=0
+2026-12-30 13:42:07 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）
+2026-12-30 13:42:07 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main
+2026-12-30 13:42:07 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:42:12 [INFO] helper 已启动：pid=22828，parentPid=22112，pollSeconds=15，repo=[SyncE2E] D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E，日志=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log，stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers，tray=true（helper 无托盘时自行回退日志）
+2026-12-30 13:43:18 [INFO] [SyncE2E] 世界已关闭；已交给独立 helper，待游戏进程退出后提交推送（若 helper 异常退出，下次启动/退出仍会补推）。
+2026-12-30 13:43:18 [INFO] 退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:43:53 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:43:53 [INFO] SaveSync 已退出。
+2026-12-30 13:45:36 [INFO] 启动扫描完成：共 7 个存档：受管 0，未受管（远程不匹配）2，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:46:47 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:46:47 [INFO] SaveSync 已退出。
+2026-12-30 13:48:18 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:48:27 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:49:08 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:49:43 [INFO] 打开前同步已取消（用户中止/返回）：[SyncE2E] 已请求中止后台操作，cancelRunning=true；不会进入世界
+2026-12-30 13:51:32 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:51:52 [WARN] 打开前更新检查超时（20 秒）：已请求中止后台操作，cancelRunning=true；不会打开世界 [SyncE2E]
+2026-12-30 13:51:52 [WARN] [SyncE2E] 无法连接 GitHub：20 秒内未完成更新检查，已中止本次同步；未打开世界。
+2026-12-30 13:52:24 [INFO] 打开前同步已取消（用户中止/返回）：[SyncE2E] 已请求中止后台操作，cancelRunning=false；不会进入世界
+2026-12-30 13:53:06 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:53:06 [INFO] SaveSync 已退出。
+2026-12-30 13:54:13 [INFO] 启动扫描完成：共 7 个存档：受管 0，未受管（远程不匹配）2，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:55:01 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:55:01 [INFO] SaveSync 已退出。
+2026-12-30 13:56:01 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:56:10 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:56:12 [CORE] [STARTUP] branch=main state=UP_TO_DATE_CLEAN local=e6259d97 remote=e6259d97 dirty=false behind=false ahead=false matchesHistory=true largeDirty=0
+2026-12-30 13:56:12 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:56:16 [INFO] helper 已启动：pid=22948，parentPid=22748，pollSeconds=15，repo=[SyncE2E] D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E，日志=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log，stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers，tray=true（helper 无托盘时自行回退日志）
+2026-12-30 13:57:09 [INFO] [SyncE2E] 世界已关闭；已交给独立 helper，待游戏进程退出后提交推送（若 helper 异常退出，下次启动/退出仍会补推）。
+2026-12-30 13:57:09 [INFO] 退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:57:33 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:57:33 [INFO] SaveSync 已退出。
+2026-12-30 13:58:28 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:58:28 [INFO] 启动补推跳过：后台 helper 正在处理该存档（阶段=正在提交并推送（PUSHING），helperPid=22948，gamePid=22748，最近心跳=刚刚，消息=正在提交并推送存档（autoPush 进行中）…）：[SyncE2E]
+2026-12-30 13:58:37 [WARN] 发现后台同步 helper 正在处理该存档（不 startSync、不 openWorld，先显示冲突界面）：[SyncE2E] 阶段=正在提交并推送（PUSHING），helperPid=22948，gamePid=22748，最近心跳=1 秒前，消息=正在提交并推送存档（autoPush 进行中）…
+2026-12-30 13:59:15 [INFO] 后台同步冲突：用户选择等待（不取消后台 helper、不进入世界），返回世界列表：[SyncE2E] 阶段=正在提交并推送（PUSHING），helperPid=22948，gamePid=22748，最近心跳=刚刚，消息=正在提交并推送存档（autoPush 进行中）…
+2026-12-30 13:59:33 [WARN] 发现后台同步 helper 正在处理该存档（不 startSync、不 openWorld，先显示冲突界面）：[SyncE2E] 阶段=正在提交并推送（PUSHING），helperPid=22948，gamePid=22748，最近心跳=刚刚，消息=正在提交并推送存档（autoPush 进行中）…
+2026-12-30 13:59:50 [INFO] 已请求取消后台推送：requestId=98bb6723-c827-4cad-9e93-018a679f7e49，repo=[SyncE2E] D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E，stateKey=294f7ea84b010583
+2026-12-30 13:59:50 [INFO] 收到取消后台推送回执：requestId=98bb6723-c827-4cad-9e93-018a679f7e49，status=CANCELLED，message=已取消后台推送；已推批次与本地提交保留（1 个本地提交已保留）
+2026-12-30 14:00:33 [INFO] 后台同步冲突：离开冲突界面（查看取消结果后返回），返回世界列表（未打开世界）：[SyncE2E]
+2026-12-30 14:03:00 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 14:03:01 [CORE] [STARTUP] branch=main state=UP_TO_DATE_CLEAN local=2097c330 remote=2097c330 dirty=false behind=false ahead=false matchesHistory=true largeDirty=0
+2026-12-30 14:03:01 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 14:03:05 [INFO] helper 已启动：pid=3248，parentPid=27472，pollSeconds=15，repo=[SyncE2E] D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E，日志=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log，stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers，tray=true（helper 无托盘时自行回退日志）
+2026-12-30 14:03:59 [INFO] [SyncE2E] 世界已关闭；已交给独立 helper，待游戏进程退出后提交推送（若 helper 异常退出，下次启动/退出仍会补推）。
+2026-12-30 14:03:59 [INFO] 退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 14:04:11 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 14:04:11 [INFO] SaveSync 已退出。

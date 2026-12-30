@@ -1,0 +1,16 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b11_fetchFailure_noChanges
+# runId=20261230-100846
+# utc=2026-12-30T10:13:15.343259300Z
+# ----
+[10:13:12.013] === SyncStateMachineAcceptanceTest#b11_fetchFailure_noChanges ===
+[10:13:12.013] runId=20261230-100846 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-100846\cases
+[10:13:13.834] fixture b11 built: base=760503b43a6cffbd7c34228ce4faf3ee9435937a bare=E:\save-sync-mod-test\work\pid-14132\state\b11\remote.git
+[10:13:13.834] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\pid-14132\state\b11\remote.git]
+[10:13:14.219] fetch-fail: state=ERROR outcome=ERROR error=FETCH_FAILED enter=false local=null msg=fetch 失败（未修改本地 HEAD/工作区，可重试）: git fetch --prune origin main 失败 (exit=128):
+fatal: 'E:\save-sync-mod-test\work\pid-14132\state\b11\remote.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+[10:13:15.343] recovered: state=UP_TO_DATE_CLEAN outcome=NO_OP error=NONE

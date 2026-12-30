@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f02_defaultPclOff_scanRoots
+# runId=20261230-100846
+# utc=2026-12-30T10:11:23.836830900Z
+# ----
+[10:11:21.516] === NewDefaultsAndGateAcceptanceTest#f02_defaultPclOff_scanRoots ===
+[10:11:21.516] runId=20261230-100846 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-100846\cases
+[10:11:23.777] default(includePclVersionSaves=false) roots=[E:\save-sync-mod-test\work\pid-14132\newdefaults\pcl-off\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves]
+[10:11:23.784]   default entry 本地未纳管 kind=NO_GIT path=E:\save-sync-mod-test\work\pid-14132\newdefaults\pcl-off\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\本地未纳管
+[10:11:23.784]   default entry 联机 kind=MANAGED path=E:\save-sync-mod-test\work\pid-14132\newdefaults\pcl-off\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机
+[10:11:23.785] explicit(includePclVersionSaves=true) roots=[E:\save-sync-mod-test\work\pid-14132\newdefaults\pcl-off\PCL\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves, E:\save-sync-mod-test\work\pid-14132\newdefaults\pcl-off\PCL\.minecraft\versions\1.21.1-Other\saves]
+[10:11:23.835] F-02 PASS: default config scans only current instance (2 saves); explicit includePclVersionSaves=true scans other versions (4 saves); read-only intact

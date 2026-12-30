@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f06_helperConflictPureLogic
+# runId=testh-full2-133016
+# utc=2026-12-30T05:33:04.831020800Z
+# ----
+[05:33:04.813] === NewDefaultsAndGateAcceptanceTest#f06_helperConflictPureLogic ===
+[05:33:04.815] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:33:04.831] summary(stale) = 阶段=正在提交并推送（PUSHING），helperPid=24684，gamePid=32461，最近心跳=1 分钟前，消息=测试消息
+[05:33:04.831] summary(cancelReq) = 阶段=正在提交并推送（PUSHING），helperPid=24684，gamePid=32461，最近心跳=2 秒前，已请求取消，消息=长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息…
+[05:33:04.831] F-06 PASS: HelperConflict logic verified (foreign/own/final/dead/PID-reuse/stale-heartbeat; ack match/success/failure; labels/summary/age)

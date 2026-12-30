@@ -1,0 +1,12 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs
+# runId=testh-full2-133016
+# utc=2026-12-30T05:33:21.385634300Z
+# ----
+[05:33:13.065] === ScanAllowlistAcceptanceTest#a08_realReadOnlyDirs ===
+[05:33:13.065] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:33:17.071] before snapshot: save-copy worktree entries=4555 hasGit=true gitMeta=6 large-test entries=1375
+[05:33:17.072] save-copy inspect: kind=MANAGED hasGit=true managed=true origin=https://github.com/Mr-J-D-J/Structure-1.git head=null reason=origin 命中 allowlist，可同步（fetch 与 push URL 均受管）
+[05:33:17.072] save-copy parent scan entries=1 -> [联机:MANAGED]
+[05:33:17.072] large-test inspect: kind=REMOTE_NOT_ALLOWED hasGit=true managed=false origin=https://github.com/Mr-J-D-J/save-sync-demo.git reason=origin 不在 managedRemotes 白名单（仅展示，不触碰）：https://github.com/mr-j-d-j/save-sync-demo
+[05:33:21.382] 真实只读目录快照一致: save-copy worktree=4555 gitMeta=6 large-test=1375

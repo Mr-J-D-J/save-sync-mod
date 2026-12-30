@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#j01_pushJournalContract_pendingPush_and_timeoutFormulas
+# runId=testh-final2-135215
+# utc=2026-12-30T05:55:36.154605700Z
+# ----
+[05:55:36.080] === PushJournalResumeAcceptanceTest#j01_pushJournalContract_pendingPush_and_timeoutFormulas ===
+[05:55:36.080] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:55:36.121] newPlan: Plan[version=1, repo=E:/save-sync-mod-test/work/testh-final2-135215/t14/j01-journal-contract/saves/联机, branch=main, runId=da9dce34-e0b5-4a2d-987b-d288263e3c12, planId=da9dce34-e0b5-4a2d-987b-d288263e3c12, createdAt=1798610136084, updatedAt=1798610136084, phase=ACTIVE, plannedBatches=0, plannedBytes=0, totalBytes=0, pushedBatches=0, pushedBytes=0, pendingBatches=0, remainingBytes=0, batches=[], lastError=null]
+[05:55:36.138] PendingPush.summary = 已推 1/3 批，剩余 2 批约 300 B，预计继续推送约 31 秒
+[05:55:36.138] PendingPush.cancelSummary = 已推 1/3 批，剩余 2 批约 300 B；继续取消最长等待 21 秒
+[05:55:36.148] J-01 PASS: PushJournal/PendingPush/HelperTimeouts contract verified

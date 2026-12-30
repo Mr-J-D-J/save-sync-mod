@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches
+# runId=testh-t14b-134755
+# utc=2026-12-30T05:48:15.074815400Z
+# ----
+[05:48:02.610] === PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches ===
+[05:48:02.610] runId=testh-t14b-134755 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t14b-134755\cases
+[05:48:14.667] timeout helper exit=1 elapsedMs=8952
+[05:48:14.678] TIMED_OUT journal: phase=TIMED_OUT planned=5 pushed=0 pending=5 plannedBytes=264 pushedBytes=0 remaining=264 batches=[1:COMMITTED:95f5245d:192]

@@ -1,0 +1,156 @@
+{
+  "jar": {
+    "sha256": "FE21ACD6F56EF89B36E1961D2D5E923E3DF3CA17EA524C46729B71B7B98E5AF3",
+    "size": 253149,
+    "builtAt": "2026-12-29T19:56:11+08:00",
+    "mainCommit": "e0156624c7b7fc6d5b0da67ea92941cd1d4f2941"
+  },
+  "environment": {
+    "instance": "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
+    "java": "D:\\JDK\\jdk-21.0.11.10-hotspot\\bin\\java.exe",
+    "account": "offline E2EPlayer",
+    "showLoadWarnings": "false (test-instance override; restore after E2E)",
+    "config": "enabled=true autoPull=true autoPush=true branch=main managedRemotes=[E:/save-sync-mod-test/e2e/remote/savesync-e2e.git] includePclVersionSaves=false"
+  },
+  "A_first_start": {
+    "run": "e2e-final-01",
+    "pre": {
+      "localHead": "58d471e179b645527c9559ac643d881c8ed86d79",
+      "remoteMain": "60f91af5967da560d4770cc1738ee460625166e3"
+    },
+    "inWorld": {
+      "localHead": "60f91af5967da560d4770cc1738ee460625166e3",
+      "remoteMain": "60f91af5967da560d4770cc1738ee460625166e3",
+      "markerExists": true
+    },
+    "timeline": [
+      "12:58:55 startup scan: managed=1 remoteMismatch=1 noGit=5",
+      "12:59:04 fetch origin main",
+      "12:59:05 BEHIND_CLEAN local=58d471e1 remote=60f91af5 -> FAST_FORWARDED / merge --ff-only; refs/heads/main & marker 12:59:05.900",
+      "12:59:06 enter managed world; session.lock 12:59:06.283",
+      "12:59:24.643 world open (Total time to load game and open world=57.22s)"
+    ],
+    "pass": true
+  },
+  "B_first_exit": {
+    "run": "e2e-final-01",
+    "localHead": "ff18631d14fa64292abcca374a786f83357663fd",
+    "originMain": "ff18631d14fa64292abcca374a786f83357663fd",
+    "remoteMain": "ff18631d14fa64292abcca374a786f83357663fd",
+    "statusEmpty": true,
+    "forbiddenTracked": 0,
+    "remoteFiles": 89,
+    "commit": "ff18631d14fa64292abcca374a786f83357663fd",
+    "timeline": [
+      "13:02:52.591 Stopping singleplayer server as player logged out",
+      "13:02:53.304 All dimensions are saved",
+      "13:02:53.338 [SyncE2E] world closed, auto commit+push starts",
+      "13:02:55 END working_tree=91a4f06a… head_tree=71edd9dc… pending=17, 1 batch",
+      "13:02:55 PUSH_BATCH batch 1/1 files=17 bytes=14978814 commit=ff18631d",
+      "13:02:57 PUSH 60f91af..ff18631 HEAD -> main; PUSH_DONE elapsed=1.36s; END complete; push success (1 new commit, batch 1/1, pending 0, 4178 ms)"
+    ],
+    "pass": true
+  },
+  "A2_second_start": {
+    "run": "e2e-final-02",
+    "pre": {
+      "localHead": "ff18631d14fa64292abcca374a786f83357663fd",
+      "remoteMain": "ff18631d14fa64292abcca374a786f83357663fd"
+    },
+    "inWorldBeforeChat": {
+      "localHead": "ff18631d14fa64292abcca374a786f83357663fd",
+      "remoteMain": "ff18631d14fa64292abcca374a786f83357663fd"
+    },
+    "gitWritesAfterWorldOpen": [],
+    "gitFilesChangedAfterChat": {
+      "before": 129,
+      "after": 129,
+      "changed": 0
+    },
+    "timeline": [
+      "13:11:55 startup scan",
+      "13:12:04 fetch origin main",
+      "13:12:05 UP_TO_DATE_CLEAN local=ff18631d remote=ff18631d dirty=false behind=false ahead=false",
+      "13:12:06 enter managed world; session.lock 13:12:06.152",
+      "13:12:23.541 world open (56.29s)"
+    ],
+    "pass": true
+  },
+  "B_second_exit": {
+    "run": "e2e-final-02",
+    "localHead": "29bae2708c2cc72ad4442e22ff1aa67264719ab6",
+    "originMain": "29bae2708c2cc72ad4442e22ff1aa67264719ab6",
+    "remoteMain": "29bae2708c2cc72ad4442e22ff1aa67264719ab6",
+    "statusEmpty": true,
+    "forbiddenTracked": 0,
+    "commit": "29bae2708c2cc72ad4442e22ff1aa67264719ab6",
+    "timeline": [
+      "13:15:56.543 Stopping singleplayer server as player logged out",
+      "13:15:57.248 All dimensions are saved",
+      "13:15:57.278 world closed, autoPush",
+      "13:15:58-59 END working_tree=3a17e26e… head_tree=91a4f06a… pending=15, 1 batch; PUSH_BATCH commit=29bae270",
+      "13:16:01 PUSH ff18631..29bae27 HEAD -> main; PUSH_DONE elapsed=1.19s; END complete; push success (4134 ms)"
+    ],
+    "pass": true
+  },
+  "C_plainworld": {
+    "run": "e2e-final-c-plain",
+    "hasGit": false,
+    "manifest": {
+      "before": 83,
+      "after": 90,
+      "changed": 19
+    },
+    "remoteMainBefore": "ff18631d14fa64292abcca374a786f83357663fd",
+    "remoteMainAfter": "ff18631d14fa64292abcca374a786f83357663fd",
+    "syncLogIgnoreLine": "2026-12-30 13:08:01 [INFO] 服务器已停止：该存档不是受管存档或未经受管门禁（忽略自动推送）：…\\PlainWorld",
+    "gateEnterLogged": false
+  },
+  "C_otherworld": {
+    "run": "e2e-final-c-other",
+    "gitDiff": {
+      "before": 87,
+      "after": 87,
+      "changed": 0
+    },
+    "manifest": {
+      "before": 84,
+      "after": 91,
+      "changed": 19
+    },
+    "headBefore": "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+    "headAfter": "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+    "origin": "E:/save-sync-mod-test/e2e/remote/other-not-managed.git",
+    "otherBareBefore": "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+    "otherBareAfter": "c6e0ccea91a6d87d01a9a89fb6cb27424409d6e8",
+    "syncBareBefore": "ff18631d14fa64292abcca374a786f83357663fd",
+    "syncBareAfter": "ff18631d14fa64292abcca374a786f83357663fd",
+    "syncLogIgnoreLine": "2026-12-30 13:10:22 [INFO] 服务器已停止：该存档不是受管存档或未经受管门禁（忽略自动推送）：…\\OtherRemoteWorld",
+    "gateEnterLogged": false
+  },
+  "D": {
+    "result": "PASS with cosmetic finding",
+    "commands": [
+      "/savesync status",
+      "/savesync scan",
+      "/savesync list",
+      "/savesync config"
+    ],
+    "inWorldRefusals": [
+      "pull SyncE2E: 禁止拉取/覆盖/重置。请先退出世界",
+      "push SyncE2E: 禁止提交/推送。请先退出世界",
+      "retry: 禁止补推。请先退出世界"
+    ],
+    "ui": [
+      "title SaveSync 存档同步 button",
+      "SaveSync save list screen (7 saves, classification, SyncE2E selected shows origin allowlist)",
+      "pause menu SaveSync button",
+      "Mods -> SaveSync selected -> 配置 -> SaveSync 公共配置 -> general edit (enabled=开)"
+    ],
+    "cosmeticFinding": "Config screen section/option labels show raw translation keys (savesync.configuration.gene…/enab…) while tooltips and values are localized (e.g. 总开关; false 时…)."
+  },
+  "candidate_2FD8EE8E": {
+    "A": "PASS (see prior analysis-A.json / A-savesync.log)",
+    "B": "PASS by git evidence: commit b42afda8f2f8ed4446bf4368483947d43e34a0d9, 18 files, 195 insertions, local=origin/main=bare, status clean, forbidden 0; remote ref mtime 12:50:16; savesync.log ends at PUSH_BATCH (no PUSH_DONE/[END]/已退出 tail—process ended while push child completed); see candidate-2FD8EE8E-* files"
+  }
+}

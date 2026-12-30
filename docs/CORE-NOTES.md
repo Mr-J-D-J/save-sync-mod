@@ -224,3 +224,72 @@ powershell -File E:\save-sync-mod-test\core-h\runner\run-core-tests.ps1 -Csv 'de
 - `check-ignore` 跳过策略依赖 `ensureManagedAndUntrack` 先执行；若用户把**非受管**规则命中的已跟踪文件（例如自定义 `.gitignore` 里的 `*.dat`）留在 index，`ignoredPaths` 不会报告 tracked 文件，仍按正常修改暂存（符合 git 语义）。
 - 真实 GitHub 仓库大小/推送上限：单批默认 512 MiB/1500 文件，低于 GitHub 推送限制；超大单文件（>100 MiB 且未达分片阈值不可能，阈值 40 MiB 已覆盖）或单批失败会保留本地提交，需按错误提示重试/拆批。
 - 时间/磁盘：core 单测大文件测试峰值约 64.62 MiB（原始）+64.62 MiB（objects）+64.62 MiB（还原）+少量文本 ≈ 195 MiB，用例结束删除；E 盘紧张时请单独跑/确认空余 ≥250 MiB。
+
+---
+
+## 8. 追加（2026-12-30）：取消当前同步 API / 推送进度钩子（task-9 + task-13 + task-14）
+
+> 独立 helper 进程、`HelperIpc` 状态/取消 IPC、`PushJournal`/`HelperTimeouts`/超时/续推/续取消的完整协议、
+> 实测结果与限制见 **`docs/HELPER-NOTES.md`**；本节只记录 core 包内的最小改动。
+
+### 8.1 `SyncService.cancelRunning()` 与 `GitClient.CancelToken`
+
+- 新增 `public boolean cancelRunning()`：取消**当前正在执行**的 `startSync`/`autoPush`/`pushPending`/`initManagedSave`
+  的 git 子进程/等待，**不置 `closed`、不永久关闭**；无运行中操作（含仅 `status()` 在跑）返回 `false` 且不改变状态。
+  可跨线程调用；`GitClient` 每 ≤250ms 检查取消，命中即 `destroyForcibly()` 当前 git 子进程并抛
+  `GitError(CANCELLED)`（`pushPending` 按契约抛 `SyncException(CANCELLED)`）。
+- `CancelToken` 重构：`cancel()`（`close()` 用）永久置位；`cancelRunning()` 只置“本次调用取消”标志并 `interrupt()` 当前 runner，
+  返回是否有 runner；`begin()` 清本次标志并登记线程；`end()` 在当前线程被 `cancelRunning()` 取消过时 `Thread.interrupted()`
+  清中断标记并复位，**同一 service/同一线程随后可重试成功**（单线程 worker 不会因残留 interrupt 立即 CANCELLED）。
+  `isCancelled()` = 永久关闭 ∨ 本次取消。
+- 取消结果：`startSync` 不抛异常（fetch 取消→`ERROR/CANCELLED`；AHEAD 补推取消→`AHEAD_PENDING/CANCELLED`、本地提交保留、
+  `pendingCommits≥1`）；`autoPush`→`success=false, errorCode=CANCELLED`、已建本地提交保留、`pendingRemaining≥1`；
+  `initManagedSave`→`success=false/CANCELLED`；`pushPending`→`SyncException(CANCELLED)`。取消后立刻重试可能 `BUSY`（原调用收尾持锁），稍候即可。
+- `PushBatcher` 取消结果修复：取消置位后 `git` 调用会被 `cancel.check()` 拒绝，原 catch/结果构造里的 `git.tryRevParse` 会二次抛
+  `CANCELLED` 导致 `SyncService` 外层兜底返回 `commitsCreated=0/pendingRemaining` 错；现全部改用 `safeTryRevParse`，并缓存
+  `lastLocalHead/lastRemoteHead`：每批 **commit 后、push 前**更新 `lastLocalHead`（=HEAD）；每次 push 成功/补推成功后更新
+  `lastRemoteHead`；补推循环前把 `lastLocalHead` 设为 pending 列表最后一个（=HEAD）。因此取消时 `PushResult.localHead` 仍是
+  取消时本地 HEAD（含未推提交）、`remoteHead` 是最后一次成功推送提交；`commitsCreated/batchesPushed/pendingRemaining` 准确。
+  取消后 `autoPush` 重试：`origin/main..HEAD` 只含未推提交（已推成功的批已 `update-ref refs/remotes/origin/<branch>`），先补推、再提交剩余批次。
+- 已知限制：取消只 `destroyForcibly` 直接 git 子进程；其孙进程（hook 的 sh/sleep、upload-pack 等）可能在 OS 层短暂残留并持有目录/远端锁
+  （test-h 观察约 10s），不按进程树强杀（避免误杀凭证助手/远端进程）。
+
+### 8.2 推送进度钩子 `PushProgress` / `SyncService.autoPush(PushProgress)`
+
+- 新增 `dev.savesync.core.PushProgress`（函数式默认空实现接口）：`onPlanned(plannedBatches, plannedBytes)`、
+  `onBatchCommitted(index, sha, files, bytes)`、`onBatchPushed(index, sha, files, bytes)`；回调在同步线程同步执行，
+  抛出的 `RuntimeException` 由 core 捕获并 WARN，**不影响同步结果**（`safeProgress`）。
+- `SyncService.autoPush(PushProgress progress)` 新重载（旧 `autoPush()` 等价传 `null`；卫兵/锁/取消/结果语义完全相同）；
+  `PushBatcher.autoPush(PushProgress)`/`runPush(boolean, PushProgress)` 内部回调：计划后 `onPlanned`（新批次数=本次 `planBatches`
+  的批数、字节和=`changes` 字节和；空初始/兜底单批 `onPlanned(1,0)`）；每批 `git commit`+`rev-parse` 后、**push 前**
+  `onBatchCommitted(index=1-based, sha, files, bytes)`；push 成功后 `onBatchPushed(...)`；补推遗留提交（`origin/main..HEAD`）
+  成功后 `onBatchPushed(0, sha, 0, 0)`（0=非本次新批，调用方按 sha 匹配）。`initialCommitAndPush()` 不接钩子。
+- 该钩子只供 helper 写 `PushJournal`；模组仍只调用既有公开 API/读 journal 文件（不 import `PushProgress` 亦可）。
+  `PushJournal`/`JournalTracker`/`HelperTimeouts` 等位于 `dev.savesync.helper`，详见 `HELPER-NOTES.md`。
+
+### 8.3 本追加的测试与结果
+
+- 新增 `src/test/java/dev/savesync/core/CancelRunningCoreTest.java`（4 例）：空闲 `cancelRunning=false`/不影响后续；
+  `startSync` AHEAD 慢 `pre-receive` 取消→`AHEAD_PENDING/CANCELLED` 保留提交→同 service 同线程重试 `AHEAD_PUSHED`；
+  `autoPush` 慢推取消→`CANCELLED`、`commitsCreated≥1`、`pendingRemaining≥1`→同线程重试补推成功；
+  `pushPending` 取消→`SyncException(CANCELLED)` 后重试成功；`close()` 仍永久 SHUTDOWN。Windows 用 Git for Windows sh
+  `sleep/touch`；hook 已设 POSIX 可执行位；测试用标记文件（`slow.started/slow.finished`）避免时序竞态。
+- helper 测试/harness 见 `HELPER-NOTES.md` §9：独立 heredoc 单测 24/24（含上述 4 例）与 harness 8/8（含总超时→`TIMED_OUT`→`--resume`→`COMPLETED`、
+  WAITING/PUSHING 取消、已推首批保留、失败重试、token canary、64MiB 堆内存采样）。结果文件 `test-logs/helper/run-20261230-134157/`。
+- 兼容性：新增重载使方法引用 `svc::autoPush` 产生歧义（`autoPush()` vs `autoPush(PushProgress)`）；测试/调用方改用
+  `() -> svc.autoPush()` 或显式 `autoPush((PushProgress) null)`。既有源码二进制行为不变。
+
+
+### 8.4 2026-12-30 18:05 修复：`cancelRunning` 杀进程树 + 取消/超时后的远端对账（E2E 阻断 bug；G-03/G-04）
+
+> 完整语义矩阵/证据见 `docs/HELPER-NOTES.md` §10；本节只记 core 改动。
+
+- **`GitClient.destroy(Process)`**：由“只 `destroyForcibly()` 顶层进程”改为**杀整棵进程树**：≤3 轮快照 `process.descendants()`（累计 `seen`，逆序先杀后代再杀顶层）→ 父进程退出后对 `seen` 补杀并**有界等待（≤5s）直到顶层与累计后代全部 `!isAlive()`**；关闭 stdin。覆盖取消/超时/中断/输出线程中断所有失败路径。修复 E2E：慢 `pre-receive`（sleep 180）取消后 `git-receive-pack`/hook `sh`/`sleep` 继续运行导致远端 main 稍后被更新。
+- **只读对账 API（忽略 cancelToken/残留中断；不动工作区/HEAD/index）**：
+  - `cleanupTryRevParse(rev)`、`cleanupCountPendingCommits(branch)`、`cleanupCountCommitsAfter(remoteSha)`（`rev-list --count remoteSha..HEAD`）、`cleanupUpdateRemoteTracking(branch, sha)`（仅更新 `refs/remotes/origin/<branch>`）、`cleanupLsRemoteHead(branch)`（`git ls-remote origin refs/heads/<branch>` 取远端真实 SHA，凭据仍仅 env）。
+  - **`remoteGetUrls(push)` 改为 `run(..., ignoreCancel=true)`**：`run(..., network=true)` 的 `buildEnvironment` → `httpsHosts()` → `remoteUrls()` 原先走被取消检查的 `runAllowFailure`，取消后抛 CANCELLED 被 cleanup 吞成 null → `cleanupLsRemoteHead` 永远失败并回退旧 `origin/main`（G-04 直接根因）；改后只读 URL 查询不受取消影响。
+  - 新增私有 `run(..., boolean ignoreCancel)` 重载；`run(...)` 旧 6 参签名委托 `ignoreCancel=false`；cleanup 系列内部先 `Thread.interrupted()` 清中断、finally 恢复调用线程中断状态。
+- **`PushBatcher.reconcileCancelled`**（`catch (GitError)` 且 `code==CANCELLED` 且已有推送工作）：真实远端 SHA 优先（ls-remote → `rev-list --count remote..HEAD`），ls-remote 失败才回退本地跟踪引用；**`pendingFinal==0 && remoteActual!=null` → `success=true/errorCode=NONE/pendingRemaining=0`**、`batchesPushed=max(batchesPushed, commitsCreated)`、补推计数修正、`cleanupUpdateRemoteTracking` 对齐跟踪引用、`onBatchPushed(0, remoteSha)` 让 journal 标 PUSHED；`pendingFinal>0` → `CANCELLED` 但 `remoteHead/pendingRemaining/batchesPushed/pendingPushed` 按远端实际修正并标记已落地提交；**对账失败/无法确认 → `CANCELLED` + `PushResult.outcomeUnknown=true`**（不宣称已取消）。VERIFY 阶段 `bestEffortRemaining()<0` 时改用 cleanup 对账；取消恰在 push 成功后（如 `onBatchPushed` 回调内触发）仍判成功。
+- **`PushResult.outcomeUnknown`**：新 `public final boolean outcomeUnknown`（旧 13 参构造器委托新 14 参构造器，等价 false）；仅取消/超时对账失败时 true。`PushHelperMain`：`outcomeUnknown` → journal 保持 `CANCEL_PENDING`、state `FAILED`（“取消未确认：远端状态无法对账…”）、ack `CANCEL_FAILED`、exit 1；总超时 unknown → `TIMED_OUT` + message 附“远端状态未确认”。（mod 侧按 journal/ack 既有语义处理即可，mod-h 已对齐 `CANCEL_FAILED`/`CANCEL_PENDING`。）
+- **测试**：新增 `CancelTreeKillAndRaceCoreTest`（2 例）：① pre-receive `sleep 5` 后 exit 0，取消后等 6.5s 远端/origin 未动、`slow.finished` 不存在、无残留进程、重试恰 1 次被接受 push；② post-receive `sleep 4` 窗口（远端已更新、push 未返回）取消 → `success=true/NONE/pending=0/remoteHead=localHead/batchesPushed=1`、origin 跟踪对齐、等 5s 远端不变且 post 被杀、重试 `noChanges` 不新增 push。`CancelRunningCoreTest` 的 `waitSlowFinished` 改为断言取消后 `slow.finished` 不出现并立即重试（进程树已被杀）。结果：core 取消测试 **6/6**（`core-cancel-all-03.log`）；helper 单测 20/20；harness 8/8（`test-logs/helper/run-20261230-180710/`）；test-h G 组 G-01..G-04 **4/4 PASS**（`run-g5-180549.log`，18:05:51 编译含本次改动）。E2E 复测由 e2e-h 记录。
+- **未验证/边界**：HTTPS 远机在取消生效前已收到 pack 的 push 不能撤回（靠 ls-remote 对账按“已推/部分已推”或 `outcomeUnknown`→`CANCEL_FAILED`/`CANCEL_PENDING` 诚实报告）；`outcomeUnknown` 无真实网络故障端到端（代码+字段+helper 分支已编译，G 组覆盖正常/确认路径）；杀树 ≤5s + ls-remote 20s 超时计入取消预算（≥20s），极慢时 watcher `forceCancelTimeout` 走 CANCEL_PENDING+`CANCEL_FAILED`+exit1；G-02 类“commit 前取消”计时测试需 marker 确定性（产品行为正确）。

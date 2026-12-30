@@ -2,7 +2,7 @@
 
 > 受众：项目维护者 / 服主。本文记录 **已完成** 的 E 盘实验副本初始化与 `Structure-1` 导入、`-test` 实例验证方法，以及 **D 盘原始存档适配计划（待用户最终确认后才执行；当前未执行）**。
 >
-> 最后更新：2026-12-29 20:05 +08:00。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。
+> 最后更新：2026-12-30 18:20 +08:00（含 2026-12-30 追加：PCL 跨版本扫描默认关闭、门禁 20 秒超时/取消确认、独立 helper + 托盘通知、冲突保护、journal/续推/续取消、helper 总超时（T10–T14）；验证状态见各报告，未实测项已标注）。导入的权威细节与逐项证据见 [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)；E2E 见 [E2E-REPORT.md](E2E-REPORT.md)；验收见 [TEST-REPORT.md](TEST-REPORT.md)；helper 见 [HELPER-NOTES.md](HELPER-NOTES.md)；玩家操作见 [USER-GUIDE.md](USER-GUIDE.md)；安全见 [SECURITY.md](SECURITY.md)。
 
 ## 目录
 
@@ -27,13 +27,14 @@
 
 - 存档仓 `https://github.com/Mr-J-D-J/Structure-1`：**public**、默认分支 `main`；由 `scripts/save-repo-seed/Import-SaveRepo.ps1` 从 E 盘实验副本 `E:\save-sync-save-copy\联机` 初始化并分批导入；`main = 4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a`；独立 `Verify-SaveRepo.ps1` **41/41 通过**。
 - E 盘实验副本：已初始化为受管 Git 仓（`.git` 2083 MiB、`.gitignore` 受管块），原 4294 个存档文件 size+SHA-256 与导入前快照一致（只新增 `.git/` 与 `.gitignore`）。
-- `-test` 实例（`…\versions\1.21.1-NeoForge_21.1.268-test`）：真实客户端 E2E 的 A 项（打开受管世界前自动拉取）**PASS**（候选 jar `2FD8EE8E`）；B/C/D 因用户锁屏未完成；最终 jar `FE21ACD6…` 尚未安装/复测（详见 [E2E-REPORT.md](E2E-REPORT.md)）。
+- `-test` 实例（`…\versions\1.21.1-NeoForge_21.1.268-test`）：真实客户端 E2E 的 **A/B/C 已 PASS、D 基本 PASS（配置界面分组标题有未翻译 key 的 UI 小瑕疵）**——2026-12-30 解锁后用**最终 jar `FE21ACD6…`** 复测（`e2e-final-01`、`e2e-final-02`、`e2e-final-c-plain`、`e2e-final-c-other`）；旧候选 `2FD8EE8E` 的 A/B 也 PASS。详见 [E2E-REPORT.md](E2E-REPORT.md) 与 `test-logs/e2e/`。**2026-12-30 追加的新功能**（20s 门禁倒计时/取消/超时、独立 helper + 托盘、helper 冲突保护）需用**新 jar** 另行实测，见本文 §6 与 E2E-REPORT 的新章节。
 - 全量测试/验收/运行时 harness：**最终全量 `run-full-195008.log` 75/75 PASS**（acceptance 28 + core 17 + mod 28 + smoke 2；0 failed/skipped；`BUILD SUCCESSFUL`）；组成：A 7 + B 16 + C 3 + D 2 = acceptance 28。`docs/logs/build-release.log`：`gradlew clean build --no-build-cache` 重新编译并重跑 13 suites / **75 tests / 75 passed / 0 failed / 0 skipped**，JAR 253,149 B、SHA-256 `FE21ACD6…`，与启用缓存的 clean build 字节一致。运行时 harness `mod-h-runtime-harness.log` 33/33 PASS。历史：旧 `run-b2-193445` 的 5 项失败含 1 项真实产品缺陷（D-05 历史误跟踪清理时 autoPush 暂存失败，core-h 已修复并复测）及其它夹具/并发干扰；另修复 `extraExcludeRules` 未拒绝 `.sync-chunks` 保护路径的缺陷；修复后 `run-b3-193757` 验收重跑 21/21 PASS。详细缺陷/修复见 [TEST-REPORT.md](TEST-REPORT.md) §3–§5。
 
 **未执行 / 红线**
 
 - ❌ **D 盘原始存档** `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机` **全程未触碰、尚未适配**；正式实例 `…\versions\1.21.1-NeoForge_21.1.268` 亦未改动。**在用户/lead 最终确认前，不向 D 写入任何文件、不复制 `.git`、不运行 `git init`、不启动带本模组的正式实例去打开它。**
-- ❌ 未在正式实例启用模组自动同步；未用最终 jar 复测 E2E；未验证模组运行时经真实 GitHub HTTPS（带 token）的 fetch/push（真实 HTTPS token 写入只由 seeder 的临时 probe 分支推送/删除与 6 批全量导入证明，`test-logs/seed/probe.log` / `import.log`）。
+- ❌ 未在正式实例启用模组自动同步；未验证模组运行时经真实 GitHub HTTPS（带 token）的 fetch/push（真实 HTTPS token 写入只由 seeder 的临时 probe 分支推送/删除与 6 批全量导入证明，`test-logs/seed/probe.log` / `import.log`）。
+- ⏳ **2026-12-30 新功能（PCL 默认关闭/20s 门禁/helper/冲突保护）**：编写本文时新版代码与新 jar 尚在落盘/构建；其验证状态（单测、helper harness、新版 E2E、最终 jar SHA）以 [TEST-REPORT.md](TEST-REPORT.md)、[HELPER-NOTES.md](HELPER-NOTES.md)、[E2E-REPORT.md](E2E-REPORT.md) 与 `docs/logs/build-release.log` 最新版为准；**未实测的项不会写成已通过**。
 - ❌ 不向模组源码仓 `Mr-J-D-J/save-sync-mod` 写入 token/存档；源码仓由维护者用 **SSH** 提交，token 只授权 `Structure-1`。
 - ❌ 不向 `Structure-1` 推送 `voxy/`、`session.lock`、`logs/`、`crash-reports/`、`*.tmp`、`*.log`、`*.bak`、`level.dat_old`、`.DS_Store`、`Thumbs.db`；不 force push；不重写已共享的 `main` 历史。
 - ❌ 不在文档/日志/提交/聊天中写入 token 或 base64 认证串；开发 token `E:\save-sync-mod-secrets\github-token.txt`（93 B）只允许脚本静默读取。
@@ -172,7 +173,7 @@ Get-ChildItem (Join-Path $save 'voxy') -Recurse -File | Measure-Object -Property
 - `-test\saves\OtherRemoteWorld`：有 `.git`，`origin = E:/save-sync-mod-test/e2e/remote/other-not-managed.git`（不在 allowlist；对照：不应被拦截/不应被写）。
 - `E:\save-sync-mod-test\e2e\remote\{savesync-e2e,other-not-managed}.git`：本地 bare remote。
 - `E:\save-sync-mod-test\e2e\device-b\SyncE2E`：设备 B 克隆（提交 marker 并 push，使 remote 领先）。
-- `-test\config\savesync-common.toml`：`enabled=true, autoPull=true, autoPush=true, branch=main, managedRemotes=["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]`；**与正式/Structure-1 配置不同**，不要复制到正式实例。
+- `-test\config\savesync-common.toml`：`enabled=true, autoPull=true, autoPush=true, branch=main, managedRemotes=["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]`，`includePclVersionSaves=false`（2026-12-30 新默认；E2E 世界都在当前实例 `saves/` 下，不受影响）；**与正式/Structure-1 配置不同**，不要复制到正式实例。新 jar 的 `[git].startupTimeoutSeconds`/`[helper].*` 使用默认（20 / true / 15），有新键后该文件由 NeoForge 规范化补齐。
 - `test-logs/e2e/backup/`：改动 `-test` 前的清单/config 备份；`test-logs/e2e/runs/<RunId>/`：每次运行日志、jstack、截图、状态快照。
 
 ### 脚本
@@ -201,19 +202,30 @@ Get-ChildItem (Join-Path $save 'voxy') -Recurse -File | Measure-Object -Property
 # 5) 解锁后：暂停菜单 →「保存并退回到标题屏幕」→ 看 logs\savesync.log 的 autoPush；再测 PlainWorld/OtherRemoteWorld/无 quickPlay 的标题按钮与 Mods 配置界面
 ```
 
-### 当前结果（截至最后更新；以 [E2E-REPORT.md](E2E-REPORT.md) 为准）
+### 当前结果（以 [E2E-REPORT.md](E2E-REPORT.md) 最新版为准）
 
-| 项 | 结果 | 证据/说明 |
+**2026-12-30：解锁后已用最终 jar `FE21ACD6…` 完成 A/B/C/D 基线复测**（`e2e-final-01`、`e2e-final-02`、`e2e-final-c-plain`、`e2e-final-c-other`；证据在 `test-logs/e2e/runs/` 与 `test-logs/e2e/final/`；逐项以 E2E-REPORT 为准）：
+
+| 项 | 结果（最终 jar FE21ACD6，2026-12-30） | 证据/说明 |
 | --- | --- | --- |
-| 基线 | `-test` 实例（79 mods）可启动、quickPlay 进 `PlainWorld`、Esc 暂停、保存退回标题、退出游戏 | PASS，`test-logs/e2e/runs/baseline-02/` |
-| **A**：打开受管 `SyncE2E` 前自动 `fetch` + 快进 | **PASS**（候选 jar `2FD8EE8E`）：19:27:56 fetch → 19:27:57 `BEHIND_CLEAN → FAST_FORWARDED`（本地 `1989bbca` → `edc35cfe`，marker 到达）→ 19:27:58 门禁放行 → 19:28:09 世界加载；in-world 快照 HEAD=远端=`edc35cf` | `test-logs/e2e/runs/e2e-sync-01/` |
-| 世界打开期间无 SaveSync 归因 Git 写 | PASS：除 `.git/index` 外所有 `.git` mtime ≤19:27:57.759（世界加载前）；`index` 的额外 mtime 经查是 mod-h 外部只读 `git status` 刷新 stat cache 所致（非产品写） | 同上 |
-| **B**：退出世界后 autoPush | **BLOCKED（用户锁屏）**：已进入世界并暂停，尚未执行“保存并退回标题”；autoPush 未触发 | 解锁后补测；证据中不可写为通过 |
-| **C**：非受管世界不被拦截/不被写 | **PARTIAL**：启动扫描正确分类，SyncE2E 打开期间 `PlainWorld`/`OtherRemoteWorld` 0 文件变化、`.git` 0 变化、远端 `other-not-managed.git` 未动；带模组实际进入这两世界未做（锁屏） | 同上 |
-| **D**：`/savesync` 命令与 Mods 配置界面 | **BLOCKED（锁屏）**：未开始（quickPlay 绕过标题界面，需另起一次不带 quickPlay 的运行） | 解锁后补测 |
-| 最终 jar 复测 | **待做**：A 用候选 jar `2FD8EE8E`；最终 jar `FE21ACD6…`（19:56，253,149 B，`E:\save-sync-mod-test\e2e\jars\savesync-0.1.0-FE21ACD6.jar` 副本）尚未安装/复测，解锁后需复跑 A/B/C/D | 见 `docs/logs/build-release.log` 与 E2E-REPORT |
+| 基线 | 旧占位 jar 的 `baseline-02` 基线烟测 PASS（2026-12-29） | `test-logs/e2e/runs/baseline-02/` |
+| **A**：打开受管 `SyncE2E` 前自动 `fetch` + 快进 | **PASS**（最终 jar FE21ACD6）：12:59:04 fetch → 12:59:05 `BEHIND_CLEAN local=58d471e1 remote=60f91af5` → `FAST_FORWARDED`/`merge --ff-only` → marker 12:59:05.900 → 12:59:06 门禁放行 → session.lock 12:59:06.283 → 12:59:24.643 世界加载；HEAD=远端=`60f91af5`。此前候选 `2FD8EE8E` 的 A 也 PASS（19:27:56–19:27:58） | `test-logs/e2e/runs/e2e-final-01/`、`e2e-final-02/`、`e2e-sync-01/` |
+| **B**：退出世界后 autoPush | **PASS（两次）**（最终 jar FE21ACD6）：13:02:53 世界关闭 → END 17 files → commit `ff18631d` → `PUSH_DONE` 13:02:57 → 推送成功（本地=origin/main=bare=`ff18631d`，clean，禁传 0）；二次启动 `UP_TO_DATE_CLEAN ff18631d` 进入成功，13:15:57 退出 → commit `29bae270` → push 成功（本地=远端=`29bae270`）。旧候选 `2FD8EE8E` 的 B 也 PASS（用户 12-30 12:50 退出 → commit `b42afda` + 远端成功；因进程随后被结束，日志尾部缺 `PUSH_DONE`，已注明） | E2E-REPORT §5；`test-logs/e2e/runs/e2e-final-01/`、`e2e-final-02/` |
+| **C**：非受管世界不被拦截/不被写 | **PASS**（最终 jar FE21ACD6）：`PlainWorld` 无门禁进入、退出日志“该存档不是受管存档…忽略自动推送”、无 `.git` 新增、83→90 文件（19 项 vanilla 保存，与 baseline-02 同类）；`OtherRemoteWorld` 直接进入、退出同忽略日志、84→91（19 项 vanilla）、**`.git` 0 文件变化（含 index）**、HEAD/origin/other bare main 全不变。SaveSync 屏分类：OtherRemoteWorld「未纳入·远程不在 allowlist」、PlainWorld「未纳入·无 .git」、SyncE2E「受管·可同步」 | `test-logs/e2e/runs/e2e-final-c-plain/`、`e2e-final-c-other/` |
+| **D**：`/savesync` 命令与 Mods 配置界面 | **基本 PASS，有 1 个 UI 小瑕疵**：标题/暂停 `SaveSync` 按钮、`SaveSync` 存档屏、`模组→SaveSync→配置→SaveSync 公共配置` 均可打开；`/savesync status|scan|list|config` 回显正常；世界内 `pull/push/retry` 正确拒绝（“禁止拉取/覆盖/重置/提交/推送/补推，请先退出世界”）。**瑕疵**：配置屏的分组/选项标题显示未翻译 key `savesync.configuration.*`（tooltip/值已中文）；已告知 lead，建议 mod-h 补 lang；不阻塞 | `test-logs/e2e/runs/e2e-final-01/`（截图 ui-05…ui-13） |
+| 世界打开期间无 SaveSync 归因 Git 写 | PASS（候选 `2FD8EE8E` 的 19:27 轮次：除 `.git/index` 外所有 `.git` mtime ≤19:27:57.759（世界加载前）；`index` 的额外 mtime 经查是 mod-h 外部只读 `git status` 刷新 stat cache 所致，非产品写） | E2E-REPORT §4.5 |
 
-**E2E 只证明**：真实 NeoForge 客户端里 Mixin 门禁在打开受管世界前拦截并完成快进拉取、非受管不被触碰（扫描/未写）；**不证明**：B/C/D 完整行为、真实 GitHub HTTPS + token 的模组运行时同步、最终 jar 已复测。解锁后的剩余步骤见 E2E-REPORT §5/§6/§7。
+**2026-12-30 追加的新功能（新 jar；编写本文时实测进行中/待做，不预先写 PASS）** — 由 e2e-h 用新 jar 实测，结果以 E2E-REPORT 的“新需求 E2E”章节为准：
+
+| 新功能 | 计划验证 | 当前状态（写文档时） |
+| --- | --- | --- |
+| 门禁 20s 倒计时/进度条/阶段文字 | 正常路径截图；用黑洞 TCP 端口/短 `startupTimeoutSeconds` 触发超时；点取消→确认框→继续等待/中止 | **待实测**（新 jar 落盘后）；旧 jar 无此功能 |
+| 取消确认 / 超时「无法连接 GitHub」警告 | 取消确认框两按钮；20s 超时警告（重试/返回，不打开世界、无「仍要进入」）；重试新周期 | **待实测** |
+| 独立 helper + 托盘通知 | 进入后 `helper 已启动` 日志/进程；正常退出世界+退出游戏后 helper 独立 autoPush 至远端；`logs/savesync-helper.log` 的 `STAGE=…`、`traySupported=…` | **待实测**；托盘气泡是系统 UI，截图未必能抓到——若无法取证会如实写“日志支持、视觉未显示/未验证” |
+| 冲突保护（helper 状态/取消 IPC） | 用 bare `hooks/pre-receive` sleep 构造慢推送 → 退出旧游戏 → helper 推送中启动新游戏点 SyncE2E → 冲突界面 → 等待返回 → 再点 → 取消 → 回执/helper 退出 → 再点进入；另测已完成路径 | **待实测**；ack 超时/已完成界面按新代码实际实现测 |
+| `includePclVersionSaves=false` 默认 | 启动扫描统计不含其他 PCL 版本；`-test` 配置已是 false；E2E 世界都在当前实例下不受影响 | 由 test-h 单测/验收 + e2e 扫描日志覆盖（以 TEST-REPORT 为准） |
+
+**E2E 只证明**：真实 NeoForge 客户端里 Mixin 门禁在打开受管世界前拦截并完成快进拉取、退出世界后 autoPush、非受管不被触碰、命令/配置界面可达（D 有配置界面翻译小瑕疵）；**不证明**：真实 GitHub HTTPS + token 的模组运行时同步、新追加的 20s 门禁/helper/冲突保护（待新 jar E2E）、D 原始存档适配。解锁前的 BLOCKED 记录作为历史保留在 E2E-REPORT。
 
 ---
 
@@ -232,6 +244,7 @@ Get-ChildItem (Join-Path $save 'voxy') -Recurse -File | Measure-Object -Property
 - [ ] 明确最终由谁执行、用户在场（或用户明确授权无人值守）；执行期间不启动 PCL 的正式实例。
 - [ ] 确认 D 盘剩余空间：需要 **≥ ~3.5–4 GiB**（`.git` 初始约 2.08 GiB + 工作缓冲 + 安全余量；D 盘当前空间尚未测量，先测）。若 D 是机械盘，耗时较长，预留时间。
 - [ ] 读取最新 `SAVE-REPO-IMPORT.md` §10 与 `E2E-REPORT.md`，确认无新变更。
+- [ ] 2026-12-30 起默认 `[scan].includePclVersionSaves=false`：正式实例只扫当前实例 `saves/` + `extraSaveRoots`；D 存档在正式实例当前 `saves\联机` 下，默认即可扫到。**不要**为 D 打开跨版本扫描（除非用户明确要求）。适配后首次进入受管世界会启动独立 helper 并生成 `config\savesync\helpers\` 状态与 `logs\savesync-helper.log`；不要在适配过程中手工复制/删除这些文件，也不要把 `helpers` 状态目录从 `-test` 拷来。
 
 ### 1. 冻结与备份 D（只读）
 
@@ -316,6 +329,11 @@ Get-ChildItem (Join-Path $d 'voxy') -Recurse -File | Measure-Object -Property Le
    - 也可改用环境变量 `SAVESYNC_GITHUB_TOKEN`（给启动正式实例的进程）；二选一，环境变量优先。
 4. **Git 可用**：确认启动正式实例的进程能执行 `PATH` 中的 `git --version`。
 5. 检查正式实例 `config\neoforge-client.toml` 的 `showLoadWarnings` 为原值（E2E 临时改动只应在 `-test`；正式实例不要照搬）。
+6. **2026-12-30 新默认/新行为检查**（正式实例）：
+   - `[scan].includePclVersionSaves=false`、`[git].startupTimeoutSeconds=20`、`[helper].enabled=true`、`[helper].pollSeconds=15`、`[helper].timeoutSeconds=3600`（30 键；以生成的 TOML 为准）。
+   - helper 使用当前 JVM 的 Java（`javaw.exe` 优先）；确保正式实例的 JDK 目录 `bin` 下存在 `javaw.exe`/`java.exe`。首次进入受管世界后 `logs/savesync.log` 应出现 `helper 已启动：pid=… pollSeconds=…`，`logs/savesync-helper.log` 出现 `STAGE=WAIT` 与 `traySupported=…`。
+   - 托盘通知需要交互式桌面会话；无托盘/headless 只写日志（`traySupported=false`），不影响同步；`[helper].enabled=false` 可关闭 helper（进程内 autoPush 仍生效）。
+   - 首次退出游戏后核对 `logs/savesync-helper.log` 的 `STAGE=GAME_EXITED → SYNC_BEGIN → SYNC_DONE → DONE`（或 `NO_CHANGES`/`CANCELLED`/`FAILED` 对应状态与回执）；如出现“后台同步冲突保护”，确认冲突界面可「等待」/「取消后台推送」。适配阶段不要手工启动第二个 helper；`config\savesync\helpers\` 是本机状态（无 token），不要拷到别的机器。
 
 ### 6. 启用并验收（正式实例）
 
@@ -327,11 +345,11 @@ Get-ChildItem (Join-Path $d 'voxy') -Recurse -File | Measure-Object -Property Le
    ```
 2. 装最终 jar、配置、token 后启动游戏：
    - `logs/latest.log`：`SaveSync loading (modId=savesync, dist=CLIENT)`、`SaveSync 0.1.0 (savesync)`。
-   - `logs/savesync.log`：`启动扫描完成：… 受管 1 …`（`联机` 为受管；其他无 `.git` 世界为未接管）。
+   - `logs/savesync.log`：`启动扫描完成：… 受管 1 …`（`联机` 为受管；当前实例其他无 `.git` 世界为未接管；**其他 PCL 版本默认不扫描**）。
    - 标题界面左下出现「SaveSync 存档同步」；Mods → SaveSync → Config 可打开且显示默认 allowlist。
 3. **第一次打开 `联机`**：门禁出现（`UP_TO_DATE_CLEAN` → `NO_OP`，或 D 有本地进度 → 确认界面；或远端已前进 → `BEHIND_CLEAN → FAST_FORWARDED`）。按 [USER-GUIDE.md](USER-GUIDE.md#打开受管世界门禁流程) 操作；确认原存档内容/`voxy/` 仍在。
-4. **第一次退出**：正常「保存并退回到标题屏幕」→ 看 `logs/savesync.log` 的 `推送：成功（新提交 …）`；核对远端 `main` 前进、本地 `HEAD = 远端`、`git status --short` 干净、`git ls-files` 无禁传路径、`voxy/` 仍在本地磁盘未被删除。
-   > 注意：首次通过模组 autoPush 的提交会影响 `main`；在用户确认前不要把它当作已完成验收。真实 HTTPS token 的模组运行时 push 是首次在正式实例验证——若 `AUTH_*`/`PUSH_FAILED`，本地提交保留，按 USER-GUIDE 排障后 `retry`。
+4. **第一次退出**（2026-12-30 新流程）：正常「保存并退回到标题屏幕」→ 若 helper 已启动且仍存活，此时**不推送**（`logs/savesync.log` 有 `退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：<路径>`）→ **退出游戏进程** → helper 检测到父进程退出 → `logs/savesync-helper.log` 的 `STAGE=GAME_EXITED → SYNC_BEGIN → SYNC_DONE → DONE`、`logs/savesync.log` 的 `推送：成功（新提交 …）`、右下角托盘「同步成功，已推送 N 个提交」或「无需推送」；核对远端 `main` 前进、本地 `HEAD = 远端`、`git status --short` 干净、`git ls-files` 无禁传路径、`voxy/` 仍在本地磁盘未被删除。若 helper 未启动/已死/`[helper].enabled=false`，则退回标题时由进程内 `ServerStoppedEvent` autoPush 兜底（看 `logs/savesync.log` 的 `世界已关闭，开始后台自动提交与推送…` 与 `推送：成功`）。
+   > 注意：首次通过模组 autoPush 的提交会影响 `main`；在用户确认前不要把它当作已完成验收。真实 HTTPS token 的模组运行时 push 是首次在正式实例验证——若 `AUTH_*`/`PUSH_FAILED`，本地提交保留，按 USER-GUIDE 排障后 `retry`。若出现「分片推送未完成」/「上次取消尚未完成」界面，按 [USER-GUIDE](USER-GUIDE.md#分片推送未完成与上次取消尚未完成journal) 处理并记录；首次上线的存档通常单批完成，不会出现 journal 界面。
 5. 验收通过后，通知用户“D 已适配并可正常轮流使用”；记录执行日期、最终 jar SHA、首次推送 SHA、E2E/验证状态到本文件或报告。
 
 ### 7. 回滚（D 适配失败时）
@@ -415,12 +433,14 @@ Get-ChildItem (Join-Path $d 'voxy') -Recurse -File | Measure-Object -Property Le
 | `Structure-1` 导入（E 副本、6 批、`main=4678a4d`、4231 文件/2,088.84 MiB、禁传 0、public/default main） | **完成并独立验证 41/41** | [SAVE-REPO-IMPORT.md](SAVE-REPO-IMPORT.md)、`test-logs/seed/verify.*` |
 | E 副本原文件未被改动（4,294/4,294 size+SHA 一致；只新增 `.gitignore` 与 `.git/`） | **完成** | SAVE-REPO-IMPORT §7.3、`before-after-compare.log` |
 | 真实 HTTPS + token 写入 `Structure-1`（seeder 6 批全程） | **已验证**（脚本侧；非模组运行时） | `test-logs/seed/import.log`、`probe.log`、`verify.log` |
-| 全量测试（acceptance 28 + core 17 + mod 28 + smoke 2）/ 运行时 harness | **PASS**（`run-full-195008.log` 75/75，0 fail/skip；harness 33/33；以 TEST-REPORT 为准） | `test-logs/run-full-195008.log`、`test-logs/mod-h-runtime-harness.log`、`test-logs/run-b3-193757.log` |
-| E2E A：打开受管世界前自动拉取 | **PASS**（候选 jar `2FD8EE8E`，本地 bare、无 token）；最终 jar `FE21ACD6…` 尚未复测 | [E2E-REPORT.md](E2E-REPORT.md) |
-| E2E B/C/D | **待验证 / BLOCKED（用户锁屏）/ PARTIAL** | E2E-REPORT |
-| 最终 jar 复测 | **待做**（最终包 `FE21ACD6…`，19:56 构建，253,149 B，未安装/未复测） | `docs/logs/build-release.log`、E2E-REPORT |
+| 全量测试（2026-12-29：acceptance 28 + core 17 + mod 28 + smoke 2）/ 运行时 harness | **PASS**（旧包 `run-full-195008.log` 75/75，0 fail/skip；harness 33/33）；**2026-12-30 新功能（PCL 默认关闭/20s 门禁/helper/冲突保护）的测试总数与新结果以最新 [TEST-REPORT.md](TEST-REPORT.md) 为准** | `test-logs/run-full-195008.log`、`test-logs/mod-h-runtime-harness.log`、`test-logs/run-b3-193757.log`、最新 TEST-REPORT |
+| E2E · 旧最终 jar `FE21ACD6…`（2026-12-30 12:59–13:17 解锁复测） | **A PASS、B PASS（两次）、C PASS、D 基本 PASS**（配置界面分组/选项标题有未翻译 key `savesync.configuration.*`，tooltip/值中文；建议 mod-h 补 lang；不阻塞） | [E2E-REPORT.md](E2E-REPORT.md)、`test-logs/e2e/runs/e2e-final-01|02`、`e2e-final-c-plain|other`、`test-logs/e2e/final/` |
+| E2E · 旧候选 `2FD8EE8E` | A PASS、B PASS（用户 12-30 12:50 退出后 commit `b42afda` 推送成功；日志尾部缺 `PUSH_DONE` 已注明） | `e2e-sync-01/`、E2E-REPORT |
+| E2E · 2026-12-30 新功能（`5CC9F63F`/`5E9E1F12`/`EC4F24BC` 实测；`C88F1EC6` 复测中；[E2E-REPORT §14](E2E-REPORT.md) 14:06 版） | **旧候选已实测 PASS**：fresh-install 生成默认配置（旧包/5CC9 首启 NPE 修复；5E9E/EC4F 生成 8327B）、N1 默认扫描（启动扫描 7 个当前实例存档、无跨版本）、Config 翻译（无 raw key）、T10 门禁 20s 倒计时/进度条/取消确认/继续等待/取消中止/超时「无法连接 GitHub」（5E9E1F12；AUTH_MISSING 错误屏也测）、helper 独占独立推送（退世界不推；退出游戏后 `GAME_EXITED→SYNC_DONE`、`PUSH_DONE`、`trayShown=true`、`DONE exit0`）、慢推冲突界面/等待/再次冲突/取消 ack/返回/重新进入 UI。**🚨→已修复**：`EC4F24BC` 曾复现「取消回执 CANCELLED 后实际 `git push` 未终止，14:00:51 hook 结束后远端/本地 `origin/main` 仍变为 `2097c330`」的发布阻断 bug（§14.8）；core-h 修复（递归杀进程树+只读对账+`outcomeUnknown`），test-h G-03/G-04 PASS（`run-g5-180549`）。**候选 `C88F1EC6…`（18:08:43 / 392,151 B）正由 e2e-h 复测慢推取消/COMPLETED/继续取消/TIMED_OUT**（`e2e-fix-*` 进行中）；E2E-REPORT §14 仍 14:06 版（未含修复后复测）；**T14 journal/续推/续取消/超时待新 jar 实机复测**；托盘气泡仅日志 `traySupported/trayShown=true`，视觉未验证 | `test-logs/e2e/runs/e2e-new-*`、`e2e-fix-*`、`test-logs/e2e/final/NEW-*`、E2E-REPORT §14 |
+| helper/取消/冲突/journal 的单测与 harness（2026-12-30） | **最终全量运行中/以最终 TEST-REPORT 为准**：**G 组 G-01..G-04 全 PASS**（`run-g5-180549`：G-03 杀进程树+对账后远端/origin 不变、无残留进程；G-04 post-receive 对账为已推送、重试 noChanges 不重推）；core-h helper CLI harness **8/8**（`run-20261230-180710`）；helper 单测 20/20、core 取消 6/6；T13 mod-h harness **47/47**；T14 mod-h harness **39/39**；mod 单测 **63/63**；T14 独立验收 `run-t14c-134956` **3/3**；`run-full3-135215.log` = 155 tests / 154 pass / 1 fail（仅 G-02 oracle，已修）；**取消修复后最终全量 `test-logs/acceptance/20261230-100846/`（18:08 起）正在运行**——**不预先写全绿** | `docs/HELPER-NOTES.md` §10、`docs/CORE-NOTES.md` §8.4、`test-logs/run-g5-180549.log`、`test-logs/helper/run-20261230-180710/`、`test-logs/acceptance/20261230-100846/`、最新 TEST-REPORT |
+| 新版最终 jar | **候选**：`build/libs/savesync-0.1.0.jar` 18:08:43 / 392,151 B / SHA-256 `c88f1ec68a75c40c91effd8ea46330f104f92e1bcd9c2168e73cc17101531094`（含进程树+对账修复/`outcomeUnknown`/宽限 4 s）；**最终以 builder-h clean build 写入 `build-release.log` 新段为准（本表不写未定最终 SHA）**；`EC4F24BC…`（13:52，383,292 B）已因取消 bug 作废；旧最终包 `FE21ACD6…`（19:56，253,149 B）是 2026-12-29 的 75/75 包，**不含新功能** | `docs/logs/build-release.log`、E2E-REPORT |
 | 模组运行时经真实 GitHub HTTPS（带 token）fetch/push | **未验证** | — |
 | D 原始存档适配 | **未执行；待用户最终确认** | 本文 §7 |
 | 正式实例上线 | **未执行** | 本文 §8 |
 
-> 汇报/对外口径：**可以说**「`Structure-1` 导入完成并经独立验证、E 盘副本已初始化为受管 Git 仓、核心验收与 harness 有日志证据、E2E 自动拉取已在真实客户端用候选 jar 通过」。**不能说**「全量 2.8 GB 已上传」「E2E 全部通过」「最终 jar 已实机验证」「正式实例/D 存档已启用」。
+> 汇报/对外口径（2026-12-30 18:15）：**可以说**「旧最终 jar `FE21ACD6…` 在真实 `-test` 客户端复测 A/B/C PASS、D 基本 PASS（配置翻译小瑕疵，新 jar 已修）；`Structure-1` 导入完成并经独立验证；旧包 75/75 全绿；新候选 `C88F1EC6…` 上已实测 fresh-install/默认扫描/Config 翻译/门禁 20s/helper 独占推送/冲突 UI；E2E 发现的取消 bug 已修复，G-03/G-04 独立验收 PASS、helper harness 8/8、mod 单测 63/63」。**不能说**「新功能已实机全部通过」「新最终 jar 已定稿/已审计」「全量 2.8 GB 已上传」「正式实例/D 存档已启用」；`C88F1EC6` 的取消/COMPLETED/继续取消/TIMED_OUT 与 T14 journal 实机复测、最终全量、最终 clean build SHA 仍待以最新 E2E-REPORT/TEST-REPORT/`build-release.log` 为准。

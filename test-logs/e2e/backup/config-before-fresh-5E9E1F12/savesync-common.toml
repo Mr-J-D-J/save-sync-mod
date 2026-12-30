@@ -1,0 +1,128 @@
+#SaveSync 配置（中文说明见 docs/MOD-NOTES.md）。
+#注意：本文件不包含任何 token；token 从环境变量 SAVESYNC_GITHUB_TOKEN 或独立 token 文件读取。
+#默认受管仓库是公开存档仓 https://github.com/Mr-J-D-J/Structure-1.git（所有者明确选择公开，存档内容可公开查看）；
+#模组源码仓 save-sync-mod 属于 known-public，不默认进入 allowlist 且默认禁写。
+[general]
+	#总开关；false 时关闭自动拉取/自动推送与世界打开拦截，并隐藏标题/暂停菜单入口；手动 /savesync 命令仍可显式执行。
+	enabled = true
+	#打开受管存档世界前自动 fetch + 安全拉取（世界尚未打开时执行）。
+	autoPull = true
+	#退出受管存档世界、集成服务器完全停止且 session.lock 释放后自动 commit + push。
+	autoPush = true
+	#是否在聊天栏提示同步进度与结果（同时写入日志）。
+	notifyInChat = true
+
+#远程仓库白名单与分支。
+#默认 managedRemotes 为公开存档仓库 https://github.com/Mr-J-D-J/Structure-1.git（其内容对可访问该仓的人公开可见）。
+#可把其他存档仓库 URL 加入 managedRemotes（支持 HTTPS/SSH 写法）；公开存档仓在 allowlist 中仍受管。
+#known-public 仅指模组源码仓 save-sync-mod：即使写进 allowlist，默认也只显示为“公开/禁写仓库”，不会 pull/push。
+[remotes]
+	#同步分支名（origin/<branch>）。
+	branch = "main"
+	#受管仓库白名单（allowlist）。只有 origin（fetch 与 push URL）均命中它的存档才是受管。
+	#默认含公开存档仓库 https://github.com/Mr-J-D-J/Structure-1.git（所有者明确选择公开，适用 GitHub 仓库限制）。
+	#模组源码仓 https://github.com/Mr-J-D-J/save-sync-mod.git 属于 known-public，默认禁写、不默认纳入白名单。
+	#可追加其他存档仓库 URL（公开或私有均可，只要在 allowlist 中）；本地 bare 测试可填绝对路径或 file:///E:/...。
+	managedRemotes = ["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]
+	#额外禁写名单：其中的仓库即使 allowPublicRemoteSync=true 也永远拒绝写入（优先于 allowlist）。
+	#默认为空；known-public 仓库（公开模组仓）在 allowPublicRemoteSync=false 时自动禁写。
+	pushBlockedRemotes = []
+
+#扫描范围（只读探测，绝不修改未受管存档）。
+[scan]
+	#是否扫描当前实例的 <gameDir>/saves。
+	includeGameSaves = true
+	#是否扫描 PCL2 其他版本的存档（当 gameDir 位于 versions/<版本> 时扫描同级 versions/*/saves；
+	#以及 <gameDir>/versions/*/saves）。
+	#默认 false（2026-12-30 起）：只扫描当前实例 <gameDir>/saves 与 extraSaveRoots；
+	#需要跨版本展示 PCL 其他版本的存档时再显式设为 true（只读扫描）。
+	includePclVersionSaves = false
+	#额外存档根目录（每个条目是一个直接包含存档文件夹的 saves 目录；相对路径相对 gameDir）。
+	extraSaveRoots = []
+
+#本地有未提交改动时的自动策略（默认 confirm：弹确认，绝不静默覆盖）。
+#sameCommit（本地==远端但脏）：confirm | keep_local | overwrite_local。
+#behind（本地落后远端且有本地改动）：confirm | keep_local | force_merge | overwrite_local。
+#overwrite_local / force_merge 会覆盖或合并本地存档改动，属于危险显式配置；请谨慎设置。
+[dirty]
+	#prompt CASE 2（本地与远端同一提交但工作区脏）的自动策略；默认 confirm。
+	sameCommit = "confirm"
+	#prompt CASE 4（本地落后远端且工作区脏）的自动策略；默认 confirm。
+	behind = "confirm"
+
+#Git 认证与超时。不要在这里填写 token；token 只从环境变量或独立 token 文件读取。
+[git]
+	#HTTP Basic 认证用户名（GitHub fine-grained token 的用户名可填任意非空值）。
+	authUsername = "x-access-token"
+	#读取 token 的环境变量名（优先于 token 文件）。
+	tokenEnv = "SAVESYNC_GITHUB_TOKEN"
+	#独立 token 文件路径（相对 gameDir 或绝对路径）；默认 <gameDir>/config/savesync-token.txt。
+	#文件内容：第一行非空且非 # 注释的文本即 token（UTF-8，可带 BOM，≤8 KiB）。
+	#安全要求：token 文件必须位于所有存档目录/扫描根之外，否则会被拒绝读取；切勿提交到任何仓库。
+	tokenFile = "config/savesync-token.txt"
+	#保留键：git 可执行文件名（当前 core 固定使用 PATH 中的 git，此值暂不生效）。
+	gitExecutable = "git"
+	#fetch 超时（秒）。
+	# Default: 300
+	# Range: 30 ~ 3600
+	fetchTimeoutSeconds = 300
+	#单批 push 超时（秒）。
+	# Default: 1800
+	# Range: 60 ~ 7200
+	pushTimeoutSeconds = 1800
+	#打开受管世界前门禁“更新检查/拉取”单次尝试的总超时（秒，默认 20，范围 5–300）。
+	#到点自动中止当前网络操作并提示“无法连接 GitHub”；确认策略（CASE 2/4）等用户交互阶段不计时。
+	# Default: 20
+	# Range: 5 ~ 300
+	startupTimeoutSeconds = 20
+
+#大文件分片与分批 push 阈值（MiB）。
+[storage]
+	#大文件分片阈值（MiB）：>= 此值的文件分片上传（默认 40）。
+	# Default: 40
+	# Range: 1 ~ 4096
+	largeFileThresholdMiB = 40
+	#单块大小（MiB，默认 20）；应小于分片阈值。
+	# Default: 20
+	# Range: 1 ~ 1024
+	chunkSizeMiB = 20
+	#单批 commit+push 的字节上限（MiB，默认 512，远低于 GitHub 2 GiB 单次 push 上限）。
+	# Default: 512
+	# Range: 1 ~ 4096
+	pushBatchMiB = 512
+	#单批 commit+push 的文件数上限（默认 1500）。
+	# Default: 1500
+	# Range: 1 ~ 1000000
+	pushBatchMaxFiles = 1500
+
+#追加排除规则（gitignore 风格）。内建排除（voxy/、session.lock、logs/、crash-reports/、*.tmp、*.log、
+#*.bak、level.dat_old 等）不可删除；此处只做追加。请勿添加会排除 .sync-chunks/ 的规则。
+[exclude]
+	#追加排除模式；默认为空。
+	extraPatterns = []
+
+#界面按钮开关。
+[ui]
+	#在标题界面显示“SaveSync 存档同步”按钮（打开存档管理与同步界面）。
+	showTitleScreenButton = true
+	#在暂停菜单显示“SaveSync”按钮（查看状态；世界打开时禁止对当前存档执行会改档的同步）。
+	showPauseMenuButton = true
+
+#安全边界。默认 false：known-public 的模组源码仓（save-sync-mod）被拒绝写入，作为安全闸。
+#注意：默认存档仓 Structure-1 是所有者明确公开的存档仓库，不属于 known-public，无需此开关即可受管；
+#只有在你确实需要向 known-public 仓库同步时才可设为 true；pushBlockedRemotes 中显式列出的仓库无论此开关如何都禁止写入。
+[security]
+	#是否显式允许向 known-public 仓库（模组源码仓）同步（默认 false；不影响 allowlist 中的公开存档仓）。
+	allowPublicRemoteSync = false
+
+#独立 helper 进程：进入受管世界成功后启动，轮询等待游戏进程退出，再在独立进程中 autoPush 并弹出右下角系统托盘通知。
+#仅在 enabled=true、autoPush=true、helper.enabled=true 且经门禁在线放行（非离线跳过）时启动；
+#autoPull=false（门禁不拦截）或离线跳过时不启动 helper，仍由进程内 ServerStoppedEvent/启动补推兜底。
+#helper 日志：<gameDir>/logs/savesync-helper.log；helper 只从 tokenEnv/tokenFile 读取 token，token 值不进命令行。
+[helper]
+	#是否在进入受管世界成功后启动独立 helper 进程（默认 true）。关闭后仅依赖进程内 ServerStoppedEvent/启动补推。
+	enabled = true
+	#helper 轮询游戏进程是否退出的间隔（秒，默认 15，范围 5–120）；父进程退出后最多约该秒数内开始 autoPush。
+	# Default: 15
+	# Range: 5 ~ 120
+	pollSeconds = 15

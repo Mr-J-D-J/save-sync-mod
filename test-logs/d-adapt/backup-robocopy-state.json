@@ -1,0 +1,12 @@
+{
+    "source":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268\\saves\\联机",
+    "destination":  "D:\\save-sync-backup-20261230\\联机",
+    "robocopyExit":  1,
+    "elapsedSeconds":  4.7,
+    "startUtc":  "2026-12-30T10:17:57Z",
+    "endUtc":  "2026-12-30T10:18:02Z",
+    "dFreeBeforeBytes":  34160312320,
+    "dFreeAfterBytes":  31077543936,
+    "eFreeBeforeBytes":  893173760,
+    "eFreeAfterBytes":  893169664
+}

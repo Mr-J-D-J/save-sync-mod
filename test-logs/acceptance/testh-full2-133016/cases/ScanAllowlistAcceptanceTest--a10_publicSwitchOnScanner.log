@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a10_publicSwitchOnScanner
+# runId=testh-full2-133016
+# utc=2026-12-30T05:33:23.947335400Z
+# ----
+[05:33:21.385] === ScanAllowlistAcceptanceTest#a10_publicSwitchOnScanner ===
+[05:33:21.385] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:33:23.922] allowPublic=true scan: 公开仓-受管 -> MANAGED reason=origin 命中 allowlist；known-public 模组源码仓的写入已由 security.allowPublicRemoteSync 显式允许
+[05:33:23.922] allowPublic=true scan: 公开仓-SSH -> MANAGED reason=origin 命中 allowlist；known-public 模组源码仓的写入已由 security.allowPublicRemoteSync 显式允许
+[05:33:23.947] 公开仓开关扫描仅做分类；未发起网络请求、未写入任何数据

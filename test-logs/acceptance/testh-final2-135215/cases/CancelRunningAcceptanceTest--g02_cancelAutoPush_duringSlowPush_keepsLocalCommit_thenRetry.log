@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g02_cancelAutoPush_duringSlowPush_keepsLocalCommit_thenRetry
+# runId=testh-final2-135215
+# utc=2026-12-30T05:52:44.531675600Z
+# ----
+[05:52:39.867] === CancelRunningAcceptanceTest#g02_cancelAutoPush_duringSlowPush_keepsLocalCommit_thenRetry ===
+[05:52:39.867] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:52:44.390] cancel autoPush: cancelRunning=true workerAlive=false elapsedMs=1630 error=null
+[05:52:44.395] cancelled autoPush: success=false error=CANCELLED commits=0 batchesPushed=0 pendingRemaining=1 msg=操作已取消/服务正在关闭；已完成的本地提交保留。 本地未产生新提交，工作区改动保留。
+原因：等待 git 进程被中断: diff --cached --quiet

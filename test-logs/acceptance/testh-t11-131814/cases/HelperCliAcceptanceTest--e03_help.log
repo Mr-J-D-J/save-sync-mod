@@ -1,0 +1,53 @@
+# SaveSync acceptance evidence
+# test=HelperCliAcceptanceTest#e03_help
+# runId=testh-t11-131814
+# utc=2026-12-30T05:18:59.000527300Z
+# ----
+[05:18:58.900] === HelperCliAcceptanceTest#e03_help ===
+[05:18:58.900] runId=testh-t11-131814 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t11-131814\cases
+[05:18:58.992] --help exit=0
+SaveSync PushHelper ���� ���� post-exit �ύ/�������֣��� Java���� Minecraft ������
+
+�÷�:
+  java -cp <savesync.jar> dev.savesync.helper.PushHelperMain --repo <abs> --parent-pid <pid> [ѡ��]
+
+����:
+  --repo <abs>                     �ܹܴ浵�ֿ��Ŀ¼������·������ .git��
+  --parent-pid <long>              Ҫ��ص���Ϸ���� PID���ý����˳���ִ�� autoPush
+
+��ѡ:
+  --interval-seconds N             ��ѯ�����̼��������Ĭ�� 15����Χ 5..120
+  --branch <name>                  ͬ����֧��Ĭ�� main
+  --allowed-remote <url>           allowlist�����ظ������� = SyncConfig Ĭ�� allowlist
+  --push-blocked-remote <url>      ��дԶ�̣����ظ���Ĭ�Ͽ�
+  --allow-public-remote-sync B     �Ƿ���������ͬ�� true|false��Ĭ�� false
+  --token-env <NAME>               token ������������Ĭ�� SAVESYNC_GITHUB_TOKEN
+  --token-file <abs>               token �ļ����׸��ǿշ� # �У�UTF-8 BOM ���ݣ��ɲ����ڣ�
+  --author-name <name>             �ύ��������Ĭ�� SaveSync
+  --author-email <email>           �ύ�������䣬Ĭ�� savesync@localhost
+  --chunk-threshold-bytes N        ���ļ���Ƭ��ֵ���ֽڣ���Ĭ�� 41943040
+  --chunk-size-bytes N             �����ֽ�����Ĭ�� 20971520
+  --push-batch-bytes N             ���������ֽ����ޣ�Ĭ�� 536870912
+  --push-batch-max-files N         �����ļ������ޣ�Ĭ�� 1500
+  --exclude <gitignore-rule>       ׷���ų����򣬿��ظ����ڽ��ܹܹ��򲻿�ɾ����
+  --log-file <abs>                 ��־�ļ���׷�� UTF-8�������� = �� stdout
+  --tray true|false                �Ƿ���ʾϵͳ����֪ͨ��Ĭ�� true
+  --dwell-seconds N                ����֪ͨ��ͣ��������Ĭ�� 6����Χ 0..120�����̲�����ʱ���ȴ���
+  --help, -h                       ��ӡ���÷����˳� 0
+
+�˳���:
+  0  autoPush �ɹ������������͡��롰�������͡���
+  1  autoPush ʧ�ܣ������ύ/���������������Ժ����ԣ�
+  2  ����/���÷Ƿ�����δ֪������
+  3  δԤ���ڲ�����
+
+˵��:
+  * ���������˳�ʱ�����������ȴ� interval���������̴��ʱÿ interval ����һ�Ρ�
+  * ����ʹ�� ProcessHandle + ����ʱ�䣨�� PID ���ã��������������̾����
+  * token ֻ�� --token-env / --token-file ��ȡ������ core �� GIT_CONFIG_VALUE_* ע�룬
+    ��д�� argv����־��֪ͨ��remote URL �� .git/config��
+  * ���̲�����/headless/��ʼ��ʧ��ʱֻд��־��traySupported=false������Ӱ��ͬ��������˳��롣
+  * ���� helper ͬʱ����ͬһ�ֿ�û�п������������һ�����ͳɹ�����һ�� noChanges ��ǿ��ʧ�ܣ�
+    ���������ύ����ǿ�ƣ���ʵ��/ȥ���ɵ��÷���ģ�飩����
+  * �ȴ��ڼ��յ��жϣ�����̱���������ִ��ͬ����ֱ���˳� 0��
+

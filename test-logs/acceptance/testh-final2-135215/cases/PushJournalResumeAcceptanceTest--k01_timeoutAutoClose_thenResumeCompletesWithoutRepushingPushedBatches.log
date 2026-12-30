@@ -1,0 +1,20 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches
+# runId=testh-final2-135215
+# utc=2026-12-30T05:55:59.165535800Z
+# ----
+[05:55:36.156] === PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches ===
+[05:55:36.156] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:55:50.367] timeout helper exit=1 elapsedMs=10947
+[05:55:50.370] TIMED_OUT journal: phase=TIMED_OUT planned=5 pushed=1 pending=4 plannedBytes=264 pushedBytes=192 remaining=72 batches=[1:PUSHED:4d881507:192, 2:COMMITTED:4fd4b987:16]
+[05:55:50.729] TIMED_OUT state: phase=FAILED final=true errorCode=CANCELLED commits=2 batchesPushed=1 pendingRemaining=1 localHead=4fd4b9874832651eb304cd0b1496419caf3b576d remoteHead=4d88150733496443aaa3a588ab2e81f3bb8adbb4
+[05:55:50.892] after timeout: local=4fd4b9874832651eb304cd0b1496419caf3b576d remote=4d88150733496443aaa3a588ab2e81f3bb8adbb4 pushes=1
+[05:55:50.892] 超时前已推批次（连续 ff） push[1]: 1fb6e4ff -> 4d881507 refs/heads/main
+[05:55:55.141] resume helper exit=0 elapsedMs=4098
+[05:55:55.141] COMPLETED journal: phase=COMPLETED planned=3 pushed=3 pending=0 plannedBytes=264 pushedBytes=264 remaining=0 batches=[1:PUSHED:4d881507, 2:PUSHED:4fd4b987, 3:PUSHED:0eb7364c]
+[05:55:55.285] all pushes after resume=3 journal.pushedBatches=3
+[05:55:55.285] 超时→续推全部 push（连续 ff，不重写已推历史） push[1]: 1fb6e4ff -> 4d881507 refs/heads/main
+[05:55:55.285] 超时→续推全部 push（连续 ff，不重写已推历史） push[2]: 4d881507 -> 4fd4b987 refs/heads/main
+[05:55:55.285] 超时→续推全部 push（连续 ff，不重写已推历史） push[3]: 4fd4b987 -> 0eb7364c refs/heads/main
+[05:55:55.987] resume state: phase=DONE final=true error=NONE commits=1 pendingPushed=1 pendingRemaining=0 localHead=0eb7364cf2e7087a6407bd23d8fde53d9230e172 remoteHead=0eb7364cf2e7087a6407bd23d8fde53d9230e172
+[05:55:55.987] K-01 PASS: timeout(7s) auto-closed helper with journal TIMED_OUT + state FAILED + exit 1; resume completed 3 batches, runId preserved, first pushed batch not re-pushed, remote==local 0eb7364c

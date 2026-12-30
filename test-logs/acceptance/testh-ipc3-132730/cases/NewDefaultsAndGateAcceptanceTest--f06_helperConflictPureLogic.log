@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f06_helperConflictPureLogic
+# runId=testh-ipc3-132730
+# utc=2026-12-30T05:28:09.973043400Z
+# ----
+[05:28:09.947] === NewDefaultsAndGateAcceptanceTest#f06_helperConflictPureLogic ===
+[05:28:09.947] runId=testh-ipc3-132730 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-ipc3-132730\cases
+[05:28:09.969] summary(stale) = 阶段=正在提交并推送（PUSHING），helperPid=22836，gamePid=30613，最近心跳=1 分钟前，消息=测试消息
+[05:28:09.969] summary(cancelReq) = 阶段=正在提交并推送（PUSHING），helperPid=22836，gamePid=30613，最近心跳=2 秒前，已请求取消，消息=长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息长消息

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "repo": "D:/PCL_2.14.0.0/.minecraft/versions/1.21.1-NeoForge_21.1.268-test/saves/SyncE2E",
+  "branch": "main",
+  "runId": "bcc8052c-510e-4cbc-a3e2-79181d68dd93",
+  "planId": "bcc8052c-510e-4cbc-a3e2-79181d68dd93",
+  "createdAt": 1798610267598,
+  "updatedAt": 1798610396177,
+  "phase": "CANCELLED",
+  "plannedBatches": 1,
+  "plannedBytes": 14978006,
+  "totalBytes": 14978006,
+  "pushedBatches": 0,
+  "pushedBytes": 0,
+  "pendingBatches": 1,
+  "remainingBytes": 14978006,
+  "batches": [
+    {
+      "index": 1,
+      "sha": "2097c330bd81439853a1354908df9b400b2153c3",
+      "files": 15,
+      "bytes": 14978006,
+      "state": "COMMITTED",
+      "pushedAtMs": 0
+    }
+  ],
+  "lastError": "已取消后台推送；已推批次与本地提交保留（CANCELLED）"
+}

@@ -1,0 +1,14 @@
+{
+    "CheckedAtUtc":  "2026-12-30T10:19:11Z",
+    "ERoot":  "E:\\save-sync-save-copy\\联机",
+    "BackupRoot":  "D:\\save-sync-backup-20261230\\联机",
+    "EOriginalFiles":  4294,
+    "EOriginalDirs":  260,
+    "EOriginalsManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "BackupManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "Match":  true,
+    "OnlyInE":  0,
+    "OnlyInBackup":  0,
+    "EOriginalsMtimeDiffVsBackup":  0,
+    "ExcludedFromECompare":  ".git/ and .gitignore (task-added on E only)"
+}

@@ -190,7 +190,8 @@ public final class RuntimeHarness {
                 "confirm", "confirm",
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 120, 300, 40, 20, 512, 1500, List.of(),
-                false, false, false);
+                false, false, false,
+                20, false, 15, 3600);
     }
 
     private static void check(String name, boolean ok) {

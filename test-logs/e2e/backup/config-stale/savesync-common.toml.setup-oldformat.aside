@@ -1,0 +1,46 @@
+# SaveSync E2E config (written by scripts/e2e/Setup-E2E.ps1).
+# Real game instance: 1.21.1-NeoForge_21.1.268-test. Only local bare remotes are used; no token needed.
+# Keys follow docs/CONTRACT.md 搂8.1 / SaveSyncConfig.java. No token value is present here.
+[general]
+	enabled = true
+	autoPull = true
+	autoPush = true
+	notifyInChat = true
+
+[remotes]
+	branch = "main"
+	managedRemotes = ["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]
+	pushBlockedRemotes = []
+
+[scan]
+	includeGameSaves = true
+	includePclVersionSaves = false
+	extraSaveRoots = []
+
+[dirty]
+	sameCommit = "confirm"
+	behind = "confirm"
+
+[git]
+	authUsername = "x-access-token"
+	tokenEnv = "SAVESYNC_GITHUB_TOKEN"
+	tokenFile = "config/savesync-token.txt"
+	gitExecutable = "git"
+	fetchTimeoutSeconds = 300
+	pushTimeoutSeconds = 1800
+
+[storage]
+	largeFileThresholdMiB = 40
+	chunkSizeMiB = 20
+	pushBatchMiB = 512
+	pushBatchMaxFiles = 1500
+
+[exclude]
+	extraPatterns = []
+
+[ui]
+	showTitleScreenButton = true
+	showPauseMenuButton = true
+
+[security]
+	allowPublicRemoteSync = false

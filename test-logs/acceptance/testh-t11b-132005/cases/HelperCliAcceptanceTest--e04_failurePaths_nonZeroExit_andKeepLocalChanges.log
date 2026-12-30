@@ -1,0 +1,51 @@
+# SaveSync acceptance evidence
+# test=HelperCliAcceptanceTest#e04_failurePaths_nonZeroExit_andKeepLocalChanges
+# runId=testh-t11b-132005
+# utc=2026-12-30T05:21:08.665458Z
+# ----
+[05:21:04.332] === HelperCliAcceptanceTest#e04_failurePaths_nonZeroExit_andKeepLocalChanges ===
+[05:21:04.332] runId=testh-t11b-132005 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t11b-132005\cases
+[05:21:06.424] (a) allowlist mismatch: exit=1
+[2026-12-30T05:21:06Z] [INFO] helper started pid=9996 parentPid=27292 repo=E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\device-b branch=main intervalSeconds=5 tray=false dwellSeconds=1 logFile=E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\helper-a.log stateDir=null
+[2026-12-30T05:21:06Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T05:21:06Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=false
+[2026-12-30T05:21:06Z] [INFO] [STAGE=WAIT] parentPid=27292 already exited at startup; syncing immediately (parentStart=null)
+[2026-12-30T05:21:06Z] [INFO] [STAGE=GAME_EXITED] parentPid=27292 is no longer alive
+[2026-12-30T05:21:06Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=false
+[2026-12-30T05:21:06Z] [INFO] tokenSource=none tokenPresent=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T05:21:06Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=33554432 pushBatchMaxFiles=50 allowedRemotes=1 pushBlocked=0 allowPublic=false
+[2026-12-30T05:21:06Z] [INFO] [STAGE=SYNC_DONE] success=false noChanges=false errorCode=NOT_MANAGED commitsCreated=0 batchesPlanned=0 batchesPushed=0 pendingPushed=0 pendingRemaining=1 elapsedMs=96 localHead=(none) remoteHead=(none)
+[2026-12-30T05:21:06Z] [INFO] [STAGE=SYNC_DONE] message=实际 origin 不在 allowlist 或 push URL 不合法；未执行任何同步/写入
+[2026-12-30T05:21:06Z] [ERROR] [STAGE=SYNC_FAILED] errorCode=NOT_MANAGED pendingRemaining=1 commitsCreated=0 pendingPushed=0 localCommitsKept=true; message=实际 origin 不在 allowlist 或 push URL 不合法；未执行任何同步/写入
+[2026-12-30T05:21:06Z] [WARN] [NOTIFY] title=SaveSync 同步失败 | body=本地提交已保留，可稍后重试（NOT_MANAGED）：实际 origin 不在 allowlist 或 push URL 不合法；未执行任何同步/写入 | trayShown=false
+[2026-12-30T05:21:06Z] [INFO] [STAGE=DONE] exitCode=1 traySupported=false
+
+<读取失败: java.nio.charset.MalformedInputException: Input length = 1>
+[05:21:08.575] (b) remote offline: exit=1
+[2026-12-30T05:21:06Z] [INFO] helper started pid=25132 parentPid=27292 repo=E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\device-b branch=main intervalSeconds=5 tray=false dwellSeconds=1 logFile=E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\helper-b.log stateDir=null
+[2026-12-30T05:21:06Z] [INFO] traySupported=false (disabled by --tray false)
+[2026-12-30T05:21:06Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=false
+[2026-12-30T05:21:06Z] [INFO] [STAGE=WAIT] parentPid=27292 already exited at startup; syncing immediately (parentStart=null)
+[2026-12-30T05:21:06Z] [INFO] [STAGE=GAME_EXITED] parentPid=27292 is no longer alive
+[2026-12-30T05:21:06Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=false
+[2026-12-30T05:21:06Z] [INFO] tokenSource=none tokenPresent=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T05:21:06Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=33554432 pushBatchMaxFiles=50 allowedRemotes=1 pushBlocked=0 allowPublic=false
+[2026-12-30T05:21:07Z] [CORE] [EXCLUDES] updated managed exclude blocks (gitignore=true, info/exclude=true)
+[2026-12-30T05:21:07Z] [CORE] [END] working_tree=766ca0ca84f5986dda37aecdddb29ce10c83634f
+[2026-12-30T05:21:07Z] [CORE] [END] head_tree=233172d47949722de33ecd5a1fef3fd542a4645e
+[2026-12-30T05:21:07Z] [CORE] [END] 待提交文件数=3，单批上限=32.0 MiB / 50 files，共 1 批
+[2026-12-30T05:21:08Z] [CORE] [PUSH_BATCH] batch 1/1: files=3 bytes=254 (0.00 MiB) commit=b8218d6f
+[2026-12-30T05:21:08Z] [CORE] [ERROR] autoPush 失败 stage=PUSH code=PUSH_FAILED: git push --progress origin HEAD:refs/heads/main 失败 (exit=128):
+[2026-12-30T05:21:08Z] [CORE] fatal: 'E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\remote.git' does not appear to be a git repository
+[2026-12-30T05:21:08Z] [CORE] fatal: Could not read from remote repository.
+[2026-12-30T05:21:08Z] [CORE] 
+[2026-12-30T05:21:08Z] [CORE] Please make sure you have the correct access rights
+[2026-12-30T05:21:08Z] [CORE] and the repository exists.
+[2026-12-30T05:21:08Z] [INFO] [STAGE=SYNC_DONE] success=false noChanges=false errorCode=PUSH_FAILED commitsCreated=1 batchesPlanned=1 batchesPushed=0 pendingPushed=0 pendingRemaining=1 elapsedMs=1745 localHead=b8218d6f remoteHead=dab72712
+[2026-12-30T05:21:08Z] [INFO] [STAGE=SYNC_DONE] message=推送失败（网络/远端原因）。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。 | 原因：git push --progress origin HEAD:refs/heads/main 失败 (exit=128): | fatal: 'E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\remote.git' does not appear to be a git repository | fatal: Could not read from remote repository. | Please make sure you have the correct access rights | and the repository exists.
+[2026-12-30T05:21:08Z] [ERROR] [STAGE=SYNC_FAILED] errorCode=PUSH_FAILED pendingRemaining=1 commitsCreated=1 pendingPushed=0 localCommitsKept=true; message=推送失败（网络/远端原因）。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。 | 原因：git push --progress origin HEAD:refs/heads/main 失败 (exit=128): | fatal: 'E:\save-sync-mod-test\work\testh-t11b-132005\helper\e04-failure\remote.git' does not appear to be a git repository | fatal: Could not read from remote repository. | Please make sure you have the correct access rights | and the repository exists.
+[2026-12-30T05:21:08Z] [WARN] [NOTIFY] title=SaveSync 同步失败 | body=本地提交已保留，可稍后重试（PUSH_FAILED）：推送失败（网络/远端原因）。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。 | 原因：git push --progress origin HEAD:refs/heads/main 失败 ... | trayShown=false
+[2026-12-30T05:21:08Z] [INFO] [STAGE=DONE] exitCode=1 traySupported=false
+
+<读取失败: java.nio.charset.MalformedInputException: Input length = 1>
+[05:21:08.623] E-04 PASS: both failure paths exit non-zero, zero push for unmanaged, local changes kept

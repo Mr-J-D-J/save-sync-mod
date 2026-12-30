@@ -1,0 +1,12 @@
+2026-12-29 19:27:48 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-29 19:27:56 [CORE] [STARTUP] fetch origin main ...
+2026-12-29 19:27:57 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=1989bbca remote=edc35cfe dirty=false behind=true ahead=false matchesHistory=true largeDirty=0
+2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）
+2026-12-29 19:27:57 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main
+2026-12-29 19:27:58 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 12:50:13 [INFO] [SyncE2E] 世界已关闭，开始后台自动提交与推送…
+2026-12-30 12:50:14 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 12:50:14 [CORE] [END] working_tree=39625e47008b7ba62eb82966f398c5bba5b4a764
+2026-12-30 12:50:14 [CORE] [END] head_tree=f64eebddbab125aae5b47de2369ec34f44422400
+2026-12-30 12:50:14 [CORE] [END] 待提交文件数=18，单批上限=512.0 MiB / 1500 files，共 1 批
+2026-12-30 12:50:15 [CORE] [PUSH_BATCH] batch 1/1: files=18 bytes=14978826 (14.28 MiB) commit=b42afda8

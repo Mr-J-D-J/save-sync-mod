@@ -1,0 +1,14 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches
+# runId=testh-t14-134550
+# utc=2026-12-30T05:46:07.330357500Z
+# ----
+[05:45:54.286] === PushJournalResumeAcceptanceTest#k01_timeoutAutoClose_thenResumeCompletesWithoutRepushingPushedBatches ===
+[05:45:54.286] runId=testh-t14-134550 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t14-134550\cases
+[05:46:04.458] timeout helper exit=1 elapsedMs=8254
+[05:46:04.476] TIMED_OUT journal: phase=TIMED_OUT planned=5 pushed=1 pending=4 plannedBytes=264 pushedBytes=192 remaining=72 batches=[1:PUSHED:a4981d46:192, 2:COMMITTED:0d0c9e6b:16]
+[05:46:04.691] TIMED_OUT state: phase=FAILED final=true errorCode=CANCELLED commits=2 batchesPushed=1 pendingRemaining=1 localHead=0d0c9e6b7e398c51664aaa49ad699ebfa8c5891a remoteHead=a4981d462ebaa01b6b327cace98ffb0e97a46019
+[05:46:04.778] after timeout: local=0d0c9e6b7e398c51664aaa49ad699ebfa8c5891a remote=a4981d462ebaa01b6b327cace98ffb0e97a46019 pushes=1
+[05:46:04.778] 超时前已推批次（连续 ff） push[1]: dde66bd9 -> a4981d46 refs/heads/main
+[05:46:07.245] resume helper exit=0 elapsedMs=2370
+[05:46:07.245] COMPLETED journal: phase=COMPLETED planned=3 pushed=3 pending=0 plannedBytes=264 pushedBytes=264 remaining=0 batches=[1:PUSHED:a4981d46, 2:PUSHED:0d0c9e6b, 3:PUSHED:20472f95]

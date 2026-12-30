@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b09_historyMatch_keptLocal
+# runId=testh-final2-135215
+# utc=2026-12-30T05:58:12.736716300Z
+# ----
+[05:58:03.720] === SyncStateMachineAcceptanceTest#b09_historyMatch_keptLocal ===
+[05:58:03.720] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:58:06.913] fixture b09 built: base=20afb554b9a4ea1b76f93ca6d9caf84780491ad8 bare=E:\save-sync-mod-test\work\testh-final2-135215\state\b09\remote.git
+[05:58:08.716] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-final2-135215\state\b09\remote.git]
+[05:58:10.611] history-match: state=HISTORY_MATCH outcome=KEPT_LOCAL error=NONE enter=true dirty=true behind=true matchesHistory=true local=d5abdfcd4c8f7ba223066c01e9147cded3bec0ec remote=65979038acc2f694544e52b0f4e4a5e1823c2f8f warnings=[工作区恰好等于本地历史中某个旧提交的树，且本地落后远端；未自动修改（CASE OTHER）。直接进入后 push 可能被拒；建议退出后使用 /savesync pull --overwrite 或手动处理] msg=工作区等于本地历史旧提交且本地落后远端；已跳过并提示，未自动修改
+[05:58:12.593] history-match force: state=HISTORY_MATCH outcome=KEPT_LOCAL error=NONE enter=true

@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g03_cancelDuringSlowPreReceive_lateHookMustNotUpdateRemote
+# runId=testh-g5-180549
+# utc=2026-12-30T10:06:19.019939700Z
+# ----
+[10:06:04.053] === CancelRunningAcceptanceTest#g03_cancelDuringSlowPreReceive_lateHookMustNotUpdateRemote ===
+[10:06:04.053] runId=testh-g5-180549 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-g5-180549\cases
+[10:06:07.106] cancel during slow pre-receive: cancelRunning=true remoteBefore=09ecc1006b5d1ae51a87dc644711091d07ee9026
+[10:06:07.503] cancelled pre-receive autoPush: success=false error=CANCELLED commits=1 batchesPushed=0 pendingRemaining=1 msg=操作已取消/服务正在关闭；已完成的本地提交保留。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。
+原因：等待 git 进程被中断: push --progress origin HEAD:refs/heads/main
+（取消对账：远端 main=09ecc100，本地 HEAD=d6352087，未推 1 个提交）
+[10:06:18.479] retry after pre-receive cancel: success=true error=NONE commits=0 pendingPushed=1 pendingRemaining=0 msg=已完成遗留补推，工作区无新变化
+[10:06:18.890] G-03 PASS: cancel during slow pre-receive(6s) -> after waiting 9s remote/origin main unchanged, update hook empty, hook/sleep tree terminated, no leftover processes; local commit kept; retry pushed exactly once

@@ -1,0 +1,48 @@
+2026-12-30 12:50:13 [INFO] [SyncE2E] 世界已关闭，开始后台自动提交与推送…
+2026-12-30 12:50:14 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 12:50:14 [CORE] [END] working_tree=39625e47008b7ba62eb82966f398c5bba5b4a764
+2026-12-30 12:50:14 [CORE] [END] head_tree=f64eebddbab125aae5b47de2369ec34f44422400
+2026-12-30 12:50:14 [CORE] [END] 待提交文件数=18，单批上限=512.0 MiB / 1500 files，共 1 批
+2026-12-30 12:50:15 [CORE] [PUSH_BATCH] batch 1/1: files=18 bytes=14978826 (14.28 MiB) commit=b42afda8
+2026-12-30 12:58:55 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 12:59:04 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 12:59:05 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=58d471e1 remote=60f91af5 dirty=false behind=true ahead=false matchesHistory=true largeDirty=0
+2026-12-30 12:59:05 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）
+2026-12-30 12:59:05 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main
+2026-12-30 12:59:06 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:02:53 [INFO] [SyncE2E] 世界已关闭，开始后台自动提交与推送…
+2026-12-30 13:02:55 [CORE] [END] working_tree=91a4f06a38667c06117e7afc9dad3a3bd83edc4d
+2026-12-30 13:02:55 [CORE] [END] head_tree=71edd9dc10733cc6330039497169ff29263caed4
+2026-12-30 13:02:55 [CORE] [END] 待提交文件数=17，单批上限=512.0 MiB / 1500 files，共 1 批
+2026-12-30 13:02:55 [CORE] [PUSH_BATCH] batch 1/1: files=17 bytes=14978814 (14.28 MiB) commit=ff18631d
+2026-12-30 13:02:57 [CORE] [PUSH] To E:/save-sync-mod-test/e2e/remote/savesync-e2e.git
+2026-12-30 13:02:57 [CORE] [PUSH] 60f91af..ff18631  HEAD -> main
+2026-12-30 13:02:57 [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=1.36s
+2026-12-30 13:02:57 [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+2026-12-30 13:02:57 [INFO] [SyncE2E] 推送：成功（新提交 1 个，推送批次 1/1，补推遗留 0 个；耗时 4178 ms）
+2026-12-30 13:06:06 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:06:06 [INFO] SaveSync 已退出。
+2026-12-30 13:07:11 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:08:01 [INFO] 服务器已停止：该存档不是受管存档或未经受管门禁（忽略自动推送）：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\PlainWorld
+2026-12-30 13:08:32 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:08:32 [INFO] SaveSync 已退出。
+2026-12-30 13:09:40 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:10:22 [INFO] 服务器已停止：该存档不是受管存档或未经受管门禁（忽略自动推送）：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\OtherRemoteWorld
+2026-12-30 13:11:01 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:11:01 [INFO] SaveSync 已退出。
+2026-12-30 13:11:55 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 13:12:04 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 13:12:05 [CORE] [STARTUP] branch=main state=UP_TO_DATE_CLEAN local=ff18631d remote=ff18631d dirty=false behind=false ahead=false matchesHistory=true largeDirty=0
+2026-12-30 13:12:06 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 13:15:57 [INFO] [SyncE2E] 世界已关闭，开始后台自动提交与推送…
+2026-12-30 13:15:58 [CORE] [END] working_tree=3a17e26e396ef5bcba61ee9045fbfecfc13334bb
+2026-12-30 13:15:58 [CORE] [END] head_tree=91a4f06a38667c06117e7afc9dad3a3bd83edc4d
+2026-12-30 13:15:59 [CORE] [END] 待提交文件数=15，单批上限=512.0 MiB / 1500 files，共 1 批
+2026-12-30 13:15:59 [CORE] [PUSH_BATCH] batch 1/1: files=15 bytes=14978012 (14.28 MiB) commit=29bae270
+2026-12-30 13:16:01 [CORE] [PUSH] To E:/save-sync-mod-test/e2e/remote/savesync-e2e.git
+2026-12-30 13:16:01 [CORE] [PUSH] ff18631..29bae27  HEAD -> main
+2026-12-30 13:16:01 [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=1.19s
+2026-12-30 13:16:01 [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+2026-12-30 13:16:01 [INFO] [SyncE2E] 推送：成功（新提交 1 个，推送批次 1/1，补推遗留 0 个；耗时 4134 ms）
+2026-12-30 13:16:40 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 13:16:40 [INFO] SaveSync 已退出。

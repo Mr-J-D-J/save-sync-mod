@@ -708,7 +708,7 @@ allowPublicRemoteSync = false  # 默认 false：仅针对 KNOWN_PUBLIC_REPOS（�
                                # 默认存档仓 Structure-1 是公开仓（用户知情决定），不在 KNOWN_PUBLIC_REPOS，不受本开关影响；README 记录可见性与 GitHub 限制。
 [scan]
 includeGameSaves = true      # <gameDir>/saves
-includePclVersionSaves = true # PCL2: versions/*/saves（当 gameDir 位于 versions/<name> 时自动推断）
+includePclVersionSaves = false # 2026-12-30 起默认 false（PCL 跨版本扫描默认关闭）；显式 true 才扫 PCL 同级 versions/*/saves 与 <gameDir>/versions/*/saves。默认扫描根 = <gameDir>/saves + extraSaveRoots
 extraSaveRoots = []          # 额外绝对路径根
 
 [dirty]
@@ -722,6 +722,12 @@ tokenFile = "config/savesync-token.txt"   # 相对 gameDir；必须不在任何�
 gitExecutable = "git"        # 可选；若 core 不支持自定义 git 路径可忽略并固定 git
 fetchTimeoutSeconds = 300
 pushTimeoutSeconds = 1800
+startupTimeoutSeconds = 20   # 2026-12-30 新增：打开受管世界前门禁「更新检查」单次尝试总预算（秒），5–300；到点自动中止并显示「无法连接 GitHub」（重试/返回，不打开世界）；CONFIRM/ERROR 不计时
+
+[helper]                      # 2026-12-30 新增：独立 post-exit helper 进程（进入受管世界成功后启动）
+enabled = true               # 是否启动 helper；false 时仅进程内 ServerStoppedEvent autoPush + shutdown hook 兜底（退回标题即推）
+pollSeconds = 15             # 轮询游戏进程是否退出的间隔（秒），5–120；父进程已死立即处理
+timeoutSeconds = 3600        # T14 新增：helper 总超时（秒），60–86400；到点自动 cancelRunning + 落盘 + 自关
 
 [storage]
 largeFileThresholdMiB = 40
@@ -741,8 +747,10 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
 - `[dirty].sameCommit` 映射：`confirm→ASK`、`keep_local→KEEP_LOCAL`、`overwrite_local→OVERWRITE_LOCAL`。
 - `[dirty].behind` 映射：`confirm→ASK`、`keep_local→KEEP_LOCAL`、`force_merge→FORCE_MERGE`、`overwrite_local→OVERWRITE_LOCAL`。
 - 自动流程用对应配置构造 `SyncOptions`；**默认 confirm**。即使配置为 `force_merge`/`overwrite_local`（用户显式改配置），也要在日志/聊天里明确警示“已按配置强制执行会覆盖/合并本地改动的策略”。
-- `autoPull=false`：不拦截打开世界（不自动 fetch/reset）；仍可手动 `/savesync pull`。
-- `autoPush=false`：退出世界不自动 push；保留手动 `/savesync push`/`retry`。
+- `autoPull=false`：不拦截打开世界（不自动 fetch/reset）；仍可手动 `/savesync pull`。**2026-12-30 起**：打开受管存档前仍会先做 helper 冲突检查/未完成 journal 检查（在 `autoPull` 判断之前）；无冲突时直接放行原版（不 startSync、不启 helper），退回标题仍由进程内 `ServerStoppedEvent` autoPush 兜底（`enabled && autoPush` 且非离线跳过）。
+- `autoPush=false`：退出世界不自动 push（也不启动 helper）；保留手动 `/savesync push`/`retry`。
+- **配置键总数（2026-12-30）**：30 个 = 原 26 + `[git].startupTimeoutSeconds`、`[helper].enabled`、`[helper].pollSeconds`、`[helper].timeoutSeconds`（T14）。`[helper]` 是独立 TOML 节；a summary 中 `helper.enabled` 的 `enabled` 与 `[general].enabled` 撞名，`ConfigurationScreen` 用显式 `.translation(...)`（`savesync.configuration.<section>[.<key>]`）避免回退到局部 key（zh/en 各 97 键（见 MOD-NOTES §8.4））。
+- **2026-12-30 追加语义**（门禁 20s/取消/超时、helper、冲突 IPC、journal/续推/续取消）见 §11。
 
 ### 8.2 扫描与存档列表（mod）
 
@@ -809,6 +817,8 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
 | 2026-12-29 | v0.9.1 | lead 裁决：公开仓不再是不可覆盖硬闸，改为 `allowPublicRemoteSync`（默认 false）+ known-public 集合；默认 `pushBlockedRemotes` 改为 `[]`（显式拒绝列表）；新增 TOML `[security].allowPublicRemoteSync`；`AllowPublicRemoteSync=true` 时 known-public 按普通允写仓处理。voxy 彻底排除（不分片/不还原/不 chunks）写入 §0/§5；扫描/匹配器改由 mod-dev 落 core |
 | 2026-12-29 | v0.9.2 | **用户澄清（历史记录；可见性已由同表 v0.9.3 按用户最终决定更正为公开）**：存档仓独立为 `https://github.com/Mr-J-D-J/Structure-1.git`；默认 `managedRemotes` 改为 `[DEFAULT_SAVE_REPO]`（Structure-1），公开模组仓 `save-sync-mod` 移出默认 allowlist、仅保留在 `KNOWN_PUBLIC_REPOS`；`allowPublicRemoteSync` 仍为可选开关（默认 false）。测试：实机实例改 `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test`；E 盘 `E:\save-sync-save-copy\联机` 先作存档仓库实验，D 原始存档最后适配。 |
 | 2026-12-29 | v0.9.3 | **用户最终决定：`Structure-1` 为公开存档仓库**（token 仅对该仓有效、对模组源码仓失效；README 记录可见性/GitHub 限制）。`KNOWN_PUBLIC_REPOS` 只含模组源码仓 `save-sync-mod`；`allowPublicRemoteSync` 仅作用于 known-public；默认 allowlist 中的 Structure-1 按普通仓同步、不被默认拦；默认 allowlist 不含 `save-sync-mod`。 |
+| 2026-12-30 | v0.10.0（T10–T13） | 用户追加：① `[scan].includePclVersionSaves` 默认 **false**；② 门禁 `[git].startupTimeoutSeconds` 默认 **20**（5–300）+ 阶段文字/进度条/倒计时 + 取消确认窗口 + 超时/连接失败「无法连接 GitHub」警告（重试/返回，不打开世界；CONFIRM/ERROR 不计时）；③ 独立 helper 进程 `[helper].enabled=true`、`pollSeconds=15`（5–120）：进入受管世界成功后启动、轮询游戏进程退出后 `autoPush` + 系统托盘通知，进程内 `ServerStoppedEvent`/shutdown hook 仅兜底；④ 后台推送冲突保护：本机文件 IPC（`config/savesync/helpers/`）+ 冲突界面（等待/取消后台推送，ack 4s 超时仍禁入）；**最终流程**：helper 存活时退回标题不做进程内推送，等游戏进程退出后由 helper 推送。语义见 §11。 |
+| 2026-12-30 | v0.11.0（T14） | 用户追加：`[helper].timeoutSeconds` 默认 **3600**（60–86400）总超时自动 `cancelRunning`+落盘+自关；分片推送 journal `<save>/.git/savesync/push-journal.json`（记录批次 commit SHA/状态/字节，不存内容、不污染工作区）；重开时按 journal 状态显示「分片推送未完成」（继续推送并返回/取消推送）或「上次取消尚未完成」（继续取消并返回）；`HelperTimeouts` 按大小估算续推/取消时限。语义见 §11.5。 |
 
 未决（谁定/何时）：
 - `status()` 在 `origin/<branch>` 缺失时的 errorCode 二选一（建议 `FETCH_FAILED`/`UNBORN_HEAD`，core-dev 在 CORE-NOTES 定）。
@@ -816,3 +826,81 @@ showPauseMenuButton = true   # 暂停菜单 SaveSync 按钮（状态查看；世
 - `gitExecutable` 自定义路径：core 默认固定 `git`（与 demo 一致）；mod 的 `git.gitExecutable` 可先保留但标注“保留键，不生效”，或 core `SyncConfig` 加可选字段后实现（P2）。
 - 事件拦截最终采用方案（Mixin vs Screen hook）由 `EVENT-TIMING.md` 的实证结果决定；若只能安全实现“拦截打开世界前”的某一种，另一路径必须安全降级（不 pull）且提示手动，不得在打开时同步。
 - Mixin/事件方案若需调整 `SyncService` 交互（如预检接口），以本契约最小增量新增方法，不破坏已有签名。
+
+---
+
+## 11. 2026-12-30 追加需求（v0.10.0 T10–T13 / v0.11.0 T14）
+
+> 本节是 2026-12-30 用户追加需求的权威语义摘要；实现细节见 `MOD-NOTES.md`、`HELPER-NOTES.md`、`ARCHITECTURE.md`、`EVENT-TIMING.md`；验证状态以 `TEST-REPORT.md`、`E2E-REPORT.md`、`docs/logs/build-release.log` 为准。**新增配置键 4 个**：`[git].startupTimeoutSeconds`、`[helper].enabled`、`[helper].pollSeconds`、`[helper].timeoutSeconds`（共 30 键）。
+
+### 11.1 扫描默认（T10）
+
+- `[scan].includePclVersionSaves` 默认 **false**：默认只扫 `<gameDir>/saves` + `extraSaveRoots`；显式 `true` 才扫 PCL 同级 `versions/*/saves` 与 `<gameDir>/versions/*/saves`。旧 TOML 中保留的 `true` 仍生效。
+- 其余扫描/分类/allowlist 语义不变（§2、§8.2）。
+
+### 11.2 门禁：20 秒更新检查、倒计时/进度条、取消确认、超时警告（T10）
+
+- **计时**：`[git].startupTimeoutSeconds` 默认 **20**（范围 5–300），是**单次 PROGRESS 更新检查尝试的总预算**，每次 `startPull` 进入 PROGRESS 时起算（首次门禁、重试、用户选定策略后的重拉、危险策略自动重拉各自新 deadline + 新 generation）。**CONFIRM（CASE 2/4 用户选择）与 ERROR 阶段不计时**（进入即清 deadline）；取消确认框显示期间**暂停计时**，选「继续等待」从剩余时间继续（不重置）；确认中止则结束。
+- **PROGRESS 展示**（纯逻辑 `mod/GateTiming`）：标题「正在检查并同步存档…」（重拉时「正在应用所选策略并重新校验…」）；副标题「后台连接远端并评估本地/远端状态；世界尚未打开，可随时取消。」；阶段按已用时间比例：`<1/3` →「阶段 1/3 · 正在连接远端并检查更新（fetch）…」，`<0.72` →「阶段 2/3 · 正在核对本地与远端存档状态…」，否则「阶段 3/3 · 正在应用更新并校验文件…」；进度条 = 已用时间/总预算（0–100%，**按等待时间估算，非真实下载字节进度**，界面小字「进度按等待时间估算，非真实下载字节进度」）；倒计时「剩余 N 秒」（向上取整）；按钮「取消」。
+- **取消**：PROGRESS 点「取消」/Esc → 先暂停计时并弹警告确认窗，标题「中止同步并返回存档列表？」，正文说明“将中止本次更新检查/同步并返回存档列表，不会打开世界。若更新已应用，已完成的部分会保留在存档目录中（不会回滚）。选择“继续等待”可回到同步界面继续倒计时。”；按钮「中止并返回存档列表」/「继续等待」。确认 → 标记 cancelled、generation++、deadline=0、调用 `runtime.cancelRunning(save)`（→ core `SyncService.cancelRunning()`），忽略迟到结果，回原界面并执行原版 `onFail` 刷新列表；**不打开世界、`worldActive` 不残留**。继续等待 → 从暂停处恢复剩余预算。
+- **超时**（到 deadline 仍在 PROGRESS）：自动 `cancelRunning`、generation++、deadline=0；ERROR 屏标题 **「无法连接 GitHub」**，正文「N 秒内未完成更新检查，请检查网络后重试。\n已自动中止本次更新检查（不会打开世界）。\n若更新已应用，已完成的部分会保留在存档中；未完成的拉取不会生效。」（`cancelRunning=false` 时追加“后台操作可能仍在收尾…”提示）；按钮仅「重试」「返回存档列表」；**不提供**「仍要进入」，**不打开世界**；不置 cancelled，允许重试。
+- **连接失败/超时错误**：`ERROR` 且 `errorCode ∈ {FETCH_FAILED, GIT_TIMEOUT}`（`OpenPolicy.isConnectionFailure`）→ 标题「无法连接 GitHub」，正文前缀「无法连接 GitHub：更新检查失败（网络连接失败或超时），请检查网络后重试。」+ core message/warnings + “默认不会进入世界，也不会再改动存档。你可以重试或返回存档列表。”；**保留**既有离线跳过（`仍要进入（不同步，不推荐；本次不自动推送）`，仅 fetch 阶段白名单；离线会话不自动 push、不启动 helper）。其他错误标题见 `blockedTitle`（分叉/BUSY/占用/禁写/未受管等），默认「无法安全同步此存档」。
+- **重试**：新 generation + 新 deadline（重新读取 `startupTimeoutSeconds`）；上一操作尚未收尾时 core 返回 BUSY → ERROR 标题「上一同步操作仍在收尾（BUSY）」+ 提示稍候再点「重试」，可反复重试不卡死。`onTimeout` 后不置 cancelled。
+- **`SyncService.cancelRunning()`**：`public boolean cancelRunning()`；线程安全取消当前正在执行的 `startSync`/`autoPush`/`pushPending`/`initManagedSave` 的 Git 子进程/等待（复用 CancelToken；`status` 不参与；空闲/仅 status → `false`）；一次取消只影响当前调用，**不关闭 service**、不永久禁用，取消后服务仍可重试/新调用（取消中断标记复位）。取消结果：`startSync` → `errorCode=CANCELLED`（若在 AHEAD 补推阶段被取消 → `outcome=AHEAD_PENDING` + `CANCELLED`，本地提交保留）；`autoPush` → `success=false, errorCode=CANCELLED`，已建本地 commit 保留；`pushPending` → 抛 `SyncException(CANCELLED)`；`init` → `success=false, errorCode=CANCELLED`。取消后立即重试可能短暂 BUSY，稍候即可。20 秒时钟在 mod 侧；core 不内置。
+- 日志：`打开前更新检查超时（N 秒）：已请求中止后台操作，cancelRunning=…；不会打开世界 [存档]`、`打开前同步已取消（用户中止/返回）：[存档] 已请求中止后台操作，cancelRunning=…；不会进入世界`、`打开前同步未完成：上一操作仍在收尾（BUSY），可稍候重试 [存档]`。
+
+### 11.3 独立 helper 进程与托盘通知（T10）
+
+- **主类**：`dev.savesync.helper.PushHelperMain`（同一模组 JAR，纯 JDK + core，无 MC 依赖）。
+- **启动**：门禁**在线放行**且原版 `openWorld` 返回成功后；条件 `enabled && autoPush && helper.enabled`；`Offline` 跳过、`autoPull=false`、`enabled=false`、`autoPush=false`、启动失败 → 不启动。按**存档绝对路径**在**本 JVM 会话**内去重：仅当已启动的 helper **仍实际存活**时跳过；helper 已死/已取消（终态）后再次进入同一存档会重新启动。不同受管存档各自一个 helper。
+- **如何启动（`mod/HelperLauncher`）**：当前 JVM 的 `java`：优先 `<java.home>/bin/javaw.exe`（Windows，避免控制台窗），其次 `java.exe`/`java`，回退 PATH 的 `java`；`-cp` 当前模组 JAR/classes；`stdout/stderr=Redirect.DISCARD`、`stdin` 关闭、不 `waitFor`（detach；Process 句柄仅用于存活检查）；**不打印完整 argv**（避免 managedRemotes 等意外含凭据）。
+- **参数**（`HelperOptions`；`--key value` 与 `--key=value` 均可；未知参数/非法值 exit 2）：`--repo <abs>`、`--parent-pid <long>` 必填；`--interval-seconds`（默认 15，5–120）；`--branch`（main）；`--allowed-remote`*、`--push-blocked-remote`*、`--allow-public-remote-sync`（默认 false）；`--token-env`（默认 `SAVESYNC_GITHUB_TOKEN`）、`--token-file`；`--author-name`（SaveSync）、`--author-email`（savesync@localhost）；`--chunk-threshold-bytes`/`--chunk-size-bytes`/`--push-batch-bytes`/`--push-batch-max-files`；`--exclude`*；`--log-file`；`--state-dir <abs>`（`<gameDir>/config/savesync/helpers`）；`--tray`（默认 true）；`--dwell-seconds`（默认 6，0–120）；T14：`--timeout-seconds`（默认 3600，60–86400）、`--journal-file <abs>`、`--resume`（不等待 parent 退出、立即续推；见 §11.5）。`--help`/`-h` 打印用法并 exit 0。
+- **token**：`--token-env` 非空优先，否则 `--token-file` 首条非空非 `#` 行（UTF-8 BOM 兼容；≥8 KiB 可拒绝；缺失/空→无 token，本地 bare 可用，HTTPS 才 `AUTH_MISSING`）；token 值不进 argv/日志/通知/state/ack/仓库 config；只经 `SyncConfig.tokenSupplier` 注入 git 子进程 env；日志脱敏。
+- **父进程检测**：`ProcessHandle.of(pid)` + `isAlive()` + 启动时刻（`Instant`）防 PID 复用；启动立即检查一次（父已死立即处理），否则每 interval 轮询。
+- **托盘**：`java.awt.SystemTray` + 自绘 32×32 图标 + `TrayIcon.displayMessage`；阶段通知：启动等待 / 游戏已退出正在提交推送 / 成功已推送 N 提交 / 无需推送 / 失败本地保留 / 后台同步已取消 / 后台推送超时（T14）等；无托盘/headless/不支持/AWT 异常 → 只写日志 `traySupported=false`，**永不影响同步结果与退出码**；`--tray true` 且托盘实际可用时，最终通知后 sleep `--dwell-seconds`（默认 6）再退出；`--tray false`/不可用时不 sleep。
+- **退出码**：`0` 成功（含 noChanges / 取消被确认）；`1` autoPush 失败且非用户取消（本地提交保留）；`2` 参数/配置非法；`3` 未预期异常。
+- **日志**：`<gameDir>/logs/savesync-helper.log`（追加 UTF-8；核心日志同文件）：`[UTC] [LEVEL] [STAGE=WAIT|GAME_EXITED|SYNC_BEGIN|SYNC_DONE|DONE] …`、`traySupported=true|false`、`notify` 行；失败提示本地提交保留。
+- **退出世界（`SaveSyncRuntime.onWorldStopped`，lead 最终裁决）**：`isHelperStarted(stopped)`（**实际存活**：Process.isAlive 或 state `gamePid==当前JVM pid && 非终态 && helperPid 存活/startInstant 匹配`）为真 → 只复位 worldActive/会话，**跳过进程内 autoPush**；chat `[名] 世界已关闭；已交给独立 helper，待游戏进程退出后提交推送（若 helper 异常退出，下次启动/退出仍会补推）。`；log `退出世界：本存档 helper 仍存活（独立进程）；已交给独立 helper，待游戏进程退出后提交推送；跳过进程内 autoPush：<path>`。helper 未启动/已死/已取消终态/`autoPull=false`（无 helper）→ 原流程：chat `世界已关闭，开始后台自动提交与推送…` + 进程内 `autoPush()` 兜底。离线跳过 → 不推；`enabled=false`/`autoPush=false` → 不推（提示自动推送未启用）。helper 存活时正常退出不出现 `世界已关闭，开始后台自动提交与推送…`。
+- **游戏进程退出后**：helper 检测到父进程退出 → `autoPush`（提交/分批推送/无变化）→ 托盘通知 → dwell → 退出；**正常路径由 helper 执行推送**。强杀/崩溃：helper 存活时仍推送磁盘上已保存数据；helper 未启动则无补推。
+- **shutdown hook**：仍有界等待（最多 20 s + 1.5 s 收尾）；helper 存活时通常无待处理进程内 autoPush 任务；兜底场景（helper 未启动/已死）若进程内在推，超时中断、本地提交保留、下次续推。
+- **启动补推**：若存在**外部旧游戏遗留的活跃 helper**（`blockingHelperState`）→ 跳过该存档，log `启动补推跳过：后台 helper 正在处理该存档（…）`；否则原行为。
+- **跨进程并发**：**没有跨进程文件锁**；正常流程只有一个写者（helper）；手工多 helper 或异常重叠时可能重复通知/一方 `NON_FAST_FORWARD`/`PUSH_FAILED`（exit 1，本地提交保留），不丢数据、不强推。
+- **`autoPull=false` / `enabled=false`**：不启动 helper；退回标题仍由进程内 autoPush 兜底（`enabled && autoPush` 且非离线跳过）；强杀/崩溃无补推。`helper.enabled=false`：不启动 helper，退回标题进程内 autoPush 兜底（即“退回标题即推送”）。`autoPush=false`：不启动 helper 且不自动推送。
+
+### 11.4 后台推送冲突保护（本机文件 IPC，T13）
+
+- **IPC 目录**：`<gameDir>/config/savesync/helpers/`（本机文件，**不开放网络端口**）；`<key>` = 仓库绝对路径规范化后的 SHA-256 前 16 位 hex（`HelperIpc.repoKey`，Windows 路径大小写/realpath 规范化由共享实现统一）。
+- **文件**（临时文件 + 原子移动；`HelperIpc` 不写 token/敏感信息）：
+  - `<key>.state.json`：`helperPid`、`gamePid`、`repoPath`、`repoName`、`phase` ∈ {`WAITING_FOR_GAME_EXIT`,`GAME_EXITED`,`SYNC_BEGIN`,`PUSHING`,`DONE`,`NO_CHANGES`,`CANCELLED`,`FAILED`}、`message`、`updatedAtMs`、`startedAtMs`、`final`、`cancelRequested`、可选 `batch`/`commits`/`pending`/`errorCode`；helper 约每 2 s 心跳续写。
+  - `<key>.control.json`（mod 写）：`{requestId, action:"cancel", requestedAtMs}`。
+  - `<key>.ack.json`（helper 写）：`{requestId, status:"CANCELLED"|"ALREADY_DONE"|"NOT_RUNNING"|"CANCEL_FAILED", message, updatedAtMs}`。
+- **冲突判定（`mod/HelperConflict.isActiveBlocker`，T14 活跃写者规则）**：`state` 可解析 + 非终态（`final=false` 且 phase ∉ `{DONE,NO_CHANGES,CANCELLED,FAILED}`）+ `helperPid` 存活（ProcessHandle.isAlive + 启动时刻容差 10 s 防 PID 复用）+ **不是（`WAITING_FOR_GAME_EXIT` 且 `gamePid == 当前 JVM pid`）**。即：旧游戏遗留的 `WAITING`（gamePid≠当前）挡；任意 `GAME_EXITED`/`SYNC_BEGIN`/`PUSHING` **无论 gamePid 是否当前进程都挡**（含本进程刚启动的 resume helper）；本进程自己的 `WAITING_FOR_GAME_EXIT` 不挡（退回标题后再进同一存档正常放行、不重复启动）；终态 / helperPid 死 / PID 复用 / 无 state / 旧版无 state → 放行原门禁。**心跳 >10 s 仅警告，仍保守阻挡**。
+- **门禁顺序**：`WorldOpenFlows.openWorld` HEAD → `OpenGateCoordinator.tryIntercept` → 受管且已扫描 → **先查 journal/helper**（§11.5）→ **冲突检查在 `autoPullEnabled()` 判断之前**（`autoPull=false`/`enabled=false` 仍会先查）→ 有外部活跃 helper → 显示 `HelperConflictScreen`，**不 startSync、不 openWorld** → 无冲突才继续原门禁/直接放行。
+- **冲突界面**（`HelperConflictScreen`，标题 `SaveSync · 后台同步冲突`；窗口标题「存档正在后台同步推送」）：正文「存档 [X] 正在后台同步推送（阶段：<中文阶段>），为避免读写冲突，暂不能进入。」+ `后台 helper：PID …，最近心跳 …` + message + 心跳>10s 警告 + 两条选择的后果与取消边界；按钮 **「等待（返回存档列表）」** / **「取消后台推送」**；Esc/关闭 = 等待（不取消 helper）→ 回原界面 + `onFail` 刷新列表。
+- **取消流程（2026-12-30 取消语义修复后）**：点「取消后台推送」→ 立即原子写 `<key>.control.json`（`requestId=HelperIpc.newRequestId()`）→ 阶段 REQUESTING：「正在请求取消后台推送…」+ requestId + 边界；正文说明**后台将先清理推送进程树并只读对账远端**，再回执“已取消”（确认进行中批次未写入远端）或“已完成”（远端已包含本次提交）。主等待 `ACK_TIMEOUT_MS=4000`；到期时若 helper 仍存活且 journal 仍为 `CANCEL_PENDING`/`ACTIVE`（清理/对账中）→ 再宽限 `ACK_GRACE_MS=4000`（总 **≤8 s**，无配置键），不提前判失败/不提前宣称已取消。底部动态：前 4 s「等待取消回执：剩余 X.X 秒（最长 4 秒）」；宽限期「后台正在清理/对账，继续等待取消回执：剩余 X.X 秒（宽限至 8 秒）」。按钮「返回存档列表」（离开不撤销请求；helper 仍处理 control；重进重新检查）。非阻塞 tick 每约 150 ms 读 ack/state/journal；**所有结果不自动 openWorld**。
+  - **`CANCELLED` 且 journal 终态 `CANCELLED`**（或 journal 已 `CANCELLED`）→ 标题「后台同步已取消」；正文「已确认取消：后台已清理推送进程树并只读对账远端，进行中的批次未写入远端；当前与后续批次已中止。（journal=CANCELLED；已推 k/N 批保留）…已成功推送的批次无法撤回（不会 force 回滚）；本地提交会保留，下次游戏退出/启动或 autoPush 时会继续推送。请点击“返回存档列表”，稍后重新点击该存档即可进入。」；按钮仅「返回存档列表」。**若 ack `CANCELLED` 但 journal 仍 `CANCEL_PENDING`/`ACTIVE` 或缺失（回执与落盘不一致）→ 不宣称已取消**：显示「后台同步已结束」（待门禁复核），返回后重新点击按 journal 终态处理。
+  - **`ALREADY_DONE` 且 journal `COMPLETED`**（或 ack `CANCELLED` 但 journal `COMPLETED`）→ 标题「后台同步已完成」（`journal=COMPLETED；已推 k/N 批、pending=0；远端已包含本次提交/无未完成批次`）；journal `TIMED_OUT`/`INTERRUPTED`/`FAILED` → 「后台同步已结束（未完成）」；helper 已终态/退出且无匹配 ack → 按 journal 终态给上述结果，否则「后台同步已结束」（待门禁复核；journal 仍 `CANCEL_PENDING` 时提示下次显示「上次取消尚未完成」）；按钮仅「返回存档列表」。
+  - **`CANCEL_FAILED`/`NOT_RUNNING`（且 journal 未终态）、写 control 失败（「取消后台推送请求发送失败」）、或总等 8 s 仍无匹配 ack 且 journal 仍非终态** → 标题「取消后台推送未确认」；**仍禁止进入**；提示“未宣称已取消；journal 可能保持 `CANCEL_PENDING`；返回后重新点击该存档将显示‘上次取消尚未完成’，可继续取消（等待上限按 `cancelSeconds`，覆盖清理/对账）”；按钮「重试取消」（新 requestId + 新期限；若 helper 已终态/死或 journal 终态 → 按终态显示）/「返回存档列表」。
+- **helper 取消行为（`HelperState`/`PushHelperMain`；取消语义修复后）**：独立 daemon cancel-watcher 约每 300 ms 轮询 control。`WAITING_FOR_GAME_EXIT` 收到取消 → 直接终态 `CANCELLED` + ack `CANCELLED`，**不执行 autoPush**，通知“后台同步已取消”；已进入 `GAME_EXITED`/`SYNC_BEGIN`/`PUSHING` → 记 `cancelRequested=true`、journal 立即 `CANCEL_PENDING`、`cancelRunning()` **递归杀 Git 进程树并等待整树退出**，随后**只读对账远端**（`PushBatcher.reconcileCancelled`）：远端已包含本地 HEAD/该批 → journal `COMPLETED` + ack **`ALREADY_DONE`**、state `DONE`/`NO_CHANGES`、exit 0；确认进行中批次未写入远端 → journal `CANCELLED` + ack **`CANCELLED`**、state `CANCELLED`、exit 0；**超预算未完成/无法确认** → journal 保持 `CANCEL_PENDING`、ack **`CANCEL_FAILED`**、state `FAILED`、通知「取消超时，尚未确认完成；未完成批次已保留。」、exit 1。终态收到取消 → ack `ALREADY_DONE`；非 cancel action → ack `NOT_RUNNING`。**`CANCELLED` 的语义 = 进程树已清理 + 只读对账确认进行中批次未写入远端**（此前已 `PUSHED` 的旧批保留计数 k/N，不可 force 撤回）。
+- **取消边界**：已成功推送的批次**不可 force 撤回**（不重写远端已推历史）；只中止**当前与后续批次**；已创建的本地提交保留、下次 `autoPush`/`AHEAD`/`retry` 续推；已应用的拉取更新不回滚。若 autoPush 在取消到达前已全部成功 → 回执 `ALREADY_DONE`（视为已完成，不能“取消”）。取消/超时**不回滚**。
+- **手动命令与界面**：若存在活跃写者 helper **或未完成/取消待确认 journal**（`ACTIVE`/`TIMED_OUT`/`INTERRUPTED`/`FAILED`/`CANCEL_PENDING`），`/savesync pull|push|retry|init` 拒绝并提示“有后台 helper 正在处理（<阶段>，helperPid=…）；为避免读写冲突，暂不能执行…”等；`retry` 无参时跳过这类存档；`SaveSyncScreen` 行内追加 `· 后台同步中（<阶段>）`（存活非终态 helper，含本局 WAITING）/ `· 分片推送未完成（已推 k/N 批）` / `· 上次取消尚未完成` 并禁用手动按钮；启动补推遇到外部活跃 helper 或未完成 journal 也跳过该存档（`启动补推跳过：后台 helper 正在处理该存档…` / `启动补推跳过：存在未完成的分片推送记录…`）。
+- **覆盖范围**：仅同机、同 `gameDir`、同 Windows 用户；不同实例/不同游戏目录不互通（单写者约定仍适用）；未受管/未扫到不拦截；state 文件不是安全边界（同用户可伪造；真正写入仍受 core 校验）。
+
+### 11.5 分片推送 journal、helper 总超时、续推/续取消（T14；实现语义）
+
+- **新配置**：`[helper].timeoutSeconds` 默认 **3600**（范围 60–86400）——helper **单次同步总超时**。**从 helper 实际开始同步（父进程退出后 / `--resume` 启动）起算，不含 `WAITING_FOR_GAME_EXIT` 阶段**；CLI `--timeout-seconds` 允许 5–86400（仅测试/E2E 仿真缩短）。到点 → 自动 `cancelRunning()` → autoPush 返回后写 journal **`TIMED_OUT`**、state 终态 **`FAILED`**（message 含超时）、托盘「后台推送超时，未完成批次已保留」→ helper 自行退出（**exit 1**）。成功/取消/失败/超时等终态后 helper 均自行退出。
+- **PushJournal**：`<save>/.git/savesync/push-journal.json`（`PushJournal.defaultFile(repo)`；小 JSON、原子写 temp+ATOMIC_MOVE/回退 REPLACE、**不存存档内容/token**，在 `.git` 内、不进工作区、不被提交）。字段：`version`、`repo`、`branch`、`runId`、`planId`、`createdAt`、`updatedAt`、`phase` ∈ {`ACTIVE`,`TIMED_OUT`,`INTERRUPTED`,`CANCEL_PENDING`,`CANCELLED`,`COMPLETED`,`FAILED`}、`plannedBatches`、`plannedBytes`、`totalBytes`、`pushedBatches`、`pushedBytes`、`pendingBatches`、`remainingBytes`（= max(0, plannedBytes − pushedBytes)）、`batches[]`（`{index, sha?, files, bytes, state∈{PENDING,COMMITTED,PUSHED,CANCELLED}, pushedAtMs?}`）、`lastError`（**没有 timeoutScale 字段**）。每批 commit 后写 `sha/COMMITTED`，push 成功后标 `PUSHED` 并累计；超时/取消/失败落盘；已 `PUSHED` 不重推；**未用 git ancestry 重建**——依赖 `origin/main..HEAD` 与每次 push 成功后同步的 `refs/remotes/origin/<branch>`（同 sha 重推亦 no-op）。`markCancelled(file[,reason])`/`markResuming(file)` 供模组在无活跃 helper 时确认取消/占位。
+  - `isUnfinished()` = phase ∈ {`ACTIVE`,`TIMED_OUT`,`INTERRUPTED`,`FAILED`,`CANCEL_PENDING`}；`isCancelPending()` = phase == `CANCEL_PENDING`。**终态 `COMPLETED`/`CANCELLED` 的 journal 保留在磁盘（不删除），门禁读取时忽略**；只有未完成/取消待确认的 plan 会挡门禁或弹界面；journal 随 `.git` 走。下次 fresh 同步会用新 `runId` 覆盖旧 journal；`--resume` 沿用旧 `runId`/`createdAt`；`markCancelled` 只标未 `PUSHED` 批为 `CANCELLED` 并清零 pending（不删文件）。
+- **helper 参数**：`--timeout-seconds N`（默认 3600，5–86400）、`--journal-file <abs>`（默认 `<repo>/.git/savesync/push-journal.json`）、`--resume`（布尔；**仍需 `--repo` 与 `--parent-pid`=当前游戏 pid**；不写 `WAITING`、不等父进程；启动即写 state 初始 phase **`PUSHING`** → journal `ACTIVE` → 立即 `autoPush`；先补推未推提交、再提交剩余工作区改动并推送；用于“继续推送并返回”）；未实现 `--resume-plan-id`/`--run-id`。tray/通知/退出码在 resume 与正常一致。
+- **取消 watcher 结果矩阵（helper 侧）**：同步中收到 cancel → **立即** journal `CANCEL_PENDING`、`cancelRunning()`，预算 = `cancelSeconds(remainingBytes)*1000` ms；预算内**成功** → journal `COMPLETED` + ack **`ALREADY_DONE`** + exit 0；预算内失败/被取消 → journal `CANCELLED` + ack **`CANCELLED`** + exit 0；**超预算未完成** → journal 保持 `CANCEL_PENDING`、ack **`CANCEL_FAILED`**、state 终态 **`FAILED`**、通知「取消超时，尚未确认完成；未完成批次已保留。」、helper 自行退出 **exit 1**（下次「继续取消并返回」）。**注意**：该强制超时路径未用真实“卡 >20s”的 Git 做端到端验证（`cancelRunning` 通常毫秒级）；`CANCEL_PENDING`/`markCancelled` 有单测，**取消超时后继续取消为设计+单测路径，E2E 待验证**。
+- **journal 精度限制**：journal 不记录每条未提交文件的精确字节/路径（只计划批计数与字节和、已 commit 批的 sha/files/bytes）；未提交剩余批按工作区当时状态重新规划，`remainingBytes` 为估算；`plannedBatches` 在 resume 时按“保留批 + 新规划批”累计，可能与首次计划数不同（批边界随工作区变化）。
+- **取消后的远端一致性（2026-12-30 E2E 发现 → core-h 已修复 → G 组回归 PASS → 候选 `C88F1EC6` 实机复测进行中）**：旧候选 `EC4F24BC` 实测：慢 `pre-receive` 期间取消后，`receive-pack`/hook 子进程继续运行，hook 结束后远端 `main` 仍更新（发布阻断 bug）。**修复（18:02/18:05 落盘）**：① 取消时递归杀死 **Git 进程树**并等整树退出；② 取消后做**只读远端对账**（`PushBatcher.reconcileCancelled`：`git ls-remote` + `rev-list <remote>..HEAD`）：远端已包含本地 HEAD/该批（post-receive 窗口/已推成功）→ 对账为已推送：`COMPLETED` + ack `ALREADY_DONE`、`DONE`/`NO_CHANGES`、exit 0，不得出现“已取消 + 仍待推”；确认进行中批次未写入 → `CANCELLED` + ack `CANCELLED`（**部分已推时 `pushedBatches/pendingBatches/remainingBytes` 按实际修正，不是 0**）；**对账不确定（`outcomeUnknown`，如 `ls-remote` 失败）→ ack `CANCEL_FAILED`、journal 保持 `CANCEL_PENDING`、state `FAILED`（“取消未确认：远端状态无法对账；未完成批次已保留”）、exit 1，不宣称已取消**。回归：G-03（慢 pre-receive 取消→等过 hook→远端/origin main 不变、无残留进程、本地提交保留、重试成功）、G-04（post-receive 对账为已推送→重试 noChanges 不重复 push）**均 PASS**（`run-g5-180549`，G-01..G-04 全 PASS）。**以修复后新候选 `C88F1EC6…` 的 E2E 实机复测与最终全量为准；修复前不得声称取消后远端一定不变，实机复测通过前也不写“实机已确认”。**
+- **`HelperTimeouts`（mod/helper 共用，纯逻辑）**：`resumePushSeconds(remainingBytes) = clamp(30 + ceil(bytes / 524288), 30, 3600)`（字节每 512 KiB 加 1 秒）；`cancelSeconds(pendingBytes) = clamp(20 + ceil(bytes / (16*1024*1024)), 20, 180)`（每 16 MiB 加 1 秒）。
+- **门禁顺序（最终，`OpenGateCoordinator.tryIntercept`）**：点击受管存档 →
+  1. 若 journal `phase == CANCEL_PENDING` → **「上次取消尚未完成」**界面（`PendingPushScreen(cancelPending=true)`；窗口标题 `SaveSync · 分片推送`）：按钮「继续取消并返回」——helper 活跃则发取消（新 requestId）并最多等 `cancelSeconds`；无 helper → 把 journal 标 `CANCELLED`；无论结果返回列表（不打开世界）；若再次超时保持 `CANCEL_PENDING` 回列表；Esc/等待中离开也保持待确认；journal 缺失/已终态视为完成返回；写失败 → 「无法继续取消」+「重试」「返回存档列表」。
+  2. 否则若存在**活跃写者 helper**（`HelperConflict.isActiveBlocker`：非终态、存活、且不是“本进程自己的 `WAITING`”）：外部遗留 `WAITING` 或任意 `GAME_EXITED`/`SYNC_BEGIN`/`PUSHING`（含本进程 resume helper）→ 原冲突界面（等待/取消后台推送；取消 ack 超时则 journal 保持 `CANCEL_PENDING`，回列表；下次点击优先显示「上次取消尚未完成」）。
+  3. 否则若 journal 未完成（`ACTIVE`/`TIMED_OUT`/`INTERRUPTED`/`FAILED`，helper 已死/无）→ **「分片推送未完成」**界面（`PendingPushScreen(cancelPending=false)`）：显示「已推 k/N 批，剩余 m 批约 X，预计继续推送约 T」；按钮仅「继续推送并返回」「取消推送」（+Esc 返回不改 journal）。
+     - **继续推送并返回**：`runtime.startResumeHelper(save)` → helper `--resume --timeout-seconds <resumePushSeconds> --journal-file <abs> ...`（detach、不等待），返回存档列表；**下次点击走活跃 helper 冲突界面**（resume helper `PUSHING`）；helper 完成后再次点击按终态（完成→正常门禁；再超时/失败→再次本界面）。启动前 journal 已终态/已有活跃 helper → 不改 journal、回列表再点；启动失败 → 「无法启动后台续推」+「重试」「返回存档列表」（journal 不变）。
+     - **取消推送**：无活跃 helper → journal 标 `CANCELLED`（未推批→`CANCELLED`，pending/remaining→0）并返回列表，不打开世界（下次正常门禁）；若检测到 helper 活跃 → 不改 journal，回列表重新点击走冲突界面；写失败 → 「无法取消未完成的分片推送」（journal 不变）。
+  4. 否则无未完成 journal → 正常同步门禁（`autoPull=false`/`enabled=false` 时在①②③之后直接放行）。
+- **边界**：已推批次不可 force 撤回；取消只中止当前/后续批次；本地提交保留；**下次正常门禁/autoPush/`--resume` 可能补推剩余本地提交与剩余工作区改动**（彻底不自动推可关 `autoPush`）；未提交剩余批次的 journal 精确字节可能简化（见测试报告/HELPER-NOTES）。最终 UI 文案/日志以落盘代码与 `HELPER-NOTES.md` 为准。

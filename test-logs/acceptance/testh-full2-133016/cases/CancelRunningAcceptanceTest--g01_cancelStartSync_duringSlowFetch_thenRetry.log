@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g01_cancelStartSync_duringSlowFetch_thenRetry
+# runId=testh-full2-133016
+# utc=2026-12-30T05:30:35.954973300Z
+# ----
+[05:30:18.401] === CancelRunningAcceptanceTest#g01_cancelStartSync_duringSlowFetch_thenRetry ===
+[05:30:18.408] runId=testh-full2-133016 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-full2-133016\cases
+[05:30:22.159] cancel result: cancelRunning=true workerAlive=false elapsedMs=1633 error=null
+[05:30:22.166] cancelled startSync: state=ERROR outcome=ERROR error=CANCELLED enter=false msg=fetch 失败（未修改本地 HEAD/工作区，可重试）: 等待 git 进程被中断: fetch --prune origin main
+[05:30:23.869] retry after cancel: state=BEHIND_CLEAN outcome=FAST_FORWARDED error=NONE enter=true local=71689b16f96d343de24d2e586fb34b1d216ecc2b remote=049c4d72987d9fb8fd47303185cf630b59d0b69b msg=已安全快进更新到 origin/main（工作区干净；远端大文件已按新 manifest 覆盖还原）
+[05:30:24.169] G-01 PASS: cancelRunning interrupted slow fetch in 1633ms (budget 15000ms); zero side effects; retry FAST_FORWARDED OK

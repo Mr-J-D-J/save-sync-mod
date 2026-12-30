@@ -2,7 +2,7 @@
 
 > 受众：使用者与维护者。本文说明 SaveSync 的凭据处理、公开存档仓的隐私边界、静态审计项与**残余风险**。实现细节以代码为准（`TokenProvider.java`、`GitClient.java`、`SecretRedactor.java`、`Log.java`、`RemotePolicy.java`、`SaveSyncConfig.java`）；部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，操作见 [USER-GUIDE.md](USER-GUIDE.md)。
 >
-> 最后更新：2026-12-29 20:05 +08:00。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
+> 最后更新：2026-12-30 18:20 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
 
 ## 目录
 
@@ -29,6 +29,7 @@
 - **开发 token** `E:\save-sync-mod-secrets\github-token.txt`（93 B）只供开发/验收脚本静默读取；**不是模组默认路径**；绝不能进入 Git、日志、文档、截图或分发的包。
 - **默认安全策略**：不确定就确认（CASE 2/4 默认 `NEEDS_CONFIRM`、零改动）；`overwrite_local`/`force_merge` 是显式危险配置；`--overwrite`/`--force` 视为用户明确授权；不自动 `git init`、不改 remote、不 force push、不删本地存档、不清理 stash。
 - **公开仓的 token 一旦泄露，影响面仅限 Structure-1（若按最小权限配置）**；但公开仓的存档内容泄露无法撤回——已被 clone/fork/缓存的内容删不掉。
+- **2026-12-30 追加功能**：helper 是同一模组 JAR 的独立 JVM，**token 不进 argv/日志/通知**（只传环境变量名/token 文件路径）；helper 状态与取消 IPC 只是 `<gameDir>/config/savesync/helpers/` 下的**本机普通文件，不开放网络端口、不含 token**；托盘通知可能显示存档名/提交数（可关闭 helper/通知）；取消只中止当前/后续批次，**已推批次不可 force 撤回**，本地提交保留。详见 T15–T19 与“helper 进程、状态文件与托盘通知”小节。
 
 ---
 
@@ -184,13 +185,13 @@
 
 | # | 威胁 | 缓解（已实现/已验证） | 残余风险 |
 | --- | --- | --- | --- |
-| T1 | token 被写进仓库/日志/聊天/截图/配置 | 无 TOML 键；不进 argv/`.git/config`/JAR；`Resolved.toString` 掩码；脱敏器；`describeSource` 无值；TokenProviderTest 8 项（含 `resolvedToStringAndDescribeSourceNeverContainToken`）；全仓扫描无 token 模式；`.gitignore` 拦截 | 用户手动粘贴/截图；崩溃转储/heap dump、调试器/恶意软件读取内存；同机其他进程读取环境变量；第三方日志/崩溃报告工具 |
+| T1 | token 被写进仓库/日志/聊天/截图/配置 | 无 TOML 键；不进 argv/`.git/config`/JAR；`Resolved.toString` 掩码；脱敏器；`describeSource` 无值；TokenProviderTest 7 项（含 `resolvedToStringAndDescribeSourceNeverContainToken`）；全仓扫描无 token 模式；`.gitignore` 拦截；helper 亦不把 token 放 argv/日志（见 T15） | 用户手动粘贴/截图；崩溃转储/heap dump、调试器/恶意软件读取内存；同机其他进程读取环境变量；第三方日志/崩溃报告工具 |
 | T2 | token 文件被本地其他用户/恶意软件读取 | 支持放在 `config/savesync-token.txt`（在存档/扫描根外）；建议 ACL；文档强调不入库、不共享 | 文件是明文；同用户进程/管理员/恶意软件可读；未实现 DPAPI/系统凭据库加密；备份/网盘可能复制它 |
 | T3 | token 文件误放进 `saves/` 随存档被提交/同步 | `TokenProvider` 拒绝读取位于存档/扫描根内的 token 文件；`protectedRoots` 测试 `tokenFileInsideProtectedRootIsRefused` | 若用户把 token 文件放在**未被扫描**的目录但仍被 Git 跟踪/手动提交，模组不会阻止（它只保护读取）；重解析点/符号链接未专门验证 |
 | T4 | token 泄露后被用于超出存档仓的范围 | fine-grained 仅授权 `Structure-1`；开发 token 对模组仓已失效；模组仓走 SSH；文档建议不要授权源码仓 | 开发 token 对 Structure-1 有 `admin=true`（可管理该仓）；若泄露可被用于改写/删除公开存档仓；需立即撤销/轮换 |
 | T5 | 把存档误推送到模组源码仓（known-public） | `RemotePolicy`：known-public 仅 `save-sync-mod`；`allowPublicRemoteSync=false` 时即使进白名单也 `PUSH_BLOCKED_PUBLIC_REPO`；allowlist 要求 fetch+push 都命中；`pushBlockedRemotes` 永远优先 | 用户显式把开关打开并把源码仓加入 allowlist 时会放行（有意为之，文档警告）；未被白名单/禁写覆盖的其他公开仓不拦（“公开”本身不是禁写条件） |
 | T6 | 误覆盖/丢弃本地未提交存档改动 | 默认 `confirm`：CASE 2/4 → `NEEDS_CONFIRM` 零改动；`OVERWRITE_LOCAL` 需界面二次确认或显式 `--overwrite`/`--force`；`FORCE_MERGE` 冲突保留 stash 不丢；`DIVERGED` 拒绝自动处理；世界内禁写；`session.lock` 占用拒绝 | 用户显式选择覆盖/危险配置（`overwrite_local`、`force_merge`）时的丢失是设计行为；无自动备份/回收站；`OVERWRITE_LOCAL` 不可撤销；`git clean -fd` 会删未跟踪但非 ignored 的文件 |
-| T7 | 世界打开期间写存档导致损坏/冲突 | 门禁在打开前完成拉取；`worldActive` + `session.lock` 双重守卫；世界内命令拒绝当前存档写；只读命令 `GIT_OPTIONAL_LOCKS=0` 不刷新 index | 其它进程/手动 `git` 命令不受模组控制；强制退出/崩溃不触发 autoPush；外部工具可能同时写 |
+| T7 | 世界打开期间写存档导致损坏/冲突 | 门禁在打开前完成拉取；`worldActive` + `session.lock` 双重守卫；世界内命令拒绝当前存档写；只读命令 `GIT_OPTIONAL_LOCKS=0` 不刷新 index；helper 只在游戏进程退出后才动作；进入前还会做 helper 冲突检查（T19）；退出世界时 helper 存活则跳过进程内推送，避免两个写者重叠 | 其它进程/手动 `git` 命令不受模组控制；外部工具可能同时写；helper 关闭/已死时退回标题的进程内兜底仍在（同一存档同一时刻只应有一个写者）；极端崩溃/断电可能留下 Git 临时状态或未落盘改动 |
 | T8 | 远端被他人推进/分叉导致覆盖 | 不 force push；`NON_FAST_FORWARD` 报错；`DIVERGED` 拒绝；`AHEAD` 只补推不 reset | 单写者靠群聊约定，无分布式锁；用户可能手工 `push --force`；公开仓任何人可 fork（不影响上游） |
 | T9 | 公开仓泄露存档隐私/密钥 | 公开是所有者明确决定；文档反复告知；排除 `voxy/`、日志、锁、备份；导入只含候选存档文件 | **公开即公开**：玩家数据/聊天/坐标可见；`serverconfig/` 可能含 RCON/Web 密码、邮箱等（**未做内容审计**）；Git 历史旧 blob、fork、缓存、搜索引擎无法撤回；不能仅删文件补救 |
 | T10 | 刷爆 GitHub 限制/仓库不可用 | 40 MiB 分片（≤20 MiB/块）、512 MiB/1500 文件分批、排除 voxy、`fetch`/`push` 超时；seeder 空间守卫 | 仓库已约 2.09 GiB（超过 1 GB 建议）；历史持续增长；仍可能触发单文件 100 MiB（未分片的 >100 MiB 文件）、单次 push 2 GB（调大批次）或仓库体积上限；GitHub 可能限速/提醒 |
@@ -198,12 +199,38 @@
 | T12 | 供应链/构建篡改 | 源码与构建在版本库内可审计；`docs/logs/build-release.log` 记录 SHA-256；CI 工作流 | JAR 从非官方来源下载/被替换；构建机被入侵；依赖/插件（NeoForge 等）漏洞；本仓库未做依赖漏洞扫描（未验证） |
 | T13 | 恶意/错误仓库内容被拉取 | 只操作 allowlist 内的仓库；不自动 `git init`/改 remote；不执行存档内脚本（SaveSync 自身） | 白名单仓库被协作者/攻击者写入恶意存档数据（数据包/命令方块/配置）由游戏加载；请只白名单信任的人；`DIVERGED`/分叉内容不会自动合并，但 `FAST_FORWARD` 会拉取远端新提交 |
 | T14 | 日志/证据泄露元数据 | 日志只写路径/哈希/大小/远端 URL（脱敏）；不写 token；`test-logs/` 由脚本脱敏 | 路径含用户名/中文存档名、远端 URL、玩家名可能出现；分享日志前自查；公开仓/issue 勿贴原始日志；崩溃报告可能含环境信息 |
+| T15 | **helper 独立进程**的 token 泄露（argv/环境/日志/命令行可见） | helper 是同一模组 JAR 的独立 JVM（纯 JDK+core，无 MC）；**token 值绝不进 argv**——只传 `--token-env` 名称与 `--token-file` 绝对路径；helper 读环境变量/token 文件，只在构造 Git 子进程 env 时注入；helper 日志经 `Log.sanitize` + 注册 secret 脱敏；同步/托盘失败不影响退出码 | helper 与游戏进程同一用户：若 token 来自环境变量，同用户/管理员进程可读（与游戏进程相同）；helper 命令行在进程列表可见（仓库路径、token 文件路径、allowlist、日志路径——不含 token 值）；token 文件本身仍是明文（见 T2） |
+| T16 | **本机 IPC 文件被伪造/篡改**（`config/savesync/helpers/*.json`） | IPC 仅本机文件（**不开放网络端口**）；`state.json`/`control.json`/`ack.json` 只含 pid/phase/时间/仓库路径/摘要/requestId 等，**不含 token**；临时文件+原子移动；helper 以 `ProcessHandle` 启动时间防 PID 复用；ack 超时仍禁止进入（fail-closed） | 同一 Windows 用户可读写/伪造这些文件（不是安全边界）：恶意同用户进程可伪造 state 导致误报“冲突”拒绝服务，或伪造 ack 让门禁放行（此时旧 helper 可能仍在推送→并发写风险）；模组假设本机同用户可信；不防御提权/同用户恶意软件 |
+| T17 | **托盘通知泄露存档信息** | 托盘只显示阶段/存档名/提交数/错误摘要，不含 token 与完整路径；`traySupported=false` 或 `--tray false` 时只写日志；`[helper].enabled=false` 可完全关闭 helper 与通知 | 桌面气泡/Windows 通知中心可能保存并显示存档名、同步结果；锁屏/共享屏幕时可能被他人看到；可关闭 helper 或 `--tray false` 规避 |
+| T18 | **取消/超时**导致半完成状态或数据丢失 | 门禁 20 秒超时/取消只中止当前 Git 操作与等待；**已应用更新保留不回滚**；已成功推送的批次**不可 force 撤回**；本地提交保留、下次续推；取消/超时不打开世界、`worldActive` 不残留、迟到结果被忽略；重试新周期；CONFIRM 阶段不计时。**2026-12-30 取消语义修复**：取消时递归杀 **Git 进程树**并等待整树退出 + **只读对账远端**——`CANCELLED` 仅在确认进行中批次**未写入远端**时给出；远端已包含该批 → 对账为已推送（`COMPLETED`/`ALREADY_DONE`/exit 0，不出现“已取消+仍待推”）；**对账不确定 `outcomeUnknown` → ack `CANCEL_FAILED`、journal `CANCEL_PENDING`、不宣称已取消**；部分已推的计数按实际修正 | 取消后可能短暂 BUSY（上一操作收尾）；已部分应用的更新不会回滚（设计）；已推批次无法撤回（公开仓已 clone 的内容无法收回）；不保证强杀/断电时 Git 内部临时状态无需人工检查（极端情况按仓库恢复流程）。**2026-12-30 E2E 曾发现旧候选 `EC4F24BC` 慢 pre-receive 取消后 hook 子进程继续、远端 main 仍更新——已修复（杀进程树+对账）；回归 G-03/G-04 PASS（`run-g5-180549`）；候选 `C88F1EC6` 实机复测进行中，最终以 E2E 新结果为准** |
+| T19 | **旧 helper 后台推送与重开游戏并发读写** | 打开受管存档前**先**查 helper state（在 20s 门禁/`autoPull` 判断之前）：state 可解析、非终态、**非自有 helper**（`gamePid != 当前进程`）、helperPid 存活（含启动时间防 PID 复用）→ 不 startSync/不 openWorld，显示冲突界面：等待（回列表，helper 继续）或取消后台推送（写 control→helper watcher→`cancelRunning`→ack）；ack **4 秒**超时/失败仍禁入（可重试取消）；helper 到终态/退出后才放行；已推批次/本地提交保留；启动补推也会跳过外部活跃 helper。自有 helper（`gamePid=当前进程`）不挡自己 | 仅覆盖**同一台机器、同一 gameDir、同一用户**的 helper；不同实例/不同游戏目录不互通（单写者约定仍适用）；心跳 >10 秒仅警告、仍保守禁入（helper 卡住时可能一直挡住，需等其退出/被杀后 PID 不存活才放行）；未受管/未被扫描到的存档不拦截也不检查；IPC 可被同用户伪造（见 T16）；无跨进程文件锁，手工多 helper 等异常情形可能重复通知或一方失败，不丢数据、不强推 |
+
+### helper 进程、状态文件与托盘通知（2026-12-30 追加）
+
+- **进程**：`dev.savesync.helper.PushHelperMain` 是同一模组 JAR 内的独立 JVM（纯 JDK + core），由游戏进程在**进入受管世界成功后**用当前 JVM 的 `javaw.exe`/`java.exe` 启动；`stdout/stderr` 丢弃、`stdin` 关闭、不 `waitFor`（detach）；不占游戏线程。游戏退出（含强退/崩溃）后 helper 仍运行到收尾。
+- **token**：只通过 `--token-env`（环境变量名，默认 `SAVESYNC_GITHUB_TOKEN`）或 `--token-file`（路径）传入；**token 值不进入 argv、日志、通知、state/control/ack 文件或仓库 `.git/config`**；只在 Git 子进程环境注入。`--token-env` 非空优先，否则 token 文件首条非空非 `#` 行（UTF-8 BOM 兼容；≥8 KiB 可拒绝；缺失/空→无 token，本地 bare 仍可用，HTTPS 才 `AUTH_MISSING`）。
+- **日志**：`<gameDir>/logs/savesync-helper.log`（追加 UTF-8；核心日志同文件）。含阶段 `STAGE=WAIT/GAME_EXITED/SYNC_BEGIN/SYNC_DONE/DONE`、时间、仓库路径/名称、提交数、错误摘要、`traySupported=true|false`。**不含 token**；分享前仍请自查路径/存档名/远端 URL。
+- **分片推送 journal（T14）**：`<save>/.git/savesync/push-journal.json`（小 JSON、原子写；在 `.git` 内，**不进工作区、不被提交、不含存档内容/token**；只含 `phase`、批次 commit SHA/状态/文件数/字节数、错误摘要、时间等）。**终态 `COMPLETED`/`CANCELLED` 保留在磁盘**、门禁忽略；未完成/`CANCEL_PENDING` 会触发「分片推送未完成」/「上次取消尚未完成」界面。与 `.git` 同生命周期：删 `.git`/换机/只拷工作区不会带走。同用户可读写（非安全边界）；不要手工编辑（可能导致门禁误判；删掉 `.git/savesync/` 会丢失未完成记录，但已推提交仍在远端、本地提交仍在）。
+- **helper 资源占用**：轻量 JVM `-Xms16m -Xmx64m -XX:MaxMetaspaceSize=64m -XX:CompressedClassSpaceSize=32m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8`；`test-logs/mod-h-helper-memory*.log` / `test-logs/helper/*/memory-samples.txt` 实测工作集峰值约 44–94 MB（core-h harness：WAITING ~44、PUSHING ~50、托盘 ~93 MB）或 87.6–97.4 MB（mod-h slim/候选 jar 实测，含 tray；默认 JVM 对照 98–112 MB WS、Private 650+ MB）；不是常驻服务，终态并 dwell 6s 后退出。
+- **IPC 文件**（`<gameDir>/config/savesync/helpers/`，本机文件，**无网络端口**）：
+  - `<key>.state.json`：`helperPid`、`gamePid`、`repoPath`、`repoName`、`phase`（`WAITING_FOR_GAME_EXIT`/`GAME_EXITED`/`SYNC_BEGIN`/`PUSHING`/`DONE`/`NO_CHANGES`/`CANCELLED`/`FAILED`）、`message`、`updatedAtMs`、`startedAtMs`、`final`、`cancelRequested`，可选 `batch`/`commits`/`pending`/`errorCode` 摘要；约每 2 秒心跳续写。
+  - `<key>.control.json`（mod 写）：`{requestId, action:"cancel", requestedAtMs}`。
+  - `<key>.ack.json`（helper 写）：`{requestId, status:"CANCELLED"|"ALREADY_DONE"|"NOT_RUNNING"|"CANCEL_FAILED", message, updatedAtMs}`。
+  - `<key>` = 仓库绝对路径（规范化后）的 SHA-256 前 16 位十六进制。全部用临时文件 + 原子移动写入；**不含 token/敏感凭据**（可能含仓库路径/存档名/提交数/错误码）。
+  - **这些文件不是安全边界**：同一用户/同机进程可读写；模组只把它们用于“是否允许进入/是否发取消”的协调，真正的写入仍受 core 的 allowlist/禁写/`worldActive`/`session.lock` 校验。不要与不可信程序共享同一 Windows 账户；不要手工伪造 state/ack（可能导致误挡或绕过冲突保护）。
+- **托盘**：`java.awt.SystemTray` + 自绘图标 + `TrayIcon.displayMessage`，右下角气泡；阶段：启动等待、游戏已退出正在推送、成功（已推送 N 个提交 / 无需推送）、失败本地保留、后台同步已取消等。AWT/托盘不可用、headless、服务端 → 只写日志 `traySupported=false`，失败不影响同步与退出码；`--tray false` 或 `[helper].enabled=false` 可关闭通知/helper。气泡与 Windows 通知中心可能保留存档名/提交数/错误摘要——见 T17。
+- **取消边界（安全语义）**：取消只中止**当前与后续批次**；**已成功推送的批次不可 force 撤回**（不重写远端已推历史，公开仓已 clone/fork 的内容也无法收回）；已创建的本地提交保留，下次 `autoPush`/`AHEAD`/`retry` 续推；已应用的拉取更新不回滚。若 `autoPush` 在取消到达前已完成，回执为 `ALREADY_DONE`（视为已完成）。
+- **正常退出流程（2026-12-30 最终口径）**：helper 启用且**仍存活**时，`ServerStoppedEvent`（退回标题）**跳过进程内 autoPush**，等游戏进程退出后由 helper 推送；只有 helper 未启动或已异常退出（终态）时，进程内 `ServerStoppedEvent` autoPush 才兜底。shutdown hook 仍有界等待（最多 20 秒 +1.5 秒），helper 存活时通常没有进程内推送任务。
+- **无跨进程锁**：mod 按存档绝对路径在本局会话内去重（同存档只起一个 helper；helper 存活时跳过重复启动）；helper 内部只有 core 的进程内每存档锁；**没有跨进程文件锁**。正常流程只有一个写者（helper）；手工再启动第二个 helper、或某存档 helper 已死但旧任务仍收尾同时新 helper 启动时，可能重复通知或后到者 `NON_FAST_FORWARD`/`PUSH_FAILED`（exit 1，本地提交保留），不丢数据、不强推；冲突保护（T19）只覆盖同 gameDir 的 helper 状态，不替代单写者约定。
+- **`autoPull=false` / `autoPush=false` / `enabled=false`**：`autoPull=false` 不经过原同步门禁→不启动 helper；但**冲突检查仍在 `autoPull` 判断之前执行**（若扫描到该受管存档且有外部活跃 helper，仍会先弹冲突界面）；`autoPush=false` 不启动 helper 且不做退出自动推送；`enabled=false` 无自动流程/无 helper（冲突检查同样先做）。helper 未启动时退回标题走进程内 autoPush 兜底（`enabled && autoPush` 且非离线跳过）；强杀/崩溃且无 helper 时只能下次启动或手动 push/retry。
+- **helper 取消 watcher**：独立 daemon 线程约每 300 ms 轮询 `<key>.control.json`；`WAITING_FOR_GAME_EXIT` 时取消 → 直接终态 `CANCELLED` + ack `CANCELLED`、不执行 autoPush；已进入 `GAME_EXITED`/`SYNC_BEGIN`/`PUSHING` → 记 `cancelRequested=true` 并循环调用 core `cancelRunning()`，`autoPush` 返回后按结果写 `DONE/NO_CHANGES` + ack `ALREADY_DONE`（若已成功）或 `CANCELLED` + ack `CANCELLED`；取消未确认且以其它错误失败 → `FAILED` + ack `CANCEL_FAILED`。终态收到取消 → ack `ALREADY_DONE`；非 cancel action → ack `NOT_RUNNING`。
+- **心跳/超时**：helper 每约 2 秒更新 `state.json`；`HEARTBEAT_STALE_MS=10s` 仅用于警告（仍禁入）；`ACK_TIMEOUT_MS=4s`（门禁侧轮询 ack，约 150 ms 一次，非阻塞）；`CONTROL_POLL_INTERVAL_MS=300ms`。
 
 ---
 
 ## 静态审计项与结果
 
-> 审计时间：2026-12-29 19:40–20:00 +08:00；对象为当前工作树（含未提交文件）与 `test-logs/`。**最终发布前应由 lead/发布者按其清单复核**；本节记录**当次**结果，不替代最终审计。
+> 审计时间：2026-12-29 19:40–20:00（旧包 FE21ACD6 全量审计）＋ 2026-12-30 13:30–14:00（T10–T14 新代码/helper 日志抽查）。对象为当前工作树（含未提交文件）与 `test-logs/`。**T14 冻结后的最终新 JAR 与最终全量测试需由 builder-h/lead 按其清单复核并记录 SHA**；本节记录**当次**结果，不替代最终审计。**未定稿前不声称新 JAR 已审计**。
 
 ### A. 工作树与日志的密钥模式扫描
 
@@ -216,6 +243,8 @@
 | 已跟踪基线（`git grep HEAD`）含 token 模式 | `git grep -I -n -E <模式> HEAD` | **0 命中** |
 | `.git/config`、remote URL 含 token | seeder `Verify-SaveRepo`：`local.origin-url-token-free`、`local.origin-exact`、`secret.not-in-remote-url-config-or-logs` | **PASS**（`origin` 仅 `https://github.com/Mr-J-D-J/Structure-1.git`；token/base64 未出现在 remote URL、`.git/config`、`test-logs/seed/**`） |
 | token 文件存在性/大小（不读内容） | `Test-Path` / `Length` | 存在，**93 字节**（仅长度；未读取/未打印内容） |
+| **helper 合成 canary 夹具（非真实 token）** | `test-logs/helper/**/token/token.txt`（以及 env canary）是 core-h harness 生成的**合成 canary 字符串**，不是真实 token；`tray_and_token_canary` 断言 canary 不出现在 helper 日志/state/ack（`test-logs/helper/run-20261230-134157/`）；builder-h 提交时将 `test-logs/**/token/`、`classes/`、backup jar 排除，不入 Git | 合成夹具不是泄露；**真实 token 仍只在 `E:\save-sync-mod-secrets` 与游戏目录 token 文件中**，不在 `test-logs/` |
+| **helper 日志/state/ack 的 token 检查（设计+harness）** | helper 只接收 `--token-env` 名称 / `--token-file` 路径；`tray_and_token_canary` PASS（envToken+fileToken(BOM) 可用；canary 不在 log/state/ack）；`HelperIpcTest.stateAndAckMessages_sanitizeTokensAndSecrets`（T14 修复中，以最终测试结果为准） | 待最终新 JAR/全量测试确认；见 TEST-REPORT |
 
 > 说明：模式扫描不能证明“绝对没有 token”——自定义格式 token、被变形/截断的 base64、记忆中的值等未必命中；本机开发 token 的值从未在本次审计中读取或输出。
 
@@ -243,8 +272,12 @@
 
 | 项 | 结果 | 证据 |
 | --- | --- | --- |
-| 全量测试 | `run-full-195008.log`：**75/75 PASS**（acceptance 28 + core 17 + mod 28 + smoke 2；0 fail/skip；`BUILD SUCCESSFUL`）；含 TokenProvider/安全/状态机/分片/排除/扫描白名单 | `test-logs/run-full-195008.log`、`test-logs/run-b3-193757.log` |
-| 运行时 harness（模组集成层，无 Minecraft 客户端） | **33/33 断言 PASS**（autoPull 开关、跟踪/未跟踪退出 autoPush、离线跳过不推送、非受管忽略、autoPush=false、enabled=false） | `test-logs/mod-h-runtime-harness.log` |
+| 全量测试（旧包 FE21ACD6，2026-12-29） | `run-full-195008.log`：**75/75 PASS**（acceptance 28 + core 17 + mod 28 + smoke 2；0 fail/skip；`BUILD SUCCESSFUL`）；含 TokenProvider/安全/状态机/分片/排除/扫描白名单 | `test-logs/run-full-195008.log`、`test-logs/run-b3-193757.log` |
+| 全量测试（T10–T14 新功能，2026-12-30） | **最终全量运行中/以最新 TEST-REPORT 为准，不预先写全绿**：`run-full3-135215.log` = 155 tests / 154 pass / 1 fail（仅 G-02 oracle，已改确定性 marker 后 PASS）；**G 组 G-01..G-04 全 PASS**（`run-g5-180549`：含 G-03 慢 pre-receive 取消后远端不变、G-04 post-receive 对账）；helper harness 8/8（`run-20261230-180710`）、mod 单测 63/63；**取消语义修复后的最终全量 `test-logs/acceptance/20261230-100846/`（18:08 起）正在运行** | `test-logs/run-g5-180549.log`、`test-logs/acceptance/20261230-100846/`、`test-logs/helper/run-20261230-180710/`、最新 TEST-REPORT |
+| 运行时 harness（模组集成层，无 Minecraft 客户端） | 旧 **33/33 PASS**（`mod-h-runtime-harness.log`）；T13 新增 **47/47 PASS**（`mod-h-t13-harness.log`：真实 helper 启动→WAITING→退出世界跳过进程内→control 取消→ack CANCELLED→helper 退出→兜底进程内 push；外部/自有/PID 复用状态判定） | `test-logs/mod-h-runtime-harness.log`、`test-logs/mod-h-t13-harness.log` |
+| helper 独立 harness（core-h，CLI/托盘/超时/journal） | `run-20261230-134157` **8/8 PASS**：父进程退出后推送、WAITING/PUSHING 取消、ALREADY_DONE、失败重试、**timeout_and_resume（TIMED_OUT→resume→COMPLETED）**、tray+合成 canary（canary 不在 log/state/ack）、usage/--help；`traySupported=true` 是 helper 自报可用的日志值（**不等于 Windows 气泡已有人眼确认**） | `test-logs/helper/run-20261230-134157/summary.txt` |
+| E2E（旧最终 jar FE21ACD6，2026-12-30 解锁复测） | A PASS、B PASS×2、C PASS、D 基本 PASS（Config 翻译小瑕疵，新 jar 已补 `.translation`，待复测）；本地 bare、无 token | `E2E-REPORT.md §12`、`test-logs/e2e/final/` |
+| E2E（T10–T14 新 jar；[E2E-REPORT §14](E2E-REPORT.md) 14:06 版 + 18:08 起 `e2e-fix-*` 复测） | **旧候选已实测 PASS**：fresh-install 默认配置、默认扫描、Config 翻译、门禁 20s 倒计时/取消/超时、helper 独占推送（`trayShown=true` 仅日志）、冲突 UI/取消回执/再进入；**旧候选 `EC4F24BC` 曾 FAIL（发布阻断）**：取消回执 CANCELLED 后实际 `git push` 未终止，hook 结束后远端/本地 origin/main 仍更新 → **已修复**（杀进程树+只读对账+`outcomeUnknown`；G-03/G-04 PASS）；**候选 `C88F1EC6…` 正由 e2e-h 复测取消/COMPLETED/继续取消/TIMED_OUT**；T14 journal/续推/续取消、托盘气泡视觉仍待实机复测/未验证 | `test-logs/e2e/runs/e2e-new-*`、`e2e-fix-*`、`test-logs/e2e/final/NEW-*`、E2E-REPORT §14 |
 | E2E（本地 bare，无 token） | 未读取/未使用真实 token；离线占位账号 | `test-logs/e2e/`、`scripts/e2e/Launch-TestInstance.ps1` |
 | 真实 HTTPS + token 写入 `Structure-1`（脚本侧） | seeder 6 批真实 push 成功；probe 分支推送/删除；verify 确认 token 不泄漏 | `test-logs/seed/{import.log,probe.log,verify.*}`、`SAVE-REPO-IMPORT.md` |
 | 模组运行时真实 HTTPS + token | **未验证**（E2E 用本地 bare） | — |

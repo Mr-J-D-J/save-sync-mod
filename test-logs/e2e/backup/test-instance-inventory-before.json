@@ -1,5 +1,5 @@
 {
-    "recordedAt":  "2026-12-29T19:18:47.5591675+08:00",
+    "recordedAt":  "2026-12-30T18:08:30.3251060+08:00",
     "instance":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268-test",
     "mods":  [
                  {
@@ -213,6 +213,11 @@
                      "sha256":  "ab8727c58c190263d93c7b2b1f0e2fb0a541a1905ad3b3e999a5c254ee2b7716"
                  },
                  {
+                     "name":  "savesync-0.1.0.jar",
+                     "size":  383292,
+                     "sha256":  "ec4f24bc74d8135579dd8b43f9fc1f0f25df6977ee72852d3998389ffe6e319d"
+                 },
+                 {
                      "name":  "sgvulkanite-0.1.0+mc1.21.1-neoforge(2)-obfuscated.jar.disabled",
                      "size":  18828165,
                      "sha256":  "e36422de9e2803e30cfd6fb808d73dfaef13a694eaf181970ace395d1f751387"
@@ -256,8 +261,8 @@
                   },
                   {
                       "name":  "OtherRemoteWorld",
-                      "files":  83,
-                      "bytes":  28376032
+                      "files":  171,
+                      "bytes":  56773527
                   },
                   {
                       "name":  "PlainWorld",
@@ -266,8 +271,8 @@
                   },
                   {
                       "name":  "SyncE2E",
-                      "files":  171,
-                      "bytes":  56773449
+                      "files":  262,
+                      "bytes":  101757458
                   },
                   {
                       "name":  "测试",
@@ -275,5 +280,5 @@
                       "bytes":  606601157
                   }
               ],
-    "configSavesyncExists":  false
+    "configSavesyncExists":  true
 }

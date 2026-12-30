@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed
+# runId=testh-g2-140640
+# utc=2026-12-30T06:07:26.267268500Z
+# ----
+[06:07:20.587] === CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed ===
+[06:07:20.587] runId=testh-g2-140640 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-g2-140640\cases
+[06:07:25.626] cancelRunning after remote updated returned true (true=push still in post-receive window)
+[06:07:26.075] post-update cancel: cancelReturned=true success=false error=CANCELLED commits=1 batchesPushed=0 pendingRemaining=1 local=b7516dd438f50eebf9fc95c943705526864e2ebe remote=b7516dd438f50eebf9fc95c943705526864e2ebe

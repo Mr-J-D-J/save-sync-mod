@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "repo": "D:/PCL_2.14.0.0/.minecraft/versions/1.21.1-NeoForge_21.1.268-test/saves/SyncE2E",
+  "branch": "main",
+  "runId": "56299f4b-3fa5-47ba-9e85-d0ac3aed3b1c",
+  "planId": "56299f4b-3fa5-47ba-9e85-d0ac3aed3b1c",
+  "createdAt": 1798610661588,
+  "updatedAt": 1798610671461,
+  "phase": "COMPLETED",
+  "plannedBatches": 1,
+  "plannedBytes": 14973518,
+  "totalBytes": 14973518,
+  "pushedBatches": 1,
+  "pushedBytes": 14973518,
+  "pendingBatches": 0,
+  "remainingBytes": 0,
+  "batches": [
+    {
+      "index": 1,
+      "sha": "ca4cbe5edf978c4a855d49a348a1f193bfafd8bd",
+      "files": 14,
+      "bytes": 14973518,
+      "state": "PUSHED",
+      "pushedAtMs": 1798610665172
+    }
+  ],
+  "lastError": null
+}

@@ -1,0 +1,17 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#l01_cancelWritesJournal_thenResumeCompletes_and_cancelPendingContinuation
+# runId=testh-t14c-134956
+# utc=2026-12-30T05:50:46.299408100Z
+# ----
+[05:50:24.067] === PushJournalResumeAcceptanceTest#l01_cancelWritesJournal_thenResumeCompletes_and_cancelPendingContinuation ===
+[05:50:24.067] runId=testh-t14c-134956 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t14c-134956\cases
+[05:50:30.476] wrote control cancel requestId=9ccb93df-3b10-458c-ac51-cb131a4f0588
+[05:50:31.187] CANCELLED journal: phase=CANCELLED planned=5 pushed=1 pending=4 remaining=79 batches=[1:PUSHED:9bde8082, 2:COMMITTED:aa41f0d4]
+[05:50:31.192] CANCELLED state: phase=CANCELLED final=true cancelRequested=true errorCode=CANCELLED commits=2 batchesPushed=1 pendingRemaining=1 localHead=aa41f0d40168460bb0dff73bbe5570f2f2652556 remoteHead=9bde808277fab5aa9ec7bc0bd786731d7562f7f2
+[05:50:35.133] COMPLETED-after-cancel journal: phase=COMPLETED planned=3 pushed=3 pending=0 batches=[1:PUSHED:9bde8082, 2:PUSHED:aa41f0d4, 3:PUSHED:ff60d6e8]
+[05:50:35.257] all pushes after resume=[b6b0b604->9bde8082, 9bde8082->aa41f0d4, aa41f0d4->ff60d6e8] journal.pushedBatches=3
+[05:50:35.257] 取消→续推所有 push（连续 ff） push[1]: b6b0b604 -> 9bde8082 refs/heads/main
+[05:50:35.257] 取消→续推所有 push（连续 ff） push[2]: 9bde8082 -> aa41f0d4 refs/heads/main
+[05:50:35.257] 取消→续推所有 push（连续 ff） push[3]: aa41f0d4 -> ff60d6e8 refs/heads/main
+[05:50:35.790] L-01 CLI PASS: cancel wrote journal CANCELLED (first batch PUSHED kept, interrupted batch COMMITTED with sha, pending count retained); resume completed 3 batches with first batch pushed exactly once
+[05:50:35.799] L-01 PASS: CANCEL_PENDING continuation semantics verified (helper dead -> markCancelled -> CANCELLED; old ack/CANCEL_FAILED never unlock)

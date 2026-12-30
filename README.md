@@ -7,7 +7,12 @@
 A small group of friends can take turns on the same world: before you open a managed world,
 SaveSync fetches the latest save from the shared GitHub repository and fast-forwards your local
 copy; after you leave the world (integrated server stopped, world saved, `session.lock`
-released) it commits and pushes your changes. The mod source repository is public; world saves
+released) it commits and pushes your changes. On entering a managed world the mod also starts a
+small standalone **helper JVM**; in the normal flow the commit/push is done by that helper once
+the game process exits (after you close the game) and a system-tray notification reports the
+result. Returning to the title screen alone does not push while a live helper owns the save; the
+in-process fallback covers only the cases where the helper was never started, has died, or is
+already terminal. The mod source repository is public; world saves
 live in a **separate save repository** — by default the public
 [`Mr-J-D-J/Structure-1`](https://github.com/Mr-J-D-J/Structure-1) repository — and are only
 touched when its remote is on the allowlist. **The save repository is public by the owner's
@@ -27,16 +32,17 @@ explicit choice: the world contents are visible to anyone who can access that re
 | [docs/SECURITY.md](docs/SECURITY.md) | Threat model: public save repository, allowlist, token handling, redaction |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/CONTRACT.md](docs/CONTRACT.md) · [docs/EVENT-TIMING.md](docs/EVENT-TIMING.md) | Design, interfaces and the exact world-open/exit timing rules |
 | [docs/TEST-PLAN.md](docs/TEST-PLAN.md) · [docs/TEST-REPORT.md](docs/TEST-REPORT.md) · [docs/E2E-REPORT.md](docs/E2E-REPORT.md) | Acceptance matrix, test results and the in-game E2E report |
-| [docs/MOD-NOTES.md](docs/MOD-NOTES.md) · [docs/CORE-NOTES.md](docs/CORE-NOTES.md) | Implementation notes for the NeoForge integration and the pure-Java core |
+| [docs/MOD-NOTES.md](docs/MOD-NOTES.md) · [docs/CORE-NOTES.md](docs/CORE-NOTES.md) · [docs/HELPER-NOTES.md](docs/HELPER-NOTES.md) | Implementation notes for the NeoForge integration, the pure-Java core and the standalone push helper (CLI, journal, IPC, timeouts, memory) |
 | [docs/SAVE-REPO-IMPORT.md](docs/SAVE-REPO-IMPORT.md) | How the save repository `Mr-J-D-J/Structure-1` was initialised and imported in batches |
 | [docs/logs/build-release.log](docs/logs/build-release.log) | Sanitized release build/test log with the record JAR SHA-256 |
 
 ## Features
 
 - **Scan everything, touch only what is managed.** Saves are discovered read-only in the
-  current instance, other PCL2 versions (`versions/*/saves`) and optional extra roots. A save
-  without `.git`, or whose `origin` (fetch and push URL) is not on the allowlist, is never
-  modified.
+  current instance's `saves/` directory and any configured extra roots. Scanning other PCL2
+  versions (`versions/*/saves`) is opt-in: `[scan] includePclVersionSaves` defaults to `false`
+  and only takes effect when set to `true`. A save without `.git`, or whose `origin` (fetch
+  and push URL) is not on the allowlist, is never modified.
 - **Allowlist + known-public gate.** Default allowlist is the save repository
   `https://github.com/Mr-J-D-J/Structure-1.git` (public by the owner's choice; HTTPS/SSH/
   `ssh://`/`git://`/case variants are normalised to one identity). Being public does not make
@@ -49,22 +55,64 @@ explicit choice: the world contents are visible to anyone who can access that re
   asks/keeps local, an explicit `force_merge` stashes, resets and re-applies (conflicts keep
   the stash). Ahead → pending commits are pushed. Diverged → auto-reset is refused and the
   error is reported.
-- **Correct lifecycle timing.** Auto-pull runs in the world-open gate *before* the world is
-  opened (client Mixin on `WorldOpenFlows`); auto-push runs only after the integrated server
-  has fully stopped and `session.lock` is released. No Git write happens while a world is
-  open.
+- **World-open gate with a 20-second budget.** Auto-pull runs in the world-open gate *before*
+  the world is opened (client Mixin on `WorldOpenFlows`). The gate shows a stage text, a
+  countdown ("N seconds remaining") and a progress bar driven by elapsed time/stage (it does
+  not claim byte-accurate progress); `[git] startupTimeoutSeconds` (default 20 s, 5–300 s) is
+  the budget for one attempt. **Cancel** first asks for confirmation (keep waiting / abort and
+  return to the save list); aborting calls the core's `cancelRunning()`, ignores the late
+  result, opens no world and touches no save. When the budget expires or the network fails
+  (`FETCH_FAILED` / `GIT_TIMEOUT`), a warning titled "Cannot connect to GitHub" offers
+  **Retry** (a fresh attempt with a fresh deadline) or **Back**; the world is not opened.
+  Confirmation prompts (dirty-tree decisions) and error screens are not timed.
+- **Standalone post-exit helper + tray notification.** After a managed world is entered through
+  the online gate (not an offline skip) and when `enabled && autoPush && helper.enabled`, the
+  mod launches a separate JVM (`dev.savesync.helper.PushHelperMain`, same `java`/`javaw` as the
+  game) with `--parent-pid` and a minimal heap (`-Xmx64m` class of flags). The helper does not
+  run on the game thread: it polls the game process (`[helper] pollSeconds`, default 15 s),
+  and once the game has exited it runs `autoPush` and shows a system-tray notification for
+  "waiting for game exit", "game exited, committing/pushing", "success (N commits / nothing to
+  push)" or "failed, local commits kept". Its log is `<gameDir>/logs/savesync-helper.log`; on
+  a system without a tray it only logs (`traySupported=false`) and still completes the push.
+  The in-process `ServerStoppedEvent` autoPush is kept as a **fallback only** when the helper
+  was never started, has died, or is already terminal.
+- **Chunked-push journal, helper timeout, resume and cancel.** A chunked/batched push writes a
+  journal at `<save>/.git/savesync/push-journal.json` (planned batches, pushed batches,
+  remaining commits, run id; no save content and no token). `[helper] timeoutSeconds` (default
+  3600 s, 60–86400 s) is the total budget of one helper push counted from when pushing starts
+  (not the waiting-for-exit period): on expiry the helper cancels the current push, marks the
+  journal `TIMED_OUT`, notifies, and exits. The next time that save is opened, a "chunked push
+  unfinished" screen offers **continue pushing** (starts a helper with `--resume`, using the
+  journal's remaining work and a limit derived from the remaining bytes) or **cancel push**
+  (journal becomes `CANCELLED`). Already pushed batches are never force-rewound; cancel only
+  stops the current and later batches; local commits are kept and a later normal gate/push may
+  push what is left.
+- **Background-push conflict protection.** While a live helper is pushing a save (or the game
+  has exited and its push has not finished), opening that save does not start another pull or
+  open the world: a conflict screen says "save X is being synced in the background (stage …)"
+  and offers **Wait** (returns to the save list without cancelling) or **Cancel background
+  push** (writes a local control request and polls for the helper's acknowledgement for up to
+  ~4 s without blocking rendering; "cancelled" or "already done" returns to the list, an
+  ack timeout keeps the save blocked). A previous cancel that has not finished yet is shown as
+  "the last cancel is still in progress" and can be continued. Manual `/savesync pull|push|
+  retry|init` (and retry-all) refuse a save while an external live helper is active for it.
+  The helper state/control/ack files live in `<gameDir>/config/savesync/helpers/` (local
+  files, no network port, no token).
 - **Large-file chunking.** Files at or above 40 MiB are stored as content-addressed chunks of
   at most 20 MiB under `.sync-chunks/` with a manifest; they are restored and SHA-256
   verified on the other device. The original large file stays local and is excluded from Git.
 - **Batched push.** Commits are created in batches of at most 512 MiB / 1500 files and pushed
   one by one; a failed push keeps the local commits and `/savesync retry` pushes them later. No
-  force-push.
+  force-push. Progress of a chunked push is recorded in the journal (above) so an interrupted
+  or timed-out push can be resumed without pushing finished batches again.
 - **Non-interactive authentication.** The repository-scoped fine-grained token is read from an
   environment variable or a token file and injected only into the Git child process through
   `GIT_CONFIG_COUNT` / `http.extraHeader`; it never appears in argv, `.git/config`, logs or
   the mod JAR. `GIT_TERMINAL_PROMPT=0` prevents credential pop-ups.
-- **In-game controls.** `/savesync` commands, Title Screen and Pause Menu buttons, a status
-  screen, and the NeoForge Mods → Config screen.
+- **In-game controls.** `/savesync` commands, Title Screen and Pause Menu buttons, a save
+  manager (including a "background syncing (stage …)" marker and an empty-scan hint), the
+  pending-push and helper-conflict screens, and a fully translated NeoForge Mods → Config
+  screen (English and Chinese, 98 language keys).
 
 ## Requirements
 
@@ -76,6 +124,10 @@ explicit choice: the world contents are visible to anyone who can access that re
   repository anonymously, but SaveSync does not: without a configured token it fails fast with
   `AUTH_MISSING`). `Contents: Read and write` is required for auto-push; `Contents: Read-only`
   is sufficient for pull-only use. Never commit the token.
+- The standalone helper runs on the same JDK as the game (`java`/`javaw` of the current JVM) and
+  inherits the token through the environment variable name or token-file path passed to it —
+  the token value is never placed on its command line. Tray notifications need an interactive
+  desktop session; on a headless or tray-less system the helper logs instead and still pushes.
 
 ## Build and test
 
@@ -116,8 +168,9 @@ build, test summary and SHA-256).
 2. Copy `savesync-0.1.0.jar` into the NeoForge 1.21.1 instance's `mods/` directory.
 3. Start the game once. SaveSync creates `config/savesync-common.toml` next to the instance's
    `saves/` directory. The defaults already point at the public save repository
-   `https://github.com/Mr-J-D-J/Structure-1.git`, scan the current instance and other PCL2
-   versions, use branch `main`, and enable auto-pull/auto-push.
+   `https://github.com/Mr-J-D-J/Structure-1.git`, scan the current instance's `saves/`, use
+   branch `main`, and enable auto-pull, auto-push and the standalone helper. Scanning other
+   PCL2 versions is opt-in (`[scan] includePclVersionSaves = true`).
 4. Provide the token for the save repository, either as the environment variable
    `SAVESYNC_GITHUB_TOKEN` or in the separate file
    `<instance>/config/savesync-token.txt` (default `[git].tokenFile=config/savesync-token.txt`,
@@ -140,13 +193,13 @@ Mods → SaveSync → Config). The file never contains a token value.
 | --- | --- | --- |
 | `[general] enabled` | `true` | Master switch for automatic sync and the world-open gate |
 | `[general] autoPull` | `true` | Fetch and safely pull before a managed world opens |
-| `[general] autoPush` | `true` | Commit and push after leaving a managed world |
+| `[general] autoPush` | `true` | Allow commit and push after leaving a managed world (normally performed by the standalone helper once the game exits; in-process fallback only when no live helper owns the save) |
 | `[general] notifyInChat` | `true` | Show sync progress/results in chat and the log |
 | `[remotes] branch` | `main` | Branch used for sync |
 | `[remotes] managedRemotes` | `["https://github.com/Mr-J-D-J/Structure-1.git"]` | Allowlist; both fetch and push URL must match |
 | `[remotes] pushBlockedRemotes` | `[]` | Always write-blocked remotes (even with the public switch on) |
 | `[security] allowPublicRemoteSync` | `false` | Explicitly allow syncing with the known-public **mod source** repository (`save-sync-mod`); does not affect the allowlisted save repository |
-| `[scan] includeGameSaves` / `includePclVersionSaves` | `true` / `true` | Scan `<gameDir>/saves` and sibling `versions/*/saves` |
+| `[scan] includeGameSaves` / `includePclVersionSaves` | `true` / **`false`** | Scan `<gameDir>/saves`; scanning other PCL2 versions (`versions/*/saves`) is opt-in (default off) |
 | `[scan] extraSaveRoots` | `[]` | Additional save roots to scan (each directly contains save folders) |
 | `[dirty] sameCommit` | `confirm` | Local == remote but working tree dirty: `confirm`, `keep_local`, `overwrite_local` |
 | `[dirty] behind` | `confirm` | Local behind with local changes: `confirm`, `keep_local`, `force_merge`, `overwrite_local` |
@@ -155,13 +208,18 @@ Mods → SaveSync → Config). The file never contains a token value.
 | `[git] authUsername` | `x-access-token` | HTTP Basic user name for the token |
 | `[git] gitExecutable` | `git` | Reserved; the core currently uses `git` from `PATH` |
 | `[git] fetchTimeoutSeconds` / `pushTimeoutSeconds` | `300` / `1800` | Timeouts for network operations |
+| `[git] startupTimeoutSeconds` | `20` | Total budget in seconds for one world-open gate attempt (5–300): countdown/progress/stages; on expiry the attempt is cancelled and the world is not opened. Confirmation and error phases are not timed |
+| `[helper] enabled` | `true` | Start the standalone helper after entering a managed world through the online gate |
+| `[helper] pollSeconds` | `15` | Helper poll interval for game-process exit (5–120 s) |
+| `[helper] timeoutSeconds` | `3600` | Total budget of one helper push from push start (60–86400 s); on expiry the current push is cancelled, the journal is marked `TIMED_OUT` and the helper exits; the next entry offers resume/cancel |
 | `[storage] largeFileThresholdMiB` / `chunkSizeMiB` | `40` / `20` | Chunking threshold and maximum chunk size |
 | `[storage] pushBatchMiB` / `pushBatchMaxFiles` | `512` / `1500` | Batch limits for commit+push |
 | `[exclude] extraPatterns` | `[]` | Additional exclude patterns on top of the built-in managed excludes |
 | `[ui] showTitleScreenButton` / `showPauseMenuButton` | `true` / `true` | Client entry buttons |
 
-The exact sections are those written by `SaveSyncConfig`; read the generated
-`config/savesync-common.toml` for the authoritative comments and current key names.
+There are **30 configuration keys** in total. The exact sections are those written by
+`SaveSyncConfig`; read the generated `config/savesync-common.toml` for the authoritative
+comments and current key names.
 
 Built-in managed excludes always keep `voxy/`, `session.lock`, `logs/`, `crash-reports/`,
 `*.log`, `*.tmp`, `*.bak`, `level.dat_old`, `.DS_Store` and `Thumbs.db` out of new commits
@@ -170,7 +228,10 @@ while keeping `.sync-chunks/` tracked.
 ## Commands
 
 All commands are under `/savesync` and run asynchronously; results are reported in chat and in
-the log.
+the log. While an external live helper is active for a save, manual `pull`/`push`/`retry`/
+`init` for that save are refused (and retry-all skips it); wait for the helper or cancel it
+from the conflict screen. Continuing or cancelling an unfinished chunked push is done from the
+pending-push screen shown when opening that save — there is no separate command for it.
 
 | Command | Purpose |
 | --- | --- |
@@ -197,6 +258,13 @@ the log.
   redacted. Git access for this repository itself uses SSH.
 - Remote URLs containing embedded credentials are rejected; HTTPS remotes must carry no
   userinfo, and authentication is supplied out-of-band.
+- The helper receives only the token **environment variable name** and/or **token-file path**;
+  the token value never appears on its command line, in its log, in tray notifications, in the
+  IPC state/control/ack files or in the push journal. The token file must stay outside every
+  scanned save root. Helper IPC is local files under `<gameDir>/config/savesync/helpers/`
+  (no network port); the push journal lives in `<save>/.git/savesync/push-journal.json` (no
+  save content, no token, not part of the worktree). Tray notifications can include the save
+  name and commit counts.
 
 ## Configuration example
 
@@ -217,7 +285,7 @@ that uses the defaults explicitly (no token value belongs in this file):
 
 [scan]
     includeGameSaves = true
-    includePclVersionSaves = true
+    includePclVersionSaves = false
     extraSaveRoots = []
 
 [dirty]
@@ -231,6 +299,12 @@ that uses the defaults explicitly (no token value belongs in this file):
     gitExecutable = "git"
     fetchTimeoutSeconds = 300
     pushTimeoutSeconds = 1800
+    startupTimeoutSeconds = 20
+
+[helper]
+    enabled = true
+    pollSeconds = 15
+    timeoutSeconds = 3600
 
 [storage]
     largeFileThresholdMiB = 40
@@ -266,8 +340,9 @@ Never put the token in `savesync-common.toml`, in a remote URL, or in the reposi
 | --- | --- |
 | `src/main/java/dev/savesync/SaveSyncMod.java` | `@Mod("savesync")` entry point: config, runtime, commands |
 | `src/main/java/dev/savesync/core/` | Pure-Java sync core: Git wrapper, state machine, chunking, batching, allowlist policy, scanner |
-| `src/main/java/dev/savesync/mod/` | NeoForge integration: config, runtime, commands, token provider, scan roots |
-| `src/main/java/dev/savesync/client/` | Client UI, world-open gate coordinator, auto-push hooks |
+| `src/main/java/dev/savesync/helper/` | Standalone post-exit push helper: `PushHelperMain`, CLI options, journal/tracker, timeouts, local IPC, parent watch, token source, tray notifier |
+| `src/main/java/dev/savesync/mod/` | NeoForge integration: config, runtime, commands, token provider, scan roots, gate timing, helper launcher/conflict logic, pending-push planning |
+| `src/main/java/dev/savesync/client/` | Client UI: save manager, world-open gate and countdown, helper-conflict screen, pending-push screen, auto-push hooks |
 | `src/main/java/dev/savesync/mixin/` | Client Mixin that gates opening a managed world behind the pull |
 | `src/main/resources/` | `neoforge.mods.toml`, `savesync.mixins.json`, `en_us` / `zh_cn` language files |
 | `src/test/java/dev/savesync/` | JUnit 5 smoke and independent acceptance tests |
@@ -300,8 +375,23 @@ FML 4.x on 1.21.1 requires, plus the `[[mixins]]` block pointing at `savesync.mi
 - Automatic pull/push is a single-player client feature. A dedicated server loads the mod and
   registers commands but does not auto-sync.
 - Windows is the primary tested platform (paths, CRLF handling, local bare remotes); the code
-  is pure Java and uses `git` from `PATH`, so other platforms should work but are not covered
-  by the recorded test evidence.
+  is pure Java and uses `git` from `PATH`. Linux CI runs the portable subset of the suite
+  (mod/core unit tests and smoke; fixture-dependent tests are skipped by JUnit assumptions), so
+  Linux is not covered by the full fixture-based evidence.
+- **Helper preconditions.** The standalone helper is started only after a managed world is
+  entered through the online gate and only when `enabled`, `autoPush` and `[helper] enabled` are
+  all true. With `autoPull=false` (gate not active), `enabled=false`, `autoPush=false`, or an
+  offline skip, no helper is launched; returning to the title screen then relies on the
+  in-process fallback (which does not push when `enabled=false` or `autoPush=false`). A helper
+  that is alive when the game exits owns the push; closing the game is what triggers it.
+- **Helper timeout / cancel boundaries.** On `[helper] timeoutSeconds` expiry, or on "cancel
+  background push", the helper cancels the current and later batches only. Batches that were
+  already pushed cannot be force-rewound; local commits that were not pushed remain and a later
+  gate/autoPush may push them. The journal records `TIMED_OUT` / `CANCELLED` so the next entry
+  offers resume or cancel. Tray notifications need an interactive desktop; otherwise the helper
+  only logs. The helper runs in its own JVM (measured working set ~44 MB while waiting, ~50 MB
+  while pushing, ~93 MB while a tray notification is shown on the author's machine; see
+  `docs/HELPER-NOTES.md`).
 - `/savesync init` is cleanup/repair for an **already managed** repository (see Commands); it
   does not bootstrap a brand-new save repository. Large initial imports are better done once
   with a controlled batch push script (for example `scripts/save-repo-seed/`) and then
@@ -309,26 +399,50 @@ FML 4.x on 1.21.1 requires, plus the `[[mixins]]` block pointing at `savesync.mi
 - The save repository is public: anyone who can access `Mr-J-D-J/Structure-1` can read the
   world contents, and GitHub applies its repository size and push limits. There is no
   encryption or access control provided by SaveSync itself.
+- The D-drive original instance/save has **not** been adapted; the recorded work uses the
+  `-test` instance and the E-drive save copy. The mod's real-GitHub HTTPS fetch/push has not
+  been verified end-to-end with the final JAR; local bare remotes and token-redaction tests
+  stand in for it (the external seeder pushed Structure-1 successfully — see
+  `docs/SAVE-REPO-IMPORT.md`).
 
 ## Verification status
 
 What the recorded evidence in `docs/logs/` and `test-logs/` covers, and what it does not:
 
-- **Automated JUnit suite** — run by `gradlew build`; the exact totals, failures/skips and
-  artifact hash for the release commit are recorded in `docs/logs/build-release.log`.
-  Acceptance tests use local bare remotes and a copy of the real save on the author's machine;
-  when `E:\save-sync-mod-test` or the save copy is absent they are skipped by JUnit
-  assumptions rather than failed. See `docs/TEST-PLAN.md` for the matrix.
-- **Real game client (E2E)** — in progress; see `docs/E2E-REPORT.md` for the current PASS /
-  PARTIAL / BLOCKED table (auto-pull before world load on a managed world was observed on a
-  candidate JAR; auto-push after exit, non-managed worlds and UI/commands are tracked there).
+- **Automated JUnit suite** — run by `gradlew build`. The 2026-12-30 T9–T14 release clean build
+  (`clean build --no-build-cache`, 7m 18s) ran **159 tests in 28 suites: 159 passed, 0 failed,
+  0 errors, 0 skipped** (acceptance 51, core 23, helper 20, mod 63, Smoke 2) and produced
+  `savesync-0.1.0.jar` (392,151 bytes, SHA-256
+  `C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094`); the exact totals and
+  evidence paths are recorded in the new section of `docs/logs/build-release.log` and in
+  `docs/TEST-REPORT.md`. The 2026-12-29 release ran 75/75. Helper harness evidence:
+  `test-logs/helper/run-20261230-180710/` (8/8) and `docs/HELPER-NOTES.md`. Acceptance
+  fixtures use local bare remotes and a copy of the real save on the author's machine; when
+  `E:\save-sync-mod-test` or the save copy is absent (e.g. on CI) they are skipped by JUnit
+  assumptions rather than failed. See `docs/TEST-PLAN.md`.
+- **Real game client (E2E)** — `docs/E2E-REPORT.md` holds the current PASS/PARTIAL/BLOCKED
+  table with the tested JAR SHA for each result. On 2026-12-30 the previous final JAR
+  `FE21ACD6` was re-tested end-to-end: A (pull before world load), B (exit → autoPush → remote
+  commit), C (unmanaged worlds untouched) and D (commands + title/pause buttons + config UI)
+  all PASSED; D had one untranslated config-label defect, addressed by the new JAR's
+  `.translation` keys. The new JAR `C88F1EC6` was verified on the real client for **fresh
+  first launch with no config** (the first-launch NPE is fixed). The **final real-client
+  retest of the slow-push-cancel fix was not completed because the desktop was locked**;
+  that behaviour is covered by the automated G-03/G-04 regressions (pre-receive cancel must
+  not let a late hook update the remote; post-receive-window cancel reconciles as pushed;
+  `test-logs/run-g5-180549.log`, 4/4) and helper harness 8/8. The standalone helper and tray
+  notification, 20 s gate countdown/cancel/timeout, conflict and pending-push screens have
+  automated coverage; whether each was observed in-game on the new JAR is whatever
+  `docs/E2E-REPORT.md` records — tray notifications should not be assumed to have been
+  observed in-game unless that report says so.
 - **Real GitHub save repository** — the save repository import/push used a repository-scoped
   token injected outside the mod (see `docs/SAVE-REPO-IMPORT.md` when present). The mod's own
   in-game HTTPS push to the real repository is only verified to the extent recorded in
   `docs/E2E-REPORT.md` and `docs/MOD-NOTES.md`; local bare-remote tests do not replace that
   end-to-end check.
-- **Not yet verified**: dedicated-server operation, non-Windows platforms, very large
-  repositories near GitHub's size limits, and concurrent writers (unsupported by design).
+- **Not yet verified**: dedicated-server operation, full fixture suite on non-Windows
+  platforms, very large repositories near GitHub's size limits, the D-drive original save, and
+  concurrent writers (unsupported by design).
 
 ## License
 

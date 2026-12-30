@@ -1,0 +1,9 @@
+# SaveSync acceptance evidence
+# test=HelperIpcAcceptanceTest#i01_ipcContract_repoKey_files_atomic_roundtrip_tolerance
+# runId=testh-ipc3-132730
+# utc=2026-12-30T05:27:32.301860100Z
+# ----
+[05:27:32.245] === HelperIpcAcceptanceTest#i01_ipcContract_repoKey_files_atomic_roundtrip_tolerance ===
+[05:27:32.251] runId=testh-ipc3-132730 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-ipc3-132730\cases
+[05:27:32.261] repoKey(E:\save-sync-mod-test\work\testh-ipc3-132730\ipc\i01-contract\saves\联机 存档)=c5c07dc29fec215d
+[05:27:32.297] I-01 PASS: HelperIpc contract verified (repoKey/files/constants/state roundtrip/atomic/final-set/control/ack/corruption tolerance)

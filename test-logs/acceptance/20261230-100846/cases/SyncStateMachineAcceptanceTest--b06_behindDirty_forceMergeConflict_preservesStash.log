@@ -1,0 +1,31 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash
+# runId=20261230-100846
+# utc=2026-12-30T10:12:45.939500900Z
+# ----
+[10:12:41.582] === SyncStateMachineAcceptanceTest#b06_behindDirty_forceMergeConflict_preservesStash ===
+[10:12:41.582] runId=20261230-100846 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\20261230-100846\cases
+[10:12:43.512] fixture b06 built: base=470765f23d384e4fbad5c8cb3f9e3fcc5a4f871b bare=E:\save-sync-mod-test\work\pid-14132\state\b06\remote.git
+[10:12:43.512] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\pid-14132\state\b06\remote.git]
+[10:12:44.034] setup: base=470765f23d384e4fbad5c8cb3f9e3fcc5a4f871b remoteCommit=6338f55eece146e6d20de6304eaa50b2f5b1fef5 localCommits=1 remoteCommits=2 stashBefore=[]
+[10:12:45.610] conflict result: state=BEHIND_DIRTY outcome=ERROR error=STASH_CONFLICT enter=false stashCreated=true stashMessage=save-sync-auto-stash-20261230T101245Z pending=0 msg=强制更新合并出现冲突：本地改动已保留在 git stash（stash@{0}，消息 save-sync-auto-stash-20261230T101245Z），请手动处理（如 git stash list / git stash show -p stash@{0}）后再继续；工作区当前停留在 git stash pop 的冲突状态，未自动提交/推送。
+Auto-merging level.dat
+CONFLICT (content): Merge conflict in level.dat
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   level.dat
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	本地标记.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+[10:12:45.676] stash after: [stash@{0}|On main: save-sync-auto-stash-20261230T101245Z]
+[10:12:45.808] markerOnDisk=true markerInStash=true recoverable=true
+[10:12:45.894] worktree level.dat after conflict: base-level\n<<<<<<< Updated upstream\nREMOTE-CONFLICT-LINE\n=======\nLOCAL-CONFLICT-LINE\n>>>>>>> Stashed changes\n
+[10:12:45.939] HEAD after conflict=6338f55eece146e6d20de6304eaa50b2f5b1fef5 remote=6338f55eece146e6d20de6304eaa50b2f5b1fef5

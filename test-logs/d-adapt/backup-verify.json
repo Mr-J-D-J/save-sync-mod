@@ -1,0 +1,20 @@
+{
+    "VerifiedAtUtc":  "2026-12-30T10:18:33Z",
+    "Source":  "D:\\PCL_2.14.0.0\\.minecraft\\versions\\1.21.1-NeoForge_21.1.268\\saves\\联机",
+    "Backup":  "D:\\save-sync-backup-20261230\\联机",
+    "SourceFiles":  4294,
+    "BackupFiles":  4294,
+    "SourceDirs":  260,
+    "BackupDirs":  260,
+    "SourceBytes":  3079692805,
+    "BackupBytes":  3079692805,
+    "SourceManifestSha256":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "BackupManifestSha256":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "ManifestIdentical":  true,
+    "OnlyInSource":  0,
+    "OnlyInBackup":  0,
+    "MtimeDiffCount":  0,
+    "ExtraInBackupRoot":  "",
+    "FullHashSeconds":  11,
+    "HashAlgorithm":  "SHA-256 per file + SHA-256 of sorted manifest"
+}

@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#l01_cancelWritesJournal_thenResumeCompletes_and_cancelPendingContinuation
+# runId=testh-t14b-134755
+# utc=2026-12-30T05:48:31.719926500Z
+# ----
+[05:48:15.078] === PushJournalResumeAcceptanceTest#l01_cancelWritesJournal_thenResumeCompletes_and_cancelPendingContinuation ===
+[05:48:15.078] runId=testh-t14b-134755 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t14b-134755\cases
+[05:48:26.714] wrote control cancel requestId=03584d70-0e68-46cb-bdf2-48c4654278fb
+[05:48:27.401] CANCELLED journal: phase=CANCELLED planned=5 pushed=1 pending=4 remaining=79 batches=[1:PUSHED:f2306890, 2:COMMITTED:03aab796]
+[05:48:27.418] CANCELLED state: phase=CANCELLED final=true cancelRequested=true errorCode=CANCELLED commits=2 batchesPushed=1 pendingRemaining=1 localHead=03aab796de399cc5e4755433bbe173d330d3ab28 remoteHead=f2306890aa5c90ab06fdb4bee067b1ceaeebd1fa
+[05:48:31.443] COMPLETED-after-cancel journal: phase=COMPLETED planned=3 pushed=3 pending=0 batches=[1:PUSHED:f2306890, 2:PUSHED:03aab796, 3:PUSHED:6c7f8a39]

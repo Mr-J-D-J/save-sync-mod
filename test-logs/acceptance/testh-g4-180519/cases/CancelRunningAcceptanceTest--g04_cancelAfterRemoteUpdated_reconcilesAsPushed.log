@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed
+# runId=testh-g4-180519
+# utc=2026-12-30T10:05:30.923366100Z
+# ----
+[10:05:24.935] === CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed ===
+[10:05:24.935] runId=testh-g4-180519 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-g4-180519\cases
+[10:05:28.494] before cancel: base=b9c2820db5860056f0d8b6f4b503e6305c8df08a bareMain=f4886ea7d3e89efe6947b040f01c9a77fd6a170a localHead=f4886ea7d3e89efe6947b040f01c9a77fd6a170a originMain=b9c2820db5860056f0d8b6f4b503e6305c8df08a lsRemote=f4886ea7d3e89efe6947b040f01c9a77fd6a170a	refs/heads/main
+[10:05:28.494] cancelRunning after remote updated returned true (true=push still in post-receive window)
+[10:05:29.120] after cancel worker returned: bareMain=f4886ea7d3e89efe6947b040f01c9a77fd6a170a localHead=f4886ea7d3e89efe6947b040f01c9a77fd6a170a originMain=f4886ea7d3e89efe6947b040f01c9a77fd6a170a lsRemote=f4886ea7d3e89efe6947b040f01c9a77fd6a170a	refs/heads/main
+[10:05:29.120] post-update cancel: cancelReturned=true success=true error=NONE commits=1 batchesPushed=1 pendingRemaining=0 local=f4886ea7d3e89efe6947b040f01c9a77fd6a170a remote=f4886ea7d3e89efe6947b040f01c9a77fd6a170a
+[10:05:30.468] retry after post-update cancel: success=true noChanges=true error=NONE commits=0 pendingPushed=0 pendingRemaining=0 msg=工作区与 HEAD 一致，无新提交/无待补推
+[10:05:30.822] G-04 PASS: cancel after remote main updated (post-receive window): reconciled as pushed (success=true, error=NONE, pendingRemaining=0); origin/main updated; retry noChanges with no duplicate push

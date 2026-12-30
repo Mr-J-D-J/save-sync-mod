@@ -1,0 +1,11 @@
+# SaveSync acceptance evidence
+# test=CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed
+# runId=testh-g3-140842
+# utc=2026-12-30T06:08:49.266496200Z
+# ----
+[06:08:44.956] === CancelRunningAcceptanceTest#g04_cancelAfterRemoteUpdated_reconcilesAsPushed ===
+[06:08:44.960] runId=testh-g3-140842 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-g3-140842\cases
+[06:08:48.709] before cancel: base=b040eedbeb23b907c9c9fbd4addc129a0066f59d bareMain=6ceba69ef719ed45b25b87bc49c50b947c5994d7 localHead=6ceba69ef719ed45b25b87bc49c50b947c5994d7 originMain=b040eedbeb23b907c9c9fbd4addc129a0066f59d lsRemote=6ceba69ef719ed45b25b87bc49c50b947c5994d7	refs/heads/main
+[06:08:48.709] cancelRunning after remote updated returned true (true=push still in post-receive window)
+[06:08:49.128] after cancel worker returned: bareMain=6ceba69ef719ed45b25b87bc49c50b947c5994d7 localHead=6ceba69ef719ed45b25b87bc49c50b947c5994d7 originMain=b040eedbeb23b907c9c9fbd4addc129a0066f59d lsRemote=6ceba69ef719ed45b25b87bc49c50b947c5994d7	refs/heads/main
+[06:08:49.130] post-update cancel: cancelReturned=true success=false error=CANCELLED commits=1 batchesPushed=0 pendingRemaining=1 local=6ceba69ef719ed45b25b87bc49c50b947c5994d7 remote=6ceba69ef719ed45b25b87bc49c50b947c5994d7

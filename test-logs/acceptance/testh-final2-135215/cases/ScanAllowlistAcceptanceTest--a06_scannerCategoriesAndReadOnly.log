@@ -1,0 +1,20 @@
+# SaveSync acceptance evidence
+# test=ScanAllowlistAcceptanceTest#a06_scannerCategoriesAndReadOnly
+# runId=testh-final2-135215
+# utc=2026-12-30T05:56:33.755914800Z
+# ----
+[05:56:22.667] === ScanAllowlistAcceptanceTest#a06_scannerCategoriesAndReadOnly ===
+[05:56:22.667] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:56:33.541] 扫描结果 (10):
+  pushurl越界              kind=REMOTE_NOT_ALLOWED         managed=false hasGit=true  origin=E:\save-sync-mod-test\work\testh-final2-135215\scan\categories\remotes\managed.git reason=origin 不在 managedRemotes 白名单（仅展示，不触碰）：https://github.com/someone/othersave
+  公开仓-HTTPS              kind=PUSH_BLOCKED_PUBLIC_REPO   managed=false hasGit=true  origin=https://github.com/Mr-J-D-J/save-sync-mod.git reason=origin 命中 allowlist，但属于 known-public 的模组源码仓（默认禁止写入存档）；如确需向 known-public 仓库同步，请在配置中显式开启 security.allowPublicRemoteSync
+  公开仓-SSH                kind=PUSH_BLOCKED_PUBLIC_REPO   managed=false hasGit=true  origin=github.com:Mr-J-D-J/save-sync-mod.git reason=origin 命中 allowlist，但属于 known-public 的模组源码仓（默认禁止写入存档）；如确需向 known-public 仓库同步，请在配置中显式开启 security.allowPublicRemoteSync
+  其他仓库                   kind=REMOTE_NOT_ALLOWED         managed=false hasGit=true  origin=https://github.com/Someone/OtherSave.git reason=origin 不在 managedRemotes 白名单（仅展示，不触碰）：https://github.com/someone/othersave
+  前缀伪装                   kind=REMOTE_NOT_ALLOWED         managed=false hasGit=true  origin=https://github.com/Mr-J-D-J/save-sync-mod-evil.git reason=origin 不在 managedRemotes 白名单（仅展示，不触碰）：https://github.com/mr-j-d-j/save-sync-mod-evil
+  含密码URL                 kind=REMOTE_NOT_ALLOWED         managed=false hasGit=true  origin=https://github.com/ExampleOrg/SharedSave.git reason=origin 的 fetch/push URL 含内嵌凭据或无法识别（仅展示；已脱敏，不会回显凭据）
+  无git-联机                kind=NO_GIT                     managed=false hasGit=false origin=null reason=未检测到 .git（仅展示；不会自动 init 或修改）
+  空remote                kind=REMOTE_NOT_ALLOWED         managed=false hasGit=true  origin=null reason=检测到 .git 但缺少 origin remote（仅展示，不触碰）
+  联机-受管                  kind=MANAGED                    managed=true  hasGit=true  origin=E:\save-sync-mod-test\work\testh-final2-135215\scan\categories\remotes\managed.git reason=origin 命中 allowlist，可同步（fetch 与 push URL 均受管）
+  联机-受管-fileURI          kind=MANAGED                    managed=true  hasGit=true  origin=file:///E:/save-sync-mod-test/work/testh-final2-135215/scan/categories/remotes/managed.git/ reason=origin 命中 allowlist，可同步（fetch 与 push URL 均受管）
+
+[05:56:33.754] 只读快照一致: entries=465

@@ -1,0 +1,47 @@
+{
+  "updatedAt": "2026-12-30T14:10:00+08:00",
+  "jars": {
+    "FE21ACD6": "old final baseline (A/B/C/D PASS, see §12)",
+    "5CC9F63F": "T9/T10/T13 candidate (pre-T14; fresh-config crash)",
+    "5E9E1F12": "T14 + fresh-config NPE fix candidate",
+    "EC4F24BC": "T14 + isHelperStarted terminal fix candidate (tested here; cancel bug found)"
+  },
+  "fresh_config": {
+    "old_FE21ACD6_and_5CC9F63F": "FAIL (crash: ModConfigSpec$ValueSpec.test NPE in ConfigTracker.createDefaultConfig)",
+    "5E9E1F12": "PASS generated 8327B 10 sections",
+    "EC4F24BC": "PASS generated 8327B 10 sections; defaults: managedRemotes=[Structure-1], includePclVersionSaves=false, sameCommit=confirm, behind=confirm, startupTimeoutSeconds=20, helper.enabled=true, pollSeconds=15, timeoutSeconds=3600"
+  },
+  "gate_20s_5E9E1F12": {
+    "cancel": "PASS: progress stage1 18s -> cancel dialog -> continue waiting resumed at 3s stage3 -> cancel again -> confirm -> title; log '打开前同步已取消...cancelRunning=true；不会进入世界'; no enter/world load; git unchanged",
+    "timeout": "PASS: fetch at 13:51:32; timeout at 13:51:52 exactly 20s; screen '无法连接 GitHub' with 重试/返回存档列表; log '打开前更新检查超时（20 秒）...cancelRunning=true；不会打开世界'; return to world list; git unchanged",
+    "auth_missing_screen": "observed when HTTPS remote has no token: AUTH_MISSING error screen with 重试/返回存档列表/仍要进入",
+    "trigger": "managedRemotes+origin=https://127.0.0.1:19418/repo.git; local TcpListener blackhole; fake dummy token file config/savesync-token.txt (not real secret); removed after test"
+  },
+  "helper_exclusive": {
+    "5CC9F63F": "PASS e2e-new-01: helper pid 22828; world closed 13:43:18 logs handoff & skip in-process; remote unchanged; quit 13:43:53; helper GAME_EXITED 13:43:58 -> sync -> push e6259d9 at 13:44:00 -> SYNC_DONE -> NOTIFY trayShown=true -> DONE exit 0 13:44:06; local=remote=e6259d97 clean",
+    "EC4F24BC": "PASS c01/c02: helper 22948 cancelled; new helper 3248 started on re-enter (stale control ignored); world closed 14:03:59 handoff; quit 14:04:11; GAME_EXITED 14:04:21 -> commit ca4cbe5e -> push 2097c33..ca4cbe5 -> 14:04:25 SYNC_DONE/OK -> trayShown=true -> DONE 14:04:31 exit 0; local=origin=remote=ca4cbe5e status clean",
+    "tray": "helper log traySupported=true and trayShown=true; system tray bubble not visually captured (window screenshot limitation)"
+  },
+  "conflict_EC4F24BC": {
+    "c01": "pre HEAD=e6259d97; UP_TO_DATE_CLEAN -> enter 13:56:12; helper 22948; world closed 13:57:09 handoff; quit 13:57:33; helper GAME_EXITED 13:57:47; commit 2097c330; PUSH_BATCH 13:57:49; slow hook START 13:57:51 (180s)",
+    "c02": "launched 13:57:53; startup scan 13:58:28 skip startup push because external helper active; conflict screen 13:58:37 (helper PUSHING) screenshot conflict-01; click wait 13:59:15 -> title (conflict-02); click 单人游戏 -> world list; double-click SyncE2E -> conflict again 13:59:33; click cancel 13:59:50 -> ack CANCELLED <0.9s -> CANCELLED screen (conflict-05); click return 14:00:33 -> world list (conflict-07)"
+  },
+  "cancel_bug": {
+    "summary": "Cancel ack/state/journal reported CANCELLED with batchesPushed=0 pendingRemaining=1 at 13:59:50, helper exited 13:59:56; BUT actual git push survived, pre-receive hook END 14:00:51, remote main became 2097c330 (mtime 14:00:51), local origin/main also 2097c330 (reflog 'update by push' 14:00:51).",
+    "evidence": [
+      "NEW-cancel-journal-CANCELLED.json",
+      "NEW-cancel-ack.json",
+      "NEW-cancel-origin-main-reflog.txt",
+      "NEW-cancel-slow-push-hook.log",
+      "NEW-helper-EC4F24BC-c01c02.log"
+    ]
+  },
+  "after_cancel_reenter": "14:03:00 fetch -> 14:03:01 UP_TO_DATE_CLEAN local=2097c330 remote=2097c330 -> enter 14:03:01; helper 3248 started 14:03:05 (ignored stale control); normal exit/helper push ca4cbe5e later. PASS for user-visible re-entry; remote already had commit due to bug, so pending-resume was not exercised.",
+  "not_executed_T14": [
+    "TIMED_OUT journal -> '分片推送未完成' screen + 继续推送并返回 / 取消推送",
+    "CANCEL_PENDING -> '上次取消尚未完成' -> 继续取消并返回 (real slow-push path blocked by cancel bug)",
+    "resume helper (--resume) and journal continuation",
+    "ACK timeout / FAILED retry variants"
+  ],
+  "other": "New jar C regression (PlainWorld/OtherRemoteWorld actual entry) not repeated; startup scan classification unchanged (managed 1 / remote mismatch 1 / no-git 5); old FE21ACD6 C PASS remains."
+}

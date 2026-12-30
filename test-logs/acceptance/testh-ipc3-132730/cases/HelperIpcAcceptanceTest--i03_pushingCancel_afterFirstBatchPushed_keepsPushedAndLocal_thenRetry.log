@@ -1,0 +1,13 @@
+# SaveSync acceptance evidence
+# test=HelperIpcAcceptanceTest#i03_pushingCancel_afterFirstBatchPushed_keepsPushedAndLocal_thenRetry
+# runId=testh-ipc3-132730
+# utc=2026-12-30T05:27:52.085363800Z
+# ----
+[05:27:39.693] === HelperIpcAcceptanceTest#i03_pushingCancel_afterFirstBatchPushed_keepsPushedAndLocal_thenRetry ===
+[05:27:39.693] runId=testh-ipc3-132730 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-ipc3-132730\cases
+[05:27:47.412] after first batch: pushes=1 observedPhases=[PUSHING] helperAlive=true
+[05:27:48.122] during second batch: state.phase=PUSHING final=false commits=0 batchesPushed=0 pendingRemaining=0
+[05:27:48.124] wrote control cancel requestId=1d3559c6-04bd-4c9c-8cf2-63e66e369f5d at phase=PUSHING
+[05:27:48.385] ack: requestId=1d3559c6-04bd-4c9c-8cf2-63e66e369f5d status=CANCELLED message=已取消后台推送；已推批次与本地提交保留（2 个本地提交已保留）
+[05:27:48.907] final state: phase=CANCELLED final=true cancelRequested=true errorCode=CANCELLED commits=2 batchesPlanned=5 batchesPushed=1 pendingPushed=0 pendingRemaining=1 localHead=a57b119b343c2e7088f3355d5ce563cf41dea814 remoteHead=a57b119b343c2e7088f3355d5ce563cf41dea814
+[05:27:48.993] localHead=4ac0496f4e493b39292b4db23c9f160a143c304f remoteHead=a57b119b343c2e7088f3355d5ce563cf41dea814 pushes=1

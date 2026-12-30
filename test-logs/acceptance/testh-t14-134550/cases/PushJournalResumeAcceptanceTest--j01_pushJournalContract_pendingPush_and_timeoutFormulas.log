@@ -1,0 +1,8 @@
+# SaveSync acceptance evidence
+# test=PushJournalResumeAcceptanceTest#j01_pushJournalContract_pendingPush_and_timeoutFormulas
+# runId=testh-t14-134550
+# utc=2026-12-30T05:45:54.278602100Z
+# ----
+[05:45:54.220] === PushJournalResumeAcceptanceTest#j01_pushJournalContract_pendingPush_and_timeoutFormulas ===
+[05:45:54.220] runId=testh-t14-134550 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t14-134550\cases
+[05:45:54.253] newPlan: Plan[version=1, repo=E:/save-sync-mod-test/work/testh-t14-134550/t14/j01-journal-contract/saves/联机, branch=main, runId=b0ab09cb-23ea-4c09-928e-d0b3c8e81b46, planId=b0ab09cb-23ea-4c09-928e-d0b3c8e81b46, createdAt=1798609554220, updatedAt=1798609554220, phase=ACTIVE, plannedBatches=0, plannedBytes=0, totalBytes=0, pushedBatches=0, pushedBytes=0, pendingBatches=0, remainingBytes=0, batches=[], lastError=null]

@@ -1,0 +1,15 @@
+# SaveSync acceptance evidence
+# test=SyncStateMachineAcceptanceTest#b12_worldActiveBlocksAllMutations
+# runId=testh-final2-135215
+# utc=2026-12-30T05:58:34.606533900Z
+# ----
+[05:58:25.696] === SyncStateMachineAcceptanceTest#b12_worldActiveBlocksAllMutations ===
+[05:58:25.696] runId=testh-final2-135215 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-final2-135215\cases
+[05:58:28.958] fixture b12 built: base=691eb447151b781e95e83faf93a4e61f85fcfa78 bare=E:\save-sync-mod-test\work\testh-final2-135215\state\b12\remote.git
+[05:58:28.958] service created for device-b with allowedRemotes=[E:\save-sync-mod-test\work\testh-final2-135215\state\b12\remote.git]
+[05:58:29.279] worldActive startSync: state=ERROR outcome=BLOCKED_WORLD_OPEN error=WORLD_OPEN enter=false msg=存档所在世界当前已打开（worldActive=true）；拒绝任何会修改存档的操作，请先退出世界
+[05:58:29.462] worldActive autoPush: success=false error=WORLD_OPEN commits=0 msg=存档所在世界当前已打开（worldActive=true）；拒绝任何会修改存档的操作，请先退出世界
+[05:58:29.628] worldActive pushPending: code=WORLD_OPEN msg=存档所在世界当前已打开（worldActive=true）；拒绝任何会修改存档的操作，请先退出世界
+[05:58:29.770] worldActive init: success=false error=WORLD_OPEN msg=存档所在世界当前已打开（worldActive=true）；拒绝任何会修改存档的操作，请先退出世界
+[05:58:31.128] worldActive status: state=UP_TO_DATE_DIRTY worldActive=true dirty=true
+[05:58:34.069] after worldActive=false autoPush: success=true commits=1 error=NONE

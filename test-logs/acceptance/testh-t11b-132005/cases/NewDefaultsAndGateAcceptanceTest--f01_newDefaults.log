@@ -1,0 +1,10 @@
+# SaveSync acceptance evidence
+# test=NewDefaultsAndGateAcceptanceTest#f01_newDefaults
+# runId=testh-t11b-132005
+# utc=2026-12-30T05:21:14.257571500Z
+# ----
+[05:21:14.248] === NewDefaultsAndGateAcceptanceTest#f01_newDefaults ===
+[05:21:14.248] runId=testh-t11b-132005 evidenceDir=E:\JavaProjects\save-sync-mod\test-logs\acceptance\testh-t11b-132005\cases
+[05:21:14.253] SyncSettings.defaults(): includePclVersionSaves=false startupTimeoutSeconds=20 helperEnabled=true helperPollSeconds=15
+[05:21:14.257] TOML source audit: includePclVersionSaves=false, startupTimeoutSeconds=20(5..300), helper.enabled=true, helper.pollSeconds=15(5..120); legacy defaults intact
+[05:21:14.257] F-01 PASS: new defaults verified on SyncSettings.defaults() + SaveSyncConfig source audit

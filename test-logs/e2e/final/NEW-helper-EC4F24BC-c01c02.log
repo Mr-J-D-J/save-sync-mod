@@ -1,0 +1,147 @@
+[2026-12-30T05:56:17Z] [INFO] helper started pid=22948 parentPid=22748 repo=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E branch=main intervalSeconds=15 tray=true dwellSeconds=6 timeoutSeconds=3600 resume=false journalFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E\.git\savesync\push-journal.json logFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers
+[2026-12-30T05:56:17Z] [INFO] traySupported=true
+[2026-12-30T05:56:17Z] [INFO] ipc enabled key=294f7ea84b010583 stateFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.state.json controlFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.control.json ackFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.ack.json
+[2026-12-30T05:56:17Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=true
+[2026-12-30T05:56:17Z] [INFO] [STAGE=WAIT] parentPid=22748 alive; waiting for exit (intervalSeconds=15, parentStart=2026-12-30T05:55:27.121Z)
+[2026-12-30T05:57:47Z] [INFO] [STAGE=GAME_EXITED] parentPid=22748 is no longer alive
+[2026-12-30T05:57:47Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=true
+[2026-12-30T05:57:47Z] [INFO] tokenSource=none tokenPresent=false tokenFileExists=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T05:57:47Z] [INFO] [JOURNAL] new runId=bcc8052c-510e-4cbc-a3e2-79181d68dd93 file=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E\.git\savesync\push-journal.json
+[2026-12-30T05:57:47Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=536870912 pushBatchMaxFiles=1500 allowedRemotes=1 pushBlocked=0 allowPublic=false timeoutSeconds=3600 resume=false
+[2026-12-30T05:57:47Z] [INFO] [STAGE=PUSHING] autoPush 执行中（取消请求将调用 SyncService.cancelRunning）；commits/batches 结果在终态写入
+[2026-12-30T05:57:49Z] [CORE] [END] working_tree=3dd65f85e0f95d5fa594ddfc29ea7df2f56f0dc4
+[2026-12-30T05:57:49Z] [CORE] [END] head_tree=f6a8d9f8b73fc82446955650ef16caeef3d2154e
+[2026-12-30T05:57:49Z] [CORE] [END] 待提交文件数=15，单批上限=512.0 MiB / 1500 files，共 1 批
+[2026-12-30T05:57:49Z] [CORE] [PUSH_BATCH] batch 1/1: files=15 bytes=14978006 (14.28 MiB) commit=2097c330
+[2026-12-30T05:59:50Z] [INFO] [STAGE=CANCEL] control cancel received requestId=98bb6723-c827-4cad-9e93-018a679f7e49 phase=PUSHING
+[2026-12-30T05:59:50Z] [INFO] [STAGE=CANCEL] journal phase=CANCEL_PENDING requestId=98bb6723-c827-4cad-9e93-018a679f7e49
+[2026-12-30T05:59:50Z] [INFO] [STAGE=CANCEL] cancel budget=21s (HelperTimeouts.cancelSeconds(remainingBytes)); will exit 1 with CANCEL_PENDING+CANCEL_FAILED if unfinished
+[2026-12-30T05:59:50Z] [INFO] [STAGE=CANCEL] cancelRunning confirmed for requestId=98bb6723-c827-4cad-9e93-018a679f7e49
+[2026-12-30T05:59:50Z] [CORE] [ERROR] autoPush 失败 stage=PUSH code=CANCELLED: 等待 git 进程被中断: push --progress origin HEAD:refs/heads/main
+[2026-12-30T05:59:50Z] [INFO] [STAGE=SYNC_DONE] success=false noChanges=false errorCode=CANCELLED commitsCreated=1 batchesPlanned=1 batchesPushed=0 pendingPushed=0 pendingRemaining=1 elapsedMs=122419 localHead=2097c330 remoteHead=(none)
+[2026-12-30T05:59:50Z] [INFO] [STAGE=SYNC_DONE] message=操作已取消/服务正在关闭；已完成的本地提交保留。 已创建 1 个本地提交（已成功推送 0 个），剩余 1 个待推提交保留在本地，可运行 pushPending/autoPush 补推。 | 原因：等待 git 进程被中断: push --progress origin HEAD:refs/heads/main
+[2026-12-30T05:59:50Z] [INFO] [STAGE=CANCELLED] autoPush cancelled by control request; errorCode=CANCELLED commitsCreated=1 batchesPushed=0 pendingPushed=0 pendingRemaining=1; localCommitsKept=true
+[2026-12-30T05:59:50Z] [INFO] [NOTIFY] title=SaveSync | body=已取消后台推送；已推批次与本地提交保留。 | trayShown=true
+[2026-12-30T05:59:50Z] [INFO] [STAGE=DWELL] waiting 6s (traySupported=true, dwellSeconds=6)
+[2026-12-30T05:59:56Z] [INFO] [STAGE=DONE] exitCode=0 traySupported=true
+[2026-12-30T06:03:06Z] [INFO] helper started pid=3248 parentPid=27472 repo=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E branch=main intervalSeconds=15 tray=true dwellSeconds=6 timeoutSeconds=3600 resume=false journalFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E\.git\savesync\push-journal.json logFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers
+[2026-12-30T06:03:06Z] [INFO] traySupported=true
+[2026-12-30T06:03:06Z] [INFO] ipc enabled key=294f7ea84b010583 stateFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.state.json controlFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.control.json ackFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.ack.json
+[2026-12-30T06:03:06Z] [INFO] [STAGE=CANCEL] ignored stale control requestId=98bb6723-c827-4cad-9e93-018a679f7e49 requestedAtMs=1798610390046 startedAtMs=1798610586498
+[2026-12-30T06:03:06Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=true
+[2026-12-30T06:03:06Z] [INFO] [STAGE=WAIT] parentPid=27472 alive; waiting for exit (intervalSeconds=15, parentStart=2026-12-30T05:57:53.978Z)
+[2026-12-30T06:04:21Z] [INFO] [STAGE=GAME_EXITED] parentPid=27472 is no longer alive
+[2026-12-30T06:04:21Z] [INFO] [NOTIFY] title=SaveSync | body=游戏已退出，正在提交并推送存档… | trayShown=true
+[2026-12-30T06:04:21Z] [INFO] tokenSource=none tokenPresent=false tokenFileExists=false (env SAVESYNC_GITHUB_TOKEN 为空/缺失，且未从 token-file 读到有效行；本地远程不受影响)
+[2026-12-30T06:04:21Z] [INFO] [JOURNAL] new runId=56299f4b-3fa5-47ba-9e85-d0ac3aed3b1c file=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E\.git\savesync\push-journal.json
+[2026-12-30T06:04:21Z] [INFO] [STAGE=SYNC_BEGIN] autoPush branch=main chunkThreshold=41943040 chunkSize=20971520 pushBatchBytes=536870912 pushBatchMaxFiles=1500 allowedRemotes=1 pushBlocked=0 allowPublic=false timeoutSeconds=3600 resume=false
+[2026-12-30T06:04:21Z] [INFO] [STAGE=PUSHING] autoPush 执行中（取消请求将调用 SyncService.cancelRunning）；commits/batches 结果在终态写入
+[2026-12-30T06:04:22Z] [CORE] [END] working_tree=f30923b23e045b85c0ea6fb72bb176fb95b480d8
+[2026-12-30T06:04:22Z] [CORE] [END] head_tree=3dd65f85e0f95d5fa594ddfc29ea7df2f56f0dc4
+[2026-12-30T06:04:23Z] [CORE] [END] 待提交文件数=14，单批上限=512.0 MiB / 1500 files，共 1 批
+[2026-12-30T06:04:23Z] [CORE] [PUSH_BATCH] batch 1/1: files=14 bytes=14973518 (14.28 MiB) commit=ca4cbe5e
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Enumerating objects: 45, done.
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:   2% (1/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:   4% (2/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:   6% (3/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:   8% (4/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  11% (5/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  13% (6/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  15% (7/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  17% (8/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  20% (9/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  22% (10/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  24% (11/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  26% (12/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  28% (13/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  31% (14/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  33% (15/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  35% (16/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  37% (17/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  40% (18/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  42% (19/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  44% (20/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  46% (21/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  48% (22/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  51% (23/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  53% (24/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  55% (25/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  57% (26/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  60% (27/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  62% (28/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  64% (29/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  66% (30/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  68% (31/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  71% (32/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  73% (33/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  75% (34/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  77% (35/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  80% (36/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  82% (37/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  84% (38/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  86% (39/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  88% (40/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  91% (41/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  93% (42/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  95% (43/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects:  97% (44/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects: 100% (45/45)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Counting objects: 100% (45/45), done.
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Delta compression using up to 16 threads
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:   4% (1/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:   9% (2/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  14% (3/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  19% (4/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  23% (5/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  28% (6/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  33% (7/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  38% (8/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  42% (9/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  47% (10/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  52% (11/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  57% (12/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  61% (13/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  66% (14/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  71% (15/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  76% (16/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  80% (17/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  85% (18/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  90% (19/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects:  95% (20/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects: 100% (21/21)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Compressing objects: 100% (21/21), done.
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:   4% (1/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:   8% (2/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  13% (3/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  17% (4/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  21% (5/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  26% (6/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  30% (7/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  34% (8/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  39% (9/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  43% (10/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  47% (11/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  52% (12/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  56% (13/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  60% (14/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  65% (15/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  69% (16/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  73% (17/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  78% (18/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  82% (19/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  86% (20/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  91% (21/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects:  95% (22/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects: 100% (23/23)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Writing objects: 100% (23/23), 1.25 MiB | 2.30 MiB/s, done.
+[2026-12-30T06:04:25Z] [CORE] [PUSH] Total 23 (delta 14), reused 0 (delta 0), pack-reused 0 (from 0)
+[2026-12-30T06:04:25Z] [CORE] [PUSH] To E:/save-sync-mod-test/e2e/remote/savesync-e2e.git
+[2026-12-30T06:04:25Z] [CORE] [PUSH] 2097c33..ca4cbe5  HEAD -> main
+[2026-12-30T06:04:25Z] [CORE] [PUSH_DONE] origin HEAD:refs/heads/main elapsed=1.33s
+[2026-12-30T06:04:25Z] [CORE] [END] 完成: 提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T06:04:25Z] [INFO] [STAGE=SYNC_DONE] success=true noChanges=false errorCode=NONE commitsCreated=1 batchesPlanned=1 batchesPushed=1 pendingPushed=0 pendingRemaining=0 elapsedMs=3699 localHead=ca4cbe5e remoteHead=ca4cbe5e
+[2026-12-30T06:04:25Z] [INFO] [STAGE=SYNC_DONE] message=提交并推送完成：新建 1 个提交、推送 1 个新批次
+[2026-12-30T06:04:25Z] [INFO] [STAGE=SYNC_OK] noChanges=false commitsCreated=1 pendingPushed=0 pushedCommits=1
+[2026-12-30T06:04:25Z] [INFO] [NOTIFY] title=SaveSync 同步完成 | body=已提交并推送 1 个提交。 | trayShown=true
+[2026-12-30T06:04:25Z] [INFO] [STAGE=DWELL] waiting 6s (traySupported=true, dwellSeconds=6)
+[2026-12-30T06:04:31Z] [INFO] [STAGE=DONE] exitCode=0 traySupported=true
