@@ -1,8 +1,8 @@
 # D 原存档适配报告
 
-**当前状态：阶段 1（只读备份）✅ 完成；阶段 2（改 D 联机 + 装 jar + 放 token）⏸ 等待 lead 的 `D GO`，尚未对 D 原存档/正式实例做任何写入。**
+**当前状态：阶段 1（只读备份）✅ 完成；阶段 2（D GO 后：复制 E `.git`+`.gitignore` → D 联机、装最终 jar、静默放 token）✅ 完成（2026-12-30 18:22:07–18:23:49 +08:00 / `10:22:07Z–10:23:49Z`）；D 存档内容文件一字节未改，未启动正式游戏。** 阶段 2 实际执行记录见 **§5**。
 
-- 生成时间：2026-12-30 18:19（UTC+8）/ `2026-12-30T10:19Z`
+- 初版生成：2026-12-30 18:19（UTC+8）/ `2026-12-30T10:19Z`；D GO 阶段追加：18:24（`10:24Z`）
 - 执行人：seeder-h
 - 正式实例：`D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268`
 - D 原存档：`D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联机`
@@ -126,4 +126,86 @@ robocopy 'D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\saves\联
 | `D:\save-sync-backup-20261230\联机` | 完整备份（4294 文件 / 3,079,692,805 B；与 D 原存档逐文件哈希一致） |
 | `D:\save-sync-backup-20261230\backup-manifest.tsv` / `.sha256` | 备份根外的 manifest 与根摘要 |
 
-**待 lead 的 `D GO`。**
+**阶段 1 结束时状态：待 lead 的 `D GO`（随后已收到并完成，见 §5）。**
+
+---
+
+## 5. 阶段 2 执行记录（D GO 后，2026-12-30 18:22:07–18:23:49 +08:00）
+
+> D GO 已收到；严格按 §3 执行。**未启动正式游戏；未执行 `git checkout/reset/clean/commit/push`；未修改 D 存档内容文件（原 4294 文件全量哈希前后一致）。** 只新增了：D 联机 `.git/`、`.gitignore`；正式实例 `mods\savesync-0.1.0.jar`、`config\savesync-token.txt`。
+
+### 5.1 ① 复核 D 原存档 vs 备份（18:22:07，只读）
+
+- 全量重算 D 原存档 manifest：**4294 文件 / 260 目录 / 3,079,692,805 B**，根摘要 `59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba` = 备份 manifest 摘要；行级 `Compare-Object` **完全一致**；源中无 `.git`/`.gitignore`。
+- E 副本可复制状态：`.git` **1613 文件 / 2,184,137,124 B（2083 MiB）**，无 `index.lock`/`gc.pid`；`.gitignore` 178 B、SHA-256 `a6e4e307509675efe1fa6690c3b4fc512cc5cfd687d464ef98cc76cd3e450ef6`；`HEAD=4678a4d…`、`status` 0 条。
+- 正式实例：`mods\` 245 jar、savesync 相关 **0**；`config\savesync-token.txt` 不存在；config 中 savesync 文件 0；jar = 392,151 B / `c88f1ec6…531094` 匹配；token 源 93 B。D free 29,637.7 MiB，E free 842.3 MiB。
+
+### 5.2 ② 复制 E `.git` + `.gitignore` → D 联机（18:22:23–18:22:26 UTC）
+
+```powershell
+robocopy 'E:\save-sync-save-copy\联机\.git' '<D联机>\.git' /E /COPY:DAT /DCOPY:DAT /XJ /R:2 /W:2 /MT:8 /NP /NFL /NDL /BYTES /LOG:test-logs\d-adapt\robocopy-git-copy.log
+Copy-Item 'E:\save-sync-save-copy\联机\.gitignore' '<D联机>\.gitignore'
+```
+
+| 项 | 结果 |
+|---|---|
+| robocopy `.git` | exit **1**（成功）；**1613/1613 files**、**2,184,137,124 / 2,184,137,124 bytes**、Skipped 0、Mismatch 0、**FAILED 0**；耗时 **2.652 s**（~939 MB/s） |
+| D `.git` 复核 | 1613 文件 / 2,184,137,124 B，与 E `.git` 文件数/字节完全相等 |
+| `.gitignore` | 复制成功（178 B；SHA-256 与 E 一致 `a6e4e307…50ef6`）；只有 `.gitignore` 被复制到工作树根 |
+| D 联机新增 dot 项 | `.git`（DIR）、`.gitignore`（178 B） |
+| 空间 | D free 29,637.7 → **27,548 MiB**（约 -2,090 MiB，即 `.git` 体积）；E free **842.3 → 842.3 MiB（未变，读 E 写 D）** |
+| 复制总耗时 | `.git` 2.652 s + `.gitignore` ~0.01 s = **2.66 s**（`dgo-copy-state.json`） |
+
+### 5.3 ③ D 仓库校验（18:22:2x，只读；`dgo-verify.json`）
+
+| 检查 | 结果 |
+|---|---|
+| `git status --porcelain=v1` / `--short` | **0 条 / 空** |
+| `git diff --quiet` / `git diff --cached --quiet` | exit 0 / exit 0 |
+| `git rev-parse HEAD` / `symbolic-ref --short HEAD` | `4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a`（= E HEAD）/ `main` |
+| `git rev-parse HEAD^{tree}` | 与 E 的树 ID 相等（同一对象库，本地验证） |
+| `git fsck --no-dangling --no-progress`（全量对象校验） | **exit 0，输出为空**（无 dangling/损坏） |
+| `git ls-files` | **4231** |
+| `git ls-tree -r -l HEAD` | **4231 files / 2,190,312,624 B**；最大 blob **16,977,920 B**（`region/r.4.-8.mca`） |
+| 禁传路径扫描（index/tree，规则同 §verify） | **0 条**（`voxy/`、`session.lock`、`logs/`、`crash-reports/`、`*.tmp`、`*.log`、`*.bak`、`level.dat_old`、`.DS_Store`、`Thumbs.db`、`.git`） |
+| 工作树原始文件 vs 备份 manifest（全量 SHA-256） | **4294 文件 / 260 目录**，根摘要 **`59a93b3d…1b38ba`** = 备份；`WorktreeEqualsBackup=true`；mtime 结构一致；`OnlyIn*`=0 |
+| `.git/` 之外新增项 | 仅 `.gitignore`（`.git/` 除外）；无其他新增/缺失 |
+| `remote.origin.url` | `https://github.com/Mr-J-D-J/Structure-1.git`（无 `@`/token）；`.git/config` 中 token/base64 命中 **0** |
+| `git ls-remote origin refs/heads/main`（公开、无 token） | `4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a`（exit 0），**= 本地 HEAD** |
+| local config | `user.name=SaveSync`、`user.email=savesync@localhost`、`core.autocrlf=false`、`core.quotepath=false`、`core.longpaths=true`、`gc.auto=0` |
+| `.git` 体积 / count-objects | 1613 文件 / **2083 MiB**；`count: 1582; size: 2.03 GiB; in-pack: 0` |
+| 空间 | D free **27,549.5 MiB**；E free **842.3 MiB** |
+
+> `.git/savesync-seed/batch-*.paths`（6 个极小文件）随 `.git` 一并复制；位于 `.git` 内部、不跟踪、不影响状态；`info/exclude` 随 `.git` 一起生效（本地专属）。
+
+### 5.4 ④ 安装最终 jar（18:23:30–18:23:31 UTC）
+
+- 安装前重查：`mods\` **245 jar**、savesync 相关 **0**（无旧 jar，因此**无需备份旧 jar**；未创建备份目录）。
+- 复制：`build\libs\savesync-0.1.0.jar` → `D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268\mods\savesync-0.1.0.jar`（0.004 s）。
+- 回读校验：**392,151 B**；SHA-256 = **`c88f1ec68a75c40c91effd8ea46330f104f92e1bcd9c2168e73cc17101531094`**（= lead 给定 `C88F1EC6…531094`）。
+- 安装后 `mods\`：**246 个 jar**，savesync 相关 **1 个**：`savesync-0.1.0.jar`。其他 245 个 jar 未动。
+
+### 5.5 ⑤ 静默复制 token + 不预置 TOML（18:23:31 UTC）
+
+- `Copy-Item E:\save-sync-mod-secrets\github-token.txt → <实例>\config\savesync-token.txt`，**未读取/未打印内容、未写日志、未进 argv**。
+- 校验（仅长度/存在/哈希相等布尔）：目标存在；源 93 B、目标 **93 B**；源与目标 SHA-256 相等 = **True**（未输出哈希值）；复制耗时 0.001 s。
+- 位置安全：`config\` 在实例根（不在任何存档根内）；`saves\` 树下 `savesync-token.txt` 计数 **0**；D 联机 `.git` 下含 `*token*` 文件名 **0**。
+- `config\` 中 savesync 相关条目：**仅 `savesync-token.txt`**；未预置 `savesync*.toml`/json（计数 0）→ 首次正常启动由模组自动生成默认配置（默认 allowlist = `https://github.com/Mr-J-D-J/Structure-1.git`）。
+- E 源 token 保留不动；E 源未被修改。
+
+### 5.6 ⑥ 边界确认与最终状态（18:23:49 UTC 复核；`dgo-final-check.json`）
+
+- **未启动正式游戏**；未运行 `git checkout/reset/clean/commit/push`；未写 D 存档内容文件。
+- D 原始 4294 文件 / 260 目录再次全量 SHA-256：根摘要 `59a93b3d…1b38ba`，`equalsBackup=true`；`git status` 0 条；`HEAD=4678a4d…`。
+- 备份仍完整：`D:\save-sync-backup-20261230\联机` 4294 文件 / 3,079,692,805 B（未动）。
+- D 联机当前：原 4294 文件 + `.gitignore` + `.git/` = 全目录 **5908 文件 / 5,263,830,107 B**（含 `.git` 1613 个对象/元数据文件）；原始 4294 文件内容未变。
+- `mods\` 246 jar（`savesync-0.1.0.jar` = 392,151 B / C88F1EC6…）；`config\` 仅新增 `savesync-token.txt`（93 B）。
+- 空间：**D free 27,549.1 MiB（~26.9 GiB）；E free 842.3 MiB**（E 未新增大型数据）。
+- 异常/偏差：**无**；所有断言通过。回滚锚点：备份 + manifest + 本报告；如需撤销阶段 2，仅删除新增的 `<D联机>\.git`、`<D联机>\.gitignore`、`mods\savesync-0.1.0.jar`、`config\savesync-token.txt`（原 4294 文件从未被 git 改写，哈希已验）。
+
+### 5.7 阶段 2 证据文件
+
+`test-logs/d-adapt/{robocopy-git-copy.log, dgo-copy-state.json, dgo-verify.json, dgo-install.json, dgo-final-check.json}` + 本报告 §5。  
+（未生成含 token 的日志；`dgo-*` 仅记录路径/长度/布尔值/哈希摘要。）
+
+**D 适配阶段 2 完成。** 后续由正常首次启动生成默认 TOML 并实测同步（本任务未启动游戏）。

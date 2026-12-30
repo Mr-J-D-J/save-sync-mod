@@ -1,0 +1,18 @@
+{
+    "CheckedAtUtc":  "2026-12-30T10:23:49Z",
+    "DOriginalManifestDigest":  "59a93b3dcddb2d6a27354e849b856a507cdb8dc164cc24f09dcf4928771b38ba",
+    "WorktreeEqualsBackup":  true,
+    "NewNonGitEntries":  [
+                             ".gitignore"
+                         ],
+    "GitStatusLines":  0,
+    "GitHead":  "4678a4d6a8b195671701c01f4c3bbe8a9bf76e4a",
+    "BackupFiles":  4294,
+    "BackupBytes":  3079692805,
+    "ModsFiles":  246,
+    "SavesyncJars":  [
+                         "savesync-0.1.0.jar"
+                     ],
+    "DFfreeMiB":  27549.1,
+    "EFreeMiB":  842.3
+}

@@ -46,3 +46,7 @@ updated: 2026-12-30 13:30 +08:00
 
 `scripts/e2e/{Setup-E2E,Launch-TestInstance,Capture-E2EState,Wait-DesktopUnlock,Enable-SlowPush,Disable-SlowPush,Start-BlackholePort}.ps1` 与 `scripts/e2e/README.md`。
 **注意**：`run` 目录中的未压缩 PNG 与 `backup/` 大文件不在本目录（按体积控制不纳入提交）；本目录含旧基线+新需求证据约 4.4MB / 76 文件。
+
+## 五、最终候选 C88F1EC6（2026-12-30 18:23 追加）
+- 最终 jar = C88F1EC6…（392151B，18:08:43，clean build 159/159，main 992b5549）。实机：fresh-config PASS（18:09:04 生成 8327B）；A/helper 启动 PASS（e2e-fix-c01：d336b3d0→7d786a56 FAST_FORWARDED，helper 11204 WAITING）；随后 18:13 桌面锁屏，慢推取消 G-03 实机复测 BLOCKED（hook 120s 已装未触发、remote 仍 7d786a56、无 UI 输入/未强杀）。新增：NEW-fresh-default-C88F1EC6-generated.toml、NEW-C88F1EC6-fresh-analysis.json、NEW-C88F1EC6-c01-pull-and-helper.log、NEW-C88F1EC6-c01-helper-state-paused.json、NEW-C88F1EC6-lockscreen-block.txt、NEW-C88F1EC6-final-status.json、FINAL-automation-run-g5-180549-G-group.log；详见报告 §15。
+

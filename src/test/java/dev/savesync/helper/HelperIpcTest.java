@@ -60,8 +60,12 @@ class HelperIpcTest {
         assertEquals(key, HelperIpc.repoKey(base.resolve(".")));
         assertEquals(key, HelperIpc.repoKey(base.resolve("sub/..")));
         assertEquals(key, HelperIpc.repoKey(Path.of(base.toString() + "/")));
-        // 正反斜杠（Windows 两种分隔符都常见）：Path 归一后同一 key。
-        assertEquals(key, HelperIpc.repoKey(Path.of(base.toString().replace('/', '\\'))));
+        // 正反斜杠：仅在 Windows 上反斜杠是路径分隔符，替换后仍指向同一目录；Linux/macOS 上 '\' 是普通文件名字符，
+        // 换成反斜杠会得到一个不同的（通常不存在的）路径 → 该断言只适用于 Windows（与下方 upper/lower 守卫一致）。
+        if (HelperIpc.isWindows()) {
+            assertEquals(key, HelperIpc.repoKey(Path.of(base.toString().replace('/', '\\'))),
+                    "Windows 下正/反斜杠写法应归一为同一仓库 key");
+        }
         // 不存在的路径也可计算（回退 normalize），且不同仓库 key 不同。
         Path fake1 = base.resolve("not-exist-a");
         Path fake2 = base.resolve("not-exist-b");

@@ -1,8 +1,11 @@
 # SaveSync 实机客户端 E2E 报告（NeoForge 1.21.1 / 真实 Minecraft 客户端）
 
-> **当前状态（2026-12-30 14:12 +08:00；旧最终 jar FE21ACD6 基线 A/B/C/D 已 PASS（§12）；2026-12-30 新需求在候选 jar 5CC9F63F / 5E9E1F12 / EC4F24BC 上实测（§14），发现 1 个发布阻断 bug（取消后 push 未终止，core-h 修复中），T14 journal 场景待新 jar 复测；task-6 仍未完成）**
+> **最终状态（2026-12-30 18:23 +08:00；最终发布 jar = `C88F1EC6…` / 392,151B / 18:08:43 / clean build 159/159 GREEN / main `992b5549`）**
 >
-> **新需求实测摘要（详见 §14）：** ✅ fresh-install 无 config 首次启动崩溃（旧 FE21ACD6/5CC9F63F 均复现）已由 mod-h 修复，5E9E1F12/EC4F24BC 验证默认配置生成 PASS（8327B；includePclVersionSaves=false、startupTimeoutSeconds=20、helper enabled=true/pollSeconds=15/timeoutSeconds=3600）；✅ Config 界面翻译 PASS；✅ 门禁 20s 倒计时/伪进度条/取消确认/继续等待/取消返回/20s“无法连接 GitHub”超时警告 PASS（5E9E1F12，T10 代码未再改）；✅ helper 独占（回标题不推、退出游戏后 helper 独立 commit+push）PASS（5CC9F63F `e6259d9`；EC4F24BC `ca4cbe5`；traySupported/trayShown=true，托盘气泡视觉未验证）；✅ 慢推冲突界面/等待/再次点击冲突/取消回执 UI/返回列表/取消后再进入 PASS（EC4F24BC）；🚨 **取消回执 CANCELLED 后实际 git push 未终止：14:00:51 hook 结束，远端与本地 origin/main 被更新为 2097c330，而 state/journal 报 0 批已推/1 批待推（发布阻断 bug，core-h 修复中；证据 `runs/e2e-new-c02/cancel-evidence/`）**；⏳ T14 TIMED_OUT/journal/续推/续取消/ACK 超时等未执行，待修复后新 jar。
+> - **旧最终 jar `FE21ACD6` 基线 A/B/C/D：PASS（§12，保留）**。
+> - **新需求（§14 + §15）**：① fresh-install 无 config 首次启动 NPE（旧 FE21ACD6/5CC9F63F 复现）已修复；**最终 jar C88F1EC6 实机 fresh-config PASS**（18:09:04 生成 8327B 默认配置：includePclVersionSaves=false、startupTimeoutSeconds=20、helper enabled=true/pollSeconds=15/timeoutSeconds=3600、sameCommit/behind=confirm）；② 门禁 20s 倒计时/进度条/取消确认/继续等待/取消返回/“无法连接 GitHub”超时警告 **PASS（5E9E1F12 实机；T10 代码后续未改）**；③ helper 独占（回标题不进程内推、退出游戏后独立 commit+push）**PASS（5CC9F63F `e6259d9`；EC4F24BC `ca4cbe5e`）**；托盘 `traySupported=true`/`trayShown=true` 日志证实、气泡视觉未验证；④ 慢推冲突界面/等待/再次点击冲突/取消 ack UI/返回/取消后再进入 **PASS（EC4F24BC）**，但该候选暴露发布阻断 bug：**取消回执 CANCELLED 后 git push 进程树未死，14:00:51 远端与 origin/main 仍被更新为 2097c330**；core-h 已修（杀整棵进程树 + ls-remote 实际远端对账）；**自动化 G-03/G-04 PASS（`test-logs/run-g5-180549.log`，G 4/4）+ 159/159 绿**；**该修复的最终实机慢推取消复测（120s pre-receive→冲突取消→等过 hook 时长验证远端/origin 不变 + state/journal 对账）因 18:13 桌面再次锁屏未完成 → BLOCKED / 待解锁复测**；⑤ T14 TIMED_OUT/journal“分片推送未完成”/CANCEL_PENDING“继续取消”/ACK ALREADY_DONE/续推 实机场景 **未完成（待测）**；⑥ 最终 jar 的 A 实机 **PASS**（`e2e-fix-c01`：18:11:35 fetch→18:11:36 `BEHIND_CLEAN d336b3d0→7d786a56`→FAST_FORWARDED→进入世界；helper pid 11204 启动、`traySupported=true`、WAITING_FOR_GAME_EXIT）；**锁屏瞬间现场：游戏 pid 21968 仍在世界内（18:11:49 加载完成）、helper 11204 WAITING、慢 pre-receive 120s hook 已装（18:11:00）但未触发（无 push 开始）、remote main 仍 7d786a56**；按约定锁屏后未再发 UI 输入、未强杀。解锁后按 §15.4 续跑/或安全收尾。
+>
+> **新需求实测摘要（详见 §14、§15）：** 见上方“最终状态”与 §15；历史候选（5CC9F63F/5E9E1F12/EC4F24BC）逐项 PASS 与两个阻断 bug 的发现/修复证据保留于 §14 与 `test-logs/e2e/final/NEW-*`。
 >
 > **旧最终 jar `FE21ACD6`（19:56:11 / 253149 B / 75 测试绿 / main `e015662`）基线复测 — 全部实测：**
 > - **A（打开受管世界前自动拉取）：PASS** — `e2e-final-01`：12:59:04 fetch → 12:59:05 `BEHIND_CLEAN 58d471e1→60f91af5` → `FAST_FORWARDED`；marker/refs 12:59:05.900；`进入受管世界` 12:59:06；`session.lock` 12:59:06.283；世界加载 12:59:24.643。⇒ §12.1
@@ -442,3 +445,48 @@ Run `e2e-final-01`：`Launch-TestInstance.ps1 -RunId e2e-final-01 -World SyncE2E
 ### 14.11 当前环境/状态（14:10）
 
 - 无 java 游戏进程（c02 已退出、helper 已 DONE）；当前 `-test\mods\savesync-0.1.0.jar` = EC4F24BC；`config\savesync-common.toml` 为 §14.2 默认生成后仅改 `managedRemotes=[本地 bare]`（其余默认：startupTimeoutSeconds=20、helper enabled=true、pollSeconds=15、timeoutSeconds=3600、includePclVersionSaves=false）；`config\savesync-token.txt` 假占位已删；slow hook 已 `Disable-SlowPush` 移除；黑洞 job 已终止；helper state/ack/control 文件来自 c02（已归档到 `runs/e2e-new-c02/helper-final/`、`cancel-evidence/`）；journal `.git/savesync/push-journal.json` 来自 c02 正常推送（已归档）。SyncE2E HEAD=origin/main=bare=`ca4cbe5e`，clean；远端 89 files（含 3 个自动推送提交 2097c330/ca4cbe5e 等）；`-test` 其他世界未动（本轮未进入 PlainWorld/OtherRemoteWorld）。
+
+---
+
+## 15. 最终候选 C88F1EC6（G-03/G-04 修复）与收尾状态（2026-12-30 18:23）
+
+### 15.1 最终 jar 与代码状态
+
+- **最终发布 jar**：`C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094`，392,151 B，18:08:43（与 18:07:49 候选字节一致）；builder-h 最终 clean build（`--no-build-cache`）**159/159 测试 GREEN、28 suites、7m18s**；已 push，main=`992b554923a4649e61b7ccfd875f4afda00f8ad4`。`-test\mods\savesync-0.1.0.jar` 已装为 C88F1EC6（SHA 已核对）。
+- 含：G-03 杀整棵 git 进程树（`GitClient.destroy` 多轮快照 descendants→逆序强杀→有界等待 ≤5s）；G-04 取消后用 `ls-remote` 实际远端对账（不读过时 origin/main；`remoteGetUrls` ignoreCancel）；`PushResult` 对账字段（`outcomeUnknown`）；T14 journal/续推/续取消/超时；T10 门禁 20s；helper 独占；Config 翻译；fresh-config NPE 修复。**EC4F24BC 作废，仅作发现取消 bug 的历史候选记录；5E9E1F12/5CC9F63F 同理仅作历史。**
+
+### 15.2 最终 jar C88F1EC6 实机已完成项
+
+1. **fresh-config 简回归 — PASS**：`e2e-fix-00-freshconfig`（18:08:38 启动，无 config、无 quickPlay）：18:09:04 生成 `savesync-common.toml` 8327B、10 sections；不崩、到标题；默认值：`managedRemotes=["https://github.com/Mr-J-D-J/Structure-1.git"]`、`includePclVersionSaves=false`、`sameCommit="confirm"`、`behind="confirm"`、`startupTimeoutSeconds=20`、`[helper] enabled=true`、`pollSeconds=15`、`timeoutSeconds=3600`。证据：`runs/e2e-fix-00-freshconfig/{generated-default.toml,analysis-freshconfig.json}`、`final/NEW-fresh-default-C88F1EC6-generated.toml`、`final/NEW-C88F1EC6-fresh-analysis.json`；随后退出游戏（18:10:15 `SaveSync 已退出`）。
+2. **A（受管世界打开前自动拉取）+ helper 启动 — PASS（C88F1EC6）**：`e2e-fix-c01`（18:11:02 启动，pid 21968；fresh Setup：local d336b3d0 落后 remote 7d786a56 marker）：18:11:26 启动扫描 `受管 1/远程不匹配 1/无 .git 5`；18:11:35 `fetch origin main` → 18:11:36 `BEHIND_CLEAN local=d336b3d0 remote=7d786a56` → `FAST_FORWARDED`/`merge --ff-only` → `进入受管世界`；18:11:39 `helper 已启动：pid=11204，parentPid=21968，pollSeconds=15`；helper 日志 `traySupported=true`、`[NOTIFY]… trayShown=true`、`[STAGE=WAIT]`；state=`WAITING_FOR_GAME_EXIT`；18:11:49 世界加载完成（49.99s）。证据：`final/NEW-C88F1EC6-c01-pull-and-helper.log`、`NEW-C88F1EC6-c01-helper-state-paused.json`、`runs/e2e-fix-c01/state/pre/state.json`、`runs/e2e-fix-c01/evidence/`。
+3. 慢 pre-receive hook 120s 已安装（18:11:00，`Enable-SlowPush.ps1 -DelaySeconds 120`）但**尚未触发**：因游戏仍在世界内、helper 仍 WAITING（helper 只在父进程退出后才 autoPush），无 push 开始、无远端更新。
+
+### 15.3 未完成项（锁屏阻断；如实记录）
+
+- **G-03 实机复测（最终 jar 慢 pre-receive 取消）— BLOCKED**：原计划：Esc→“保存并退回到标题屏幕”→退出游戏→helper 检测父进程退出（poll 15s）→提交+push 进入 120s pre-receive→立刻重开 `e2e-fix-c02` 点 SyncE2E→冲突界面→取消→等过原 hook 时长（+10s 余量）验证：bare main 与本地 origin/main 仍=`7d786a56`、无残留 receive-pack/hook/sleep 进程、helper 退出、state/journal 对账一致（CANCELLED / pending 1 / remoteHead=base）、本地新提交保留；随后重开验证 AHEAD 续推进入。
+  - 实际：18:13:10 前台 = `LockApp | Windows 默认锁屏界面`（cua 窗口截图为白屏 `f08e1343…`，非游戏画面）；按约定**停止一切 UI 输入**；游戏 pid 21968 留在世界内、helper 11204 WAITING、hook 未触发；**锁屏后未强杀、未再操作**。桌面至 18:23 仍锁屏（`Wait-DesktopUnlock` watcher 运行中）。
+- **取消后重开 AHEAD 续推 / T14 TIMED_OUT→“分片推送未完成”→继续推送并返回→冲突→完成 / CANCEL_PENDING→“继续取消” / ACK ALREADY_DONE（已完成）/ ACK 超时-FAILED 重试 — 未实机执行（待解锁/待测）**。
+- **helper 完整正常独占推送在 C88F1EC6 上未跑完**（仅启动+WAITING；完整流程已在 5CC9F63F 与 EC4F24BC 实机 PASS——同一 helper 代码路径；最终 jar 增加的是取消/对账修复）；**托盘气泡视觉未验证**（日志 `traySupported=true`/`trayShown=true`）。
+- 新 jar 的 C 回归（PlainWorld/OtherRemoteWorld 实际进入）未重跑；启动扫描分类正确（受管 1/远程不匹配 1/无 .git 5）；旧 FE21ACD6 C PASS 仍有效。
+
+### 15.4 解锁后的续跑/收尾步骤（若仍有机会）
+
+**若桌面解锁且现场仍在**（游戏 pid 21968 在暂停/世界内，helper 11204 WAITING，120s hook 已装未触发）：聚焦游戏窗口→Esc→点击“保存并退回到标题屏幕”→确认日志 `已交给独立 helper…跳过进程内 autoPush`、remote 仍 7d786a56→点击“退出游戏”→helper 检测退出（≤15s）→`GAME_EXITED→SYNC_BEGIN→PUSHING`、commit 新 SHA、`PUSH …` 进入 pre-receive（`state/slow-push-hook.log` START）→立即 `Launch-TestInstance.ps1 -RunId e2e-fix-c02 -World SyncE2E`（无 hook 移除！）→等 ~45–50s 至冲突界面（`NEW-13` 样式）→点 `取消后台推送`→等 ≤8s（4s+宽限）至结果屏→核对 ack/state/journal/helper 退出→**等待至 hook START+120s+15s 后**核对 bare main 与本地 origin/main 仍=`7d786a56`、无残留 git receive-pack/sh/sleep；`git -C SyncE2E rev-parse HEAD` 保留新提交、status clean→移除慢 hook（`Disable-SlowPush.ps1`）→点结果屏返回→世界列表双击 SyncE2E→门禁 `AHEAD` 续推→进入→核对本地=origin=bare=新提交 clean→退世界回标题→退出游戏→helper 正常推送→helper DONE exit0、local=remote clean→收尾（见下）。
+**若 watcher 到期仍锁屏（安全收尾）**：仅强杀测试进程 `Stop-Process -Id 21968 -Force`（Minecraft -test）与 `Stop-Process -Id 11204 -Force`（helper），确认无 java/javaw 残留；`Disable-SlowPush.ps1` 移除 hook；删假 token（如存在）；`-test\config\savesync-common.toml` 保持 `managedRemotes=[本地 bare]`（或按 lead 决定）；`git -C SyncE2E fetch origin main` 后若工作区/HEAD 与远端不一致（`-test` 世界在锁屏前被打开导致 dirty/本地未提交；HEAD=7d786a56=远端），保持/清理测试改动并以 `git status` 记录；归档 final 并报告“锁屏阻断未复测”。**不影响正式实例/D 原始存档。**
+
+### 15.5 自动化/其他交叉证据（不能替代实机）
+
+- `test-logs/run-g5-180549.log`（已复制到 `final/FINAL-automation-run-g5-180549-G-group.log`）：test-h G 组 4/4 PASS——G-01/02/03（pre-receive 取消后等 9s 远端未动）/G-04（post-receive 窗口取消对账为已推送 success/NONE/pending=0）。
+- builder-h：最终 clean build 159/159（28 suites）；mod-h 夹具 39/39、mod 单测 63/63；core-h harness 8/8 + 单测 24/24；fresh-config NPE 回归 F-08 PASS。
+- 自动化/夹具覆盖了 G-03/G-04 的逻辑预期，但**最终 jar 的“真实客户端慢推取消→等过 hook 时长→远端/对账”仍待实机复测**（本次锁屏未完成）。
+
+### 15.6 最终证据清单（`test-logs/e2e/final/`，18:23 时 83+ 文件 / ~4.46MB，无 jar/zip）
+
+- 旧基线 FE21ACD6（§12）：`E2E-REPORT.md`、`F01-*`/`F02-*`/`FC*` JPG、`FE21ACD6-analysis.json`、`FE21ACD6-savesync-extract.log`、`FE21ACD6-latest-extract.txt`、`01/02/03-baseline-*.jpg`、`baseline-02-log-extract.txt`、`candidate-2FD8EE8E-*`、`state-*.json(.gz)`、`setup-state.json`、`marker-from-device-b.txt`、`remote-main-sha.txt`、`C-analysis-controls.json`、`A-*`。
+- 新需求历史候选（§14）：`NEW-01`…`NEW-18` JPG（Config 翻译、fresh-config、门禁进度/确认/恢复/超时、冲突界面/等待/取消/返回/重入）、`NEW-helper-5CC9F63F-*`、`NEW-helper-EC4F24BC-*`、`NEW-cancel-*`（journal/ack/control/origin reflog/slow hook）、`NEW-fresh-default-*.toml`、`NEW-savesync-extract.log`、`NEW-analysis.json`。
+- 最终候选 C88F1EC6（§15）：`NEW-fresh-default-C88F1EC6-generated.toml`、`NEW-C88F1EC6-fresh-analysis.json`、`NEW-C88F1EC6-c01-pull-and-helper.log`、`NEW-C88F1EC6-c01-helper-state-paused.json`、`NEW-C88F1EC6-lockscreen-block.txt`、`NEW-C88F1EC6-final-status.json`、`FINAL-automation-run-g5-180549-G-group.log`；原始 `runs/e2e-fix-00-freshconfig/`、`runs/e2e-fix-c01/`（`state/pre`、`evidence/`）。
+- 说明：`test-logs/e2e/runs/` 中未压缩 PNG、`backup/*.jar`、旧 jar 备份、jstack/jvm-args 不纳入提交；`final/` 无 jar/zip。
+
+### 15.7 一句话最终结论
+
+**旧最终 jar FE21ACD6：A/B/C/D 实机全 PASS（§12）。2026-12-30 新需求：门禁 20s 倒计时/进度/取消确认/继续等待/取消返回/超时“无法连接 GitHub”、helper 独立推送（日志托盘）、慢推冲突界面/等待/取消回执 UI、以及 fresh-config 修复均已实机 PASS；开发中发现并修复了两个阻断级问题——fresh-install 无配置 NPE（最终 jar C88F1EC6 实机复测 PASS）与“取消后台推送后 git 进程树未死、远端仍被更新”（EC4F24BC 实机复现，修复后自动化 G-03/G-04 4/4 PASS、159/159 绿，但**最终 jar 的真实客户端慢推取消复测因 18:13 桌面再次锁屏未完成，标 BLOCKED/待解锁**）；T14 journal/续推/续取消/超时实机场景与托盘气泡视觉验证未完成。**

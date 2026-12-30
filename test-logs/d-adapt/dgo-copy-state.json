@@ -1,0 +1,18 @@
+{
+    "action":  "copy E .git + .gitignore -\u003e D 联机",
+    "startedUtc":  "2026-12-30T10:22:23Z",
+    "endedUtc":  "2026-12-30T10:22:26Z",
+    "robocopyExit":  1,
+    "robocopySeconds":  2.652,
+    "gitignoreCopySeconds":  0.003,
+    "eGitFiles":  1613,
+    "eGitBytes":  2184137124,
+    "dGitFiles":  1613,
+    "dGitBytes":  2184137124,
+    "gitignoreBytes":  178,
+    "gitignoreSha256":  "a6e4e307509675efe1fa6690c3b4fc512cc5cfd687d464ef98cc76cd3e450ef6",
+    "dFreeBeforeMiB":  29637.7,
+    "dFreeAfterMiB":  27548,
+    "eFreeBeforeMiB":  842.3,
+    "eFreeAfterMiB":  842.3
+}
