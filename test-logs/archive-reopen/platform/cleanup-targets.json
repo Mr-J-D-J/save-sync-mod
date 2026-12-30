@@ -101,5 +101,10 @@
                        "eFreeMiB":  791.1,
                        "dFreeMiB":  25650.2
                    },
-    "updatedAtUtc":  "2026-12-30T13:38:57Z"
+    "updatedAtUtc":  "2026-12-30T13:38:57Z",
+    "workflowHFinalConfirmation":  {
+                                       "receivedAt":  "2026-12-30T13:42:26Z",
+                                       "statement":  "workflow-h re-verified final remote: only main@384914aa, releases=0, tags=0, refs/savesync-archive/*=0, no archive-e2e; E/D clean@main; test-small2 deleted earlier; test-big1 (release 503972127 + tag + ref) cleaned by seeder per lead GO; their big1 local download verification stopped after part-001 (404), recorded in docs/ARCHIVE-WORKFLOW-NOTES.md §10.7/§13 as non-residual; all their test artifacts cleared, no new release/ref.",
+                                       "noFurtherCleanup":  true
+                                   }
 }
