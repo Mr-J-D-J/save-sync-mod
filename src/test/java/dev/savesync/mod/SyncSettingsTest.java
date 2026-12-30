@@ -65,7 +65,8 @@ class SyncSettingsTest {
                 " ", " ", null, " ",
                 0, 0, 0, 0, 0, 0,
                 null, true, true, false,
-                0, true, 0, 0);
+                0, true, 0, 0,
+                true, 0);
         assertEquals("main", s.branch());
         assertTrue(s.managedRemotes().isEmpty());
         assertTrue(s.pushBlockedRemotes().isEmpty());
@@ -81,16 +82,21 @@ class SyncSettingsTest {
         assertTrue(s.helperEnabled());
         assertEquals(15, s.helperPollSeconds(), "越界/非法 helperPollSeconds 回退默认 15");
         assertEquals(3600, s.helperTimeoutSeconds(), "越界/非法 helperTimeoutSeconds 回退默认 3600");
+        assertTrue(s.archiveEnabled(), "archiveEnabled 默认 true");
+        assertEquals(1800, s.archiveChunkTimeoutSeconds(), "越界/非法 archiveChunkTimeoutSeconds 回退默认 1800");
 
         SyncSettings upper = new SyncSettings(
                 true, true, true, true, "main",
                 List.of("x"), List.of(), true, true, List.of(),
                 " KEEP_LOCAL ", " FORCE_MERGE ",
                 "u", "e", "f", "g", 1, 1, 1, 1, 1, 1, List.of(), true, true, false,
-                20, true, 15, 3600);
+                20, true, 15, 3600,
+                false, 7200);
         assertEquals("keep_local", upper.sameCommitPolicy());
         assertEquals("force_merge", upper.behindPolicy());
         assertTrue(upper.hasDestructiveAutoPolicy());
+        assertFalse(upper.archiveEnabled(), "archiveEnabled 可显式关闭");
+        assertEquals(7200, upper.archiveChunkTimeoutSeconds(), "archiveChunkTimeoutSeconds 边界 7200 接受");
     }
 
     @Test
@@ -176,7 +182,8 @@ class SyncSettingsTest {
                 "confirm", "confirm",
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
-                20, true, 15, helperTimeoutSeconds);
+                20, true, 15, helperTimeoutSeconds,
+                true, SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
     }
 
     private static SyncSettings settingsWith(int startupTimeoutSeconds, boolean helperEnabled, int helperPollSeconds) {
@@ -186,7 +193,8 @@ class SyncSettingsTest {
                 "confirm", "confirm",
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
-                startupTimeoutSeconds, helperEnabled, helperPollSeconds, SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS);
+                startupTimeoutSeconds, helperEnabled, helperPollSeconds, SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS,
+                true, SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
     }
 
     private static SyncSettings settings(String sameCommit, String behind) {
@@ -197,6 +205,46 @@ class SyncSettingsTest {
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
                 300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
                 SyncSettings.DEFAULT_STARTUP_TIMEOUT_SECONDS, true, SyncSettings.DEFAULT_HELPER_POLL_SECONDS,
-                SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS);
+                SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS,
+                true, SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
+    }
+
+    @Test
+    void archiveDefaultsAndTimeoutRange() {
+        SyncSettings d = SyncSettings.defaults();
+        assertTrue(d.archiveEnabled(), "默认启用归档重开（[archive].enabled=true）");
+        assertEquals(1800, d.archiveChunkTimeoutSeconds(), "默认 chunkTimeoutSeconds=1800");
+        assertEquals(1800, SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
+        assertEquals(60, SyncSettings.MIN_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
+        assertEquals(7200, SyncSettings.MAX_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
+        assertEquals(60, settingsArchive(60).archiveChunkTimeoutSeconds(), "下界 60 接受");
+        assertEquals(7200, settingsArchive(7200).archiveChunkTimeoutSeconds(), "上界 7200 接受");
+        assertEquals(1800, settingsArchive(59).archiveChunkTimeoutSeconds(), "低于 60 回退默认 1800");
+        assertEquals(1800, settingsArchive(7201).archiveChunkTimeoutSeconds(), "高于 7200 回退默认 1800");
+        assertEquals(1800, settingsArchive(0).archiveChunkTimeoutSeconds(), "0 回退默认 1800");
+        assertEquals(1800, settingsArchive(-5).archiveChunkTimeoutSeconds(), "负数回退默认 1800");
+        assertFalse(settingsArchiveOff().archiveEnabled(), "archive.enabled=false 可配置");
+    }
+
+    private static SyncSettings settingsArchive(int chunkTimeoutSeconds) {
+        return new SyncSettings(
+                true, true, true, true, "main",
+                List.of(RemotePolicy.DEFAULT_SAVE_REPO), List.of(), true, false, List.of(),
+                "confirm", "confirm",
+                "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
+                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
+                20, true, 15, 3600,
+                true, chunkTimeoutSeconds);
+    }
+
+    private static SyncSettings settingsArchiveOff() {
+        return new SyncSettings(
+                true, true, true, true, "main",
+                List.of(RemotePolicy.DEFAULT_SAVE_REPO), List.of(), true, false, List.of(),
+                "confirm", "confirm",
+                "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
+                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
+                20, true, 15, 3600,
+                false, 1800);
     }
 }

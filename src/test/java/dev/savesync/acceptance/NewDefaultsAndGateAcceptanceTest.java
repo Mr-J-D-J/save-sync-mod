@@ -62,6 +62,9 @@ class NewDefaultsAndGateAcceptanceTest extends AcceptanceTestBase {
         assertTrue(d.helperEnabled(), "独立 helper 默认启用（helper.enabled=true）");
         assertEquals(15, d.helperPollSeconds(), "helper 轮询游戏进程默认 15 秒");
         assertEquals(3600, d.helperTimeoutSeconds(), "helper 总时限默认 3600 秒（1 小时；T14）");
+        // T16/T17 归档重开新默认
+        assertTrue(d.archiveEnabled(), "[archive].enabled 默认应为 true");
+        assertEquals(1800, d.archiveChunkTimeoutSeconds(), "[archive].chunkTimeoutSeconds 默认应为 1800（30 分钟，范围 60–7200）");
         // 既有默认（回归）：当前实例仍默认扫描、自动 pull/push 开、allowlist=Structure-1、公开仓禁写
         assertTrue(d.includeGameSaves(), "当前实例 saves 仍默认扫描");
         assertTrue(d.extraSaveRoots().isEmpty(), "默认无额外扫描根");
@@ -105,6 +108,12 @@ class NewDefaultsAndGateAcceptanceTest extends AcceptanceTestBase {
                 "TOML [helper].timeoutSeconds 默认应为 SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS(=3600)，范围 60–86400");
         log("TOML source audit: includePclVersionSaves=false, startupTimeoutSeconds=20(5..300), helper.enabled=true, helper.pollSeconds=15(5..120); legacy defaults intact");
         log("TOML source audit T14: [helper].timeoutSeconds default=3600, range 60..86400");
+        // T16/T17 归档重开：[archive].enabled=true、chunkTimeoutSeconds=1800（60–7200）
+        assertTrue(cfg.matches("(?s).*push\\(\"archive\"\\).*ARCHIVE_ENABLED\\s*=\\s*BUILDER.*?\\.define\\(\"enabled\",\\s*true\\).*"),
+                "TOML [archive].enabled 默认必须为 true");
+        assertTrue(cfg.matches("(?s).*defineInRange\\(\"chunkTimeoutSeconds\",\\s*SyncSettings\\.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS,\\s*60,\\s*7200\\).*"),
+                "TOML [archive].chunkTimeoutSeconds 默认应为 SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS(=1800)，范围 60–7200");
+        log("TOML source audit T16: [archive].enabled=true, chunkTimeoutSeconds=1800 (60..7200)");
         log("F-01 PASS: new defaults verified on SyncSettings.defaults() + SaveSyncConfig source audit");
     }
 
@@ -637,7 +646,8 @@ class NewDefaultsAndGateAcceptanceTest extends AcceptanceTestBase {
                 d.largeFileThresholdMiB(), d.chunkSizeMiB(), d.pushBatchMiB(), d.pushBatchMaxFiles(),
                 extraPatterns.isEmpty() ? d.extraPatterns() : extraPatterns,
                 d.showTitleScreenButton(), d.showPauseMenuButton(), d.allowPublicRemoteSync(),
-                startupTimeoutSeconds, helperEnabled, helperPollSeconds, helperTimeoutSeconds);
+                startupTimeoutSeconds, helperEnabled, helperPollSeconds, helperTimeoutSeconds,
+                d.archiveEnabled(), d.archiveChunkTimeoutSeconds());
     }
 
     private static HelperIpc.State ownWaiting(long myPid, long myStart, long now) {

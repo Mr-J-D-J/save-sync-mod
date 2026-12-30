@@ -32,3 +32,10 @@
 - 判读日志：`-test\logs\latest.log`（`[SaveSync]` 行：启动扫描完成/进入受管世界/世界已关闭…）；`-test\logs\savesync.log`（`[CORE]` 行：`[STARTUP] fetch…`、`BEHIND_CLEAN → FAST_FORWARDED`、`[END]`、`[PUSH_BATCH]`、`PUSH_DONE` 等，UTF-8）。`Log.log` 的 `[TAG]` 行只写 `savesync.log`，不写 stdout/latest.log。
 - 其它：`/savesync status|scan|list|pull|push|retry|init|config|help`；世界打开期间对当前存档的 pull/push/retry/init 应被拒绝，只读命令可用。
 - E2E 结束后恢复 `-test\config\neoforge-client.toml`；`-test\mods\savesync-0.1.0.jar` 是否保留由 lead 决定；`E:\save-sync-mod-test\e2e\backup\` 的 SyncE2E 备份可在需要时用于回滚（27MB）。
+
+
+## 归档重开（T19）E2E（archive-reopen）
+
+- `Archive-GitHub.ps1 -Action status|download|cleanup [-Tag <tag>] [-OutDir <dir>] [-DeleteBranch] [-DeleteTempRefs]`：只读查看 Structure-1 的 main/branches/workflows/archive-e2e 树/releases/runs/临时 refs；下载 release 资产；清理测试 release+tag（可选删 `archive-e2e` 分支及 `refs/savesync-archive/*` 残留）。token 从 `E:\save-sync-mod-secrets\github-token.txt` 读入内存，仅用于 REST Header，不打印/不落盘。
+- `Prepare-ArchiveE2E.ps1 [-Branch archive-e2e]`：在 `-test` 实例准备 T19 数据：备份 config→切 `managedRemotes=[Structure-1]`、`branch=archive-e2e`；静默复制 token 到 `-test\config\savesync-token.txt`；`git clone --single-branch --branch archive-e2e` 到 `-test\saves\ArchiveE2E`（user.name=SaveSync）；用 `E:\save-sync-mod-test\e2e\archive\seed-ArchiveE2E` 建独立旧历史 `ArchiveOldLocal`（seq=0、origin=Structure-1、branch=archive-e2e）。不 push、不改 E/D 正式存档。
+- 注意：真实 Actions run 会先 checkout main（1.75GB，depth 1）+ fetch temp ref，耗时数分钟；worker 超时按 `[archive].chunkTimeoutSeconds`（默认 1800s，父进程存活时不计时）。临时 ref 由 worker 清理；release/tag/分支由 `Archive-GitHub.ps1 -Action cleanup` 或 seeder-h 统一删除。测后恢复 `-test\config\savesync-common.toml`=本地 bare、删 `savesync-token.txt`、移除 `ArchiveE2E`/`ArchiveOldLocal`/backups/state。

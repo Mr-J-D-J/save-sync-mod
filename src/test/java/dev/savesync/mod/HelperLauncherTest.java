@@ -41,7 +41,8 @@ class HelperLauncherTest {
                 "x-access-token", tokenEnv, tokenFile, "git",
                 300, 1800, 40, 20, 512, 1500, extraPatterns,
                 true, true, allowPublic,
-                20, true, helperPollSeconds, 3600);
+                20, true, helperPollSeconds, 3600,
+                true, SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
     }
 
     private static List<String> allValues(List<String> cmd, String flag) {
