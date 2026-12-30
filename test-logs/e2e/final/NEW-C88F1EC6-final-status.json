@@ -1,0 +1,69 @@
+{
+  "jar": "C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094",
+  "size": 392151,
+  "builtAt": "2026-12-30T18:08:43+08:00",
+  "cleanBuild": "159/159 GREEN, 28 suites, 7m18s; same bytes as 18:07:49 candidate",
+  "verifiedOnFinal": [
+    {
+      "item": "fresh-install no-config default generation",
+      "result": "PASS",
+      "time": "18:09:04",
+      "evidence": "NEW-fresh-default-C88F1EC6-generated.toml; 8327B; 10 sections; includePclVersionSaves=false, sameCommit/behind=confirm, startupTimeoutSeconds=20, helper enabled=true, pollSeconds=15, timeoutSeconds=3600"
+    },
+    {
+      "item": "auto-pull before world open (A)",
+      "result": "PASS",
+      "time": "18:11:35 fetch; 18:11:36 BEHIND_CLEAN d336b3d0 -> 7d786a56 -> FAST_FORWARDED -> enter",
+      "evidence": "NEW-C88F1EC6-c01-pull-and-helper.log; runs/e2e-fix-c01/state/pre/state.json"
+    },
+    {
+      "item": "helper starts after entering world",
+      "result": "PASS (startup only)",
+      "time": "18:11:39 helper pid 11204 parent 21968, traySupported=true, WAITING_FOR_GAME_EXIT",
+      "evidence": "NEW-C88F1EC6-c01-helper-state-paused.json; NEW-C88F1EC6-c01-pull-and-helper.log"
+    }
+  ],
+  "notCompletedOnFinal": [
+    {
+      "item": "G-03 real-client slow pre-receive conflict -> cancel -> wait past hook -> remote/origin unchanged + state/journal reconciliation + helper exit",
+      "status": "BLOCKED by desktop lock screen",
+      "detail": "foreground LockApp at 18:13:10; game pid 21968 left in-world; helper 11204 WAITING; slow hook 120s installed 18:11:00 NOT triggered (no push started); remote main 7d786a56 unchanged; no UI input after lock; game/helper not killed"
+    },
+    {
+      "item": "reopen after cancel -> AHEAD pending push -> enter",
+      "status": "BLOCKED by lock screen"
+    },
+    {
+      "item": "T14 TIMED_OUT/journal continue-push / CANCEL_PENDING continue-cancel / ACK ALREADY_DONE",
+      "status": "NOT EXECUTED in real client"
+    },
+    {
+      "item": "helper full exclusive push on C88F1EC6",
+      "status": "startup+WAITING verified; full push flow verified on EC4F24BC (ca4cbe5e) and 5CC9F63F (e6259d9); C88 full push not completed due to lock"
+    },
+    {
+      "item": "C control worlds actual entry on new jar",
+      "status": "not repeated; startup scan 1 managed/1 remote mismatch/5 no-git; old FE21ACD6 C PASS remains"
+    }
+  ],
+  "fixedBugs": [
+    "fresh-config NPE (old FE21ACD6 + 5CC9F63F crash; fixed; verified PASS on 5E9E1F12, EC4F24BC, C88F1EC6)",
+    "slow-push cancel bug found on EC4F24BC (cancel ack CANCELLED but git push survived and updated remote+origin/main at 14:00:51); root cause git process tree not killed + stale origin reconciliation; fixed in C88F1EC6; automated G-03/G-04 PASS (run-g5-180549, G 4/4); real-client retest BLOCKED by lock"
+  ],
+  "otherPassedOnEarlierNewCandidates": [
+    "gate 20s countdown/progress/cancel confirm/continue waiting/timeout '无法连接 GitHub' PASS on 5E9E1F12",
+    "helper exclusive normal push PASS on 5CC9F63F (e6259d9) and EC4F24BC (ca4cbe5e)",
+    "conflict screen / wait / second click / cancel ack UI / return / re-enter PASS on EC4F24BC (but cancel remote-not-updated FAIL there until fix)"
+  ],
+  "lockedState": {
+    "time": "2026-12-30T18:13:10+08:00",
+    "foreground": "LockApp | Windows 默认锁屏界面",
+    "gamePid": 21968,
+    "helperPid": 11204,
+    "helperPhase": "WAITING_FOR_GAME_EXIT",
+    "slowHook": "pre-receive sleep 120 installed 18:11:00, not triggered",
+    "remoteMain": "7d786a563f79240c37938ef4c7a1b63c53b2c39d",
+    "localHead": "7d786a563f79240c37938ef4c7a1b63c53b2c39d"
+  },
+  "resumePlan": "unlock -> focus game window if needed -> Esc -> Save and Quit to Title -> title -> Quit Game -> helper detects exit (poll 15s) -> commit+push enters slow pre-receive 120s -> launch c02 -World SyncE2E -> conflict screen -> click cancel -> verify ack/journal/state -> wait past hook end + 10s -> remote main & origin/main must remain 7d786a56, no lingering receive-pack/sh related to savesync-e2e, local HEAD=new commit kept -> click return -> world list -> double-click SyncE2E -> gate AHEAD -> push pending -> enter -> verify remote==local clean; then exit world -> quit -> helper normal push; cleanup."
+}

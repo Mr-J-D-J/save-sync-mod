@@ -1,0 +1,38 @@
+{
+  "jar": "C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094",
+  "scenario": "fresh-install: no savesync config files; launch without quickPlay; expect default config generated, no crash, title",
+  "file": "generated-default.toml",
+  "size": 8193,
+  "keys": {
+    "enabled": [
+      "true",
+      "true"
+    ],
+    "managedRemotes": [
+      "[\"https://github.com/Mr-J-D-J/Structure-1.git\"]"
+    ],
+    "includePclVersionSaves": [
+      "false"
+    ],
+    "sameCommit": [
+      "\"confirm\""
+    ],
+    "behind": [
+      "\"confirm\""
+    ],
+    "startupTimeoutSeconds": [
+      "20"
+    ],
+    "pollSeconds": [
+      "15"
+    ],
+    "timeoutSeconds": [
+      "3600"
+    ]
+  },
+  "config_saved_ok": true,
+  "crash_after": null,
+  "savesync_log_tail": [
+    "2026-12-30 18:09:06 [INFO] 启动扫描完成：共 7 个存档：受管 0，未受管（远程不匹配）2，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0"
+  ]
+}

@@ -1,0 +1,18 @@
+# c01 savesync.log (18:xx)
+2026-12-30 18:09:06 [INFO] 启动扫描完成：共 7 个存档：受管 0，未受管（远程不匹配）2，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 18:10:15 [INFO] 客户端退出：等待后台同步任务最多 20000 ms …
+2026-12-30 18:10:15 [INFO] SaveSync 已退出。
+2026-12-30 18:11:26 [INFO] 启动扫描完成：共 7 个存档：受管 1，未受管（远程不匹配）1，公开/禁写仓库 0，未接管（无 .git）5，探测失败 0
+2026-12-30 18:11:35 [CORE] [STARTUP] fetch origin main ...
+2026-12-30 18:11:36 [CORE] [STARTUP] branch=main state=BEHIND_CLEAN local=d336b3d0 remote=7d786a56 dirty=false behind=true ahead=false matchesHistory=true largeDirty=0
+2026-12-30 18:11:36 [CORE] [ACTION] BEHIND_CLEAN → FAST_FORWARDED（merge --ff-only + restoreLargeFiles(overwrite=true)）
+2026-12-30 18:11:36 [CORE] [ACTION] BEHIND_CLEAN：执行 git merge --ff-only origin/main
+2026-12-30 18:11:36 [INFO] 进入受管世界：D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E
+2026-12-30 18:11:39 [INFO] helper 已启动：pid=11204，parentPid=21968，pollSeconds=15，repo=[SyncE2E] D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E，日志=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log，stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers，tray=true（helper 无托盘时自行回退日志）
+
+# c01 helper log
+[2026-12-30T10:11:39Z] [INFO] helper started pid=11204 parentPid=21968 repo=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E branch=main intervalSeconds=15 tray=true dwellSeconds=6 timeoutSeconds=3600 resume=false journalFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\saves\SyncE2E\.git\savesync\push-journal.json logFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\logs\savesync-helper.log stateDir=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers
+[2026-12-30T10:11:40Z] [INFO] traySupported=true
+[2026-12-30T10:11:40Z] [INFO] ipc enabled key=294f7ea84b010583 stateFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.state.json controlFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.control.json ackFile=D:\PCL_2.14.0.0\.minecraft\versions\1.21.1-NeoForge_21.1.268-test\config\savesync\helpers\294f7ea84b010583.ack.json
+[2026-12-30T10:11:40Z] [INFO] [NOTIFY] title=SaveSync | body=游戏运行中，退出后将自动提交并推送存档。 | trayShown=true
+[2026-12-30T10:11:40Z] [INFO] [STAGE=WAIT] parentPid=21968 alive; waiting for exit (intervalSeconds=15, parentStart=2026-12-30T10:11:02.389Z)

@@ -1,0 +1,21 @@
+{
+  "helperPid": 11204,
+  "gamePid": 21968,
+  "repoPath": "D:/PCL_2.14.0.0/.minecraft/versions/1.21.1-NeoForge_21.1.268-test/saves/SyncE2E",
+  "repoName": "SyncE2E",
+  "phase": "WAITING_FOR_GAME_EXIT",
+  "message": "等待游戏退出（后台同步助手已启动）",
+  "updatedAtMs": 1798626083415,
+  "startedAtMs": 1798625500367,
+  "final": false,
+  "cancelRequested": false,
+  "helperStartInstantMs": 1798625499786,
+  "commitsCreated": 0,
+  "batchesPlanned": 0,
+  "batchesPushed": 0,
+  "pendingPushed": 0,
+  "pendingRemaining": 0,
+  "errorCode": "NONE",
+  "localHead": null,
+  "remoteHead": null
+}
