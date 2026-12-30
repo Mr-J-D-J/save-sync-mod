@@ -65,5 +65,26 @@
     "remoteMain": "7d786a563f79240c37938ef4c7a1b63c53b2c39d",
     "localHead": "7d786a563f79240c37938ef4c7a1b63c53b2c39d"
   },
-  "resumePlan": "unlock -> focus game window if needed -> Esc -> Save and Quit to Title -> title -> Quit Game -> helper detects exit (poll 15s) -> commit+push enters slow pre-receive 120s -> launch c02 -World SyncE2E -> conflict screen -> click cancel -> verify ack/journal/state -> wait past hook end + 10s -> remote main & origin/main must remain 7d786a56, no lingering receive-pack/sh related to savesync-e2e, local HEAD=new commit kept -> click return -> world list -> double-click SyncE2E -> gate AHEAD -> push pending -> enter -> verify remote==local clean; then exit world -> quit -> helper normal push; cleanup."
+  "resumePlan": "unlock -> focus game window if needed -> Esc -> Save and Quit to Title -> title -> Quit Game -> helper detects exit (poll 15s) -> commit+push enters slow pre-receive 120s -> launch c02 -World SyncE2E -> conflict screen -> click cancel -> verify ack/journal/state -> wait past hook end + 10s -> remote main & origin/main must remain 7d786a56, no lingering receive-pack/sh related to savesync-e2e, local HEAD=new commit kept -> click return -> world list -> double-click SyncE2E -> gate AHEAD -> push pending -> enter -> verify remote==local clean; then exit world -> quit -> helper normal push; cleanup.",
+  "cleanup": {
+    "time": "2026-12-30T18:36:00+08:00",
+    "killedOnly": [
+      "helper javaw pid 11204 (PushHelperMain)",
+      "test game java pid 21968 (@runs/e2e-fix-c01/jvm-args.txt)"
+    ],
+    "slowHookRemoved": true,
+    "fakeTokenAbsent": true,
+    "managedRemotes": "E:/save-sync-mod-test/e2e/remote/savesync-e2e.git",
+    "syncE2E": "reset --hard HEAD + clean -fd; HEAD=origin/main=bare=7d786a563f79240c37938ef4c7a1b63c53b2c39d; status clean; .git/savesync removed",
+    "helperStateFiles": "archived to runs/e2e-fix-c01/evidence then deleted; helper log kept (1349B)",
+    "leftoverJava": "only Gradle daemon pid 868 (not game/helper); no javaw; no game/helper java",
+    "EfreeMB": 846,
+    "g03_real_client": "BLOCKED by lock screen; not executed; cleaned"
+  },
+  "finalRelease": {
+    "main": "18158fc9f48a371e2a88c58d6e5602869942fe68",
+    "ci": "run #13 SUCCESS",
+    "artifactJar": "C88F1EC68A75C40C91EFFD8EA46330F104F92E1BCD9C2168E73CC17101531094",
+    "e2eReportCommit": "builder reported b34291d includes §15 final; final main 18158fc"
+  }
 }

@@ -490,3 +490,14 @@ Run `e2e-final-01`：`Launch-TestInstance.ps1 -RunId e2e-final-01 -World SyncE2E
 ### 15.7 一句话最终结论
 
 **旧最终 jar FE21ACD6：A/B/C/D 实机全 PASS（§12）。2026-12-30 新需求：门禁 20s 倒计时/进度/取消确认/继续等待/取消返回/超时“无法连接 GitHub”、helper 独立推送（日志托盘）、慢推冲突界面/等待/取消回执 UI、以及 fresh-config 修复均已实机 PASS；开发中发现并修复了两个阻断级问题——fresh-install 无配置 NPE（最终 jar C88F1EC6 实机复测 PASS）与“取消后台推送后 git 进程树未死、远端仍被更新”（EC4F24BC 实机复现，修复后自动化 G-03/G-04 4/4 PASS、159/159 绿，但**最终 jar 的真实客户端慢推取消复测因 18:13 桌面再次锁屏未完成，标 BLOCKED/待解锁**）；T14 journal/续推/续取消/超时实机场景与托盘气泡视觉验证未完成。**
+
+
+### 15.8 锁屏阻断后的安全收尾（2026-12-30 18:36，最终）
+
+桌面自 18:13 起持续锁屏（lead 18:35 确认仍锁，最终发布已完成：main=`18158fc9f48a371e2a88c58d6e5602869942fe68`、CI #13 SUCCESS、artifact=jar C88F1EC6；builder 已把本报告 §15 终稿入库）。按 lead 指示执行**安全收尾**（仅操作测试进程/测试数据）：
+
+1. **终止测试进程**：确认 pid 身份后，先 `Stop-Process -Id 11204 -Force`（helper javaw，`PushHelperMain`）→ 再 `Stop-Process -Id 21968 -Force`（`-test` Minecraft java，`@runs/e2e-fix-c01/jvm-args.txt`）；仅这两个进程。随后核查：无 `javaw`；无带 `e2e-fix`/`1.21.1-NeoForge_21.1.268-test`/`PushHelperMain` 的 java；仅剩 Gradle daemon pid 868（`org.gradle.launcher.daemon.bootstrap.GradleDaemon`，非游戏/非 helper，未动）。
+2. **慢 hook**：`Disable-SlowPush.ps1` 已移除 `savesync-e2e.git/hooks/pre-receive`（`slowHook=False`）；`E:\save-sync-mod-test\e2e\state\slow-push-hook.log` 仅见 `START 18:11:00?` 的安装记录——**实际无 START/END pre-receive 执行记录**（helper 从未开始 push）。
+3. **配置/假 token**：`-test\config\savesync-common.toml` 的 `managedRemotes=["E:/save-sync-mod-test/e2e/remote/savesync-e2e.git"]`（其余保持 C88 默认：includePclVersionSaves=false、startupTimeoutSeconds=20、helper enabled=true、pollSeconds=15、timeoutSeconds=3600）；`config\savesync-token.txt` 不存在（假 token 仅用于 5E9E 门禁测试，早已删除）。
+4. **SyncE2E 归位**：强杀时世界在界内（15 项 dirty/未跟踪测试写入）；`git reset --hard HEAD` + `git clean -fd` 清理；移除 `.git/savesync`（无 journal 生成）；最终 `HEAD=origin/main=bare=7d786a563f79240c37938ef4c7a1b63c53b2c39d`、`git status --porcelain` 空、clean。`config\savesync\helpers` 中 c01 的 WAITING state 已归档后删除（`runs/e2e-fix-c01/evidence/`、`final/NEW-C88F1EC6-c01-helper-state-paused.json`）；`logs\savesync-helper.log` 保留（1349B，c01 helper 启动/WAITING 证据）。
+5. **结论不变**：**最终 jar C88F1EC6 的 G-03 慢推取消实机复测 = BLOCKED by lock screen / 未执行（已安全清理现场）**；T14 journal/续推/续取消/超时实机 = 未执行。该修复的自动化证据：G-03/G-04 4/4 PASS（`final/FINAL-automation-run-g5-180549-G-group.log`）、最终 clean build 159/159 GREEN；实机复测可在解锁后按 §15.4 用 `Setup-E2E` 重新准备环境再跑（旧现场已收尾，不再保留运行中游戏/helper）。E 盘收尾后约 846MB 空闲。

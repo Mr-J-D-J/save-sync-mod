@@ -50,3 +50,7 @@ updated: 2026-12-30 13:30 +08:00
 ## 五、最终候选 C88F1EC6（2026-12-30 18:23 追加）
 - 最终 jar = C88F1EC6…（392151B，18:08:43，clean build 159/159，main 992b5549）。实机：fresh-config PASS（18:09:04 生成 8327B）；A/helper 启动 PASS（e2e-fix-c01：d336b3d0→7d786a56 FAST_FORWARDED，helper 11204 WAITING）；随后 18:13 桌面锁屏，慢推取消 G-03 实机复测 BLOCKED（hook 120s 已装未触发、remote 仍 7d786a56、无 UI 输入/未强杀）。新增：NEW-fresh-default-C88F1EC6-generated.toml、NEW-C88F1EC6-fresh-analysis.json、NEW-C88F1EC6-c01-pull-and-helper.log、NEW-C88F1EC6-c01-helper-state-paused.json、NEW-C88F1EC6-lockscreen-block.txt、NEW-C88F1EC6-final-status.json、FINAL-automation-run-g5-180549-G-group.log；详见报告 §15。
 
+
+## 六、安全收尾（18:36）
+锁屏持续未解锁，最终发布完成后按 lead 指示收尾：仅强杀测试 helper 11204→游戏 21968；移除 slow hook；假 token 无；managedRemotes=本地 bare；SyncE2E reset+clean 至 7d786a56 clean；helper state 归档后清理（helper log 保留）；仅剩 Gradle daemon（非游戏/helper）；E free ~846MB。**最终 jar C88F1EC6 的慢推取消实机复测=BLOCKED/未执行（现场已安全清理）**；见报告 §15.8、NEW-C88F1EC6-cleanup.txt、NEW-C88F1EC6-final-status.json。
+

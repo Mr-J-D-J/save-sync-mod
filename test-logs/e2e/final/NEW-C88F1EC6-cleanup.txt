@@ -1,0 +1,8 @@
+2026-12-30 18:35-18:36 safe cleanup after lock-screen block:
+- killed helper javaw 11204 first, then test game java 21968 (only those two; verified command lines)
+- slow pre-receive hook removed; fake token absent; managedRemotes=local bare
+- SyncE2E reset --hard HEAD + clean -fd -> HEAD=origin/main=bare=7d786a563f79240c37938ef4c7a1b63c53b2c39d, status clean; .git/savesync removed
+- helper state files archived then deleted; helper log kept 1349B
+- leftover java: only Gradle daemon pid 868 (not game/helper); no javaw; no game/helper processes
+- G-03 real-client retest: BLOCKED by lock screen, NOT executed; scene closed safely
+- E free ~846MB
