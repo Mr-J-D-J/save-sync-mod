@@ -13,6 +13,16 @@
 | `Launch-TestInstance.ps1` | 直读 `1.21.1-NeoForge_21.1.268-test.json` 组装 Java 命令行并启动（`-World` 追加 `--quickPlaySingleplayer <世界>`）；离线占位账号 `E2EPlayer`，不读 PCL `LatestLaunch.bat`/token；日志写 `runs/<RunId>/{stdout,stderr}.log`、`meta.json`、`jvm-args.txt`。**已修复**：PCL version JSON 里有 11 个 library 重复列出，BootstrapLauncher 会抛 `Duplicate key ... gson-2.10.1.jar`；脚本按解析后路径去重。 |
 | `Capture-E2EState.ps1 -RunId <id> -Phase pre\|after-pull\|in-world\|post\|post-push [-SafeGit]` | 只读取证：`SyncE2E` HEAD/branch/origin/refs/status（仅非 SafeGit）/tracked 数、bare remote main/log/最新 commit stat/禁传路径扫描、`OtherRemoteWorld` git 与文件清单、`PlainWorld` 文件清单、`-test` 进程与已装 jar SHA、`logs/savesync.log`+`latest.log` 副本。`-SafeGit` 时不执行任何 worktree `git status`/`ls-files`，避免在世界打开期间刷新 `.git/index` stat cache（`git status` 会写 index，尽管暂存区内容不变）。输出到 `runs/<RunId>/state/<Phase>/state.json`。 |
 | `Wait-DesktopUnlock.ps1` | 只读轮询 Win32 前台窗口：当拥有前台窗口的进程是 `LockApp`/`LogonUI` 时视为锁屏。锁屏期间**禁止**发送任何 cua/窗口输入。`cua.getCapabilities().sessionLocked` 在本次实测中曾误报 `false`，以本探测为准。 |
+| `Enable-SlowPush.ps1 [-DelaySeconds 90] [-Bare <bare>]` | 给 E2E bare remote 安装临时 `hooks/pre-receive`：写 `START/END <epoch> pre-receive …` 到 `E:\save-sync-mod-test\e2e\state\slow-push-hook.log` 后 `sleep <N>` 秒，用于构造“后台 helper 仍在推送时启动新游戏点击同一存档”的冲突场景。已用临时仓库验证：3s 延迟使 `git push` 耗时 3.37s 且 marker 正常。原有 hook（若有）备份为 `pre-receive.original`。 |
+| `Disable-SlowPush.ps1 [-Bare <bare>]` | 移除慢推送 hook（仅当文件头含 `SaveSync E2E slow-push hook`）并恢复 `.original`。 |
+| `Start-BlackholePort.ps1 [-Port 19418]` | 本地 TCP 黑洞：`TcpListener` 接受连接但永不响应，日志写 `state/blackhole-listener.log`。配合把受管存档 origin/managedRemotes 指向 `http://127.0.0.1:<port>/repo.git`（并用新配置的短超时/20s 门禁超时）来触发门禁倒计时/超时“无法连接 GitHub”警告。需后台运行。 |
+
+## 新版新需求 E2E 场景（2026-12-30 追加；待新 jar 后执行）
+
+- **慢推送/冲突（N5）**：`Enable-SlowPush.ps1 -DelaySeconds 120` → `Launch-TestInstance.ps1 -RunId e2e-conflict-01 -World SyncE2E` 进入世界 → 正常退出世界（Esc→保存并退回到标题屏幕）→ helper 开始 autoPush（远端 hook 使 push 阻塞 120s，看 `state/slow-push-hook.log` 的 START 行确认进入推送）→ 立即用新 RunId 启动第二个游戏实例（`-World SyncE2E` 或到标题点单人/存档）→ 期望冲突界面；先测「等待」→ 返回/不打开；再次点击→「取消后台推送」→ 回执/托盘通知→ helper 终止；再次点击→进入；核对本地提交保留、已推批次不撤回。结束后 `Disable-SlowPush.ps1`。
+- **门禁超时/取消（N2/N3）**：`Start-BlackholePort.ps1 -Port 19418` 后台；备份当前 `SyncE2E\.git\config` 的 origin 或直接 `git -C SyncE2E remote set-url origin http://127.0.0.1:19418/repo.git`（并把该 URL 加入 `savesync-common.toml` 的 `managedRemotes`，使 RemotePolicy 仍判受管）；quickPlay SyncE2E → 门禁 fetch 挂起 → 截图倒计时/进度条（多时点）→ 点取消→确认/警告→返回；再跑一次等到 20s 超时→“无法连接 GitHub”警告截图。测试后恢复 origin 为本地 bare 并重新写 config。
+- **helper/托盘（N4）**：进入受管世界后 `Get-CimInstance Win32_Process` 记录 helper 进程（pid/命令行）；退出游戏进程后等待 helper 完成 push，核对远端 main 前进与本地 clean；查 helper 日志/`savesync.log` 的托盘通知记录。窗口截图抓不到系统托盘气泡时，以日志+进程为证并明确“托盘视觉未验证”。
+- **默认扫描（N1）**：看新默认 config（`includePclVersionSaves=false`）与 `/savesync scan|list` 统计；必要时在 `versions\...-test\saves` 之外构造跨版本存档目录验证不被默认扫描。
 
 ## 运行前/后注意事项
 

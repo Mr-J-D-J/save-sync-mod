@@ -29,7 +29,8 @@ class SyncSettingsTest {
         assertFalse(d.managedRemotes().contains(RemotePolicy.DEFAULT_PUBLIC_MOD_REPO));
         assertTrue(d.pushBlockedRemotes().isEmpty());
         assertTrue(d.includeGameSaves());
-        assertTrue(d.includePclVersionSaves());
+        // 2026-12-30：PCL 跨版本扫描默认关闭（只扫当前实例 + extraSaveRoots）。
+        assertFalse(d.includePclVersionSaves());
         assertTrue(d.extraSaveRoots().isEmpty());
         assertEquals("confirm", d.sameCommitPolicy());
         assertEquals("confirm", d.behindPolicy());
@@ -48,6 +49,10 @@ class SyncSettingsTest {
         assertTrue(d.showTitleScreenButton());
         assertTrue(d.showPauseMenuButton());
         assertFalse(d.allowPublicRemoteSync());
+        assertEquals(20, d.startupTimeoutSeconds());
+        assertTrue(d.helperEnabled());
+        assertEquals(15, d.helperPollSeconds());
+        assertEquals(3600, d.helperTimeoutSeconds());
     }
 
     @Test
@@ -59,7 +64,8 @@ class SyncSettingsTest {
                 "BOGUS", "bogus",
                 " ", " ", null, " ",
                 0, 0, 0, 0, 0, 0,
-                null, true, true, false);
+                null, true, true, false,
+                0, true, 0, 0);
         assertEquals("main", s.branch());
         assertTrue(s.managedRemotes().isEmpty());
         assertTrue(s.pushBlockedRemotes().isEmpty());
@@ -71,12 +77,17 @@ class SyncSettingsTest {
         assertEquals("SAVESYNC_GITHUB_TOKEN", s.tokenEnv());
         assertEquals("config/savesync-token.txt", s.tokenFile());
         assertEquals("git", s.gitExecutable());
+        assertEquals(20, s.startupTimeoutSeconds(), "越界/非法 startupTimeoutSeconds 回退默认 20");
+        assertTrue(s.helperEnabled());
+        assertEquals(15, s.helperPollSeconds(), "越界/非法 helperPollSeconds 回退默认 15");
+        assertEquals(3600, s.helperTimeoutSeconds(), "越界/非法 helperTimeoutSeconds 回退默认 3600");
 
         SyncSettings upper = new SyncSettings(
                 true, true, true, true, "main",
                 List.of("x"), List.of(), true, true, List.of(),
                 " KEEP_LOCAL ", " FORCE_MERGE ",
-                "u", "e", "f", "g", 1, 1, 1, 1, 1, 1, List.of(), true, true, false);
+                "u", "e", "f", "g", 1, 1, 1, 1, 1, 1, List.of(), true, true, false,
+                20, true, 15, 3600);
         assertEquals("keep_local", upper.sameCommitPolicy());
         assertEquals("force_merge", upper.behindPolicy());
         assertTrue(upper.hasDestructiveAutoPolicy());
@@ -134,12 +145,58 @@ class SyncSettingsTest {
         assertEquals(512L * 1024L * 1024L, d.pushBatchBytes());
     }
 
+    @Test
+    void newTimeoutAndHelperFieldsRespectRangesWithSafeFallback() {
+        assertEquals(5, settingsWith(5, true, 5).startupTimeoutSeconds());
+        assertEquals(300, settingsWith(300, true, 120).startupTimeoutSeconds());
+        assertEquals(120, settingsWith(300, true, 120).helperPollSeconds());
+        // 越界（低于下限 / 高于上限）→ 回退默认值（20 / 15），不是简单钳到边界。
+        assertEquals(20, settingsWith(4, true, 15).startupTimeoutSeconds());
+        assertEquals(20, settingsWith(301, true, 15).startupTimeoutSeconds());
+        assertEquals(20, settingsWith(-1, true, 15).startupTimeoutSeconds());
+        assertEquals(15, settingsWith(20, true, 4).helperPollSeconds());
+        assertEquals(15, settingsWith(20, true, 121).helperPollSeconds());
+        assertEquals(15, settingsWith(20, true, -5).helperPollSeconds());
+        // helperEnabled 独立开关；autoPush 默认 true。
+        assertFalse(settingsWith(20, false, 15).helperEnabled());
+        assertTrue(settingsWith(20, false, 15).autoPush());
+        // helper 总时限：[60, 86400] 内透传，越界回退 3600。
+        assertEquals(60, settingsTimeout(60).helperTimeoutSeconds());
+        assertEquals(86400, settingsTimeout(86_400).helperTimeoutSeconds());
+        assertEquals(3600, settingsTimeout(59).helperTimeoutSeconds());
+        assertEquals(3600, settingsTimeout(86_401).helperTimeoutSeconds());
+        assertEquals(3600, settingsTimeout(0).helperTimeoutSeconds());
+        assertEquals(3600, settingsTimeout(-1).helperTimeoutSeconds());
+    }
+
+    private static SyncSettings settingsTimeout(int helperTimeoutSeconds) {
+        return new SyncSettings(
+                true, true, true, true, "main",
+                List.of(RemotePolicy.DEFAULT_SAVE_REPO), List.of(), true, false, List.of(),
+                "confirm", "confirm",
+                "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
+                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
+                20, true, 15, helperTimeoutSeconds);
+    }
+
+    private static SyncSettings settingsWith(int startupTimeoutSeconds, boolean helperEnabled, int helperPollSeconds) {
+        return new SyncSettings(
+                true, true, true, true, "main",
+                List.of(RemotePolicy.DEFAULT_SAVE_REPO), List.of(), true, false, List.of(),
+                "confirm", "confirm",
+                "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
+                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
+                startupTimeoutSeconds, helperEnabled, helperPollSeconds, SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS);
+    }
+
     private static SyncSettings settings(String sameCommit, String behind) {
         return new SyncSettings(
                 true, true, true, true, "main",
                 List.of(RemotePolicy.DEFAULT_SAVE_REPO), List.of(), true, true, List.of(),
                 sameCommit, behind,
                 "x-access-token", "SAVESYNC_GITHUB_TOKEN", "config/savesync-token.txt", "git",
-                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false);
+                300, 1800, 40, 20, 512, 1500, List.of(), true, true, false,
+                SyncSettings.DEFAULT_STARTUP_TIMEOUT_SECONDS, true, SyncSettings.DEFAULT_HELPER_POLL_SECONDS,
+                SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS);
     }
 }

@@ -116,4 +116,48 @@ class OpenPolicyTest {
         assertFalse(OpenPolicy.warnsAfterProceed(SyncOutcome.FAST_FORWARDED));
         assertFalse(OpenPolicy.warnsAfterProceed(SyncOutcome.AHEAD_PUSHED));
     }
+
+    @Test
+    void connectionFailureOnlyForFetchFailedOrGitTimeout() {
+        assertTrue(OpenPolicy.isConnectionFailure(SyncOutcome.ERROR, SyncErrorCode.FETCH_FAILED));
+        assertTrue(OpenPolicy.isConnectionFailure(SyncOutcome.ERROR, SyncErrorCode.GIT_TIMEOUT));
+        // 认证/缺 git/本地错误/BUSY/取消/分叉等不属于“无法连接 GitHub”。
+        SyncErrorCode[] notConnection = {
+                SyncErrorCode.NONE,
+                SyncErrorCode.AUTH_MISSING,
+                SyncErrorCode.AUTH_FAILED,
+                SyncErrorCode.GIT_NOT_FOUND,
+                SyncErrorCode.GIT_FAILED,
+                SyncErrorCode.NOT_MANAGED,
+                SyncErrorCode.PUSH_BLOCKED_PUBLIC_REPO,
+                SyncErrorCode.PUSH_FAILED,
+                SyncErrorCode.NON_FAST_FORWARD,
+                SyncErrorCode.DIVERGED,
+                SyncErrorCode.STASH_CONFLICT,
+                SyncErrorCode.RESTORE_FAILED,
+                SyncErrorCode.CHUNK_FAILED,
+                SyncErrorCode.EXCLUDES_FAILED,
+                SyncErrorCode.WORLD_OPEN,
+                SyncErrorCode.SESSION_LOCK_HELD,
+                SyncErrorCode.BUSY,
+                SyncErrorCode.CANCELLED,
+                SyncErrorCode.SHUTDOWN,
+                SyncErrorCode.IO_ERROR,
+                SyncErrorCode.UNKNOWN,
+        };
+        for (SyncErrorCode code : notConnection) {
+            assertFalse(OpenPolicy.isConnectionFailure(SyncOutcome.ERROR, code), "不应视为连接失败: " + code);
+        }
+        assertFalse(OpenPolicy.isConnectionFailure(SyncOutcome.ERROR, null));
+        assertFalse(OpenPolicy.isConnectionFailure(null, SyncErrorCode.FETCH_FAILED));
+        for (SyncOutcome outcome : SyncOutcome.values()) {
+            if (outcome == SyncOutcome.ERROR) {
+                continue;
+            }
+            assertFalse(OpenPolicy.isConnectionFailure(outcome, SyncErrorCode.FETCH_FAILED),
+                    "非 ERROR 不得视为连接失败: " + outcome);
+            assertFalse(OpenPolicy.isConnectionFailure(outcome, SyncErrorCode.GIT_TIMEOUT),
+                    "非 ERROR 不得视为连接失败: " + outcome);
+        }
+    }
 }

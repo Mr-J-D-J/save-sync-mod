@@ -604,7 +604,7 @@ class ScanAllowlistAcceptanceTest extends AcceptanceTestBase {
     // 辅助
     // ------------------------------------------------------------------
 
-    private static void FilesCreate(Path dir) {
+    static void FilesCreate(Path dir) {
         try {
             Files.createDirectories(dir);
         } catch (IOException e) {
@@ -613,7 +613,7 @@ class ScanAllowlistAcceptanceTest extends AcceptanceTestBase {
     }
 
     /** 建一个带提交与 origin 的小仓库（origin 可为 null）。 */
-    private static Path saveRepo(Path saves, String name, String fetchUrl, String pushUrl) {
+    static Path saveRepo(Path saves, String name, String fetchUrl, String pushUrl) {
         Path dir = saves.resolve(name);
         initRepo(dir, "main");
         writeText(dir.resolve("level.dat"), "level=" + name + "\n");
@@ -628,7 +628,7 @@ class ScanAllowlistAcceptanceTest extends AcceptanceTestBase {
     }
 
     /** 建一个无 .git 的普通存档目录。 */
-    private static Path savePlainDir(Path saves, String name) {
+    static Path savePlainDir(Path saves, String name) {
         Path dir = saves.resolve(name);
         FilesCreate(dir);
         writeText(dir.resolve("level.dat"), "level=" + name + "\n");
