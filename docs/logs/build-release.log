@@ -73,8 +73,13 @@
 #                   test commit by guarding that assertion with HelperIpc.isWindows(); helper tests re-run
 #                   locally 20/20 PASS. Production sources and the JAR (C88F1EC6) are unchanged.
 #                   Linux skips in CI: acceptance 51 (need author-machine E:/ fixture), 2 real-sst core cases,
-#                   1 Windows-path HelperLauncher case = 54. With the test fix, run #11 on the follow-up head
-#                   is the final CI verification - its URL is recorded in the final docs commit / Actions list.
+#                   1 Windows-path HelperLauncher case = 54.
+#                   Run #11 (head b34291d): "Build and test" SUCCESS - Linux tests green after the HelperIpcTest
+#                   guard (159 tests, 54 skipped, 0 failed). The only failure was the workflow's own JAR guard
+#                   false-positive on the legitimate class dev/savesync/helper/TokenSource.class ("token" in
+#                   the name); the allowlist in .github/workflows/build.yml now excludes TokenProvider |
+#                   TokenSource | CancelToken | SecretRedactor. Run #12 on the CI-fix head is the final
+#                   verification; its URL is recorded in the final docs commit / Actions list.
 #                   (Earlier 2026-12-29 runs #6/#7 were green - documented in the section below.)
 # Hygiene         : synthetic canary tokens (obviously fake ghp_* strings) exist only in two test SOURCE files
 #                   (helper/HelperIpcTest.java, acceptance/PushJournalResumeAcceptanceTest.java) for leak

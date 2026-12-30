@@ -76,7 +76,8 @@ jobs:
           grep -q 'config="savesync.mixins.json"' /tmp/savesync-mods.toml
           unzip -p "$JAR" savesync.mixins.json | grep -q 'WorldOpenFlowsMixin'
           # The JAR must never contain credentials or token files.
-          if grep -Ei '(token|secret|\.env|\.pem|\.key)' /tmp/savesync-jar-entries.txt | grep -vE 'TokenProvider|CancelToken|SecretRedactor'; then
+          # Legitimate classes whose names contain 	oken: TokenProvider/TokenSource read credentials, CancelToken is the cancellation token, SecretRedactor redacts secrets. Anything else is suspicious.
+          if grep -Ei '(token|secret|\.env|\.pem|\.key)' /tmp/savesync-jar-entries.txt | grep -vE 'TokenProvider|TokenSource|CancelToken|SecretRedactor'; then
             echo "::error::suspicious credential-like entry in JAR"; exit 1
           fi
 
