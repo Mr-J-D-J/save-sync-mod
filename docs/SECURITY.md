@@ -2,7 +2,7 @@
 
 > 受众：使用者与维护者。本文说明 SaveSync 的凭据处理、公开存档仓的隐私边界、静态审计项与**残余风险**。实现细节以代码为准（`TokenProvider.java`、`GitClient.java`、`SecretRedactor.java`、`Log.java`、`RemotePolicy.java`、`SaveSyncConfig.java`）；部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，操作见 [USER-GUIDE.md](USER-GUIDE.md)。
 >
-> 最后更新：2026-12-30 18:20 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
+> 最后更新：2026-12-30 18:40 +08:00（含 2026-12-30 追加：门禁 20 秒超时/取消、独立 helper + 托盘通知、helper 状态/取消 IPC 冲突保护、journal/续推/续取消、helper 总超时、取消对账语义的安全说明；最终 JAR/测试/审计状态以最新报告与 `build-release.log` 为准）。静态审计为**发布前在当次工作树/日志/最终 JAR 上执行**的结果；最终审计结论以 lead/发布者的最终审计记录为准。
 
 ## 目录
 
@@ -277,7 +277,7 @@
 | 运行时 harness（模组集成层，无 Minecraft 客户端） | 旧 **33/33 PASS**（`mod-h-runtime-harness.log`）；T13 新增 **47/47 PASS**（`mod-h-t13-harness.log`：真实 helper 启动→WAITING→退出世界跳过进程内→control 取消→ack CANCELLED→helper 退出→兜底进程内 push；外部/自有/PID 复用状态判定） | `test-logs/mod-h-runtime-harness.log`、`test-logs/mod-h-t13-harness.log` |
 | helper 独立 harness（core-h，CLI/托盘/超时/journal） | `run-20261230-180710` **8/8 PASS**（最新，18:07）：父进程退出后推送、WAITING/PUSHING 取消、ALREADY_DONE、失败重试、**timeout_and_resume（TIMED_OUT→resume→COMPLETED）**、tray+合成 canary（canary 不在 log/state/ack）、usage/--help；`traySupported=true` 是 helper 自报可用的日志值（**不等于 Windows 气泡已有人眼确认**） | `test-logs/helper/run-20261230-180710/summary.txt` |
 | E2E（旧最终 jar FE21ACD6，2026-12-30 解锁复测） | A PASS、B PASS×2、C PASS、D 基本 PASS（Config 翻译小瑕疵，新 jar 已补 `.translation`，待复测）；本地 bare、无 token | `E2E-REPORT.md §12`、`test-logs/e2e/final/` |
-| E2E（T10–T14 新 jar；[E2E-REPORT §14](E2E-REPORT.md)） | **旧候选已实测 PASS**：fresh-install 默认配置、默认扫描、Config 翻译、门禁 20s 倒计时/取消/超时、helper 独占推送（`trayShown=true` 仅日志）、冲突 UI/取消回执/再进入；**旧候选 `EC4F24BC` 曾 FAIL（发布阻断）**：取消回执 CANCELLED 后实际 `git push` 未终止，hook 结束后远端/本地 origin/main 仍更新 → **已修复**（杀进程树+只读对账+`outcomeUnknown`；G-03/G-04 PASS）；**最终 jar `C88F1EC6…` 实机 fresh-config PASS（18:09）；180s 慢推取消实机复测因桌面锁屏未完成（e2e-h 待解锁）；T14 journal/续推/续取消、outcomeUnknown 真实网络故障、托盘气泡视觉未验证/未做** | `test-logs/e2e/runs/e2e-new-*`/`e2e-fix-*`、`test-logs/e2e/final/NEW-*`、E2E-REPORT §14 |
+| E2E（T10–T14 新 jar；[E2E-REPORT §14–§15](E2E-REPORT.md)） | **旧候选已实测 PASS**：fresh-install 默认配置、默认扫描、Config 翻译、门禁 20s 倒计时/取消/超时、helper 独占推送（`trayShown=true` 仅日志）、冲突 UI/取消回执/再进入；**旧候选 `EC4F24BC` 曾 FAIL（发布阻断）**：取消回执 CANCELLED 后实际 `git push` 未终止，hook 结束后远端/本地 origin/main 仍更新 → **已修复**（杀进程树+只读对账+`outcomeUnknown`；G-03/G-04 PASS）；**最终 jar `C88F1EC6…` 实机已完成**：fresh-config PASS（18:09:04 生成 8327B）、A 自动拉取+helper 启动 PASS（`d336b3d0→7d786a56` FAST_FORWARDED；helper WAITING、`traySupported=true`）；**180s 慢推取消实机复测 = BLOCKED by lock screen（18:13 起持续锁屏、未执行；18:36 安全收尾，SyncE2E clean=`7d786a56`、无残留进程）；T14 journal/续推/续取消/ACK 超时实机未执行；最终 jar 上 helper 完整独占推送未跑完（5CC9/EC4F PASS）；outcomeUnknown 无真实网络故障 E2E；托盘气泡视觉未验证** | `test-logs/e2e/runs/e2e-new-*`/`e2e-fix-*`、`test-logs/e2e/final/NEW-*`、E2E-REPORT §14–§15（§15 终稿 88,179 B / SHA-256 `281D34DD…`） |
 | E2E（本地 bare，无 token） | 未读取/未使用真实 token；离线占位账号 | `test-logs/e2e/`、`scripts/e2e/Launch-TestInstance.ps1` |
 | 真实 HTTPS + token 写入 `Structure-1`（脚本侧） | seeder 6 批真实 push 成功；probe 分支推送/删除；verify 确认 token 不泄漏 | `test-logs/seed/{import.log,probe.log,verify.*}`、`SAVE-REPO-IMPORT.md` |
 | 模组运行时真实 HTTPS + token | **未验证**（E2E 用本地 bare） | — |
