@@ -149,6 +149,32 @@ public final class SyncService {
         return closed;
     }
 
+    /**
+     * 取消<b>当前正在执行</b>的同步调用（startSync/autoPush/pushPending/initManagedSave 之一），
+     * 但<b>不</b>永久关闭服务：置位本次调用的取消标志并中断执行线程，{@link GitClient} 会尽快
+     * {@code destroyForcibly()} 当前 git 子进程并抛出 {@link SyncErrorCode#CANCELLED}。
+     *
+     * <p>语义：</p>
+     * <ul>
+     *   <li>有正在执行的 mutating 操作 → 返回 {@code true}；空闲（或仅 {@code status()} 在跑）→ 返回
+     *       {@code false}，且不改变任何状态；</li>
+     *   <li>一次取消只影响当前这一个调用；该调用结束后（无论正常收尾还是被取消）服务仍可继续重试/新调用，
+     *       同一线程（如单线程 worker）重试时不会残留中断标记；</li>
+     *   <li>被取消调用的结果码为 {@link SyncErrorCode#CANCELLED}（startSync 可能为 ERROR/CANCELLED 或
+     *       AHEAD_PENDING/CANCELLED；autoPush 为 success=false；pushPending 抛 SyncException；init 为
+     *       success=false）；已完成的本地提交/工作区改动按原有“失败保留”语义保留，可随后重试补推；</li>
+     *   <li>取消后原调用可能仍在收尾并持有每存档锁，立刻重试可能得到 BUSY，稍候再试即可。</li>
+     * </ul>
+     *
+     * <p>适用于门禁/启动同步超时（例如 20s）时由 UI/后台线程调用；与 {@link #close()} 的区别是
+     * {@code close()} 会使服务永久不可再用（后续调用 SHUTDOWN），而本方法只取消当前调用。</p>
+     *
+     * @return 确实取消了一个正在执行的调用返回 true；当前无运行中操作返回 false
+     */
+    public boolean cancelRunning() {
+        return cancelToken.cancelRunning();
+    }
+
     // ==================================================================
     // 只读状态
     // ==================================================================
@@ -547,6 +573,17 @@ public final class SyncService {
      * @return 结果
      */
     public PushResult autoPush() {
+        return autoPush(null);
+    }
+
+    /**
+     * 带分批进度钩子的 {@link #autoPush()}（task-14 journal 用）：卫兵/锁/取消/结果语义完全相同；
+     * 额外把“计划批次 / 每批 commit / 每批 push 成功”回调给 {@code progress}（钩子异常不影响同步）。
+     *
+     * @param progress 进度钩子（可 null）
+     * @return 结果
+     */
+    public PushResult autoPush(PushProgress progress) {
         long started = System.nanoTime();
         List<String> warnings = new ArrayList<>(config.configWarnings);
         ReentrantLock lock = null;
@@ -560,7 +597,7 @@ public final class SyncService {
             }
             cancelToken.begin();
             try {
-                return batcher.autoPush();
+                return batcher.autoPush(progress);
             } catch (GitError ex) {
                 SyncErrorCode code = ex.code == SyncErrorCode.NONE ? SyncErrorCode.UNKNOWN : ex.code;
                 Log.log("ERROR", "autoPush 异常 code=" + code + ": " + ex.getMessage());

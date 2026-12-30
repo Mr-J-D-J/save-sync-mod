@@ -166,56 +166,104 @@ public final class GitClient {
     // ------------------------------------------------------------------
 
     /**
-     * 取消信号：由 {@link SyncService#close()} 置位并中断当前执行线程；{@link GitClient} 等待子进程时检查。
+     * 取消信号：支持两种粒度，{@link GitClient} 等待子进程/启动子进程前检查。
+     *
+     * <ul>
+     *   <li>{@link #cancel()}：永久取消（{@link SyncService#close()} 使用）——之后该 token 始终视为已取消；</li>
+     *   <li>{@link #cancelRunning()}：只取消<b>当前这一次</b>正在执行的 mutating 调用
+     *       （{@link SyncService#cancelRunning()} 使用）——置位本次调用的取消标志并中断其执行线程；
+     *       调用结束的 {@link #end()} 会清除本次取消标志与由它造成的中断标记，服务随后可继续重试/新调用。</li>
+     * </ul>
+     *
+     * <p>线程安全：{@code begin/end/cancel/cancelRunning} 在同一把锁内切换 runner 与标志。一次取消只影响
+     * 调用 {@link #cancelRunning()} 时登记的那个调用；空闲时返回 false 且不置位，下一次 {@link #begin()}
+     * 总是从干净状态开始。</p>
      */
     public static final class CancelToken {
-        /** 是否已取消。 */
-        private final AtomicBoolean cancelled = new AtomicBoolean(false);
+        /** 协调 runner 与取消标志的锁。 */
+        private final Object lock = new Object();
+
+        /** 是否已永久取消（close）。 */
+        private final AtomicBoolean closed = new AtomicBoolean(false);
+
+        /** 当前调用是否被 {@link #cancelRunning()} 取消。 */
+        private final AtomicBoolean callCancelled = new AtomicBoolean(false);
 
         /** 当前正在执行 mutating 操作的线程（可 null）。 */
         private volatile Thread runner;
 
         /**
-         * 标记一次操作开始（记录当前线程）。
+         * 标记一次操作开始：记录当前线程并清除上一次调用的取消标志（不影响永久关闭标志）。
          */
         public void begin() {
-            runner = Thread.currentThread();
+            synchronized (lock) {
+                callCancelled.set(false);
+                runner = Thread.currentThread();
+            }
         }
 
         /**
-         * 标记一次操作结束（清除当前线程记录）。
+         * 标记一次操作结束：清除当前线程记录。若本次调用被 {@link #cancelRunning()} 取消过，
+         * 同时清除本服务造成的中断标记，便于同一线程（如单线程 worker）随后重试。
          */
         public void end() {
-            if (runner == Thread.currentThread()) {
-                runner = null;
+            synchronized (lock) {
+                if (runner == Thread.currentThread()) {
+                    if (callCancelled.get()) {
+                        Thread.interrupted();
+                    }
+                    callCancelled.set(false);
+                    runner = null;
+                }
             }
         }
 
         /**
-         * 取消：置位并中断当前执行线程；幂等；不等待。
+         * 永久取消：置位 closed 并中断当前执行线程；幂等；不等待。
          */
         public void cancel() {
-            cancelled.set(true);
-            Thread t = runner;
-            if (t != null) {
-                t.interrupt();
+            closed.set(true);
+            synchronized (lock) {
+                Thread t = runner;
+                if (t != null) {
+                    callCancelled.set(true);
+                    t.interrupt();
+                }
             }
         }
 
         /**
-         * 是否已取消。
+         * 只取消当前调用：有正在执行的操作时置位本次取消标志并中断其线程；无运行中操作返回 false
+         * 且不改变任何状态（下一次调用不受影响）。
+         *
+         * @return 确实取消了一个正在执行的调用返回 true；空闲返回 false
+         */
+        public boolean cancelRunning() {
+            synchronized (lock) {
+                Thread t = runner;
+                if (t == null) {
+                    return false;
+                }
+                callCancelled.set(true);
+                t.interrupt();
+                return true;
+            }
+        }
+
+        /**
+         * 是否已取消（永久关闭或当前调用被取消）。
          *
          * @return 已取消返回 true
          */
         public boolean isCancelled() {
-            return cancelled.get();
+            return closed.get() || callCancelled.get();
         }
 
         /**
          * 若已取消则抛出 {@link SyncErrorCode#CANCELLED}。
          */
         public void check() {
-            if (cancelled.get()) {
+            if (isCancelled()) {
                 throw new GitError(SyncErrorCode.CANCELLED, "同步操作已被取消/服务正在关闭");
             }
         }
@@ -402,7 +450,10 @@ public final class GitClient {
         }
         args.add("--all");
         args.add(ORIGIN);
-        return runAllowFailure(args);
+        // 只读远程地址查询：不受 cancelToken 影响。httpsHosts()/buildEnvironment(network=true) 会调用本方法；
+        // 取消后的只读对账（cleanupLsRemoteHead 等，ignoreCancel=true）构造网络 env 时也必须能读取 origin URL，
+        // 否则会被残留的取消标志拒绝 → 对账拿不到远端真实 SHA（G-04 实测根因）。
+        return run(args, false, false, null, localTimeoutSeconds, null, true);
     }
 
     /**
@@ -418,7 +469,25 @@ public final class GitClient {
      */
     public GitResult run(List<String> args, boolean network, boolean check,
                          Map<String, String> extraEnv, int timeoutSec, String stdinText) {
-        CancelToken cancel = this.cancelToken;
+        return run(args, network, check, extraEnv, timeoutSec, stdinText, false);
+    }
+
+    /**
+     * 内部运行实现；{@code ignoreCancel=true} 仅用于取消/超时后的<b>只读对账</b>（不清除调用方中断状态，
+     * 由 {@link #cleanupTryRevParse(String)} / {@link #cleanupCountPendingCommits(String)} 处理）。
+     *
+     * @param args          git 参数
+     * @param network       是否联网
+     * @param check         非零是否抛
+     * @param extraEnv      额外 env
+     * @param timeoutSec    超时秒
+     * @param stdinText     stdin
+     * @param ignoreCancel  是否忽略 cancelToken（只读对账用）
+     * @return 结果
+     */
+    private GitResult run(List<String> args, boolean network, boolean check,
+                          Map<String, String> extraEnv, int timeoutSec, String stdinText, boolean ignoreCancel) {
+        CancelToken cancel = ignoreCancel ? null : this.cancelToken;
         if (cancel != null) {
             cancel.check();
         }
@@ -531,20 +600,96 @@ public final class GitClient {
     }
 
     /**
-     * 强制销毁子进程并关闭管道（取消/超时路径）。
+     * 强制销毁 git 子进程<b>及其整个后代进程树</b>并关闭管道（取消/超时路径）。
+     *
+     * <p>仅杀顶层 git（如 {@code git push}）不够：它会派生 {@code git send-pack}/{@code git-receive-pack}/
+     * {@code git-upload-pack}/远端 hook 的 {@code sh}/{@code sleep} 等子进程；这些后代在父进程被杀后被
+     * reparent，仍会继续运行并更新远端 ref / 本地跟踪引用（E2E 实测：slow pre-receive 结束后远端 main 仍被
+     * 更新）。因此：</p>
+     * <ol>
+     *   <li>多轮快照 {@code process.descendants()}（含新派生的）并累计；每轮先杀后代（逆序=较深者优先），
+     *       再杀顶层；</li>
+     *   <li>父进程退出后对累计的每个后代再确认/补杀（防止 reparent 后不再是 descendants）；</li>
+     *   <li>有界等待（累计最多约 5s）直到顶层与累计后代全部 {@code !isAlive()} 才返回（期间对仍存活者重试
+     *       {@code destroyForcibly()}）；</li>
+     *   <li>关闭 stdin 管道，避免阻塞子进程写端。</li>
+     * </ol>
+     * <p>注意：对<b>远端机器</b>上已收到 pack 并进入 hook 的进程无法从本机杀死；取消/超时后由
+     * {@link #cleanupLsRemoteHead(String)} 等只读对账判断实际结果（见 {@code PushBatcher}）。</p>
      *
      * @param process 子进程
      */
     private static void destroy(Process process) {
+        List<ProcessHandle> seen = new ArrayList<>();
         try {
-            process.destroyForcibly();
+            for (int round = 0; round < 3; round++) {
+                List<ProcessHandle> snap = new ArrayList<>();
+                try {
+                    process.descendants().forEach(snap::add);
+                } catch (RuntimeException ignored) {
+                    // 进程已退出/无法枚举后代。
+                }
+                boolean added = false;
+                for (ProcessHandle h : snap) {
+                    if (!seen.contains(h)) {
+                        seen.add(h);
+                        added = true;
+                    }
+                }
+                // 先杀后代（逆序：通常较深者在后），再杀顶层；下一轮捕获新派生的后代。
+                for (int i = snap.size() - 1; i >= 0; i--) {
+                    try {
+                        snap.get(i).destroyForcibly();
+                    } catch (RuntimeException ignored) {
+                        // 已退出/无权。
+                    }
+                }
+                try {
+                    process.destroyForcibly();
+                } catch (RuntimeException ignored) {
+                    // 已退出/无法销毁时不掩盖主错误。
+                }
+                if (!added && !process.isAlive()) {
+                    break;
+                }
+                try {
+                    process.waitFor(200, TimeUnit.MILLISECONDS);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+            try {
+                process.getOutputStream().close();
+            } catch (IOException | RuntimeException ignored) {
+                // 忽略。
+            }
+            // 有界等待整棵树退出（最多约 5s）；期间对仍存活的后代补杀。
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (System.nanoTime() < deadline) {
+                boolean any = process.isAlive();
+                for (ProcessHandle h : seen) {
+                    if (h.isAlive()) {
+                        any = true;
+                        try {
+                            h.destroyForcibly();
+                        } catch (RuntimeException ignored) {
+                            // 忽略。
+                        }
+                    }
+                }
+                if (!any) {
+                    return;
+                }
+                try {
+                    Thread.sleep(50L);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
         } catch (RuntimeException ignored) {
-            // 已退出/无法销毁时不掩盖主错误。
-        }
-        try {
-            process.getOutputStream().close();
-        } catch (IOException | RuntimeException ignored) {
-            // 忽略。
+            // 清理异常不得掩盖主错误。
         }
     }
 
@@ -670,6 +815,158 @@ public final class GitClient {
         }
         String out = result.stdout.trim();
         return out.isEmpty() ? null : out;
+    }
+
+    /**
+     * 取消/超时后的只读对账：忽略 cancelToken 与调用线程当前中断状态，解析本地 rev（失败返回 null）。
+     * 仅供 {@code PushBatcher} 在 CANCELLED 结果构造前核对“推送是否实际已完成”，不用于写操作。
+     *
+     * @param rev 引用
+     * @return SHA 或 null
+     */
+    public String cleanupTryRevParse(String rev) {
+        boolean wasInterrupted = Thread.interrupted();
+        try {
+            GitResult r = run(List.of("rev-parse", "--verify", "-q", rev), false, false, null, 15, null, true);
+            if (r.exitCode != 0) {
+                return null;
+            }
+            String out = r.stdout.trim();
+            return out.isEmpty() ? null : out;
+        } catch (RuntimeException ex) {
+            return null;
+        } finally {
+            if (wasInterrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    /**
+     * 取消/超时后的只读远端对账：{@code git ls-remote origin refs/heads/<branch>} 取远端真实分支 SHA
+     * （忽略 cancelToken/中断；仅只读、不 fetch、不改本地 refs）。失败/无此分支/认证或网络失败返回 null。
+     *
+     * @param branch 分支名
+     * @return 远端分支 SHA 或 null
+     */
+    public String cleanupLsRemoteHead(String branch) {
+        boolean wasInterrupted = Thread.interrupted();
+        try {
+            GitResult r = run(List.of("ls-remote", ORIGIN, "refs/heads/" + branch), true, false, null, 20, null, true);
+            if (r.exitCode != 0) {
+                return null;
+            }
+            String want = "refs/heads/" + branch;
+            for (String line : r.stdout.split("\\R")) {
+                String t = line.trim();
+                if (t.isEmpty()) {
+                    continue;
+                }
+                String[] parts = t.split("\\s+");
+                if (parts.length >= 2 && want.equals(parts[1])) {
+                    return parts[0];
+                }
+            }
+            return null;
+        } catch (RuntimeException ex) {
+            return null;
+        } finally {
+            if (wasInterrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    /**
+     * 取消/超时后的只读对账：本地 {@code origin/<branch>..HEAD} 未推提交数（忽略 cancelToken/中断）。
+     * 远端跟踪引用缺失时按全部本地提交数计；失败返回 -1。
+     *
+     * @param branch 分支名
+     * @return 未推数（≥0）或 -1
+     */
+    public int cleanupCountPendingCommits(String branch) {
+        boolean wasInterrupted = Thread.interrupted();
+        try {
+            if (cleanupTryRevParse("HEAD") == null) {
+                return 0;
+            }
+            boolean hasRemoteRef = cleanupTryRevParse("origin/" + branch) != null;
+            List<String> args = new ArrayList<>();
+            args.add("rev-list");
+            args.add("--count");
+            args.add(hasRemoteRef ? "origin/" + branch + "..HEAD" : "HEAD");
+            GitResult r = run(args, false, false, null, 30, null, true);
+            if (r.exitCode != 0) {
+                return -1;
+            }
+            try {
+                return Integer.parseInt(r.stdout.trim());
+            } catch (NumberFormatException ex) {
+                return -1;
+            }
+        } catch (RuntimeException ex) {
+            return -1;
+        } finally {
+            if (wasInterrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    /**
+     * 取消/超时后的只读对账：给定远端分支 SHA 之后本地还有多少提交未推（{@code rev-list --count <sha>..HEAD}；
+     * 忽略 cancelToken/中断）。SHA 不是本地可达对象/失败返回 -1。
+     *
+     * @param remoteSha 远端分支当前 SHA（可 null）
+     * @return 未推数（≥0）或 -1
+     */
+    public int cleanupCountCommitsAfter(String remoteSha) {
+        if (remoteSha == null || remoteSha.isBlank()) {
+            return -1;
+        }
+        boolean wasInterrupted = Thread.interrupted();
+        try {
+            GitResult r = run(List.of("rev-list", "--count", remoteSha + "..HEAD"), false, false, null, 30, null, true);
+            if (r.exitCode != 0) {
+                return -1;
+            }
+            try {
+                return Integer.parseInt(r.stdout.trim());
+            } catch (NumberFormatException ex) {
+                return -1;
+            }
+        } catch (RuntimeException ex) {
+            return -1;
+        } finally {
+            if (wasInterrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    /**
+     * 取消/超时对账后的簿记：把本地跟踪引用 {@code refs/remotes/origin/<branch>} 校正到对账得到的远端 SHA
+     * （忽略 cancelToken/中断；仅更新 .git 内跟踪引用，不动工作区/HEAD/index）。
+     *
+     * @param branch 分支名
+     * @param sha    远端实际 SHA（null/空则忽略）
+     * @return 是否执行了 update-ref
+     */
+    public boolean cleanupUpdateRemoteTracking(String branch, String sha) {
+        if (sha == null || sha.isBlank()) {
+            return false;
+        }
+        boolean wasInterrupted = Thread.interrupted();
+        try {
+            GitResult r = run(List.of("update-ref", "refs/remotes/origin/" + branch, sha), false, false, null, 20, null, true);
+            return r.exitCode == 0;
+        } catch (RuntimeException ex) {
+            return false;
+        } finally {
+            if (wasInterrupted) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     /**

@@ -174,7 +174,18 @@ public final class PushBatcher {
      * @return 结果（预期失败以 {@code success=false} 表达）
      */
     public PushResult autoPush() {
-        return runPush(true);
+        return runPush(true, null);
+    }
+
+    /**
+     * 带进度观察钩子的自动收尾（task-14 journal 用）：语义与 {@link #autoPush()} 完全一致，额外在
+     * “计划出批次 / 每批 commit 后 / 每批 push 成功后”同步回调 {@code progress}（异常被吞掉，不影响同步）。
+     *
+     * @param progress 进度钩子（可 null）
+     * @return 结果
+     */
+    public PushResult autoPush(PushProgress progress) {
+        return runPush(true, progress);
     }
 
     /**
@@ -183,7 +194,7 @@ public final class PushBatcher {
      * @return 结果（预期失败以 {@code success=false} 表达；本地 commit 保留）
      */
     public PushResult initialCommitAndPush() {
-        return runPush(false);
+        return runPush(false, null);
     }
 
     /**
@@ -192,7 +203,7 @@ public final class PushBatcher {
      * @param resumePending true=autoPush（先补推 origin..HEAD）；false=init 首批（UNBORN 也允许）
      * @return 结果
      */
-    private PushResult runPush(boolean resumePending) {
+    private PushResult runPush(boolean resumePending, PushProgress progress) {
         long startedNanos = System.nanoTime();
         List<String> warnings = new ArrayList<>(config.configWarnings);
         int pendingPushed = 0;
@@ -201,7 +212,13 @@ public final class PushBatcher {
         int batchesPushed = 0;
         String stage = "INIT";
         int knownPending = -1;
+        // 已确认的本地 HEAD / 已推送到的远端提交（取消后 git 调用会被取消标志拒绝，结果构造用这些缓存值）。
+        String lastLocalHead = null;
+        String lastRemoteHead = null;
+        // 取消对账的“推送前远端基线”，用于判断远端是否真的前进（避免把未变化的基线当成“已推部分”）。
+        String baselineRemoteHead = null;
         try {
+            baselineRemoteHead = safeTryRevParse("origin/" + branch);
             boolean hasHead = git.hasHead();
             if (!hasHead && resumePending) {
                 return pushFailure(SyncErrorCode.UNBORN_HEAD,
@@ -212,12 +229,18 @@ public final class PushBatcher {
                 stage = "PENDING";
                 List<String> pending = git.listPendingCommits(branch);
                 knownPending = pending.size();
+                if (!pending.isEmpty()) {
+                    // HEAD 是全部待推提交的最末一个；取消发生在补推中途时 localHead 仍应报告 HEAD。
+                    lastLocalHead = pending.get(pending.size() - 1);
+                }
                 for (int i = 0; i < pending.size(); i++) {
                     String commit = pending.get(i);
                     Log.log("PUSH_BATCH", "resume pending commit " + (i + 1) + "/" + pending.size()
                             + " " + shortSha(commit));
                     pushWithLog(commit + ":refs/heads/" + branch);
                     git.updateRemoteTracking(branch, commit);
+                    lastRemoteHead = commit;
+                    safeProgress(progress, () -> progress.onBatchPushed(0, commit, 0, 0));
                     pendingPushed++;
                     knownPending = pending.size() - pendingPushed;
                 }
@@ -258,8 +281,8 @@ public final class PushBatcher {
                         ? (noChanges ? "工作区与 HEAD 一致，无新提交/无待补推" : "已完成遗留补推，工作区无新变化")
                         : "工作区与 HEAD 一致，但仍有 " + remaining + " 个未推提交";
                 return new PushResult(success, noChanges, pendingPushed, commitsCreated, 0, 0,
-                        success ? 0 : Math.max(1, remaining), git.tryRevParse("HEAD"),
-                        git.tryRevParse("origin/" + branch), success ? SyncErrorCode.NONE : SyncErrorCode.PUSH_FAILED,
+                        success ? 0 : Math.max(1, remaining), safeTryRevParse("HEAD"),
+                        safeTryRevParse("origin/" + branch), success ? SyncErrorCode.NONE : SyncErrorCode.PUSH_FAILED,
                         msg, warnings, elapsedMs(startedNanos));
             }
 
@@ -277,7 +300,12 @@ public final class PushBatcher {
                     stage = "PUSH";
                     pushWithLog("HEAD:refs/heads/" + branch);
                     String sha = git.revParse("HEAD");
+                    lastLocalHead = sha;
+                    safeProgress(progress, () -> progress.onPlanned(1, 0L));
+                    safeProgress(progress, () -> progress.onBatchCommitted(1, sha, 1, 0L));
                     git.updateRemoteTracking(branch, sha);
+                    lastRemoteHead = sha;
+                    safeProgress(progress, () -> progress.onBatchPushed(1, sha, 1, 0L));
                     batchesPushed = 1;
                 } else {
                     // tree 不同但 status 为空（极少数场景，如子模块/过滤驱动）：退回整批 add -A 兜底。
@@ -289,7 +317,7 @@ public final class PushBatcher {
                         boolean success = remaining == 0;
                         return new PushResult(success, success && pendingPushed == 0 && commitsCreated == 0,
                                 pendingPushed, commitsCreated, 0, 0, success ? 0 : Math.max(1, remaining),
-                                git.tryRevParse("HEAD"), git.tryRevParse("origin/" + branch),
+                                safeTryRevParse("HEAD"), safeTryRevParse("origin/" + branch),
                                 success ? SyncErrorCode.NONE : SyncErrorCode.PUSH_FAILED,
                                 success ? "工作区无实际可提交内容" : "仍有 " + remaining + " 个未推提交",
                                 warnings, elapsedMs(startedNanos));
@@ -299,15 +327,26 @@ public final class PushBatcher {
                     batchesPlanned = 1;
                     String commit = git.revParse("HEAD");
                     Log.log("PUSH_BATCH", "batch 1/1: fallback add -A commit=" + shortSha(commit));
+                    lastLocalHead = commit;
+                    safeProgress(progress, () -> progress.onPlanned(1, 0L));
+                    safeProgress(progress, () -> progress.onBatchCommitted(1, commit, 1, 0L));
                     stage = "PUSH";
                     pushWithLog("HEAD:refs/heads/" + branch);
                     git.updateRemoteTracking(branch, commit);
+                    lastRemoteHead = commit;
+                    safeProgress(progress, () -> progress.onBatchPushed(1, commit, 1, 0L));
                     batchesPushed = 1;
                 }
             } else {
                 List<List<Change>> batches = planBatches(changes, config.pushBatchBytes, config.pushBatchMaxFiles, warnings);
                 int total = batches.size();
                 batchesPlanned = total;
+                long plannedBytesSum = 0L;
+                for (Change change : changes) {
+                    plannedBytesSum += change.bytes;
+                }
+                final long plannedBytesFinal = plannedBytesSum;
+                safeProgress(progress, () -> progress.onPlanned(total, plannedBytesFinal));
                 Log.log("END", "待提交文件数=" + changes.size()
                         + "，单批上限=" + String.format("%.1f", config.pushBatchBytes / (1024.0 * 1024.0)) + " MiB / "
                         + config.pushBatchMaxFiles + " files，共 " + total + " 批");
@@ -351,11 +390,18 @@ public final class PushBatcher {
                     git.run(List.of("commit", "-m", message));
                     String commit = git.revParse("HEAD");
                     commitsCreated++;
+                    lastLocalHead = commit;
+                    final int batchNo = index + 1;
+                    final int batchFiles = paths.size();
+                    final long batchBytesFinal = batchBytes;
+                    safeProgress(progress, () -> progress.onBatchCommitted(batchNo, commit, batchFiles, batchBytesFinal));
                     Log.log("PUSH_BATCH", String.format("batch %d/%d: files=%d bytes=%d (%.2f MiB) commit=%s",
                             index + 1, total, paths.size(), batchBytes, batchBytes / (1024.0 * 1024.0), shortSha(commit)));
                     stage = "PUSH";
                     pushWithLog("HEAD:refs/heads/" + branch);
                     git.updateRemoteTracking(branch, commit);
+                    lastRemoteHead = commit;
+                    safeProgress(progress, () -> progress.onBatchPushed(batchNo, commit, batchFiles, batchBytesFinal));
                     batchesPushed++;
                 }
             }
@@ -363,10 +409,26 @@ public final class PushBatcher {
             stage = "VERIFY";
             int remaining = bestEffortRemaining();
             if (remaining < 0) {
-                // 无法统计：检查本地/远端 HEAD 是否一致作为兜底。
-                String lh = git.tryRevParse("HEAD");
-                String rh = git.tryRevParse("origin/" + branch);
-                remaining = (lh != null && lh.equals(rh)) ? 0 : 1;
+                // 取消/中断导致普通查询被 cancelToken 拒绝：绕过取消做只读对账（origin/branch..HEAD 未推数）。
+                int cleanRemaining = git.cleanupCountPendingCommits(branch);
+                if (cleanRemaining >= 0) {
+                    remaining = cleanRemaining;
+                } else {
+                    String lh = git.cleanupTryRevParse("HEAD");
+                    String rh = git.cleanupTryRevParse("origin/" + branch);
+                    remaining = (lh != null && lh.equals(rh)) ? 0 : 1;
+                }
+                if (remaining == 0) {
+                    // 取消/中断恰好发生在 push 成功之后（或跟踪引用已更新）：用对账结果填真实 SHA。
+                    String lh0 = git.cleanupTryRevParse("HEAD");
+                    String rh0 = git.cleanupTryRevParse("origin/" + branch);
+                    if (lh0 != null) {
+                        lastLocalHead = lh0;
+                    }
+                    if (rh0 != null) {
+                        lastRemoteHead = rh0;
+                    }
+                }
             }
             boolean success = remaining == 0;
             boolean noChanges = success && pendingPushed == 0 && commitsCreated == 0;
@@ -383,11 +445,24 @@ public final class PushBatcher {
             }
             Log.log("END", success ? ("完成: " + msg) : ("未完全成功: " + msg));
             return new PushResult(success, noChanges, pendingPushed, commitsCreated, batchesPlanned, batchesPushed,
-                    success ? 0 : Math.max(1, remaining), git.tryRevParse("HEAD"),
-                    git.tryRevParse("origin/" + branch), success ? SyncErrorCode.NONE : SyncErrorCode.PUSH_FAILED,
+                    success ? 0 : Math.max(1, remaining),
+                    lastLocalHead != null ? lastLocalHead : safeTryRevParse("HEAD"),
+                    lastRemoteHead != null ? lastRemoteHead : safeTryRevParse("origin/" + branch),
+                    success ? SyncErrorCode.NONE : SyncErrorCode.PUSH_FAILED,
                     msg, warnings, elapsedMs(startedNanos));
         } catch (GitError ex) {
             SyncErrorCode code = mapFailure(stage, ex);
+            if (code == SyncErrorCode.CANCELLED) {
+                // 取消/超时可能发生在 push 已在途甚至已成功之后：先做只读对账，绝不能在远端已包含本地提交时
+                // 报 CANCELLED/0 已推（E2E 实测问题）；若全部已推 → 按成功返回（helper → DONE/ALREADY_DONE+
+                // journal COMPLETED）；若只有部分/未推 → 报告真实远端位置与未推数。
+                PushResult reconciled = reconcileCancelled(progress, warnings, startedNanos, stage, ex, pendingPushed,
+                        commitsCreated, batchesPlanned, batchesPushed, knownPending,
+                        lastRemoteHead != null ? lastRemoteHead : baselineRemoteHead, lastLocalHead);
+                if (reconciled != null) {
+                    return reconciled;
+                }
+            }
             int remaining = bestEffortRemaining();
             int knownOutstanding = Math.max(createdCount(commitsCreated, batchesPushed), knownPending);
             if (remaining <= 0) {
@@ -396,7 +471,9 @@ public final class PushBatcher {
             String msg = failureMessage(stage, code, ex, commitsCreated, batchesPushed, remaining);
             Log.log("ERROR", "autoPush 失败 stage=" + stage + " code=" + code + ": " + ex.getMessage());
             return new PushResult(false, false, pendingPushed, commitsCreated, batchesPlanned, batchesPushed,
-                    Math.max(1, remaining), git.tryRevParse("HEAD"), git.tryRevParse("origin/" + branch),
+                    Math.max(1, remaining),
+                    lastLocalHead != null ? lastLocalHead : safeTryRevParse("HEAD"),
+                    lastRemoteHead != null ? lastRemoteHead : safeTryRevParse("origin/" + branch),
                     code, msg, warnings, elapsedMs(startedNanos));
         } catch (SyncException ex) {
             SyncErrorCode code = ex.code == SyncErrorCode.NONE ? SyncErrorCode.UNKNOWN : ex.code;
@@ -413,6 +490,126 @@ public final class PushBatcher {
             Log.log("ERROR", r.message);
             return r;
         }
+    }
+
+    /**
+     * 取消/超时后的只读对账（忽略 cancelToken）：用 {@code ls-remote} 取远端真实分支 SHA，与本地 HEAD 比较，
+     * 修正 {@link PushResult} 与 journal（{@link PushProgress#onBatchPushed}）。
+     *
+     * <p>规则：</p>
+     * <ul>
+     *   <li>取消前尚未产生任何推送工作（无 commit/pending/已推批，stage 非 PUSH/PENDING）→ 返回 null（调用方
+     *       按普通 CANCELLED 处理：commitsCreated=0 正确）；</li>
+     *   <li>对账结果“远端已包含本地 HEAD”（{@code remote..HEAD} 为空）→ 按<b>成功</b>返回（success=true/NONE，
+     *       按推送完成处理；helper 见 success → DONE/NO_CHANGES + ack ALREADY_DONE（若收到取消）+ journal
+     *       COMPLETED；不会重复推）；</li>
+     *   <li>远端已前进但仍有未推提交（部分已推）→ 返回 CANCELLED，但修正 {@code remoteHead}=远端真实 SHA、
+     *       {@code pendingRemaining}=真实未推数、已推批/补推计数，并回调 {@code onBatchPushed(0, remoteSha)}
+     *       让 journal 把该提交标 PUSHED；</li>
+     *   <li>远端未前进 → 返回 CANCELLED（remoteHead 实际值/最后已知值，pendingRemaining 实际未推数）；
+     *       若远端对账失败则 warning 说明“以本地跟踪引用为准，远端可能仍会完成在途推送，下次 fetch/status 校正”；</li>
+     *   <li>无法对账（无远端 SHA 且跟踪引用不可用）→ 返回 null，由调用方保守按 CANCELLED/pending≥1 处理。</li>
+     * </ul>
+     *
+     * @return 对账后的 PushResult；不适用/无法对账返回 null
+     */
+    private PushResult reconcileCancelled(PushProgress progress, List<String> warnings, long startedNanos, String stage,
+                                          GitError ex, int pendingPushed, int commitsCreated, int batchesPlanned,
+                                          int batchesPushed, int knownPending, String lastRemoteHead,
+                                          String lastLocalHead) {
+        boolean hasPushWork = commitsCreated > 0 || pendingPushed > 0 || batchesPushed > 0
+                || "PUSH".equals(stage) || "PENDING".equals(stage);
+        if (!hasPushWork) {
+            return null;
+        }
+        int pendingTracking = git.cleanupCountPendingCommits(branch);
+        String localHeadNow = lastLocalHead != null ? lastLocalHead : git.cleanupTryRevParse("HEAD");
+        String originTracking = git.cleanupTryRevParse("origin/" + branch);
+        String remoteActual = git.cleanupLsRemoteHead(branch);
+        boolean remoteKnownByLsRemote = remoteActual != null;
+        if (remoteActual == null) {
+            remoteActual = originTracking;
+        }
+        int pendingFinal = -1;
+        if (remoteKnownByLsRemote) {
+            int after = git.cleanupCountCommitsAfter(remoteActual);
+            if (after >= 0) {
+                pendingFinal = after;
+            }
+        }
+        if (pendingFinal < 0 && pendingTracking >= 0) {
+            pendingFinal = pendingTracking;
+        }
+        if (pendingFinal < 0) {
+            // 无法对账（ls-remote 失败且本地跟踪引用也不可用）：不能宣称“已取消/远端未更新”。
+            // 以 outcomeUnknown=true 返回 CANCELLED：helper 据此写 ack=CANCEL_FAILED、journal 保持
+            // CANCEL_PENDING、state 终态 FAILED（“取消未确认”），下次可“继续取消”再对账。
+            warnings.add("取消/超时：远端对账失败（ls-remote 与本地跟踪引用均不可用）；远端是否已收到本次提交未确认，"
+                    + "不宣称已取消；未完成批次已保留，可稍后继续取消/重试");
+            Log.log("ERROR", "取消对账失败：远端状态未确认（ls-remote/跟踪引用均不可用）；outcomeUnknown=true");
+            int unknownRemaining = Math.max(1, Math.max(createdCount(commitsCreated, batchesPushed), knownPending));
+            String msg = "取消后无法确认远端状态（ls-remote 与本地跟踪引用均不可用）；本次不宣称已取消，未完成批次已保留（"
+                    + unknownRemaining + " 个待推），可稍后继续取消/重试";
+            return new PushResult(false, false, pendingPushed, commitsCreated, batchesPlanned, batchesPushed,
+                    unknownRemaining, localHeadNow, lastRemoteHead, SyncErrorCode.CANCELLED, msg, warnings,
+                    elapsedMs(startedNanos), true);
+        }
+        if (pendingFinal == 0 && remoteActual != null) {
+            int bp = Math.max(batchesPushed, commitsCreated);
+            int pp = pendingPushed;
+            if (commitsCreated == 0 && knownPending > 0) {
+                pp = pendingPushed + knownPending;
+            }
+            final String pushedSha = remoteActual;
+            git.cleanupUpdateRemoteTracking(branch, pushedSha);
+            safeProgress(progress, () -> progress.onBatchPushed(0, pushedSha, 0, 0));
+            warnings.add("取消/超时对账：推送已在远端完成（remote=" + shortSha(remoteActual)
+                    + " 已包含本地 HEAD）；按已推送成功处理，不重复推");
+            Log.log("END", "取消/超时对账：远端已包含本地 HEAD（remote=" + shortSha(remoteActual)
+                    + "），按成功返回（helper 将报 DONE/ALREADY_DONE + journal COMPLETED）");
+            String msg = "推送在取消/超时生效前已实际完成（已对账 remote=" + shortSha(remoteActual)
+                    + "）；按已推送成功处理（不重复推）";
+            return new PushResult(true, false, pp, commitsCreated, batchesPlanned, bp, 0,
+                    localHeadNow != null ? localHeadNow : remoteActual, remoteActual, SyncErrorCode.NONE, msg,
+                    warnings, elapsedMs(startedNanos));
+        }
+        if (pendingFinal > 0) {
+            int bp = batchesPushed;
+            int pp = pendingPushed;
+            boolean outcomeUnknown = !remoteKnownByLsRemote;
+            if (remoteActual != null && !remoteActual.equals(lastRemoteHead)) {
+                if (commitsCreated > 0) {
+                    bp = Math.max(batchesPushed, Math.min(commitsCreated, commitsCreated - pendingFinal));
+                } else {
+                    pp = Math.max(pendingPushed, Math.max(0, knownPending - pendingFinal));
+                }
+                final String pushedSha = remoteActual;
+                git.cleanupUpdateRemoteTracking(branch, pushedSha);
+                safeProgress(progress, () -> progress.onBatchPushed(0, pushedSha, 0, 0));
+                warnings.add("取消/超时对账：远端已前进到 " + shortSha(remoteActual)
+                        + "（已推部分保留），仍有 " + pendingFinal + " 个未推提交");
+            } else if (!remoteKnownByLsRemote) {
+                warnings.add("取消/超时：远端对账失败（网络/认证/无远端引用）；暂以本地跟踪引用为准，"
+                        + "远端可能仍会完成在途推送，下次 fetch/status 会校正");
+            }
+            if (outcomeUnknown) {
+                warnings.add("取消/超时：远端状态未确认（ls-remote 失败，仅本地跟踪引用显示仍有未推）；"
+                        + "outcomeUnknown=true → helper 将报 CANCEL_FAILED 并保持 journal CANCEL_PENDING，不宣称已取消");
+                Log.log("ERROR", "取消对账未确认：ls-remote 失败，仅跟踪引用显示未推 " + pendingFinal
+                        + "；outcomeUnknown=true（不宣称已取消）");
+            }
+            String base = failureMessage(stage, SyncErrorCode.CANCELLED, ex, commitsCreated, bp, pendingFinal);
+            String msg = base + "\n（取消对账：远端 main=" + shortSha(remoteActual) + "，本地 HEAD="
+                    + shortSha(localHeadNow) + "，未推 " + pendingFinal + " 个提交"
+                    + (outcomeUnknown ? "；远端状态未确认" : "") + "）";
+            Log.log("END", "取消对账：远端 main=" + shortSha(remoteActual) + "，本地 HEAD=" + shortSha(localHeadNow)
+                    + "，未推 " + pendingFinal + " 个提交");
+            return new PushResult(false, false, pp, commitsCreated, batchesPlanned, bp, pendingFinal,
+                    localHeadNow != null ? localHeadNow : remoteActual,
+                    remoteActual != null ? remoteActual : lastRemoteHead, SyncErrorCode.CANCELLED, msg, warnings,
+                    elapsedMs(startedNanos), outcomeUnknown);
+        }
+        return null;
     }
 
     /**
@@ -548,6 +745,23 @@ public final class PushBatcher {
             return git.tryRevParse(rev);
         } catch (RuntimeException ex) {
             return null;
+        }
+    }
+
+    /**
+     * 安全调用进度钩子：钩子异常不得影响同步流程/结果（仅记 WARN）。
+     *
+     * @param progress 钩子（可 null）
+     * @param action   回调
+     */
+    private static void safeProgress(PushProgress progress, Runnable action) {
+        if (progress == null) {
+            return;
+        }
+        try {
+            action.run();
+        } catch (RuntimeException ex) {
+            Log.log("WARN", "push progress 钩子异常（已忽略，不影响同步）: " + ex.getClass().getSimpleName());
         }
     }
 
