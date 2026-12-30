@@ -43,6 +43,8 @@ import java.util.Locale;
  * @param helperEnabled          进入受管世界成功后是否启动独立 helper 进程（默认 true；还要求 enabled && autoPush）
  * @param helperPollSeconds      helper 轮询游戏进程退出的间隔（秒，默认 15；有效范围 5–120，越界回退默认值）
  * @param helperTimeoutSeconds   helper 总时限（秒，默认 3600；有效范围 60–86400，越界回退默认值）：到点自动取消当前推送并保留未完成批次
+ * @param archiveEnabled         是否启用归档重开（T16；默认 true）。false 时 `/savesync archive` 报禁用；门禁仍识别并阻挡活跃 archive op
+ * @param archiveChunkTimeoutSeconds 归档 worker 在父进程退出后每个分片/步骤的超时（秒，默认 1800；有效范围 60–7200，越界回退默认值）
  */
 public record SyncSettings(
         boolean enabled,
@@ -74,7 +76,9 @@ public record SyncSettings(
         int startupTimeoutSeconds,
         boolean helperEnabled,
         int helperPollSeconds,
-        int helperTimeoutSeconds) {
+        int helperTimeoutSeconds,
+        boolean archiveEnabled,
+        int archiveChunkTimeoutSeconds) {
 
     /** sameCommit 合法值。 */
     public static final List<String> SAME_COMMIT_VALUES = List.of("confirm", "keep_local", "overwrite_local");
@@ -104,6 +108,12 @@ public record SyncSettings(
     public static final int MIN_HELPER_TIMEOUT_SECONDS = 60;
     /** helper 总时限上限（秒，24 小时）。 */
     public static final int MAX_HELPER_TIMEOUT_SECONDS = 86_400;
+    /** 归档 worker 分片/步骤默认超时（秒，30 分钟）。 */
+    public static final int DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS = 1800;
+    /** 归档 worker 分片/步骤超时下限（秒）。 */
+    public static final int MIN_ARCHIVE_CHUNK_TIMEOUT_SECONDS = 60;
+    /** 归档 worker 分片/步骤超时上限（秒，2 小时）。 */
+    public static final int MAX_ARCHIVE_CHUNK_TIMEOUT_SECONDS = 7200;
 
     /**
      * 紧凑构造器：null 列表归一为空列表，null/空字符串给默认值，避免配置读取失败时 NPE。
@@ -126,6 +136,8 @@ public record SyncSettings(
                 MAX_HELPER_POLL_SECONDS, DEFAULT_HELPER_POLL_SECONDS);
         helperTimeoutSeconds = clampInt(helperTimeoutSeconds, MIN_HELPER_TIMEOUT_SECONDS,
                 MAX_HELPER_TIMEOUT_SECONDS, DEFAULT_HELPER_TIMEOUT_SECONDS);
+        archiveChunkTimeoutSeconds = clampInt(archiveChunkTimeoutSeconds, MIN_ARCHIVE_CHUNK_TIMEOUT_SECONDS,
+                MAX_ARCHIVE_CHUNK_TIMEOUT_SECONDS, DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
     }
 
     /**
@@ -148,7 +160,8 @@ public record SyncSettings(
                 true, true,
                 false,
                 DEFAULT_STARTUP_TIMEOUT_SECONDS, true, DEFAULT_HELPER_POLL_SECONDS,
-                DEFAULT_HELPER_TIMEOUT_SECONDS);
+                DEFAULT_HELPER_TIMEOUT_SECONDS,
+                true, DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS);
     }
 
     /**

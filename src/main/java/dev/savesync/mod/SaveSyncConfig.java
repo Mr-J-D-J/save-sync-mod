@@ -96,6 +96,10 @@ public final class SaveSyncConfig {
     public static final ModConfigSpec.IntValue HELPER_POLL_SECONDS;
     /** [helper].timeoutSeconds helper 总时限（秒，默认 3600，60–86400）。 */
     public static final ModConfigSpec.IntValue HELPER_TIMEOUT_SECONDS;
+    /** [archive].enabled：是否启用归档重开（默认 true；false 时命令禁用，门禁仍识别活跃归档 op）。 */
+    public static final ModConfigSpec.BooleanValue ARCHIVE_ENABLED;
+    /** [archive].chunkTimeoutSeconds：worker 在父进程退出后每个分片/步骤的超时（秒，默认 1800，60–7200）。 */
+    public static final ModConfigSpec.IntValue ARCHIVE_CHUNK_TIMEOUT_SECONDS;
     /** 最终构建的配置规格（注册到 {@code ModConfig.Type.COMMON}）。 */
     public static final ModConfigSpec SPEC;
 
@@ -321,6 +325,28 @@ public final class SaveSyncConfig {
                 .defineInRange("timeoutSeconds", SyncSettings.DEFAULT_HELPER_TIMEOUT_SECONDS, 60, 86_400);
         BUILDER.pop();
 
+        // ---------------- [archive] ----------------
+        BUILDER.comment(
+                "归档重开（Archive & Reopen）：把当前存档快照上传到一个 GitHub Release（多个 ≤2 GiB 附件），",
+                "再用单提交强制推送覆盖原仓库历史；其他设备按归档序号（savesync-archive-seq.txt）检测并选择覆盖本地或取消。",
+                "命令 /savesync archive <存档名> 只能在【非目标存档】的世界内执行；确认窗「继续」5 秒后才可点击，确认后不可取消。",
+                "归档/覆盖期间目标存档被门禁锁定不可进入；worker 日志：<gameDir>/logs/savesync-archive.log；",
+                "操作状态：<gameDir>/config/savesync/archive/<repoKey>.op.json；token 值不进命令行/state/日志。")
+                .translation(LANG_PREFIX + "archive")
+                .push("archive");
+        ARCHIVE_ENABLED = BUILDER
+                .comment("是否启用归档重开（默认 true）。关闭后 /savesync archive 命令提示禁用（不显示确认窗）；",
+                        "门禁仍会阻挡进行中的归档/覆盖操作（active archive op），待其结束/失败后方可进入。")
+                .translation(LANG_PREFIX + "archive.enabled")
+                .define("enabled", true);
+        ARCHIVE_CHUNK_TIMEOUT_SECONDS = BUILDER
+                .comment("归档 worker 在游戏进程退出后每个分片/步骤的超时（秒，默认 1800＝30 分钟，范围 60–7200）。",
+                        "父进程（游戏）存活时不设超时；父进程退出后每个 chunk/步骤单独重置超时；",
+                        "超时/被杀只保存进度并退出，下次 worker 启动自动续跑（不会误报失败）。")
+                .translation(LANG_PREFIX + "archive.chunkTimeoutSeconds")
+                .defineInRange("chunkTimeoutSeconds", SyncSettings.DEFAULT_ARCHIVE_CHUNK_TIMEOUT_SECONDS, 60, 7200);
+        BUILDER.pop();
+
         SPEC = BUILDER.build();
     }
 
@@ -365,7 +391,9 @@ public final class SaveSyncConfig {
                     STARTUP_TIMEOUT_SECONDS.get(),
                     HELPER_ENABLED.get(),
                     HELPER_POLL_SECONDS.get(),
-                    HELPER_TIMEOUT_SECONDS.get());
+                    HELPER_TIMEOUT_SECONDS.get(),
+                    ARCHIVE_ENABLED.get(),
+                    ARCHIVE_CHUNK_TIMEOUT_SECONDS.get());
         } catch (RuntimeException e) {
             return SyncSettings.defaults();
         }

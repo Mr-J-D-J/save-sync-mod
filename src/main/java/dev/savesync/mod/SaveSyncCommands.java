@@ -11,7 +11,9 @@ import dev.savesync.core.SyncOptions;
 import dev.savesync.core.SyncOutcome;
 import dev.savesync.core.SyncResult;
 import dev.savesync.core.SyncStatus;
+import dev.savesync.archive.ArchiveOp;
 import dev.savesync.helper.HelperIpc;
+import dev.savesync.helper.PushJournal;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -73,6 +75,14 @@ public final class SaveSyncCommands {
                         .executes(ctx -> init(ctx, ""))
                         .then(Commands.argument("args", StringArgumentType.greedyString())
                                 .executes(ctx -> init(ctx, StringArgumentType.getString(ctx, "args")))))
+                .then(Commands.literal("archive")
+                        .executes(ctx -> archive(ctx, ""))
+                        .then(Commands.argument("args", StringArgumentType.greedyString())
+                                .executes(ctx -> archive(ctx, StringArgumentType.getString(ctx, "args")))))
+                .then(Commands.literal("archive-reopen")
+                        .executes(ctx -> archive(ctx, ""))
+                        .then(Commands.argument("args", StringArgumentType.greedyString())
+                                .executes(ctx -> archive(ctx, StringArgumentType.getString(ctx, "args")))))
                 .then(Commands.literal("config").executes(this::config)));
     }
 
@@ -95,6 +105,8 @@ public final class SaveSyncCommands {
                 + "  /savesync push [存档]     提交并推送本地改动（仅受管；世界打开时禁止）\n"
                 + "  /savesync retry [存档]    补推上次失败遗留的本地提交；无遗留时请用 push\n"
                 + "  /savesync init <存档>     显式初始化：仅受管仓库的排除清理/首次基线；不自动 git init\n"
+                + "  /savesync archive <存档>  归档重开：先上传分片并发布 GitHub Release，成功后才强推单提交覆盖历史（仅世界内、目标≠当前世界；确认窗「继续」5 秒后可点；确认后不可取消）\n"
+                + "  /savesync archive-reopen <存档>  同上（别名）\n"
                 + "  /savesync config          查看当前配置、token 来源（不显示 token）与日志路径\n"
                 + "说明：存档参数可写存档名、1 起始序号或完整路径；省略时使用当前打开世界的受管存档（若在标题/无世界则必须指定）。\n"
                 + "安全：只有 origin（fetch 与 push URL）命中 managedRemotes 且非禁写的存档才可操作；known-public（模组源码仓 save-sync-mod）默认禁写。");
@@ -530,6 +542,97 @@ public final class SaveSyncCommands {
      * @param ctx 命令上下文
      * @return 1
      */
+    /**
+     * T16 {@code /savesync archive <存档名>}（别名 {@code archive-reopen}）：归档重开入口。
+     *
+     * <p>只在打开某个存档世界后可用，且目标不能是当前世界。校验顺序（{@link ArchiveCommandPolicy}）：
+     * {@code [archive].enabled=false} → 非世界内 → 未给目标 → 目标不存在 → 未受管 → 目标是当前世界 → 已有活跃归档 op
+     * （已在归档）→ 活跃 helper → 未完成 journal。任一失败在聊天栏红字报错、不开窗、不做任何修改。
+     * 全部通过后仅在客户端主线程打开 {@link dev.savesync.client.ArchiveConfirmScreen}（此时**不入队、不启动 worker、不写文件**；
+     * 用户在确认窗阅读 5 秒后点「继续」才真正入队/启动）。</p>
+     *
+     * @param ctx  命令上下文
+     * @param args 目标存档选择器（存档名/序号/路径；必填）
+     * @return 1
+     */
+    private int archive(CommandContext<CommandSourceStack> ctx, String args) {
+        CommandSourceStack src = ctx.getSource();
+        String selector = args == null ? "" : args.trim();
+        runtime.submit("归档目标校验", null, () -> {
+            SyncSettings s = runtime.settings();
+            Path active = runtime.activeSave();
+            boolean inWorld = active != null && runtime.worldSessionOpen();
+            String currentWorld = active == null ? null : active.getFileName().toString();
+            ArchiveCommandPolicy.Error pre = ArchiveCommandPolicy.check(s.archiveEnabled(), inWorld, !selector.isEmpty(),
+                    true, true, false, false, false, false);
+            if (pre != null) {
+                later(src, false, ArchiveCommandPolicy.message(pre, selector, currentWorld));
+                runtime.logInfo("命令 /savesync archive 拒绝（" + pre + "）：目标参数=" + selector + "，当前世界=" + currentWorld
+                        + "，inWorld=" + inWorld + "，archive.enabled=" + s.archiveEnabled());
+                return;
+            }
+            ScanSnapshot snapshot = runtime.scanNow(s);
+            SaveSelector.Result sel = SaveSelector.select(snapshot, selector, runtime.gameDir());
+            if (!sel.ok()) {
+                later(src, false, ArchiveCommandPolicy.message(ArchiveCommandPolicy.Error.TARGET_NOT_FOUND, selector, currentWorld)
+                        + "\n（" + sel.error() + "）");
+                runtime.logInfo("命令 /savesync archive 拒绝（TARGET_NOT_FOUND）：目标参数=" + selector);
+                return;
+            }
+            ScannedSave target = sel.save();
+            boolean targetIsCurrent = active != null && target.path().toAbsolutePath().normalize()
+                    .equals(active.toAbsolutePath().normalize());
+            boolean activeOp = runtime.archiveActive(target);
+            boolean activeHelper = false;
+            try {
+                activeHelper = runtime.blockingHelperState(target) != null;
+            } catch (RuntimeException e) {
+                activeHelper = false;
+            }
+            boolean unfinishedJournal = false;
+            try {
+                PushJournal.Plan jp = runtime.readPushJournal(target);
+                unfinishedJournal = jp != null && jp.isUnfinished();
+            } catch (RuntimeException e) {
+                unfinishedJournal = false;
+            }
+            ArchiveCommandPolicy.Error err = ArchiveCommandPolicy.check(true, true, true, true, target.managed(),
+                    targetIsCurrent, activeOp, activeHelper, unfinishedJournal);
+            if (err != null) {
+                later(src, false, ArchiveCommandPolicy.message(err, target.name(), currentWorld));
+                runtime.logInfo("命令 /savesync archive 拒绝（" + err + "）：目标=[" + target.name() + "]，当前世界=[" + currentWorld
+                        + "]，managed=" + target.managed() + "，targetIsCurrent=" + targetIsCurrent + "，activeArchiveOp=" + activeOp
+                        + "，activeHelper=" + activeHelper + "，unfinishedJournal=" + unfinishedJournal);
+                return;
+            }
+            runtime.logInfo("命令 /savesync archive：目标校验通过（受管、非当前世界、无活跃 archive op/helper/未完成 journal）→ 打开确认窗"
+                    + "（未修改任何文件、未入队、未启动 worker）：[" + target.name() + "] 当前世界=[" + currentWorld + "] 本地 seq="
+                    + runtime.archiveLocalSeq(target) + " 预览 seq=" + runtime.archiveNextSeq(target) + " tag 预览="
+                    + runtime.archiveTagPreview(target));
+            if (!openArchiveConfirmOnClient(target)) {
+                later(src, false, "无法打开归档重开确认窗：当前环境不是客户端（专用服务器/无客户端界面）；未做任何修改。");
+            }
+        });
+        return 1;
+    }
+
+    /**
+     * 通过反射调用客户端桥打开归档确认窗（避免专用服务器加载客户端屏幕类）。
+     *
+     * @param target 已通过校验的目标受管存档
+     * @return 成功调度打开返回 true
+     */
+    private static boolean openArchiveConfirmOnClient(ScannedSave target) {
+        try {
+            Class<?> bridge = Class.forName("dev.savesync.client.ArchiveClientBridge");
+            java.lang.reflect.Method m = bridge.getMethod("openConfirm", ScannedSave.class);
+            m.invoke(null, target);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     private int config(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         runtime.submit("查看配置", null, () -> {
@@ -554,8 +657,10 @@ public final class SaveSyncCommands {
             out.append("  storage：largeFileThresholdMiB=").append(s.largeFileThresholdMiB()).append("，chunkSizeMiB=")
                     .append(s.chunkSizeMiB()).append("，pushBatchMiB=").append(s.pushBatchMiB())
                     .append("，pushBatchMaxFiles=").append(s.pushBatchMaxFiles()).append('\n');
-            out.append("  exclude.extraPatterns=").append(s.extraPatterns()).append('\n');
-            out.append("  token 文件：").append(s.tokenFile()).append("（相对游戏目录；必须位于存档目录之外）\n");
+        out.append("  exclude.extraPatterns=").append(s.extraPatterns()).append('\n');
+        out.append("  archive：enabled=").append(s.archiveEnabled()).append("，chunkTimeoutSeconds=")
+                .append(s.archiveChunkTimeoutSeconds()).append("（命令 /savesync archive <存档名>：仅世界内且目标≠当前世界；确认后不可取消）\n");
+        out.append("  token 文件：").append(s.tokenFile()).append("（相对游戏目录；必须位于存档目录之外）\n");
             try {
                 out.append("  token 状态：").append(runtime.tokenProvider(s).describeSource()).append('\n');
             } catch (RuntimeException e) {
@@ -582,9 +687,17 @@ public final class SaveSyncCommands {
      * @param op 操作名（pull/push/retry/init）
      * @return 已拒绝并回复 true；可继续 false
      */
-    private boolean rejectIfBackgroundHelperBusy(CommandSourceStack src, ScannedSave save, String op) {
-        try {
-            HelperIpc.State bg = runtime.blockingHelperState(save);
+private boolean rejectIfBackgroundHelperBusy(CommandSourceStack src, ScannedSave save, String op) {
+    try {
+        // T16：归档/覆盖（ARCHIVE/ADOPT）进行中的存档不可进入、不可打断；手动改档操作同样拒绝。
+        ArchiveOp aop = runtime.archiveOp(save);
+        if (ArchiveGatePolicy.isActiveOp(aop)) {
+            later(src, false, "存档「" + save.name() + "」正在归档重开（" + ArchiveGatePolicy.modeLabel(aop.mode()) + "，阶段："
+                    + ArchiveGatePolicy.phaseLabel(aop.phase()) + "）；归档/覆盖期间不可进入、不可打断，暂不能执行 " + op
+                    + "。请等待其完成（COMPLETED）或失败（FAILED）后再试。");
+            return true;
+        }
+        HelperIpc.State bg = runtime.blockingHelperState(save);
             if (bg != null) {
                 later(src, false, "存档「" + save.name() + "」有后台 helper 正在处理（"
                         + HelperConflict.phaseLabel(bg.phase()) + "，helperPid=" + bg.helperPid()

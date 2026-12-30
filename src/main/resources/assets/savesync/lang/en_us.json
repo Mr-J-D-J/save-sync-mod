@@ -108,5 +108,12 @@
   "savesync.button.title.tooltip": "Open SaveSync save manager: scan saves, view managed/unmanaged state, pull/push/retry/init.",
   "savesync.button.pause": "SaveSync",
   "savesync.button.pause.tooltip": "View sync status (the currently open world save cannot be pulled/pushed while open).",
-  "savesync.screen.title": "SaveSync Saves"
+  "savesync.screen.title": "SaveSync Saves",
+  "savesync.configuration.archive": "Archive & Reopen",
+  "savesync.configuration.archive.button": "Open Archive & Reopen settings",
+  "savesync.configuration.archive.tooltip": "Archive & Reopen: upload the save snapshot to a GitHub Release (multiple parts, each <= 2 GiB), then force-push a single commit to replace the repository history; other devices detect the archive sequence and choose to overwrite the local save or cancel.",
+  "savesync.configuration.archive.enabled": "Enable Archive & Reopen",
+  "savesync.configuration.archive.enabled.tooltip": "Default true. When false, /savesync archive reports disabled (no confirmation screen); the gate still blocks active archive/adopt operations until they finish or fail.",
+  "savesync.configuration.archive.chunkTimeoutSeconds": "Archive chunk timeout (seconds)",
+  "savesync.configuration.archive.chunkTimeoutSeconds.tooltip": "Default 1800 (30 minutes), range 60-7200. After the game process exits (worker running standalone), per chunk/step timeout; no timeout while the parent game process is alive; progress is kept on timeout and resumed by the next worker launch."
 }

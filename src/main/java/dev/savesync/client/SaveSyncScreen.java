@@ -9,6 +9,8 @@ import dev.savesync.core.SyncOutcome;
 import dev.savesync.core.SyncResult;
 import dev.savesync.mod.OpenPolicy;
 import dev.savesync.mod.SaveSyncRuntime;
+import dev.savesync.archive.ArchiveOp;
+import dev.savesync.mod.ArchiveGatePolicy;
 import dev.savesync.mod.ScannedSave;
 import dev.savesync.mod.ScanSnapshot;
 import dev.savesync.mod.SyncMessages;
@@ -118,6 +120,11 @@ public final class SaveSyncScreen extends Screen {
                 if (jl != null && !jl.isBlank()) {
                     activity += "  · " + jl;
                 }
+                // T16：归档重开/覆盖本地进行中的标记（门禁 Block / 手动操作禁用）。
+                String al = runtime.archiveActivityLabel(save.path());
+                if (al != null && !al.isBlank()) {
+                    activity += "  · " + al;
+                }
             } catch (RuntimeException ignored) {
                 // 状态读取失败不影响列表。
             }
@@ -146,7 +153,10 @@ public final class SaveSyncScreen extends Screen {
         boolean helperBusy = hasSelection && runtime.blockingHelperState(selected) != null;
         // T14：journal 未完成 / 取消待确认时也禁用手动改档操作（应由进入该存档时的提示界面处理）。
         boolean journalPending = hasSelection && runtime.pushJournalLabel(selected.path()) != null;
-        boolean actionEnabled = hasSelection && selected.managed() && !busy && !worldLocked && !helperBusy && !journalPending;
+        // T16：归档重开/覆盖本地进行中 → 禁用手动改档操作（由归档流程独占；完成/失败后再操作）。
+        boolean archiveBusy = hasSelection && runtime.archiveActive(selected);
+        boolean actionEnabled = hasSelection && selected.managed() && !busy && !worldLocked && !helperBusy && !journalPending
+                && !archiveBusy;
         boolean confirming = pendingConfirm != null && hasSelection && selected.path().equals(pendingConfirmPath);
 
         int row1Y = this.height - 50;
@@ -524,6 +534,14 @@ public final class SaveSyncScreen extends Screen {
             rebuildIfCurrent();
             return false;
         }
+        if (runtime.archiveActive(save)) {
+            ArchiveOp aop = runtime.archiveOp(save);
+            statusText = "存档 [" + save.name() + "] 正在归档重开（" + ArchiveGatePolicy.modeLabel(aop == null ? null : aop.mode())
+                    + "，阶段：" + ArchiveGatePolicy.phaseLabel(aop == null ? null : aop.phase())
+                    + "）；归档/覆盖期间不可进入、不可打断，暂不能手动拉取/推送/重试/初始化。\n请等待其完成（COMPLETED）或失败（FAILED）后再试。";
+            rebuildIfCurrent();
+            return false;
+        }
         if (runtime.blockingHelperState(save) != null) {
             statusText = "存档 [" + save.name() + "] 有后台 helper 正在提交/推送（"
                     + runtime.helperActivityLabel(save.path()) + "）；为避免跨进程读写冲突，暂不能手动拉取/推送/重试/初始化。\n请稍候；进入该存档时门禁会提示“等待/取消后台推送”。";
@@ -609,9 +627,12 @@ public final class SaveSyncScreen extends Screen {
                 hint = "此存档不是受管存档：仅展示，没有可用同步操作。";
             } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().isActiveWorldSave(selected.path())) {
                 hint = "此存档当前正在世界中打开：禁止拉取/推送/初始化；请退出世界后再操作。";
-            } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().isBusy(selected.path())) {
-                hint = "此存档有操作正在进行：" + SaveSyncRuntime.get().busyLabel(selected.path());
-            } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().helperActivityLabel(selected.path()) != null) {
+    } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().isBusy(selected.path())) {
+        hint = "此存档有操作正在进行：" + SaveSyncRuntime.get().busyLabel(selected.path());
+    } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().archiveActivityLabel(selected.path()) != null) {
+        hint = "此存档" + SaveSyncRuntime.get().archiveActivityLabel(selected.path())
+                + "：不可进入、不可打断；请等待归档/覆盖完成（或失败）后再点击该存档。";
+    } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().helperActivityLabel(selected.path()) != null) {
                 hint = "此存档有后台 helper 正在运行：" + SaveSyncRuntime.get().helperActivityLabel(selected.path())
                         + "；进入前会先检查冲突，可能需要等待或取消后台推送。";
             } else if (SaveSyncRuntime.get() != null && SaveSyncRuntime.get().pushJournalLabel(selected.path()) != null) {

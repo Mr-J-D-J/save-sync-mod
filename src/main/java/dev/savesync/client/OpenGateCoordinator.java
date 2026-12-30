@@ -6,8 +6,11 @@ import dev.savesync.core.SyncOptions;
 import dev.savesync.core.SyncOutcome;
 import dev.savesync.core.SyncResult;
 import dev.savesync.core.SyncState;
+import dev.savesync.archive.ArchiveOp;
+import dev.savesync.archive.ArchiveRemote;
 import dev.savesync.helper.HelperIpc;
 import dev.savesync.helper.PushJournal;
+import dev.savesync.mod.ArchiveGatePolicy;
 import dev.savesync.mod.HelperConflict;
 import dev.savesync.mod.GateTiming;
 import dev.savesync.mod.OpenPolicy;
@@ -134,8 +137,26 @@ public final class OpenGateCoordinator {
                 // 未受管 / 未扫描到（例如缓存尚未就绪）：安全降级——不拦截、不 pull，原版照常打开。
                 return false;
             }
-            // task-14 门禁顺序：① journal CANCEL_PENDING → ② 活跃 helper 冲突 → ③ 未完成 journal → ④ 原同步门禁。
-            // ①②③ 都在 startSync / openWorld 之前；是数据完整性闸门：即使 autoPull=false 或 enabled=false 也会检查。
+            // T16+T14 门禁顺序：⓪ 活跃 archive op（Block，最高优先，任何开关都挡）→ ① journal CANCEL_PENDING →
+            // ② 活跃 helper 冲突 → ③ 未完成 journal → ④ 归档序号远端预检（仅 archive.enabled && 原门禁会运行；异步）→ ⑤ 原同步门禁。
+            // ⓪①②③ 都在 startSync / openWorld 之前；是数据完整性闸门：即使 autoPull=false 或 enabled=false 也会检查。
+            ArchiveOp activeArchive = null;
+            try {
+                activeArchive = runtime.archiveOp(save);
+            } catch (Throwable t) {
+                activeArchive = null;
+            }
+            if (ArchiveGatePolicy.shouldBlock(activeArchive)) {
+                Session archiveSession = new Session(flows, worldName, onFail, mc.screen, save);
+                archiveSession.timeoutSeconds = GateTiming.clampTimeoutSeconds(runtime.settings().startupTimeoutSeconds());
+                archiveSession.timeoutMs = archiveSession.timeoutSeconds * 1000L;
+                runtime.logWarn("发现活跃归档重开操作（不 startSync、不 openWorld，显示归档进行中界面）：[" + save.name() + "] "
+                        + ArchiveGatePolicy.modeLabel(activeArchive.mode()) + "，阶段=" + ArchiveGatePolicy.phaseLabel(activeArchive.phase())
+                        + "，seq=" + activeArchive.seq() + "，reservedSeq=" + activeArchive.reservedSeq()
+                        + "，tag=" + activeArchive.tagName() + "；归档/覆盖期间不可进入、不可打断");
+                mc.setScreen(new ArchiveBlockScreen(archiveSession, activeArchive));
+                return true;
+            }
             PushJournal.Plan journal = null;
             try {
                 journal = runtime.readPushJournal(save);
@@ -184,6 +205,25 @@ public final class OpenGateCoordinator {
                 mc.setScreen(new PendingPushScreen(pendingSession, journal, false));
                 return true;
             }
+            // ④ T16 归档序号远端预检：仅在 archive.enabled 且原门禁会运行（autoPullEnabled）时异步进行；
+            // 不阻塞渲染线程；失败/超时交回原同步门禁（其 20s 检查会显示连接错误/超时），绝不直接 openWorld。
+            try {
+                boolean gateWillRun = runtime.autoPullEnabled();
+                boolean archiveOn = runtime.settings().archiveEnabled();
+                if (ArchiveGatePolicy.shouldPrecheck(archiveOn, gateWillRun)) {
+                    Session preSession = new Session(flows, worldName, onFail, mc.screen, save);
+                    preSession.timeoutSeconds = GateTiming.clampTimeoutSeconds(runtime.settings().startupTimeoutSeconds());
+                    preSession.timeoutMs = preSession.timeoutSeconds * 1000L;
+                    mc.setScreen(new ArchiveCheckingScreen(preSession));
+                    return true;
+                }
+            } catch (Throwable t) {
+                try {
+                    runtime.logWarn("归档序号预检调度异常（按原门禁继续）：" + t.getClass().getSimpleName() + ": " + t.getMessage());
+                } catch (Throwable ignored) {
+                    // 忽略。
+                }
+            }
             if (!runtime.autoPullEnabled()) {
                 // 无 journal 未完成/冲突且未启用自动拉取：不拦截、不 startSync、不启动 helper；原版直接打开（保留进程内 autoPush 兜底）。
                 return false;
@@ -192,8 +232,7 @@ public final class OpenGateCoordinator {
             // 读取本次门禁的更新检查超时预算（[git].startupTimeoutSeconds，默认 20，有效 5–300）。
             session.timeoutSeconds = GateTiming.clampTimeoutSeconds(runtime.settings().startupTimeoutSeconds());
             session.timeoutMs = session.timeoutSeconds * 1000L;
-            SyncGateScreen screen = new SyncGateScreen(session);
-            mc.setScreen(screen);
+            openNormalSyncGate(session, mc);
             return true;
         } catch (Throwable t) {
             // 任何异常都必须放行，绝不卡死游戏。
@@ -585,6 +624,188 @@ public final class OpenGateCoordinator {
             session.cancelled = true;
         }
         returnToWorldList(session, null);
+    }
+
+    /**
+     * 打开原同步门禁（{@link SyncGateScreen}）：由原门禁路径或归档序号预检通过/失败后调用。
+     * 新建会话或预检会话均可；{@code SyncGateScreen.init()} 会调用 {@link #startPull} 设置新的 generation 与 deadline。
+     *
+     * @param session 会话
+     * @param mc      客户端
+     */
+    private static void openNormalSyncGate(Session session, Minecraft mc) {
+        if (mc == null || session == null) {
+            return;
+        }
+        session.cancelled = false;
+        session.deadlineNanos = 0L;
+        SyncGateScreen gate = new SyncGateScreen(session);
+        mc.setScreen(gate);
+    }
+
+    /**
+     * T16：启动归档序号远端预检（后台守护线程，不阻塞客户端主线程/渲染线程；只读 {@code ArchiveRemote.read}）。
+     *
+     * <p>结果回到客户端主线程 {@link #onArchivePrecheckResult}：若用户在等待期间取消/离开（session.cancelled 或
+     * generation 变化/界面已不是本预检屏）→ 丢弃迟到结果，不打开世界、不 startSync、无 worldActive 残留。
+     * 预检失败/异常 → 交回原同步门禁（其 fetch 的 20s 超时/连接错误流程照旧，不误开）。
+     *
+     * @param session 门禁会话
+     * @param screen  预检等待界面
+     */
+    static void startArchivePrecheck(Session session, ArchiveCheckingScreen screen) {
+        if (session == null || session.cancelled) {
+            return;
+        }
+        SaveSyncRuntime runtime = SaveSyncRuntime.get();
+        Minecraft mc = Minecraft.getInstance();
+        if (runtime == null || mc == null) {
+            return;
+        }
+        final int generation = ++session.generation;
+        final ScannedSave save = session.save;
+        final String branch = runtime.settings().branch();
+        String tokenFileArg = null;
+        try {
+            Path tf = runtime.tokenProvider(runtime.settings()).resolveTokenFile();
+            tokenFileArg = tf == null ? null : tf.toString();
+        } catch (RuntimeException e) {
+            tokenFileArg = null;
+        }
+        final String tokenArg = tokenFileArg;
+        runtime.logInfo("归档序号预检开始（只读远端查询，后台线程；不下载内容、不阻塞渲染线程）：[" + save.name() + "] repo="
+                + save.path() + " branch=" + branch);
+        Thread t = new Thread(() -> {
+            ArchiveRemote.RemoteInfo info = null;
+            Throwable err = null;
+            try {
+                info = ArchiveRemote.read(save.path(), branch, tokenArg);
+            } catch (Throwable e) {
+                err = e;
+            }
+            final ArchiveRemote.RemoteInfo finfo = info;
+            final Throwable ferr = err;
+            try {
+                mc.execute(() -> onArchivePrecheckResult(session, screen, generation, finfo, ferr));
+            } catch (Throwable ignored) {
+                // 客户端已关闭：忽略。
+            }
+        }, "savesync-archive-precheck");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /**
+     * T16：归档序号预检结果（客户端主线程）。
+     *
+     * @param session    门禁会话
+     * @param screen     预检等待界面
+     * @param generation 发起预检时的 generation
+     * @param info       远端信息（失败/异常时可能 null）
+     * @param err        预检异常（可 null）
+     */
+    static void onArchivePrecheckResult(Session session, ArchiveCheckingScreen screen, int generation,
+                                        ArchiveRemote.RemoteInfo info, Throwable err) {
+        Minecraft mc = Minecraft.getInstance();
+        SaveSyncRuntime runtime = SaveSyncRuntime.get();
+        if (mc == null || runtime == null || session == null) {
+            return;
+        }
+        if (session.cancelled || generation != session.generation || mc.screen != screen) {
+            // 迟到结果：用户已取消/已离开（或界面已变）→ 丢弃；不打开世界、不 startSync、无 worldActive 残留。
+            try {
+                runtime.logInfo("归档序号预检结果迟到（已取消/界面已变化），丢弃：[" + session.save.name() + "] info="
+                        + (info == null ? "null" : "seq=" + info.seq) + (err == null ? "" : " err=" + shortMsg(err)));
+            } catch (Throwable ignored) {
+                // 忽略。
+            }
+            return;
+        }
+        if (err != null || info == null) {
+            runtime.logWarn("归档序号预检失败（交回原同步门禁/连接错误处理，不误开）：[" + session.save.name() + "] "
+                    + (err == null ? "info=null" : shortMsg(err)));
+            openNormalSyncGate(session, mc);
+            return;
+        }
+        int localSeq;
+        try {
+            localSeq = ArchiveRemote.readLocalSeq(session.save.path());
+        } catch (RuntimeException e) {
+            localSeq = runtime.archiveLocalSeq(session.save);
+        }
+        SyncSettings live = runtime.settings();
+        ArchiveGatePolicy.PrecheckOutcome outcome = ArchiveGatePolicy.precheck(live.archiveEnabled(), info.seq, localSeq,
+                info.seqPresent);
+        String remoteShort = info.mainSha == null ? "?" : (info.mainSha.length() <= 10 ? info.mainSha : info.mainSha.substring(0, 10));
+        if (outcome == ArchiveGatePolicy.PrecheckOutcome.MISMATCH) {
+            runtime.logWarn("归档序号不一致（远端已归档重开）：[" + session.save.name() + "] remoteSeq=" + info.seq
+                    + "（seqPresent=" + info.seqPresent + "） localSeq=" + localSeq + " remoteMain=" + remoteShort
+                    + " branch=" + live.branch() + " → 显示 ArchiveMismatchScreen（不 startSync、不 openWorld）");
+            mc.setScreen(new ArchiveMismatchScreen(session, info.seq, localSeq, info.mainSha, live.branch()));
+            return;
+        }
+        runtime.logInfo("归档序号预检通过（" + outcome + "）：[" + session.save.name() + "] remoteSeq=" + info.seq
+                + "（seqPresent=" + info.seqPresent + "） localSeq=" + localSeq + " → 继续原同步门禁");
+        openNormalSyncGate(session, mc);
+    }
+
+    /**
+     * T16：预检等待界面取消（按钮/Esc/关闭）：cancelled=true、generation+1（使迟到预检结果失效），返回世界列表；
+     * 不 startSync、不 openWorld、无 worldActive 残留。
+     *
+     * @param session 门禁会话
+     */
+    static void onArchiveCheckingCancel(Session session) {
+        if (session == null) {
+            return;
+        }
+        session.cancelled = true;
+        session.generation++;
+        try {
+            SaveSyncRuntime runtime = SaveSyncRuntime.get();
+            if (runtime != null) {
+                runtime.logInfo("归档序号预检：用户取消（返回存档列表），丢弃迟到结果、不打开世界：[" + session.save.name() + "]");
+            }
+        } catch (Throwable ignored) {
+            // 日志失败不影响返回。
+        }
+        returnToWorldList(session, null);
+    }
+
+    /**
+     * T16：从归档相关界面（Block / Mismatch / 预检取消）返回世界列表，不打开世界；置 cancelled 使迟到结果失效。
+     *
+     * @param session 门禁会话
+     * @param reason  日志原因
+     */
+    static void onArchiveLeave(Session session, String reason) {
+        try {
+            SaveSyncRuntime runtime = SaveSyncRuntime.get();
+            if (runtime != null && session != null && session.save != null) {
+                runtime.logInfo("归档重开门禁：离开界面并返回世界列表（未打开世界）：[" + session.save.name() + "] "
+                        + (reason == null ? "" : reason));
+            }
+        } catch (Throwable ignored) {
+            // 忽略。
+        }
+        if (session != null) {
+            session.cancelled = true;
+        }
+        returnToWorldList(session, null);
+    }
+
+    /**
+     * 异常短消息（日志用；脱敏由日志层处理）。
+     *
+     * @param t 异常
+     * @return 简短说明
+     */
+    private static String shortMsg(Throwable t) {
+        if (t == null) {
+            return "";
+        }
+        String m = t.getMessage();
+        return t.getClass().getSimpleName() + (m == null ? "" : ": " + m);
     }
 
     /**

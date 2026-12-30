@@ -108,5 +108,12 @@
   "savesync.button.title.tooltip": "打开 SaveSync 存档管理：扫描所有存档、查看受管/未受管状态、手动拉取/推送/重试/初始化",
   "savesync.button.pause": "SaveSync",
   "savesync.button.pause.tooltip": "查看存档同步状态（世界打开中禁止对当前存档拉取/推送）",
-  "savesync.screen.title": "SaveSync 存档同步"
+  "savesync.screen.title": "SaveSync 存档同步",
+  "savesync.configuration.archive": "归档重开",
+  "savesync.configuration.archive.button": "打开归档重开设置",
+  "savesync.configuration.archive.tooltip": "归档重开：把当前存档快照上传为 GitHub Release（多个 ≤2 GiB 附件），再用单提交强制推送覆盖原仓库历史；其他设备按归档序号检测并选择覆盖本地或取消。",
+  "savesync.configuration.archive.enabled": "启用归档重开",
+  "savesync.configuration.archive.enabled.tooltip": "默认 true。关闭后 /savesync archive 命令报禁用（不显示确认窗）；门禁仍会阻挡进行中的归档/覆盖操作（active archive op），待其结束/失败后方可进入。",
+  "savesync.configuration.archive.chunkTimeoutSeconds": "归档分片超时（秒）",
+  "savesync.configuration.archive.chunkTimeoutSeconds.tooltip": "默认 1800（30 分钟），范围 60–7200。游戏进程退出后（worker 独立运行期间），每个归档分片/步骤的超时；父进程存活时不设超时；超时保留进度，下次 worker 启动自动续跑。"
 }

@@ -3,6 +3,10 @@ package dev.savesync.mod;
 import dev.savesync.helper.HelperIpc;
 import dev.savesync.helper.HelperTimeouts;
 import dev.savesync.helper.PushJournal;
+import dev.savesync.archive.ArchiveException;
+import dev.savesync.archive.ArchiveOp;
+import dev.savesync.archive.ArchiveRemote;
+import dev.savesync.archive.ArchiveStore;
 import dev.savesync.core.InitResult;
 import dev.savesync.core.Log;
 import dev.savesync.core.PushResult;
@@ -127,6 +131,8 @@ public final class SaveSyncRuntime {
     private final Set<Path> helperStarted = ConcurrentHashMap.newKeySet();
     /** 已启动 helper 的子进程句柄（存档绝对路径 → Process；仅用于实际存活检查，不 waitFor）。 */
     private final Map<Path, Process> helperProcesses = new ConcurrentHashMap<>();
+    /** 本会话最近一次启动的归档 worker 进程句柄（仅诊断；去重以 worker.lock/workerAlive 为准）。 */
+    private volatile Process archiveWorkerProcess;
     /** 最近一次扫描快照。 */
     private volatile ScanSnapshot scanSnapshot = ScanSnapshot.empty();
     /** 是否已关闭。 */
@@ -647,6 +653,12 @@ public final class SaveSyncRuntime {
         if (save == null || closed.get()) {
             return false;
         }
+        if (archiveActive(save)) {
+            ArchiveOp aop = archiveOp(save);
+            logWarn("helper 未启动：该存档正在归档重开（" + ArchiveGatePolicy.phaseLabel(aop == null ? null : aop.phase())
+                    + "），归档/覆盖期间不启动后台推送 helper：[" + save.name() + "]");
+            return false;
+        }
         Path key = save.path().toAbsolutePath().normalize();
         SyncSettings s = settings();
         if (!s.enabled() || !s.autoPush() || !s.helperEnabled()) {
@@ -1052,6 +1064,281 @@ public final class SaveSyncRuntime {
     }
 
     // ------------------------------------------------------------------
+    // 归档重开（T16；core: dev.savesync.archive）
+    // ------------------------------------------------------------------
+
+    /**
+     * 读取某受管存档的归档操作状态（缺失/损坏返回 null；不抛）。
+     *
+     * @param save 受管存档
+     * @return ArchiveOp 或 null
+     */
+    public ArchiveOp archiveOp(ScannedSave save) {
+        return save == null ? null : archiveOp(save.path());
+    }
+
+    /**
+     * 读取某存档路径的归档操作状态（缺失/损坏返回 null；不抛）。
+     *
+     * @param saveDir 存档目录
+     * @return ArchiveOp 或 null
+     */
+    public ArchiveOp archiveOp(Path saveDir) {
+        if (saveDir == null) {
+            return null;
+        }
+        try {
+            return ArchiveStore.read(gameDir, saveDir);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * 该存档是否有活跃（非终态）归档/覆盖操作 → 门禁 Block、手动操作拒绝、退出跳过 autoPush 等。
+     *
+     * @param save 受管存档
+     * @return 活跃返回 true
+     */
+    public boolean archiveActive(ScannedSave save) {
+        return ArchiveGatePolicy.isActiveOp(archiveOp(save));
+    }
+
+    /**
+     * 该存档路径是否有活跃归档/覆盖操作（不抛）。
+     *
+     * @param saveDir 存档目录
+     * @return 活跃返回 true
+     */
+    public boolean archiveActive(Path saveDir) {
+        return ArchiveGatePolicy.isActiveOp(archiveOp(saveDir));
+    }
+
+    /**
+     * 供存档列表/提示展示的归档状态短标签（仅活跃 op；否则 null）。
+     *
+     * @param saveDir 存档目录
+     * @return 如 {@code 归档重开中（上传归档分片（UPLOADING_CHUNKS））} / {@code 正在覆盖本地（…）}；无活跃 op 返回 null
+     */
+    public String archiveActivityLabel(Path saveDir) {
+        ArchiveOp op = archiveOp(saveDir);
+        if (!ArchiveGatePolicy.isActiveOp(op)) {
+            return null;
+        }
+        String prefix = ArchiveOp.MODE_ADOPT.equals(op.mode()) ? "正在覆盖本地（" : "归档重开中（";
+        return prefix + ArchiveGatePolicy.phaseLabel(op.phase()) + "）";
+    }
+
+    /**
+     * 本地根目录 seq（{@code savesync-archive-seq.txt}；缺失/非法→0；不抛）。
+     *
+     * @param save 受管存档
+     * @return 本地归档序号
+     */
+    public int archiveLocalSeq(ScannedSave save) {
+        try {
+            return ArchiveRemote.readLocalSeq(save == null ? null : save.path());
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    /**
+     * 本次归档将分配的序号（= max(本地 seq, 旧 op 的 reservedSeq/seq)；含上次失败预留；不联网）。
+     *
+     * @param save 受管存档
+     * @return 序号（≥0）
+     */
+    public int archiveNextSeq(ScannedSave save) {
+        if (save == null) {
+            return 0;
+        }
+        try {
+            return ArchiveStore.peekNextSeq(gameDir, save.path());
+        } catch (RuntimeException e) {
+            return archiveLocalSeq(save);
+        }
+    }
+
+    /**
+     * tag 预览模板（{@code <seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>}；不联网；失败回退 seq 模板）。
+     *
+     * @param save 受管存档
+     * @return 预览串
+     */
+    public String archiveTagPreview(ScannedSave save) {
+        if (save == null) {
+            return "<seq>-<C_sha>-<tagUser>-<yyyy-MM-dd-HH.mm>";
+        }
+        try {
+            return ArchiveStore.peekTagTemplate(gameDir, save.path());
+        } catch (RuntimeException e) {
+            return archiveNextSeq(save) + "-<C_sha>-<git user.name>-<yyyy-MM-dd-HH.mm>";
+        }
+    }
+
+    /**
+     * 归档 worker 是否存活（tryLock 探测 worker.lock；不抛）。
+     *
+     * @return 有活 worker 返回 true
+     */
+    public boolean archiveWorkerAlive() {
+        try {
+            return ArchiveStore.workerAlive(gameDir);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /**
+     * 归档 worker 日志：{@code <gameDir>/logs/savesync-archive.log}。
+     *
+     * @return 日志路径
+     */
+    public Path archiveWorkerLogFile() {
+        return ArchiveLauncher.logFile(gameDir);
+    }
+
+    /**
+     * 「确认归档」/「强行覆盖本地」的入队+启动结果。
+     *
+     * @param ok                是否已成功入队且 worker 已在运行/已启动（false 时看 {@code enqueued}/{@code message}）
+     * @param enqueued          是否已写入 QUEUED op（true 时目标已进入归档保护，门禁会 Block）
+     * @param workerStarted     本次是否新启动了 worker
+     * @param workerAlreadyAlive 是否已有活 worker（未重复启动）
+     * @param op                入队后的 ArchiveOp（失败且未入队时 null）
+     * @param pid               worker pid（未知 -1）
+     * @param message           中文说明/错误（可直接红字显示）
+     */
+    public record ArchiveStartResult(boolean ok, boolean enqueued, boolean workerStarted, boolean workerAlreadyAlive,
+                                     ArchiveOp op, long pid, String message) {
+    }
+
+    /**
+     * 「确认归档」（ARCHIVE）：{@code ArchiveStore.enqueueArchive(gameDir, saveDir, saveName, branch)} →
+     * {@code ensureArchiveWorker}。入队失败（ArchiveException/运行时）返回 {@code ok=false,enqueued=false} + 中文原因；
+     * 入队成功但 worker 启动失败返回 {@code ok=false,enqueued=true}（目标已被 Block；可重试 ensureArchiveWorker）。
+     *
+     * @param save 受管存档（非当前世界）
+     * @return 结果
+     */
+    public ArchiveStartResult startArchive(ScannedSave save) {
+        return startArchive(save, false, 0, null);
+    }
+
+    /**
+     * 「强行覆盖本地并继续」（ADOPT）：{@code ArchiveStore.enqueueAdopt(..., remoteSeq, remoteMainSha, branch)} →
+     * {@code ensureArchiveWorker}。语义同 {@link #startArchive(ScannedSave)}。
+     *
+     * @param save          受管存档
+     * @param remoteSeq     远端归档序号
+     * @param remoteMainSha 远端 main 单提交 SHA（40 hex）
+     * @return 结果
+     */
+    public ArchiveStartResult startAdopt(ScannedSave save, int remoteSeq, String remoteMainSha) {
+        return startArchive(save, true, remoteSeq, remoteMainSha);
+    }
+
+    /**
+     * 入队 + 启动 worker 的内部实现。
+     *
+     * @param save          受管存档
+     * @param adopt         true=ADOPT，false=ARCHIVE
+     * @param remoteSeq     ADOPT 远端 seq
+     * @param remoteMainSha ADOPT 远端 main SHA
+     * @return 结果
+     */
+    private ArchiveStartResult startArchive(ScannedSave save, boolean adopt, int remoteSeq, String remoteMainSha) {
+        if (save == null) {
+            return new ArchiveStartResult(false, false, false, false, null, -1L, "无法归档：目标存档为空。");
+        }
+        if (closed.get()) {
+            return new ArchiveStartResult(false, false, false, false, null, -1L, "无法归档：SaveSync 运行时已关闭。");
+        }
+        SyncSettings s = settings();
+        String mode = adopt ? "ADOPT" : "ARCHIVE";
+        ArchiveOp op;
+        try {
+            op = adopt
+                    ? ArchiveStore.enqueueAdopt(gameDir, save.path(), save.name(), remoteSeq, remoteMainSha, s.branch())
+                    : ArchiveStore.enqueueArchive(gameDir, save.path(), save.name(), s.branch());
+        } catch (ArchiveException e) {
+            String msg = e.getMessage() == null || e.getMessage().isBlank() ? "入队失败（原因未知）" : e.getMessage();
+            logWarn("归档重开入队失败（" + mode + "）：[" + save.name() + "] " + safe(msg));
+            return new ArchiveStartResult(false, false, false, false, null, -1L, msg);
+        } catch (RuntimeException e) {
+            String msg = "入队失败（" + e.getClass().getSimpleName() + "：" + safe(e.getMessage()) + "）";
+            logWarn("归档重开入队异常（" + mode + "）：[" + save.name() + "] " + safe(msg));
+            return new ArchiveStartResult(false, false, false, false, null, -1L, msg);
+        }
+        logInfo("归档重开已入队（" + mode + "）：[" + save.name() + "] op="
+                + (op == null ? "null" : op.phase() + " seq=" + op.seq() + " reservedSeq=" + op.reservedSeq())
+                + " save=" + save.path() + " branch=" + s.branch());
+        EnsureWorkerResult w = ensureArchiveWorker(s);
+        if (!w.ok()) {
+            return new ArchiveStartResult(false, true, false, false, op, -1L,
+                    "已写入归档任务（QUEUED），但后台 worker 启动失败：" + w.message()
+                            + "；目标存档已进入归档保护（不可进入）；可点「重试」重新启动 worker，或重启游戏后自动续跑。");
+        }
+        return new ArchiveStartResult(true, true, w.started(), w.alreadyAlive(), op, w.pid(),
+                w.alreadyAlive() ? "归档任务已入队；已有后台 worker 在运行（PID " + w.pid() + "）"
+                        : "归档任务已入队；后台 worker 已启动（PID " + w.pid() + "）");
+    }
+
+    /**
+     * 确保归档 worker 在运行：先 {@code ArchiveStore.workerAlive(gameDir)} 去重（已有活 worker 直接返回，不重复启动），
+     * 否则用 {@link ArchiveLauncher#launch} detach 启动一个。
+     *
+     * @param s 配置快照
+     * @return 结果（ok/started/alreadyAlive/pid/message）
+     */
+    public synchronized EnsureWorkerResult ensureArchiveWorker(SyncSettings s) {
+        if (closed.get()) {
+            return new EnsureWorkerResult(false, false, false, -1L, "SaveSync 运行时已关闭");
+        }
+        try {
+            if (ArchiveStore.workerAlive(gameDir)) {
+                long pid = ArchiveStore.workerPid(gameDir);
+                logInfo("归档 worker 已在运行（workerAlive=true，pid=" + pid + "），不重复启动");
+                return new EnsureWorkerResult(true, false, true, pid, "归档 worker 已在运行");
+            }
+        } catch (RuntimeException e) {
+            logWarn("检查归档 worker 存活异常（继续尝试启动）：" + e.getClass().getSimpleName() + ": " + safe(e.getMessage()));
+        }
+        Path tokenFile = null;
+        try {
+            tokenFile = tokenProvider(s).resolveTokenFile();
+        } catch (RuntimeException e) {
+            logWarn("解析归档 worker token 文件路径失败（将仅用 --token-env）：" + safe(e.getMessage()));
+        }
+        long parentPid = ProcessHandle.current().pid();
+        ArchiveLauncher.LaunchResult r = ArchiveLauncher.launch(gameDir, s, parentPid, tokenFile);
+        if (!r.ok()) {
+            logWarn("归档 worker 启动失败：" + safe(r.message()));
+            return new EnsureWorkerResult(false, false, false, -1L, r.message());
+        }
+        if (r.process() != null) {
+            archiveWorkerProcess = r.process();
+        }
+        logInfo("归档 worker 已启动：pid=" + r.pid() + "，parentPid=" + parentPid + "，chunkTimeoutSeconds="
+                + s.archiveChunkTimeoutSeconds() + "，branch=" + s.branch() + "，日志=" + r.logFile()
+                + "（token 值不进 argv；--token-file=" + (tokenFile == null ? "（未传）" : tokenFile) + "）");
+        return new EnsureWorkerResult(true, true, false, r.pid(), "归档 worker 已启动");
+    }
+
+    /**
+     * worker 确保结果。
+     *
+     * @param ok           已有活 worker 或本次启动成功
+     * @param started      本次是否新启动
+     * @param alreadyAlive 是否已有活 worker（未重复启动）
+     * @param pid          worker pid（未知 -1）
+     * @param message      说明/错误
+     */
+    public record EnsureWorkerResult(boolean ok, boolean started, boolean alreadyAlive, long pid, String message) {
+    }
+
+    // ------------------------------------------------------------------
     // 任务提交
     // ------------------------------------------------------------------
 
@@ -1261,6 +1548,14 @@ public final class SaveSyncRuntime {
         }
         String name = save != null ? save.name() : stopped.getFileName().toString();
         SyncSettings s = settings();
+        if (save != null && archiveActive(save)) {
+            ArchiveOp aop = archiveOp(save);
+            logWarn("退出世界：该存档正在归档重开（" + ArchiveGatePolicy.phaseLabel(aop == null ? null : aop.phase())
+                    + "）；跳过进程内 autoPush，避免干扰归档/覆盖：[" + name + "]");
+            chat(FeedbackKind.WARN, "[" + name + "] 该存档正在归档重开，已跳过自动推送；待归档/覆盖完成后再同步。");
+            remember("[" + name + "] 退出世界（归档重开进行中，未自动推送）");
+            return;
+        }
         if (offline && tracked) {
             chat(FeedbackKind.WARN, "[" + name + "] 本次为离线跳过进入，已跳过自动推送（避免扩大分叉）；"
                     + "如确认安全，可手动 /savesync push " + name);
@@ -1338,6 +1633,18 @@ public final class SaveSyncRuntime {
             for (String warning : snapshot.warnings()) {
                 logWarn("扫描告警：" + warning);
             }
+            // T16：启动时若存在未完成的归档/覆盖 op，自动确保后台 worker 运行（续跑；不依赖 autoPush/helper 开关）。
+            try {
+                List<ArchiveOp> activeArchives = ArchiveStore.listActive(gameDir);
+                if (!activeArchives.isEmpty()) {
+                    logInfo("发现 " + activeArchives.size() + " 个未完成的归档重开操作，确保后台 worker 运行（自动续跑）："
+                            + activeArchives.stream().map(o -> (o.saveName() == null ? "?" : o.saveName()) + ":" + o.mode()
+                            + ":" + o.phase()).toList());
+                    ensureArchiveWorker(s);
+                }
+            } catch (RuntimeException e) {
+                logWarn("启动时检查未完成归档操作异常：" + e.getClass().getSimpleName() + ": " + safe(e.getMessage()));
+            }
             if (!s.enabled() || !s.autoPush()) {
                 return;
             }
@@ -1357,12 +1664,19 @@ public final class SaveSyncRuntime {
                     // （继续推送 / 取消推送 / 继续取消）。
                     PushJournal.Plan jp = readPushJournal(save);
                     if (jp != null && jp.isUnfinished()) {
-                        logInfo("启动补推跳过：存在未完成的分片推送记录（journal phase=" + jp.phase() + "；"
-                                + PendingPush.summary(jp) + "）：[" + save.name()
-                                + "]；请进入该存档时选择“继续推送并返回/取消推送/继续取消并返回”");
-                        continue;
-                    }
-                    SyncStatus status = statusBlocking(save);
+                    logInfo("启动补推跳过：存在未完成的分片推送记录（journal phase=" + jp.phase() + "；"
+                            + PendingPush.summary(jp) + "）：[" + save.name()
+                            + "]；请进入该存档时选择“继续推送并返回/取消推送/继续取消并返回”");
+                    continue;
+                }
+                // T16：正在归档重开/覆盖本地的存档不参与启动补推（worker 可能正在改 HEAD/工作区；由归档流程负责）。
+                if (archiveActive(save)) {
+                    ArchiveOp aop = archiveOp(save);
+                    logInfo("启动补推跳过：该存档正在归档重开（" + ArchiveGatePolicy.phaseLabel(aop == null ? null : aop.phase())
+                            + "）：[" + save.name() + "]");
+                    continue;
+                }
+                SyncStatus status = statusBlocking(save);
                     if (status != null && status.state == SyncState.AHEAD) {
                         int pushed = pushPendingBlocking(save);
                         if (pushed > 0) {
